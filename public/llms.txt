@@ -1,0 +1,30 @@
+# Kirillotin.uz — Uzbek Cyrillic ↔ Latin Transliteration Converter
+
+> Free, instant, 100% browser-based Uzbek Cyrillic and Latin transliteration tool supporting plain text, `.txt`, and formatted Microsoft Word (`.docx`) documents without server uploads.
+
+## Core Pages
+- [Uzbek Home (Kiril ↔ Lotin)](https://www.kirillotin.uz/): Primary online converter for Uzbek text, `.txt`, and `.docx` files.
+- [English Converter](https://www.kirillotin.uz/en): Uzbek Cyrillic to Latin and Latin to Cyrillic converter in English.
+- [Russian Converter](https://www.kirillotin.uz/ru): Конвертер узбекской кириллицы в латиницу на русском языке.
+- [Blog & Guides](https://www.kirillotin.uz/blog): 14 guides on Uzbek orthography, apostrophe rules, X vs H, and `.docx` conversion.
+
+## Supported Writing Systems (6 Directions)
+- **Uzbek Cyrillic** (`Кирилл`: А–Я, Ў, Қ, Ғ, Ҳ)
+- **Traditional Uzbek Latin (1995/2019 standard)** (`Eski lotin`: Oʻ, Gʻ, Sh, Ch, Ng)
+- **New Uzbek Latin (2021 reform draft)** (`Yangi lotin`: Ö, Ğ, Ş, Ç)
+
+## Key Capabilities
+- **100% Client-Side Privacy:** All text and `.docx`/`.txt` processing runs locally in JavaScript; no text or files are uploaded to any server.
+- **Formatting-Preserving DOCX:** Uses JSZip to transliterate `.docx` XML text nodes while keeping fonts, colors, tables, and layout intact.
+- **Auto Script Detection:** Automatically identifies Cyrillic vs Latin input and selects the target script.
+- **Offline PWA:** Installable progressive web app with offline conversion support.
+
+## Guides & Reference Articles
+- [Uzbek Latin Alphabet Rules](https://www.kirillotin.uz/blog/uzbek-alifbosi-qoidalari)
+- [Apostrophe Rules in Uzbek Latin](https://www.kirillotin.uz/blog/apostrof-qachon-ishlatiladi)
+- [Difference Between X and H](https://www.kirillotin.uz/blog/x-va-h-farqi)
+- [Converting Microsoft Word (.docx) Files](https://www.kirillotin.uz/blog/word-kiril-lotin-otkazish)
+- [Preserving DOCX Formatting](https://www.kirillotin.uz/blog/docx-faylni-konvertatsiya-qilish)
+- [2021 Uzbek Latin Alphabet Reform](https://www.kirillotin.uz/blog/yangi-lotin-alifbosi-islohoti)
+- [Cyrillic vs Latin History & Differences](https://www.kirillotin.uz/blog/kiril-lotin-tarix-farqi)
+- [Full Reference](https://www.kirillotin.uz/llms-full.txt)

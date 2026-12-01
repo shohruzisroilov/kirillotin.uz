@@ -1,0 +1,13 @@
+{
+  "skills": [
+    {
+      "name": "kirillotin-uzbek-transliteration",
+      "description": "Uzbek Cyrillic, Traditional Latin (1995), and New Latin (2021) transliteration reference, orthography rules, and DOCX conversion guide.",
+      "files": [
+        "/SKILL.md",
+        "/llms.txt",
+        "/llms-full.txt"
+      ]
+    }
+  ]
+}

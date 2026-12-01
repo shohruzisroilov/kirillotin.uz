@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { getPost, posts } from "@/lib/posts";
 import { convertText } from "@/lib/converter";
 import { BlogPostView } from "@/components/BlogPostView";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kirillotin.uz";
+import { buildPageMetadata } from "@/lib/seo";
+import { AUTHOR_HANDLE, AUTHOR_URL, LOGO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -19,34 +19,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const latinTitle = convertText(post.title, "cyrillic", "latin-old");
   const latinDesc = convertText(post.description, "cyrillic", "latin-old");
-  const dualTitle = `${latinTitle} | ${post.title}`;
-  const dualDesc = `${latinDesc} — ${post.description}`;
+  const pageTitle = `${latinTitle} | ${SITE_NAME}`;
 
   const latinKeywords = post.keywords.map((k) =>
     convertText(k, "cyrillic", "latin-old")
   );
   const allKeywords = Array.from(new Set([...post.keywords, ...latinKeywords]));
 
-  const url = `${SITE_URL}/blog/${post.slug}`;
-  return {
-    title: dualTitle,
-    description: dualDesc,
+  return buildPageMetadata({
+    title: pageTitle,
+    description: latinDesc,
+    path: `/blog/${post.slug}`,
+    useAbsoluteTitle: pageTitle.length <= 60,
     keywords: allKeywords,
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: {
-      title: dualTitle,
-      description: dualDesc,
-      type: "article",
-      url,
-      publishedTime: post.date,
-      authors: ["Shohruzdev"],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: dualTitle,
-      description: dualDesc,
-    },
-  };
+    ogType: "article",
+    publishedTime: post.date,
+    image: `/blog/${post.slug}/opengraph-image`,
+    imageAlt: latinTitle,
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -56,6 +46,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   const url = `${SITE_URL}/blog/${post.slug}`;
   const latinTitle = convertText(post.title, "cyrillic", "latin-old");
+  const latinDesc = convertText(post.description, "cyrillic", "latin-old");
 
   const Content = post.content;
   const postMetadata = {
@@ -67,10 +58,12 @@ export default async function BlogPostPage({ params }: Props) {
     keywords: post.keywords,
   };
 
-  // Related posts — boshqa 3 ta maqola (serializable)
-  const related = posts
+  // Show 6 related posts for strong internal linking across the blog cluster
+  const currentIdx = posts.findIndex((p) => p.slug === slug);
+  const rotated = [...posts.slice(currentIdx + 1), ...posts.slice(0, currentIdx)];
+  const related = rotated
     .filter((p) => p.slug !== slug)
-    .slice(0, 3)
+    .slice(0, 6)
     .map((p) => ({
       slug: p.slug,
       title: p.title,
@@ -83,32 +76,41 @@ export default async function BlogPostPage({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: post.title,
-    alternativeHeadline: latinTitle,
-    description: post.description,
+    headline: latinTitle,
+    alternativeHeadline: post.title,
+    description: latinDesc,
+    image: `${SITE_URL}/blog/${post.slug}/opengraph-image`,
     datePublished: post.date,
     dateModified: post.date,
+    keywords: post.keywords.join(", "),
     author: {
       "@type": "Person",
-      name: "Shohruzdev",
-      url: "https://t.me/Shohruz_Isroilov",
+      name: AUTHOR_HANDLE,
+      url: AUTHOR_URL,
     },
     publisher: {
       "@type": "Organization",
-      name: "Kirill ↔ Lotin Konvertor",
+      name: SITE_NAME,
       url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: LOGO_URL,
+      },
     },
-    mainEntityOfPage: url,
-    inLanguage: ["uz-Latn", "uz-Cyrl"],
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    inLanguage: "uz",
   };
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Bosh sahifa / Бош саҳифа", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog / Блог", item: `${SITE_URL}/blog` },
-      { "@type": "ListItem", position: 3, name: `${latinTitle} / ${post.title}`, item: url },
+      { "@type": "ListItem", position: 1, name: "Bosh sahifa", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+      { "@type": "ListItem", position: 3, name: latinTitle, item: url },
     ],
   };
 

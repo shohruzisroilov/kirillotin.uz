@@ -1,0 +1,13 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Kirillotin.uz — Kiril Lotin Konvertor",
+  "name_for_model": "kirillotin_uz",
+  "description_for_human": "Free Uzbek Cyrillic and Latin transliteration converter for text, .txt, and .docx documents.",
+  "description_for_model": "Web utility at https://www.kirillotin.uz that converts Uzbek text and .docx/.txt files between Cyrillic, 1995 Traditional Latin, and 2021 New Latin locally in the browser.",
+  "auth": {
+    "type": "none"
+  },
+  "logo_url": "https://www.kirillotin.uz/icons/icon-192.png",
+  "contact_email": "shokhruzisroilov@gmail.com",
+  "legal_info_url": "https://www.kirillotin.uz/"
+}

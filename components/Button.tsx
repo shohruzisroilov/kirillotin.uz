@@ -51,8 +51,7 @@ export function Button({
         {loading ? (
           <>
             <span
-              className="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full"
-              style={{ animation: "spin 650ms linear infinite" }}
+              className="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"
             />
             <span>{children}</span>
           </>

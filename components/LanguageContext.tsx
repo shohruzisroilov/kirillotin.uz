@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Locale, TranslationDict, translations } from "@/lib/translations";
 
 interface LanguageContextType {
@@ -11,15 +12,37 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+function resolveRouteLocale(pathname: string | null): Locale | null {
+  if (!pathname) return null;
+  if (pathname === "/en" || pathname.startsWith("/en/")) return "en";
+  if (pathname === "/ru" || pathname.startsWith("/ru/")) return "ru";
+  return null;
+}
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("uz-cyr");
+  const pathname = usePathname();
+  const routeLocale = resolveRouteLocale(pathname);
+
+  const [locale, setLocaleState] = useState<Locale>(routeLocale ?? "uz-lat");
 
   useEffect(() => {
-    const savedLocale = localStorage.getItem("converter-locale") as Locale | null;
-    if (savedLocale && (savedLocale === "uz-cyr" || savedLocale === "uz-lat" || savedLocale === "ru" || savedLocale === "en")) {
-      setLocaleState(savedLocale);
+    if (routeLocale) {
+      setLocaleState(routeLocale);
+      return;
     }
-  }, []);
+    const savedLocale = localStorage.getItem("converter-locale") as Locale | null;
+    if (
+      savedLocale &&
+      (savedLocale === "uz-cyr" ||
+        savedLocale === "uz-lat" ||
+        savedLocale === "ru" ||
+        savedLocale === "en")
+    ) {
+      setLocaleState(savedLocale);
+    } else {
+      setLocaleState("uz-lat");
+    }
+  }, [routeLocale]);
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
@@ -27,7 +50,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   const t = (key: keyof TranslationDict): string => {
-    return translations[locale][key] || translations["uz-cyr"][key] || "";
+    return translations[locale][key] || translations["uz-lat"][key] || "";
   };
 
   return (

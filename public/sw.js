@@ -8,7 +8,7 @@ const PRECACHE_ASSETS = [
   '/icons/icon-512.png',
   '/icons/icon-maskable.png',
   '/logo.png',
-  '/icon'
+  '/icon.png'
 ];
 
 // Install Event: Pre-cache core shell

@@ -191,21 +191,35 @@ export function BlogPostView({ post, related, children }: BlogPostViewProps) {
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-5 max-w-md mx-auto">
             {t("blogCtaSubtitle")}
           </p>
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-primary-600 hover:bg-primary-700 active:scale-95 text-white text-sm font-bold shadow-subtle transition-all"
-          >
-            <span>{t("blogCtaButton")}</span>
-            <ArrowRight size={15} />
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-primary-600 hover:bg-primary-700 active:scale-95 text-white text-sm font-bold shadow-subtle transition-all"
+            >
+              <span>{t("blogCtaButton")}</span>
+              <ArrowRight size={15} />
+            </Link>
+            <Link
+              href="/en"
+              className="inline-flex items-center justify-center px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-400 transition-colors"
+            >
+              English Converter
+            </Link>
+            <Link
+              href="/ru"
+              className="inline-flex items-center justify-center px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-400 transition-colors"
+            >
+              Русский конвертер
+            </Link>
+          </div>
         </div>
 
         {/* Related Posts */}
         {related.length > 0 && (
           <section className="mt-12 sm:mt-16">
-            <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mb-6">
+            <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mb-6">
               {t("blogRelatedTitle")}
-            </h3>
+            </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {related.map((rel) => {
                 const relTitle =
@@ -227,9 +241,9 @@ export function BlogPostView({ post, related, children }: BlogPostViewProps) {
                         <Clock size={12} />
                         <span>{rel.readingMinutes} {t("blogReadTime")}</span>
                       </div>
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2 mb-2">
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2 mb-2">
                         <Link href={`/blog/${rel.slug}`}>{relTitle}</Link>
-                      </h4>
+                      </h3>
                       <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mb-3">
                         {relDesc}
                       </p>

@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/lib/posts";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kirillotin.uz";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -14,8 +13,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
       alternates: {
         languages: {
-          "uz-Cyrl": SITE_URL,
-          "uz-Latn": SITE_URL,
+          uz: SITE_URL,
+          en: `${SITE_URL}/en`,
+          ru: `${SITE_URL}/ru`,
+        },
+      },
+    },
+    {
+      url: `${SITE_URL}/en`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          uz: SITE_URL,
+          en: `${SITE_URL}/en`,
+          ru: `${SITE_URL}/ru`,
+        },
+      },
+    },
+    {
+      url: `${SITE_URL}/ru`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          uz: SITE_URL,
+          en: `${SITE_URL}/en`,
+          ru: `${SITE_URL}/ru`,
         },
       },
     },
@@ -23,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/blog`,
       lastModified: now,
       changeFrequency: "weekly",
-      priority: 0.8,
+      priority: 0.85,
     },
   ];
 
@@ -31,7 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}/blog/${post.slug}`,
     lastModified: new Date(post.date),
     changeFrequency: "monthly",
-    priority: 0.7,
+    priority: 0.75,
   }));
 
   return [...staticPages, ...postPages];

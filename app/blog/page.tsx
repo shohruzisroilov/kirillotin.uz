@@ -1,33 +1,23 @@
 import type { Metadata } from "next";
 import { posts } from "@/lib/posts";
 import { BlogIndexView } from "@/components/BlogIndexView";
+import { buildPageMetadata } from "@/lib/seo";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kirillotin.uz";
-
-export const metadata: Metadata = {
-  title:
-    "Blog — O'zbek tili, kirill va lotin qoidalari, maqolalar | Блог — Кирил Лотин қоидалари",
+export const metadata: Metadata = buildPageMetadata({
+  title: "O'zbek tili va Kiril Lotin qoidalari blogi | Kirillotin.uz",
   description:
-    "O'zbek tilidagi kirill va lotin yozuvi haqida foydali maqolalar: tarix, qoidalar, apostrof ishlatish, X/H farqi, Word fayllarni o'girish. Ўзбек тилидаги кирил ва лотин ёзуви бўйича қўлланмалар.",
-  alternates: { canonical: "/blog" },
+    "Kiril va lotin yozuvi qoidalari, apostrof, X va H farqi hamda Word (.docx) hujjatlarni o'girish bo'yicha qo'llanmalar.",
+  path: "/blog",
+  useAbsoluteTitle: true,
   keywords: [
     "kiril lotin blog",
     "o'zbek tili qoidalari",
     "lotin alifbosi maqolalar",
     "кирил лотин блог",
     "ўзбек тили қоидалари",
-    "лотин алифбоси тарихи",
     "word kiril lotin",
   ],
-  openGraph: {
-    title:
-      "Blog — O'zbek tili, kirill va lotin qoidalari | Блог — Кирил Лотин",
-    description:
-      "O'zbek tilidagi kirill va lotin yozuvi haqida foydali maqolalar va yo'riqnomalar.",
-    url: `${SITE_URL}/blog`,
-    type: "website",
-  },
-};
+});
 
 export default function BlogIndexPage() {
   const sorted = [...posts].sort((a, b) => (a.date < b.date ? 1 : -1));

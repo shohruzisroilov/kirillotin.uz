@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import { Locale } from "@/lib/translations";
 
@@ -99,35 +100,28 @@ export function SeoContent() {
           </h2>
         </div>
 
-        <div className="max-w-3xl mx-auto prose prose-base sm:prose-lg dark:prose-invert prose-headings:font-bold prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-p:leading-loose prose-strong:text-gray-950 dark:prose-strong:text-gray-50">
+        <div className="max-w-3xl mx-auto prose prose-base sm:prose-lg dark:prose-invert prose-headings:font-bold prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-p:leading-relaxed">
           {locale === "uz-cyr" && (
             <>
               <p>
-                Ўзбек тили <strong>XX асрда</strong> бир неча марта алифбосини алмаштирган.
-                1929 йилгача араб ёзуви, 1929–1940 йилларда лотин ёзуви, 1940 йилдан бошлаб
-                эса кирил ёзуви расмий алифбо сифатида қўлланилган. 1993 йилда Ўзбекистон
-                мустақилликка эришгач, янгидан лотин ёзувига ўтиш бошланди.
+                Ўзбек тили XX асрда бир неча марта алифбосини алмаштирган: 1929 йилгача араб ёзуви, 1929–1940 йилларда лотин ёзуви, 1940 йилдан эса кирил алифбоси қўлланилган. 1993 йилдан бошлаб Ўзбекистон яна лотин ёзувига ўтиш босқичини бошлади.
               </p>
               <p>
-                Бугунги кунда Ўзбекистонда <strong>иккала ёзув ҳам</strong> кенг қўлланилади.
-                Расмий ҳужжатлар, мактаб дарсликлари ва давлат сайтлари лотин ёзувида,
-                аммо кўпгина китоблар, газеталар, ёшларнинг катта қисми ҳамон кирил
-                ёзувида ёзишни афзал кўради. Ушбу қарама-қаршилик икки ёзув ўртасида
-                тез ва аниқ <strong>конвертация қилиш</strong> эҳтиёжини туғдиради.
+                Бугунги кунда расмий ҳужжатлар ва дарсликлар лотинда юритилса-да, кўплаб китоб ва манбаларда кирил ёзуви сақланиб қолган. Шу сабабли <span className="font-semibold text-slate-900 dark:text-white">кирил лотин</span> ва <span className="font-semibold text-slate-900 dark:text-white">лотин кирил</span> ўгириш воситаларига эҳтиёж доимий юқори.
               </p>
               <p>
-                <strong>Kirillotin.uz</strong> ушбу муаммони ҳал қилиш учун яратилган.
-                Сайтимиз орқали ўзбек тилидаги ҳар қандай матн ёки <code>.txt</code>,{" "}
-                <code>.docx</code> файлни кирилdan лотинга ёки аксинча, лотиндан кирилга
-                бир неча сонияда ўгириб олиш мумкин. Ўгириш жараёни{" "}
-                <strong>тўлиқ браузерингизда</strong> амалга оширилади — матн серверга
-                юборилмайди ва махфийлик сақланади.
+                <strong>Kirillotin.uz</strong> — ўзбек тили учун бепул онлайн транслитерация (Uzbek Cyrillic ↔ Latin transliteration) платформаси. Сайт орқали матн, <code>.txt</code> ва{" "}
+                <Link href="/blog/docx-faylni-konvertatsiya-qilish" className="text-primary-600 dark:text-primary-400 hover:underline">.docx файлларни</Link>{" "}
+                браузернинг ўзида серверга юбормасдан 100% махфий ўгириш мумкин.
               </p>
               <p>
-                Конвертация алгоритми ҳозирги расмий ўзбек лотин алифбоси (2019 йил
-                ўзгартиришлари билан) асосида ишлайди. Махсус ҳарфлар (Ў, Ғ, Қ, Ҳ, Ш, Ч),
-                юмшоқ ва қаттиқ белгилар, ҳамда сўз бошидаги ва ўртасидаги{" "}
-                <strong>Е, Ё, Ю, Я</strong> каби нозик ҳолатлар инобатга олинган.
+                Алгоритм{" "}
+                <Link href="/blog/uzbek-alifbosi-qoidalari" className="text-primary-600 dark:text-primary-400 hover:underline">ўзбек лотин алифбоси қоидалари</Link>{" "}
+                ҳамда{" "}
+                <Link href="/blog/yangi-lotin-alifbosi-islohoti" className="text-primary-600 dark:text-primary-400 hover:underline">янги лотин ислоҳоти</Link>{" "}
+                талаблари асосида{" "}
+                <Link href="/blog/apostrof-qachon-ishlatiladi" className="text-primary-600 dark:text-primary-400 hover:underline">апостроф</Link>,{" "}
+                <Link href="/blog/x-va-h-farqi" className="text-primary-600 dark:text-primary-400 hover:underline">Х ва Ҳ</Link>, Ye/E, Ё, Ю, Я ва Ц ҳарфларини аниқ ўгиради.
               </p>
             </>
           )}
@@ -135,31 +129,24 @@ export function SeoContent() {
           {locale === "uz-lat" && (
             <>
               <p>
-                O'zbek tili <strong>XX asrda</strong> bir necha marta alifbosini almashtirgan.
-                1929-yilgacha arab yozuvi, 1929–1940-yillarda lotin yozuvi, 1940-yildan boshlab
-                esa kiril yozuvi rasmiy alifbo sifatida qo'llanilgan. 1993-yilda O'zbekiston
-                mustaqillikka erishgach, yangidan lotin yozuviga o'tish boshlandi.
+                O&apos;zbek tili XX asrda bir necha bor alifbosini almashtirdi: 1929-yilgacha arab yozuvi, 1929–1940-yillarda lotin, 1940-yildan esa kiril (Cyrillic) yozuvi ishlatilgan. 1993-yildan boshlab O&apos;zbekiston rasman lotin (Latin) alifbosiga o&apos;tishni boshladi.
               </p>
               <p>
-                Bugungi kunda O'zbekistonda <strong>ikkala yozuv ham</strong> keng qo'llaniladi.
-                Rasmiy hujjatlar, maktab darsliklari va davlat saytlari lotin yozuvida,
-                ammo ko'pgina kitoblar, gazetalar, yoshlarning katta qismi hamon kiril
-                yozuvida yozishni afzal ko'radi. Ushbu qarama-qarshilik ikki yozuv o'rtasida
-                tez va aniq <strong>konvertatsiya qilish</strong> ehtiyojini tug'diradi.
+                Bugun davlat hujjatlari va darsliklar lotin yozuvida yuritiladi, ammo ko&apos;plab kitoblar va matnlar hali ham kiril yozuvida uchraydi. Shu sababli tezkor <span className="font-semibold text-slate-900 dark:text-white">lotin kiril</span> va <span className="font-semibold text-slate-900 dark:text-white">kiril lotin</span> transliteratsiyasi har kuni kerak bo&apos;ladi.
               </p>
               <p>
-                <strong>Kirillotin.uz</strong> ushbu muammoni hal qilish uchun yaratilgan.
-                Saytimiz orqali o'zbek tilidagi har qanday matn yoki <code>.txt</code>,{" "}
-                <code>.docx</code> faylni kirildan lotinga yoki aksincha, lotindan kirilga
-                bir necha soniyada o'girib olish mumkin. O'girish jarayoni{" "}
-                <strong>to'liq brauzeringizda</strong> amalga oshiriladi — matn serverga
-                yuborilmaydi va maxfiylik saqlanadi.
+                <strong>Kirillotin.uz</strong> — matn va hujjatlarni <span className="font-semibold text-slate-900 dark:text-white">kirildan lotinga</span> hamda lotindan kirilga o&apos;giruvchi bepul Uzbek Cyrillic to Latin transliteration vositasi. Barcha amallar brauzeringizda bajariladi va{" "}
+                <Link href="/blog/docx-faylni-konvertatsiya-qilish" className="text-primary-600 dark:text-primary-400 hover:underline">.docx Word fayllari</Link>{" "}
+                formatlashini buzmaydi.
               </p>
               <p>
-                Konvertatsiya algoritmi hozirgi rasmiy o'zbek lotin alifbosi (2019-yil
-                o'zgartirishlari bilan) asosida ishlaydi. Maxsus harflar (O', G', Q, H, Sh, Ch),
-                yumshoq va qattiq belgilar, hamda so'z boshidagi va o'rtasidagi{" "}
-                <strong>E, Yo, Yu, Ya</strong> kabi nozik holatlar inobatga olingan.
+                Konvertor{" "}
+                <Link href="/blog/uzbek-alifbosi-qoidalari" className="text-primary-600 dark:text-primary-400 hover:underline">o&apos;zbek lotin alifbosi qoidalari</Link>{" "}
+                va{" "}
+                <Link href="/blog/yangi-lotin-alifbosi-islohoti" className="text-primary-600 dark:text-primary-400 hover:underline">2021-yil yangi lotin loyihasi</Link>{" "}
+                bo&apos;yicha{" "}
+                <Link href="/blog/apostrof-qachon-ishlatiladi" className="text-primary-600 dark:text-primary-400 hover:underline">apostrof</Link>,{" "}
+                <Link href="/blog/x-va-h-farqi" className="text-primary-600 dark:text-primary-400 hover:underline">X va H harflari</Link>, Ye/E, Yo, Yu, Ya va Ts qoidalarini aniq bajaradi.
               </p>
             </>
           )}
@@ -167,27 +154,22 @@ export function SeoContent() {
           {locale === "ru" && (
             <>
               <p>
-                Узбекский язык в <strong>XX веке</strong> несколько раз менял свой алфавит.
-                До 1929 года использовалась арабская письменность, в 1929–1940 годах — латиница, а с 1940 года
-                официальным алфавитом стала кириллица. После обретения Узбекистаном независимости в 1993 году
-                начался постепенный переход обратно на латинскую графику.
+                Узбекский язык в XX веке сменил несколько алфавитов: до 1929 года применялась арабская вязь, в 1929–1940 годах — латиница (Latin), а с 1940 года — кириллица (Cyrillic). С 1993 года начался переход обратно на узбекскую латиницу.
               </p>
               <p>
-                Сегодня в Узбекистане <strong>активно используются оба алфавита</strong>.
-                Официальные документы, школьные учебники и государственные сайты публикуются на латинице,
-                но художественная литература, газеты и старшее поколение часто предпочитают кириллицу. Это разделение
-                создает постоянную потребность в быстром и точном <strong>переводе текстов</strong> между двумя системами.
+                Сегодня в Узбекистане используются оба алфавита: государственные документы публикуются на латинице, тогда как многие книги и сайты сохраняют кириллицу. Поэтому онлайн-конвертер кириллицы в латиницу необходим для ежедневной работы.
               </p>
               <p>
-                Сайт <strong>Kirillotin.uz</strong> создан для простого решения этой проблемы.
-                С помощью нашего конвертера вы можете за несколько секунд перевести любой текст или файлы <code>.txt</code>,{" "}
-                <code>.docx</code> с кириллицы на латиницу и наоборот. Процесс конвертации выполняется{" "}
-                <strong>полностью в вашем браузере</strong> — текст не передается на сервер, гарантируя конфиденциальность.
+                <strong>Kirillotin.uz</strong> — бесплатный сервис узбекской транслитерации (transliteration) в реальном времени. Переводите текст, <code>.txt</code> и{" "}
+                <Link href="/blog/docx-faylni-konvertatsiya-qilish" className="text-primary-600 dark:text-primary-400 hover:underline">документы Word (.docx)</Link>{" "}
+                напрямую в браузере без отправки данных на сервер.
               </p>
               <p>
-                Алгоритм конвертации работает по официальным правилам узбекской латиницы (с изменениями 2019 года).
-                Он учитывает правильный перевод специфических букв (Ў, Ғ, Қ, Ҳ, Ш, Ч), знаков апострофа,
-                а также сложные случаи позиционного произношения букв <strong>Е, Ё, Ю, Я</strong>.
+                Алгоритм учитывает{" "}
+                <Link href="/blog/uzbek-alifbosi-qoidalari" className="text-primary-600 dark:text-primary-400 hover:underline">правила узбекской латиницы</Link>,{" "}
+                <Link href="/blog/apostrof-qachon-ishlatiladi" className="text-primary-600 dark:text-primary-400 hover:underline">апостроф (Oʻ, Gʻ)</Link>,{" "}
+                <Link href="/blog/x-va-h-farqi" className="text-primary-600 dark:text-primary-400 hover:underline">различие Х и Ҳ</Link> и{" "}
+                <Link href="/blog/yangi-lotin-alifbosi-islohoti" className="text-primary-600 dark:text-primary-400 hover:underline">новый проект алфавита 2021</Link>.
               </p>
             </>
           )}
@@ -195,20 +177,21 @@ export function SeoContent() {
           {locale === "en" && (
             <>
               <p>
-                The Uzbek language has changed its script several times during the <strong>20th century</strong>.
-                Until 1929, the Arabic script was used. From 1929 to 1940, the Latin alphabet was implemented, which was
-                then replaced by Cyrillic in 1940. Following Uzbekistan's independence in 1993, the country initiated a transition back to the Latin alphabet.
+                The Uzbek language changed scripts several times in the 20th century: Arabic script until 1929, Latin script from 1929 to 1940, and Cyrillic script from 1940 onward. After 1993, Uzbekistan initiated a gradual transition back to the Latin alphabet.
               </p>
               <p>
-                Currently, <strong>both Cyrillic and Latin scripts</strong> remain widely used in Uzbekistan.
-                Official papers, school textbooks, and state websites are in Latin, while many books, newspapers, and older generations still prefer Cyrillic. This coexistence creates a continuous demand for fast and reliable <strong>transliteration tools</strong>.
+                Today, both Uzbek Cyrillic and Uzbek Latin scripts are actively used across government documents, education, media, and business, creating daily demand for accurate Cyrillic to Latin and Latin to Cyrillic transliteration.
               </p>
               <p>
-                <strong>Kirillotin.uz</strong> was developed to address this exact challenge.
-                Our website lets you convert any text, <code>.txt</code>, or <code>.docx</code> file from Cyrillic to Latin and vice versa in a few seconds. The conversion process runs <strong>entirely inside your browser</strong>, meaning your text is never sent to a server, keeping your data secure.
+                <strong>Kirillotin.uz</strong> provides free, instant Uzbek transliteration directly inside your browser. Convert plain text, <code>.txt</code>, and{" "}
+                <Link href="/blog/docx-faylni-konvertatsiya-qilish" className="text-primary-600 dark:text-primary-400 hover:underline">Microsoft Word (.docx) files</Link>{" "}
+                while keeping fonts, tables, and styles intact with zero server uploads.
               </p>
               <p>
-                The transliteration algorithm complies with the current official Uzbek Latin standards (including the 2019 changes). Special characters (O', G', Q, H, Sh, Ch), apostrophes, and position-based vowel rules for <strong>E, Yo, Yu, Ya</strong> are fully handled.
+                Our converter supports Traditional Latin (1995) and{" "}
+                <Link href="/blog/yangi-lotin-alifbosi-islohoti" className="text-primary-600 dark:text-primary-400 hover:underline">New Latin (2021)</Link>, accurately handling{" "}
+                <Link href="/blog/apostrof-qachon-ishlatiladi" className="text-primary-600 dark:text-primary-400 hover:underline">apostrophes</Link>,{" "}
+                <Link href="/blog/x-va-h-farqi" className="text-primary-600 dark:text-primary-400 hover:underline">X vs H</Link>, contextual E/Ye, Yo, Yu, Ya, and Ts rules.
               </p>
             </>
           )}
@@ -331,8 +314,8 @@ const LOCALIZED_RULES: Record<Locale, { title: string; text: string; examples?: 
       examples: ["Sement", "Sirk", "Konsert"],
     },
     {
-      title: "b belgisi tushib qoladi",
-      text: "Kirildagi yumshoqlik belgisi (b) lotinda hech qanday belgi bilan ifodalanmaydi — oddiygina tushib qoladi. So'zning qolgan qismi yozilaveradi.",
+      title: "Ь yumshoqlik belgisi tushib qoladi",
+      text: "Kirildagi yumshoqlik belgisi (Ь) lotinda hech qanday belgi bilan ifodalanmaydi — oddiygina tushib qoladi. So'zning qolgan qismi yozilaveradi.",
       examples: ["Konkiy", "Albom"],
     },
     {

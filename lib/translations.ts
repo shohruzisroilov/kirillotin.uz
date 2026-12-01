@@ -205,8 +205,8 @@ export interface TranslationDict {
 
 export const translations: Record<Locale, TranslationDict> = {
   "uz-lat": {
-    metaTitle: "Kirill Lotin Konvertor — Kirildan Lotinga va Lotindan Kirilga onlayn o'girish | kirillotin.uz",
-    metaDesc: "O'zbek matnlarini Kirill, Eski lotin va Yangi lotin yozuvlari o'rtasida tezkor va bepul konvertatsiya qilish. Word (.docx) va .txt fayllarni formatlash bilan o'giring.",
+    metaTitle: "Kiril Lotin Konvertor — Lotin Kiril Onlayn | Kirillotin.uz",
+    metaDesc: "Kiril lotin konvertor: kirildan lotinga va lotindan kirilga bepul o'girish. Matn, .txt va .docx fayllarni tez aylantiring.",
     logoSub: "kirillotin.uz",
     navAbout: "Sayt haqida",
     navFeatures: "Imkoniyatlar",
@@ -220,10 +220,10 @@ export const translations: Record<Locale, TranslationDict> = {
     themeToggleLight: "Kun rejimiga o'tish",
 
     heroBadge: "✨ 100% Bepul, Tezkor va Maxfiy Konvertor",
-    heroTitlePre: "Kirilldan ",
-    heroTitleHighlight: "lotinga",
-    heroTitlePost: " va aksincha",
-    heroSubtitle: "Matnlaringizni bir zumda kerakli yozuvga o'giring.",
+    heroTitlePre: "Kiril ",
+    heroTitleHighlight: "Lotin Konvertor",
+    heroTitlePost: " — Lotin Kiril Onlayn",
+    heroSubtitle: "Kirildan lotinga va lotindan kirilga (Cyrillic ↔ Latin transliteration) matn hamda .docx/.txt fayllarni brauzerda bepul o'giring.",
 
     uploaderTitle: "Hujjat yuklash",
     uploaderDropzone: "Faylni tanlang yoki shu yerga tashlang (.txt, .docx · maks 5MB)",
@@ -267,7 +267,7 @@ export const translations: Record<Locale, TranslationDict> = {
     scriptToLabel: "Qaysi yozuvga:",
 
     howItWorksEyebrow: "Qo'llanma",
-    howItWorksTitle: "Qanday ishlaydi?",
+    howItWorksTitle: "Kiril lotin konvertor qanday ishlaydi?",
     howItWorksSubtitle: "Matnlaringizni uchta oson va tushunarli qadamda kerakli yozuvga o'giring",
     step1Title: "Matn kiriting yoki fayl yuklang",
     step1Desc: "Matnni to'g'ridan-to'g'ri kiriting, buferdan qo'ying yoki Word (.docx) va TXT hujjatini yuklang.",
@@ -277,7 +277,7 @@ export const translations: Record<Locale, TranslationDict> = {
     step3Desc: "Birgina bosish bilan tayyor matnni nusxalang yoki yangilangan hujjatni (.docx/.txt) yuklab oling.",
 
     featuresEyebrow: "Afzalliklar",
-    featuresTitle: "Asosiy imkoniyatlar",
+    featuresTitle: "Kirillotin.uz asosiy imkoniyatlari",
     featuresSubtitle: "Kirilllotin.uz qulay, zamonaviy va tezkor transliteratsiya uchun barcha qulayliklarni taklif etadi",
     feat1Title: "Uch xil yozuv tizimi",
     feat1Desc: "Kirill, Eski lotin (1995-yil) va Yangi lotin (2021-yil loyihasi) o'rtasida barcha 6 yo'nalishda bexato konvertatsiya qiling.",
@@ -305,7 +305,7 @@ export const translations: Record<Locale, TranslationDict> = {
     featuresFootnote: "Bepul. Ro'yxatdan o'tish yo'q. Reklama yo'q.",
 
     blogEyebrow: "Foydali maqolalar",
-    blogTitle: "O'zbek tili va imlosi bo'yicha qo'llanmalar",
+    blogTitle: "O'zbek tili va kiril lotin qo'llanmalari",
     blogSubtitle: "Kirill va lotin yozuvi qoidalari, tarixiy bosqichlar va Word hujjatlari bilan ishlash bo'yicha maqolalar",
     blogViewAll: "Barcha maqolalarni ko'rish",
     blogReadTime: "daqiqa o'qish",
@@ -320,7 +320,7 @@ export const translations: Record<Locale, TranslationDict> = {
     blogScriptToggle: "Yozuv turi:",
 
     faqEyebrow: "Savollar va javoblar",
-    faqTitle: "Ko'p beriladigan savollar",
+    faqTitle: "Ko'p beriladigan savollar va javoblar",
     faqSubtitle: "Kirilllotin.uz platformasidan foydalanish bo'yicha eng muhim savollarga javoblar",
     faqQ1: "Kirilllotin.uz qanday ishlaydi?",
     faqA1: "Kirilllotin.uz o'zbek tili imlo qoidalariga asoslangan zamonaviy algoritmlar yordamida ishlaydi. Kiritilgan matn belgima-belgi tahlil qilinib, murakkab tovushlar (Sh, Ch, Yo, Yu, Ya, Ts, E/Ye) va yumshoqlik/tutuq belgilari rasmiy qoidalar asosida o'giriladi.",
@@ -340,16 +340,16 @@ export const translations: Record<Locale, TranslationDict> = {
     faqA8: "Bizga Telegram orqali bog'lanishingiz mumkin (@Shohruz_Isroilov). Imlo xatolari va takliflar tezkor ravishda ko'rib chiqiladi va tuzatiladi.",
 
     seoAlphabetEyebrow: "Alifbo",
-    seoAlphabetTitle: "Kirill va Lotin harflari jadvali",
+    seoAlphabetTitle: "O'zbek Kiril (Cyrillic) va Lotin (Latin) jadvali",
     seoAlphabetDesc: "O'zbek tilidagi barcha kirill harflarining lotincha ekvivalenti va misollar bilan to'liq jadval.",
-    seoThCyr: "Kirill",
-    seoThLat: "Lotin",
+    seoThCyr: "Kirill (Cyrillic)",
+    seoThLat: "Lotin (Latin)",
     seoThExCyr: "Misol (Kirill)",
     seoThExLat: "Misol (Lotin)",
     seoRulesEyebrow: "Qoidalar",
-    seoRulesTitle: "Kirill va Lotin yozuv qoidalari",
+    seoRulesTitle: "Kiril va lotin yozuvi imlo qoidalari",
     seoHistoryEyebrow: "Tarix",
-    seoHistoryTitle: "O'zbek yozuvi tarixi haqida",
+    seoHistoryTitle: "O'zbek yozuvi va transliteratsiya tarixi",
 
     modalDonateTitle: "Loyihani qo'llab-quvvatlash",
     modalDonateDesc: "Saytimiz reklamasiz va bepul ishlashi uchun ketadigan server xarajatlarini qoplashda o'z hissangizni qo'shing.",
@@ -395,8 +395,8 @@ export const translations: Record<Locale, TranslationDict> = {
   },
 
   "uz-cyr": {
-    metaTitle: "Кирилл Лотин Конвертор — Кирилдан Лотинга ва Лотиндан Кирилга онлайн ўгириш | kirillotin.uz",
-    metaDesc: "Ўзбек матнларини Кирилл, Эски лотин ва Янги лотин ёзувлари ўртасида тезкор ва бепул конвертация қилиш. Word (.docx) ва .txt файлларни форматлаш билан ўгиринг.",
+    metaTitle: "Кирил Лотин Конвертор — Лотин Кирил Онлайн | Kirillotin.uz",
+    metaDesc: "Кирил лотин конвертор: кирилдан лотинга ва лотиндан кирилга бепул ўгириш. Матн, .txt ва .docx файлларни тез айлантиринг.",
     logoSub: "kirillotin.uz",
     navAbout: "Сайт ҳақида",
     navFeatures: "Имкониятлар",
@@ -410,10 +410,10 @@ export const translations: Record<Locale, TranslationDict> = {
     themeToggleLight: "Кун режимига ўтиш",
 
     heroBadge: "✨ 100% Бепул, Тезкор ва Махфий Конвертор",
-    heroTitlePre: "Кирилдан ",
-    heroTitleHighlight: "лотинга",
-    heroTitlePost: " ва аксинча",
-    heroSubtitle: "Матнларингизни бир зумда керакли ёзувга ўгиринг.",
+    heroTitlePre: "Кирил ",
+    heroTitleHighlight: "Лотин Конвертор",
+    heroTitlePost: " — Лотин Кирил Онлайн",
+    heroSubtitle: "Кирилдан лотинга ва лотиндан кирилга (Cyrillic ↔ Latin) матн ҳамда .docx/.txt файлларни браузерда бепул ўгиринг.",
 
     uploaderTitle: "Ҳужжат юклаш",
     uploaderDropzone: "Файлни танланг ёки шу ерга ташланг (.txt, .docx · макс 5MB)",
@@ -457,7 +457,7 @@ export const translations: Record<Locale, TranslationDict> = {
     scriptToLabel: "Қайси ёзувга:",
 
     howItWorksEyebrow: "Қўлланма",
-    howItWorksTitle: "Қандай ишлайди?",
+    howItWorksTitle: "Кирил лотин конвертор қандай ишлайди?",
     howItWorksSubtitle: "Матнларингизни учта осон ва тушунарли қадамда керакли ёзувга ўгиринг",
     step1Title: "Матн киритинг ёки файл юкланг",
     step1Desc: "Матнни тўғридан-тўғри киритинг, буфердан қўйинг ёки Word (.docx) ва TXT ҳужжатини юкланг.",
@@ -467,7 +467,7 @@ export const translations: Record<Locale, TranslationDict> = {
     step3Desc: "Биргина босиш билан тайёр матнни нусхаланг ёки янгиланган ҳужжатни (.docx/.txt) юклаб олинг.",
 
     featuresEyebrow: "Афзалликлар",
-    featuresTitle: "Асосий имкониятлар",
+    featuresTitle: "Kirillotin.uz асосий имкониятлари",
     featuresSubtitle: "Kirilllotin.uz қулай, замонавий ва тезкор транслитерация учун барча қулайликларни таклиф этади",
     feat1Title: "Уч хил ёзув тизими",
     feat1Desc: "Кирилл, Эски лотин (1995-йил) ва Янги лотин (2021-йил лойиҳаси) ўртасида барча 6 йўналишда бехато конвертация қилинг.",
@@ -495,7 +495,7 @@ export const translations: Record<Locale, TranslationDict> = {
     featuresFootnote: "Бепул. Рўйхатдан ўтиш йўқ. Реклама йўқ.",
 
     blogEyebrow: "Фойдали мақолалар",
-    blogTitle: "Ўзбек тили ва имлоси бўйича қўлланмалар",
+    blogTitle: "Ўзбек тили ва кирил лотин қўлланмалари",
     blogSubtitle: "Кирилл ва лотин ёзуви қоидалари, тарихий босқичлар ва Word ҳужжатлари билан ишлаш бўйича мақолалар",
     blogViewAll: "Барча мақолаларни кўриш",
     blogReadTime: "дақиқа ўқиш",
@@ -510,7 +510,7 @@ export const translations: Record<Locale, TranslationDict> = {
     blogScriptToggle: "Ёзув тури:",
 
     faqEyebrow: "Саволлар ва жавоблар",
-    faqTitle: "Кўп бериладиган саволлар",
+    faqTitle: "Кўп бериладиган саволлар ва жавоблар",
     faqSubtitle: "Kirilllotin.uz платформасидан фойдаланиш бўйича энг муҳим саволларга жавоблар",
     faqQ1: "Kirilllotin.uz қандай ишлайди?",
     faqA1: "Kirilllotin.uz ўзбек тили имло қоидаларига асосланган замонавий алгоритмлар ёрдамида ишлайди. Киритилган матн белгима-белги таҳлил қилиниб, мураккаб товушлар (Ш, Ч, Ё, Ю, Я, Ц, Е/Э) ва юмшоқлик/тутуқ белгилари расмий қоидалар асосида ўгирилади.",
@@ -530,16 +530,16 @@ export const translations: Record<Locale, TranslationDict> = {
     faqA8: "Бизга Telegram орқали боғланишингиз мумкин (@Shohruz_Isroilov). Имло хатолари ва таклифлар тезкор равишда кўриб чиқилади ва тузатилади.",
 
     seoAlphabetEyebrow: "Алифбо",
-    seoAlphabetTitle: "Кирилл ва Лотин ҳарфлари жадвали",
+    seoAlphabetTitle: "Ўзбек Кирил ва Лотин ҳарфлари жадвали",
     seoAlphabetDesc: "Ўзбек тилидаги барча кирилл ҳарфларининг лотинча эквиваленти ва мисоллар билан тўлиқ жадвал.",
     seoThCyr: "Кирилл",
     seoThLat: "Лотин",
     seoThExCyr: "Мисол (Кирилл)",
     seoThExLat: "Мисол (Лотин)",
     seoRulesEyebrow: "Қоидалар",
-    seoRulesTitle: "Кирилл ва Лотин ёзув қоидалари",
+    seoRulesTitle: "Кирил ва лотин ёзуви имло қоидалари",
     seoHistoryEyebrow: "Тарих",
-    seoHistoryTitle: "Ўзбек ёзуви тарихи ҳақида",
+    seoHistoryTitle: "Ўзбек ёзуви ва транслитерация тарихи",
 
     modalDonateTitle: "Лойиҳани қўллаб-қувватлаш",
     modalDonateDesc: "Сайтимиз рекламасиз ва бепул ишлаши учун кетадиган сервер харажатларини қоплашда ўз ҳиссангизни қўшинг.",
@@ -585,8 +585,8 @@ export const translations: Record<Locale, TranslationDict> = {
   },
 
   "ru": {
-    metaTitle: "Конвертер Кириллица Латиница — Онлайн транслитерация узбекского языка | kirillotin.uz",
-    metaDesc: "Бесплатный перевод узбекского текста между Кириллицей, старой и новой Латиницей. Поддержка документов Word (.docx) и файлов .txt с сохранением форматирования.",
+    metaTitle: "Конвертер узбекской кириллицы в латиницу | Kirillotin.uz",
+    metaDesc: "Бесплатный онлайн-конвертер узбекского текста между кириллицей и латиницей. Поддержка .txt и .docx с сохранением стилей.",
     logoSub: "kirillotin.uz",
     navAbout: "О сервисе",
     navFeatures: "Возможности",
@@ -600,10 +600,10 @@ export const translations: Record<Locale, TranslationDict> = {
     themeToggleLight: "Перейти на светлую тему",
 
     heroBadge: "✨ 100% Бесплатно, Быстро и Конфиденциально",
-    heroTitlePre: "С кириллицы на ",
-    heroTitleHighlight: "латиницу",
-    heroTitlePost: " и наоборот",
-    heroSubtitle: "Мгновенно переводите ваши тексты в нужную систему письменности.",
+    heroTitlePre: "Конвертер ",
+    heroTitleHighlight: "кириллицы",
+    heroTitlePost: " в латиницу онлайн",
+    heroSubtitle: "Мгновенно переводите узбекский текст и документы Word (.docx, .txt) между кириллицей и латиницей в браузере.",
 
     uploaderTitle: "Загрузка документов",
     uploaderDropzone: "Выберите файл или перетащите его сюда (.txt, .docx · макс 5МБ)",
@@ -647,7 +647,7 @@ export const translations: Record<Locale, TranslationDict> = {
     scriptToLabel: "Целевая:",
 
     howItWorksEyebrow: "Инструкция",
-    howItWorksTitle: "Как это работает?",
+    howItWorksTitle: "Как работает конвертер кириллицы в латиницу?",
     howItWorksSubtitle: "Переводите узбекские тексты за три простых и понятных шага",
     step1Title: "Введите текст или загрузите файл",
     step1Desc: "Вставьте текст из буфера или загрузите файл Word (.docx) или .txt.",
@@ -657,7 +657,7 @@ export const translations: Record<Locale, TranslationDict> = {
     step3Desc: "В один клик скопируйте текст или скачайте готовый документ в исходном формате.",
 
     featuresEyebrow: "Преимущества",
-    featuresTitle: "Основные возможности",
+    featuresTitle: "Основные возможности сервиса Kirillotin.uz",
     featuresSubtitle: "Kirilllotin.uz предлагает современные и удобные инструменты для работы с текстом",
     feat1Title: "Три системы письменности",
     feat1Desc: "Полная поддержка конвертации между Кириллицей, старой Латиницей (1995 г.) и новой Латиницей (проект 2021 г.) по всем 6 направлениям.",
@@ -700,7 +700,7 @@ export const translations: Record<Locale, TranslationDict> = {
     blogScriptToggle: "Письменность:",
 
     faqEyebrow: "Вопросы и ответы",
-    faqTitle: "Часто задаваемые вопросы",
+    faqTitle: "Часто задаваемые вопросы и ответы",
     faqSubtitle: "Ответы на популярные вопросы о работе платформы Kirilllotin.uz",
     faqQ1: "Как работает Kirilllotin.uz?",
     faqA1: "Платформа использует правила узбекской орфографии и транслитерации. Текст посимвольно анализируется с учетом сложных сочетаний (Ш, Ч, Ц, Е, Ё, Ю, Я) и апострофов.",
@@ -720,16 +720,16 @@ export const translations: Record<Locale, TranslationDict> = {
     faqA8: "Напишите разработчику в Telegram (@Shohruz_Isroilov), и мы оперативно внесем исправления.",
 
     seoAlphabetEyebrow: "Алфавит",
-    seoAlphabetTitle: "Таблица букв Кириллицы и Латиницы",
+    seoAlphabetTitle: "Таблица букв узбекской кириллицы и латиницы",
     seoAlphabetDesc: "Полное соответствие всех букв узбекского алфавита с примерами использования.",
     seoThCyr: "Кириллица",
     seoThLat: "Латиница",
     seoThExCyr: "Пример (Кир.)",
     seoThExLat: "Пример (Лат.)",
     seoRulesEyebrow: "Правила",
-    seoRulesTitle: "Правила узбекской письменности",
+    seoRulesTitle: "Правила узбекской письменности и транслитерации",
     seoHistoryEyebrow: "История",
-    seoHistoryTitle: "История узбекской письменности",
+    seoHistoryTitle: "История узбекского алфавита и реформ",
 
     modalDonateTitle: "Поддержка проекта",
     modalDonateDesc: "Помогите проекту оставаться бесплатным и качественным, покрывая расходы на работу сервиса.",
@@ -775,8 +775,8 @@ export const translations: Record<Locale, TranslationDict> = {
   },
 
   "en": {
-    metaTitle: "Uzbek Cyrillic to Latin Converter — Fast & Free Online Transliteration | kirillotin.uz",
-    metaDesc: "Instant online transliteration between Uzbek Cyrillic, Traditional Latin (1995), and New Latin (2021). Convert raw text or Word (.docx) and .txt files with full style preservation.",
+    metaTitle: "Uzbek Cyrillic to Latin Converter Online | Kirillotin.uz",
+    metaDesc: "Free Uzbek Cyrillic to Latin transliteration tool. Convert text, .txt, and .docx files between Cyrillic and Latin scripts.",
     logoSub: "kirillotin.uz",
     navAbout: "About",
     navFeatures: "Features",
@@ -790,10 +790,10 @@ export const translations: Record<Locale, TranslationDict> = {
     themeToggleLight: "Switch to light mode",
 
     heroBadge: "✨ 100% Free, Instant & Private Transliteration",
-    heroTitlePre: "Convert Cyrillic to ",
-    heroTitleHighlight: "Latin",
-    heroTitlePost: " & vice versa",
-    heroSubtitle: "Transform your text instantly between all Uzbek writing systems.",
+    heroTitlePre: "Uzbek Cyrillic ",
+    heroTitleHighlight: "to Latin",
+    heroTitlePost: " Converter Online",
+    heroSubtitle: "Instant transliteration between Uzbek Cyrillic, Traditional Latin (1995), and New Latin (2021) for text, .txt, and .docx files.",
 
     uploaderTitle: "Upload document",
     uploaderDropzone: "Select or drag & drop a file here (.txt, .docx · max 5MB)",
@@ -837,7 +837,7 @@ export const translations: Record<Locale, TranslationDict> = {
     scriptToLabel: "Target script:",
 
     howItWorksEyebrow: "Guide",
-    howItWorksTitle: "How It Works",
+    howItWorksTitle: "How the Uzbek Script Converter Works",
     howItWorksSubtitle: "Transliterate your documents in three simple and intuitive steps",
     step1Title: "Enter text or upload a file",
     step1Desc: "Type directly, paste from clipboard, or drag & drop a Word (.docx) or .txt file.",
@@ -847,7 +847,7 @@ export const translations: Record<Locale, TranslationDict> = {
     step3Desc: "Copy your converted text with one click or download the formatted document.",
 
     featuresEyebrow: "Capabilities",
-    featuresTitle: "Core Features",
+    featuresTitle: "Core Cyrillic and Latin Converter Features",
     featuresSubtitle: "Built for speed, accuracy, and convenience across all Uzbek writing standards",
     feat1Title: "Three Writing Systems",
     feat1Desc: "Support for all 6 bidirectional conversions between Cyrillic, Traditional Latin (1995), and New Latin (2021).",
@@ -875,7 +875,7 @@ export const translations: Record<Locale, TranslationDict> = {
     featuresFootnote: "Free. No signup. No ads.",
 
     blogEyebrow: "Articles",
-    blogTitle: "Uzbek Language & Orthography",
+    blogTitle: "Uzbek Language & Transliteration Guides",
     blogSubtitle: "Guides on alphabet reforms, spelling rules, and document workflows",
     blogViewAll: "View all articles",
     blogReadTime: "min read",
@@ -890,7 +890,7 @@ export const translations: Record<Locale, TranslationDict> = {
     blogScriptToggle: "Writing system:",
 
     faqEyebrow: "FAQ",
-    faqTitle: "Frequently Asked Questions",
+    faqTitle: "Frequently Asked Questions About Conversion",
     faqSubtitle: "Everything you need to know about Kirilllotin.uz",
     faqQ1: "How does Kirilllotin.uz work?",
     faqA1: "The platform runs customized transliteration rules for the Uzbek language, properly mapping complex digraphs (Sh, Ch, Ts), vowels (E, Yo, Yu, Ya), and apostrophe marks.",
@@ -910,16 +910,16 @@ export const translations: Record<Locale, TranslationDict> = {
     faqA8: "Reach out to the developer via Telegram (@Shohruz_Isroilov) and we will gladly review and update the rules.",
 
     seoAlphabetEyebrow: "Alphabet",
-    seoAlphabetTitle: "Cyrillic and Latin Mapping Table",
+    seoAlphabetTitle: "Uzbek Cyrillic and Latin Alphabet Table",
     seoAlphabetDesc: "Complete correspondence table between Uzbek Cyrillic and Latin characters with examples.",
     seoThCyr: "Cyrillic",
     seoThLat: "Latin",
     seoThExCyr: "Example (Cyr.)",
     seoThExLat: "Example (Lat.)",
     seoRulesEyebrow: "Rules",
-    seoRulesTitle: "Spelling and Orthography Rules",
+    seoRulesTitle: "Uzbek Latin and Cyrillic Spelling Rules",
     seoHistoryEyebrow: "History",
-    seoHistoryTitle: "History of the Uzbek Alphabet",
+    seoHistoryTitle: "History of Uzbek Cyrillic to Latin Transition",
 
     modalDonateTitle: "Support the Project",
     modalDonateDesc: "Help keep this platform free, fast, and ad-free by contributing toward hosting expenses.",

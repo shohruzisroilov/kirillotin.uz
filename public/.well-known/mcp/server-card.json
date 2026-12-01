@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "name": "kirillotin-uz",
+  "title": "Kirillotin.uz — Uzbek Cyrillic ↔ Latin Converter",
+  "description": "Web application and documentation resources for Uzbek Cyrillic, Traditional Latin, and New Latin transliteration.",
+  "homepage": "https://www.kirillotin.uz",
+  "documentation": "https://www.kirillotin.uz/llms.txt",
+  "capabilities": {
+    "resources": true,
+    "tools": false,
+    "prompts": false
+  },
+  "resources": [
+    {
+      "uri": "https://www.kirillotin.uz/llms.txt",
+      "name": "LLMs Summary",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://www.kirillotin.uz/llms-full.txt",
+      "name": "Full Uzbek Transliteration Reference",
+      "mimeType": "text/plain"
+    }
+  ]
+}

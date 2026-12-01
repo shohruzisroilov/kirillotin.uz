@@ -86,11 +86,7 @@ function ToastItem({
       )}
       <button
         onClick={() => setState("closed")}
-        className="flex-shrink-0 opacity-50 hover:opacity-100 active:scale-90 mt-0.5"
-        style={{
-          transition:
-            "opacity 140ms var(--ease-out-strong), transform 140ms var(--ease-out-strong)",
-        }}
+        className="flex-shrink-0 opacity-50 hover:opacity-100 active:scale-90 mt-0.5 transition-[opacity,transform] duration-150"
         aria-label="Yopish"
       >
         <X size={14} />

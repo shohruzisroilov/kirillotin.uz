@@ -1,0 +1,22 @@
+{
+  "name": "Kirillotin.uz Transliteration Agent Card",
+  "description": "Free client-side Uzbek Cyrillic, Traditional Latin (1995), and New Latin (2021) text and DOCX transliteration platform.",
+  "url": "https://www.kirillotin.uz",
+  "version": "1.0.0",
+  "documentationUrl": "https://www.kirillotin.uz/llms.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "text/markdown"],
+  "skills": [
+    {
+      "id": "uzbek-cyrillic-latin-transliteration",
+      "name": "Uzbek Cyrillic ↔ Latin Transliteration",
+      "description": "Bidirectional conversion across Uzbek Cyrillic, Traditional Latin (1995), and New Latin (2021) for text, .txt, and .docx documents.",
+      "tags": ["uzbek", "cyrillic", "latin", "transliteration", "docx"]
+    }
+  ]
+}

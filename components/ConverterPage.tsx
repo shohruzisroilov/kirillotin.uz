@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
+import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Copy,
   Download,
@@ -55,6 +57,8 @@ export function ConverterPage() {
   const { addToast } = useToast();
   const { theme, toggleTheme } = useTheme();
   const { locale, setLocale, t } = useLanguage();
+  const router = useRouter();
+  const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [downloadOpen, setDownloadOpen] = useState(false);
@@ -487,8 +491,20 @@ export function ConverterPage() {
 
   const year = new Date().getFullYear();
 
-  // Top 3 featured blog posts
-  const featuredPosts = posts.slice(0, 3);
+  // Top 6 featured blog posts for strong internal linking
+  const featuredPosts = posts.slice(0, 6);
+
+  const handleLanguageSelect = (nextCode: "uz-lat" | "uz-cyr" | "ru" | "en") => {
+    setLocale(nextCode);
+    setLangOpen(false);
+    if (nextCode === "en" && pathname !== "/en") {
+      router.push("/en");
+    } else if (nextCode === "ru" && pathname !== "/ru") {
+      router.push("/ru");
+    } else if ((nextCode === "uz-lat" || nextCode === "uz-cyr") && (pathname === "/en" || pathname === "/ru")) {
+      router.push("/");
+    }
+  };
 
   return (
     <div className="bg-slate-50 dark:bg-[#0B1120] text-slate-800 dark:text-slate-100 flex flex-col min-h-screen w-full max-w-full overflow-x-hidden">
@@ -517,9 +533,12 @@ export function ConverterPage() {
             className="flex items-center gap-2 select-none group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 rounded-xl py-1 min-w-0 flex-shrink"
           >
             <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-subtle group-hover:scale-105 smooth-transition flex-shrink-0">
-              <img
+              <Image
                 src="/logo.png"
-                alt="Kirilllotin.uz logo"
+                alt="Kirillotin.uz logo"
+                width={40}
+                height={40}
+                priority
                 className="w-full h-full object-contain"
               />
             </div>
@@ -632,18 +651,15 @@ export function ConverterPage() {
                     />
                     <div className="absolute right-0 mt-2 w-44 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-elevated p-1.5 z-50 animate-fade-in focus:outline-none">
                       {[
-                        { code: "uz-lat", label: "O'zbekcha (Lotin)", flag: "🇺🇿" },
-                        { code: "uz-cyr", label: "Ўзбекча (Кирилл)", flag: "🇺🇿" },
-                        { code: "ru", label: "Русский язык", flag: "🇷🇺" },
-                        { code: "en", label: "English", flag: "🇬🇧" },
+                        { code: "uz-lat" as const, label: "O'zbekcha (Lotin)", flag: "🇺🇿" },
+                        { code: "uz-cyr" as const, label: "Ўзбекча (Кирилл)", flag: "🇺🇿" },
+                        { code: "ru" as const, label: "Русский язык", flag: "🇷🇺" },
+                        { code: "en" as const, label: "English", flag: "🇬🇧" },
                       ].map((item) => (
                         <button
                           key={item.code}
                           type="button"
-                          onClick={() => {
-                            setLocale(item.code as any);
-                            setLangOpen(false);
-                          }}
+                          onClick={() => handleLanguageSelect(item.code)}
                           className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
                             locale === item.code
                               ? "bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 font-bold"
@@ -1518,9 +1534,11 @@ export function ConverterPage() {
             {/* Col 1: Brand Info */}
             <div className="lg:col-span-2 space-y-4">
               <Link href="/" className="inline-flex items-center gap-2">
-                <img
+                <Image
                   src="/logo.png"
-                  alt="Logo"
+                  alt="Kirillotin.uz logo"
+                  width={32}
+                  height={32}
                   className="w-8 h-8 object-contain"
                 />
                 <span className="text-lg font-black tracking-tight text-slate-900 dark:text-white">
@@ -1533,6 +1551,19 @@ export function ConverterPage() {
               <div className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                 <ShieldCheck size={16} />
                 <span>{t("footerPrivacyNote")}</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold">
+                <Link href="/" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                  O&apos;zbekcha
+                </Link>
+                <span className="text-slate-300 dark:text-slate-700">•</span>
+                <Link href="/en" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                  English
+                </Link>
+                <span className="text-slate-300 dark:text-slate-700">•</span>
+                <Link href="/ru" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                  Русский
+                </Link>
               </div>
             </div>
 
@@ -1550,16 +1581,17 @@ export function ConverterPage() {
               </ul>
             </div>
 
-            {/* Col 3: Yozuv tizimlari */}
+            {/* Col 3: Yozuv tizimlari va qo'llanmalar */}
             <div className="space-y-3">
               <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">
                 {t("footerScriptsTitle")}
               </h4>
               <ul className="space-y-2 text-xs font-medium">
-                <li><a href="#harflar" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t("scriptCyrillic")} alifbosi</a></li>
-                <li><a href="#harflar" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t("scriptLatinOld")} (1995)</a></li>
-                <li><a href="#harflar" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t("scriptLatinNew")} (2021)</a></li>
-                <li><a href="#qoidalar" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Imlo qoidalari</a></li>
+                <li><Link href="/blog/uzbek-alifbosi-qoidalari" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">O&apos;zbek lotin alifbosi</Link></li>
+                <li><Link href="/blog/word-kiril-lotin-otkazish" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Word (.docx) konvertor</Link></li>
+                <li><Link href="/blog/apostrof-qachon-ishlatiladi" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Apostrof qoidalari</Link></li>
+                <li><Link href="/blog/x-va-h-farqi" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">X va H farqi</Link></li>
+                <li><Link href="/blog/yangi-lotin-alifbosi-islohoti" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{t("scriptLatinNew")} (2021)</Link></li>
               </ul>
             </div>
 
@@ -1599,9 +1631,9 @@ export function ConverterPage() {
           <div className="mt-12 pt-6 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 dark:text-slate-500 text-center sm:text-left">
             <div>
               © {year}{" "}
-              <a href="https://kirillotin.uz" className="font-semibold text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400">
+              <Link href="/" className="font-semibold text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400">
                 kirillotin.uz
-              </a>
+              </Link>
               . {t("footerAllRights")}
             </div>
             <div>
