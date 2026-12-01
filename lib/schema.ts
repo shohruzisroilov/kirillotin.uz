@@ -1,5 +1,8 @@
 import {
+  AUTHOR_GITHUB,
+  AUTHOR_LINKEDIN,
   AUTHOR_NAME,
+  AUTHOR_TELEGRAM,
   AUTHOR_URL,
   DEFAULT_OG_IMAGE,
   LOGO_URL,
@@ -7,6 +10,14 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/site";
+
+export const AUTHOR_PERSON_LD = {
+  "@type": "Person",
+  name: AUTHOR_NAME,
+  url: AUTHOR_URL,
+  jobTitle: "Software Engineer & Founder",
+  sameAs: [AUTHOR_LINKEDIN, AUTHOR_GITHUB, AUTHOR_TELEGRAM],
+};
 
 export function getSitewideJsonLd() {
   return {
@@ -24,14 +35,11 @@ export function getSitewideJsonLd() {
           width: 192,
           height: 192,
         },
-        founder: {
-          "@type": "Person",
-          name: AUTHOR_NAME,
-          url: AUTHOR_URL,
-        },
+        founder: AUTHOR_PERSON_LD,
         sameAs: [
           "https://github.com/shohruzisroilov/kirillotin.uz",
-          AUTHOR_URL,
+          AUTHOR_LINKEDIN,
+          AUTHOR_TELEGRAM,
         ],
         knowsAbout: [
           "Uzbek Cyrillic alphabet",
@@ -107,11 +115,7 @@ export function getConverterPageJsonLd({
         publisher: {
           "@id": `${SITE_URL}/#org`,
         },
-        author: {
-          "@type": "Person",
-          name: AUTHOR_NAME,
-          url: AUTHOR_URL,
-        },
+        author: AUTHOR_PERSON_LD,
         image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
       },
       {

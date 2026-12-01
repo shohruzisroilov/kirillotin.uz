@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Clock, Calendar, Sparkles, ArrowRight, Share2, Check } from "lucide-react";
+import { ArrowLeft, Clock, Calendar, Sparkles, ArrowRight, Share2, Check, User, ExternalLink } from "lucide-react";
 import { Post } from "@/lib/posts";
 import { Script } from "@/lib/converter";
 import { useLanguage } from "@/components/LanguageContext";
 import { targetScriptFromLocale, transliterateReactNodes } from "@/lib/blogTransliteration";
 import { convertText } from "@/lib/converter";
+import { AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_NAME, AUTHOR_TELEGRAM } from "@/lib/site";
 
 export type PostMetadata = Omit<Post, "content">;
 
@@ -152,8 +153,18 @@ export function BlogPostView({ post, related, children }: BlogPostViewProps) {
               </div>
             </div>
 
-            {/* Meta (Date & Reading Time) */}
-            <div className="flex items-center gap-3 text-xs text-slate-400 dark:text-slate-500 mb-3 font-medium">
+            {/* Meta (Date, Reading Time & Author) */}
+            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-3 font-medium">
+              <a
+                href={AUTHOR_LINKEDIN}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >
+                <User size={13} className="text-primary-500" />
+                <span>{AUTHOR_NAME}</span>
+              </a>
+              <span>•</span>
               <span className="flex items-center gap-1">
                 <Calendar size={13} />
                 <time dateTime={post.date}>{post.date}</time>
@@ -180,6 +191,94 @@ export function BlogPostView({ post, related, children }: BlogPostViewProps) {
           <div className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-bold prose-h2:text-xl prose-h2:sm:text-2xl prose-h2:mt-8 prose-h2:mb-3 prose-h3:text-lg prose-h3:mt-6 prose-h3:mb-2 prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:leading-relaxed prose-li:text-slate-700 dark:prose-li:text-slate-300 prose-strong:text-slate-900 dark:prose-strong:text-white prose-a:text-primary-600 dark:prose-a:text-primary-400 hover:prose-a:underline prose-code:text-primary-700 dark:prose-code:text-primary-300 prose-code:bg-primary-50 dark:prose-code:bg-primary-950/40 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-lg prose-code:font-mono prose-code:before:content-none prose-code:after:content-none">
             {renderedContent}
           </div>
+
+          {/* Author & Editorial Transparency (E-E-A-T) */}
+          <footer className="mt-10 pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60">
+              <div className="flex items-start sm:items-center gap-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-primary-600 text-white font-black text-sm flex items-center justify-center flex-shrink-0 shadow-subtle">
+                  SI
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={AUTHOR_LINKEDIN}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-bold text-slate-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                    >
+                      {AUTHOR_NAME}
+                    </a>
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary-50 dark:bg-primary-950/50 text-primary-700 dark:text-primary-300 border border-primary-200/80 dark:border-primary-800/60">
+                      {locale === "en"
+                        ? "Author & Creator"
+                        : locale === "ru"
+                        ? "Автор и разработчик"
+                        : activeScript === "cyrillic"
+                        ? "Муаллиф ва дастурчи"
+                        : "Muallif va dasturchi"}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                    {locale === "en"
+                      ? "Software engineer and founder of Kirillotin.uz."
+                      : locale === "ru"
+                      ? "Инженер-программист и создатель платформы Kirillotin.uz."
+                      : activeScript === "cyrillic"
+                      ? "Дастурий таъминот муҳандиси ва Kirillotin.uz асосчиси."
+                      : "Dasturiy ta'minot muhandisi va Kirillotin.uz asoschisi."}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={AUTHOR_LINKEDIN}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                >
+                  <span>LinkedIn</span>
+                  <ExternalLink size={12} />
+                </a>
+                <a
+                  href={AUTHOR_TELEGRAM}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                >
+                  <span>Telegram</span>
+                  <ExternalLink size={12} />
+                </a>
+                <a
+                  href={AUTHOR_GITHUB}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                >
+                  <span>GitHub</span>
+                  <ExternalLink size={12} />
+                </a>
+              </div>
+            </div>
+
+            <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex items-start gap-2 px-1">
+              <Sparkles size={14} className="text-primary-500 flex-shrink-0 mt-0.5" />
+              <span>
+                {locale === "en"
+                  ? "Editorial note: This guide was prepared with AI assistance and reviewed by Shohruz Isroilov for Uzbek orthography and practical accuracy."
+                  : locale === "ru"
+                  ? "Примечание редакции: материал подготовлен с помощью ИИ и проверен автором Шохрузом Исроиловым на точность правил узбекской орфографии."
+                  : activeScript === "cyrillic"
+                  ? "Таҳририят изоҳи: ушбу мақола AI ёрдамида тайёрланган ва муаллиф — Шоҳруз Исроилов томонидан ўзбек тили имло қоидалари ҳамда амалий аниқлик бўйича текширилган."
+                  : convertText(
+                      "Таҳририят изоҳи: ушбу мақола AI ёрдамида тайёрланган ва муаллиф — Шоҳруз Исроилов томонидан ўзбек тили имло қоидалари ҳамда амалий аниқлик бўйича текширилган.",
+                      "cyrillic",
+                      activeScript
+                    )}
+              </span>
+            </p>
+          </footer>
 
         </article>
 

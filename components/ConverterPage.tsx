@@ -490,8 +490,10 @@ export function ConverterPage() {
 
   const year = new Date().getFullYear();
 
-  // Top 6 featured blog posts for strong internal linking
-  const featuredPosts = posts.slice(0, 6);
+  // Top 6 newest featured blog posts for strong internal linking
+  const featuredPosts = [...posts]
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .slice(0, 6);
 
   const handleLanguageSelect = (nextCode: "uz-lat" | "uz-cyr" | "ru" | "en") => {
     setLocale(nextCode);
@@ -1602,6 +1604,17 @@ export function ConverterPage() {
               <ul className="space-y-2 text-xs font-medium">
                 <li>
                   <a
+                    href="https://www.linkedin.com/in/shohruzisroilov/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors flex items-center gap-1.5"
+                  >
+                    <Globe size={13} className="text-primary-500" />
+                    <span>LinkedIn: Shohruz Isroilov</span>
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="https://t.me/Shohruz_Isroilov"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -1638,12 +1651,12 @@ export function ConverterPage() {
             <div>
               Designed & Developed with precision by{" "}
               <a
-                href="https://t.me/Shohruz_Isroilov"
+                href="https://www.linkedin.com/in/shohruzisroilov/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-bold text-primary-600 dark:text-primary-400 hover:underline"
               >
-                Shohruzdev
+                Shohruz Isroilov
               </a>
             </div>
           </div>

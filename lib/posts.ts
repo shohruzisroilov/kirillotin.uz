@@ -24,6 +24,10 @@ import { LotinAlifbosiIslohoti } from "@/components/posts/LotinAlifbosiIslohoti"
 import { SuniyIntellektOzbekTili } from "@/components/posts/SuniyIntellektOzbekTili";
 import { DavlatIshYuritishLotin } from "@/components/posts/DavlatIshYuritishLotin";
 import { SeoGoogleKirilLotin } from "@/components/posts/SeoGoogleKirilLotin";
+import { KirildanLotingaQollanma } from "@/components/posts/KirildanLotingaQollanma";
+import { OzbekKlaviaturasi } from "@/components/posts/OzbekKlaviaturasi";
+import { ImloXatolariRoyxati } from "@/components/posts/ImloXatolariRoyxati";
+import { PdfExcelKirilLotin } from "@/components/posts/PdfExcelKirilLotin";
 
 export const posts: Post[] = [
   {
@@ -241,6 +245,70 @@ export const posts: Post[] = [
       "sayt qidiruv tizimlari",
     ],
     content: SeoGoogleKirilLotin,
+  },
+  {
+    slug: "kirildan-lotinga-va-lotindan-kirilga-togri-ogirish",
+    title: "Кирилдан лотинга тўғри ўгириш қоидалари",
+    description:
+      "Кирилдан лотинга ва лотиндан кириллга ўгиришда Е, Ц, Ў, Ғ, Х, Ҳ, Ъ ва Ь ҳарфларининг аниқ қоидалари.",
+    date: "2026-11-25",
+    readingMinutes: 6,
+    keywords: [
+      "kirildan lotinga",
+      "lotindan kirilga",
+      "kiril lotin qoidalari",
+      "lotin kiril transliteratsiya",
+      "кирилдан лотинга ўгириш",
+    ],
+    content: KirildanLotingaQollanma,
+  },
+  {
+    slug: "ozbek-klaviaturasi-o-va-g-yozish",
+    title: "Ўзбек клавиатурасида Oʻ ва Gʻ ёзиш усули",
+    description:
+      "Windows, macOS, Android ва iPhone қурилмаларида ўзбек лотинча Oʻ, Gʻ ва тутуқ белгисини тўғри ёзиш.",
+    date: "2026-11-27",
+    readingMinutes: 5,
+    keywords: [
+      "o'zbekcha klaviatura",
+      "o' va g' yozish",
+      "apostrof yozish",
+      "uzbek latin keyboard",
+      "ўзбек клавиатураси",
+    ],
+    content: OzbekKlaviaturasi,
+  },
+  {
+    slug: "lotin-kiril-imlo-xatolari-royxati",
+    title: "Кирил лотин: энг кўп 14 та имло хатоси",
+    description:
+      "Матнни кирилдан лотинга ўгиришда Х/Ҳ, апостроф, Е/Ye ва Ц бўйича энг кўп учрайдиган хатолар жадвали.",
+    date: "2026-11-29",
+    readingMinutes: 5,
+    keywords: [
+      "lotin kiril xatolar",
+      "o'zbekcha imlo xatolari",
+      "x va h so'zlar",
+      "tutuq belgisi misollar",
+      "имло хатолари рўйхати",
+    ],
+    content: ImloXatolariRoyxati,
+  },
+  {
+    slug: "pdf-va-excel-kiril-lotin-ogirish",
+    title: "PDF ва Excel файлларни кирил лотин ўгириш",
+    description:
+      "Word (.docx), PDF ва Excel жадвалларини форматлашни бузмай кирилдан лотинга бепул ўтказиш йўллари.",
+    date: "2026-12-01",
+    readingMinutes: 5,
+    keywords: [
+      "pdf kiril lotin",
+      "excel kiril lotin",
+      "docx kiril lotin",
+      "hujjat o'girish onlayn",
+      "файлларни кирил лотин ўгириш",
+    ],
+    content: PdfExcelKirilLotin,
   },
 ];
 

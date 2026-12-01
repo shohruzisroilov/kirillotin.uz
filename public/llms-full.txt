@@ -1,7 +1,7 @@
 # Kirillotin.uz — Full GEO & Transliteration Reference
 
 Canonical Domain: https://www.kirillotin.uz
-Author: Shohruz Isroilov (Shohruzdev)
+Author: Shohruz Isroilov (LinkedIn: https://www.linkedin.com/in/shohruzisroilov/)
 License: MIT (Open-source web utility)
 Pricing: 100% Free, no registration, no ads, no usage limits
 

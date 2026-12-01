@@ -4,7 +4,8 @@ import { getPost, posts } from "@/lib/posts";
 import { convertText } from "@/lib/converter";
 import { BlogPostView } from "@/components/BlogPostView";
 import { buildPageMetadata } from "@/lib/seo";
-import { AUTHOR_HANDLE, AUTHOR_URL, LOGO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { AUTHOR_PERSON_LD } from "@/lib/schema";
+import { LOGO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -83,11 +84,8 @@ export default async function BlogPostPage({ params }: Props) {
     datePublished: post.date,
     dateModified: post.date,
     keywords: post.keywords.join(", "),
-    author: {
-      "@type": "Person",
-      name: AUTHOR_HANDLE,
-      url: AUTHOR_URL,
-    },
+    author: AUTHOR_PERSON_LD,
+    editor: AUTHOR_PERSON_LD,
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
