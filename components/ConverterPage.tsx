@@ -29,7 +29,6 @@ import {
   ArrowRight,
   ClipboardPaste,
   ShieldCheck,
-  Smartphone,
   Globe,
 } from "lucide-react";
 import Link from "next/link";

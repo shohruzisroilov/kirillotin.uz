@@ -52,13 +52,13 @@ export function transliterateReactNodes(
 
   // React elements
   if (isValidElement(node)) {
-    const props = node.props as { children?: ReactNode; [key: string]: any };
+    const props = node.props as { children?: ReactNode; [key: string]: unknown };
     if (!props || props.children === undefined) {
       return node;
     }
 
     return cloneElement(
-      node as React.ReactElement<any>,
+      node as React.ReactElement<{ children?: ReactNode }>,
       undefined,
       transliterateReactNodes(props.children, targetScript)
     );
