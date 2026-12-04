@@ -133,6 +133,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="Kiril Lotin" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="format-detection" content="telephone=no" />
+        <meta name="msvalidate.01" content="A88DB37AEDF322618E3FE5453413C5A1" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(sitewideJsonLd) }}
