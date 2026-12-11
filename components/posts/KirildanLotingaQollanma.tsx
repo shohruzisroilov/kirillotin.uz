@@ -40,32 +40,32 @@ export function KirildanLotingaQollanma() {
         </thead>
         <tbody>
           <tr>
-            <td>Е (сўз боши / унлидан кейин)</td>
+            <td><span lang="uz-Cyrl">Е</span> (сўз боши / унлидан кейин)</td>
             <td>Ye</td>
             <td>Ер → Yer, Тошкент → Toshkent</td>
           </tr>
           <tr>
-            <td>Ц (сўз боши / унлидан кейин)</td>
+            <td><span lang="uz-Cyrl">Ц</span> (сўз боши / унлидан кейин)</td>
             <td>S / Ts</td>
             <td>Цех → Sex, Концерт → Konsert</td>
           </tr>
           <tr>
-            <td>Ў, Ғ</td>
+            <td><span lang="uz-Cyrl">Ў, Ғ</span></td>
             <td>Oʻ, Gʻ</td>
             <td>Ўзбекистон → Oʻzbekiston, Ғалаба → Gʻalaba</td>
           </tr>
           <tr>
-            <td>Х, Ҳ</td>
+            <td><span lang="uz-Cyrl">Х, Ҳ</span></td>
             <td>X, H</td>
             <td>Хайр → Xayr, Ҳаво → Havo</td>
           </tr>
           <tr>
-            <td>Ш, Ч, Нг</td>
+            <td><span lang="uz-Cyrl">Ш, Ч, Нг</span></td>
             <td>Sh, Ch, Ng</td>
             <td>Шаҳар → Shahar, Чой → Choy</td>
           </tr>
           <tr>
-            <td>Ъ (тутуқ белгиси)</td>
+            <td><span lang="uz-Cyrl">Ъ</span> (тутуқ белгиси)</td>
             <td>&apos;</td>
             <td>Маъно → Ma&apos;no, Аъло → A&apos;lo</td>
           </tr>

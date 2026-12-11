@@ -19,6 +19,33 @@ export function targetScriptFromLocale(locale: Locale): Script {
 }
 
 /**
+ * The Cyrillic side of an example such as "Хайр → Xayr", "Ш ш → Sh sh" or
+ * "«Ц» → S": the word right before the arrow, plus single letters before it
+ * (upper/lower case pairs), plus a closing quote or bracket.
+ */
+const CYR = "А-Яа-яЁёЎўҚқҒғҲҳ";
+const ARROW_EXAMPLE = new RegExp(
+  // …or a Cyrillic letter named in guillemets in prose: «Х» лотинда X.
+  `((?:[${CYR}] )*[${CYR}ЪъЬь]+[»"”')]?)(?=\\s*→)|«[${CYR}ЪъЬь]{1,2}»`,
+  "g",
+);
+
+/**
+ * Posts teach the alphabet with "Кирил → Latin" examples. Converting the left
+ * side too would turn "Цирк → Sirk" into "Sirk → Sirk", so it stays Cyrillic.
+ */
+export function transliterateKeepingExamples(text: string, targetScript: Script): string {
+  if (targetScript === "cyrillic") return text;
+  let out = "";
+  let last = 0;
+  for (const m of text.matchAll(ARROW_EXAMPLE)) {
+    out += convertText(text.slice(last, m.index), "cyrillic", targetScript) + m[0];
+    last = m.index! + m[0].length;
+  }
+  return out + convertText(text.slice(last), "cyrillic", targetScript);
+}
+
+/**
  * Recursively transliterates text within a React node tree from Cyrillic to the target script.
  */
 export function transliterateReactNodes(
@@ -29,9 +56,9 @@ export function transliterateReactNodes(
     return node;
   }
 
-  // Primitive strings: directly convert
+  // Primitive strings: convert, keeping "Кирил → Latin" examples intact
   if (typeof node === "string") {
-    return convertText(node, "cyrillic", targetScript);
+    return transliterateKeepingExamples(node, targetScript);
   }
 
   // Booleans / numbers

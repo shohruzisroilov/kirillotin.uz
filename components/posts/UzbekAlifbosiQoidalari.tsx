@@ -162,7 +162,7 @@ export function UzbekAlifbosiQoidalari() {
           Кирил «Ц» → унлидан кейин <strong>Ts</strong>, бошқа ҳолларда{" "}
           <strong>S</strong> (Милиция → Militsiya, Цирк → Sirk)
         </li>
-        <li>Кирил «Ч» → лотин <strong>Ch</strong> (Choy → Choy)</li>
+        <li>Кирил «Ч» → лотин <strong>Ch</strong> (Чой → Choy)</li>
       </ul>
 
       <h2>Матнни автоматик ўгириш</h2>
