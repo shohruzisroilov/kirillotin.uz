@@ -38,7 +38,7 @@ import { SeoContent } from "@/components/SeoContent";
 import { useToast } from "@/components/ToastContext";
 import { useTheme } from "@/components/ThemeProvider";
 import { useLanguage } from "@/components/LanguageContext";
-import { posts } from "@/lib/posts";
+import { postMeta as posts } from "@/lib/postMeta";
 import {
   Script,
   convertText,
@@ -51,6 +51,13 @@ import {
   saveToLocalStorage,
   getFromLocalStorage,
 } from "@/lib/utils";
+
+const TO_SCRIPT_KEY = "converter-to-script-v2";
+
+/** The natural target for a source script: Cyrillic ↔ official Latin. */
+function counterpartScript(s: Script): Script {
+  return s === "cyrillic" ? "latin-old" : "cyrillic";
+}
 
 export function ConverterPage() {
   const { addToast } = useToast();
@@ -78,7 +85,8 @@ export function ConverterPage() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [fromScript, setFromScript] = useState<Script>("cyrillic");
-  const [toScript, setToScript] = useState<Script>("latin-new");
+  // Default target is the official Latin alphabet (oʻ, gʻ, sh, ch).
+  const [toScript, setToScript] = useState<Script>("latin-old");
   const [autoDetect, setAutoDetect] = useState(true);
   const [fileName, setFileName] = useState("");
   const [sourceFile, setSourceFile] = useState<File | null>(null);
@@ -125,7 +133,8 @@ export function ConverterPage() {
     const savedIn = getFromLocalStorage("converter-input");
     const savedOut = getFromLocalStorage("converter-output");
     const savedFrom = getFromLocalStorage("converter-from-script") as Script | null;
-    const savedTo = getFromLocalStorage("converter-to-script") as Script | null;
+    // v2: earlier versions stored the old "latin-new" default for every visitor.
+    const savedTo = getFromLocalStorage(TO_SCRIPT_KEY) as Script | null;
     const savedAuto = getFromLocalStorage("converter-auto-detect");
 
     if (savedIn) setInput(savedIn);
@@ -164,7 +173,7 @@ export function ConverterPage() {
     saveToLocalStorage("converter-from-script", fromScript);
   }, [fromScript]);
   useEffect(() => {
-    saveToLocalStorage("converter-to-script", toScript);
+    saveToLocalStorage(TO_SCRIPT_KEY, toScript);
   }, [toScript]);
   useEffect(() => {
     saveToLocalStorage("converter-auto-detect", String(autoDetect));
@@ -175,30 +184,39 @@ export function ConverterPage() {
     return convertText(text, from, to);
   }, []);
 
+  /*
+   * Apply an auto-detected source script. When the text switches between
+   * Cyrillic and Latin, the target flips to the other alphabet (Cyrillic →
+   * official Latin, Latin → Cyrillic); a target the user picked for the same
+   * family (e.g. old Latin → new Latin) is kept.
+   */
+  const applyDetectedScript = useCallback(
+    (text: string) => {
+      const detected = detectScript(text);
+      const familyChanged =
+        (detected === "cyrillic") !== (fromScript === "cyrillic");
+      setFromScript(detected);
+      if (familyChanged || toScript === detected) {
+        setToScript(counterpartScript(detected));
+      }
+    },
+    [fromScript, toScript]
+  );
+
   /* Auto-detect script when input changes */
   const handleInputChange = useCallback(
     (text: string) => {
       setInput(text);
-      if (text.trim() && autoDetect) {
-        const detected = detectScript(text);
-        setFromScript(detected);
-        if (toScript === detected) {
-          setToScript(detected === "cyrillic" ? "latin-new" : "cyrillic");
-        }
-      }
+      if (text.trim() && autoDetect) applyDetectedScript(text);
     },
-    [autoDetect, toScript]
+    [autoDetect, applyDetectedScript]
   );
 
   const handleSelectFrom = (s: Script) => {
     setAutoDetect(false);
     setFromScript(s);
     setFromDropdownOpen(false);
-    if (toScript === s) {
-      if (s === "cyrillic") setToScript("latin-new");
-      else if (s === "latin-new") setToScript("cyrillic");
-      else if (s === "latin-old") setToScript("latin-new");
-    }
+    if (toScript === s) setToScript(counterpartScript(s));
   };
 
   const handleSelectTo = (s: Script) => {
@@ -206,22 +224,14 @@ export function ConverterPage() {
     setToDropdownOpen(false);
     if (fromScript === s) {
       setAutoDetect(false);
-      if (s === "cyrillic") setFromScript("latin-new");
-      else if (s === "latin-new") setFromScript("cyrillic");
-      else if (s === "latin-old") setFromScript("latin-new");
+      setFromScript(counterpartScript(s));
     }
   };
 
   const handleToggleAuto = () => {
     const nextAuto = !autoDetect;
     setAutoDetect(nextAuto);
-    if (nextAuto && input.trim()) {
-      const detected = detectScript(input);
-      setFromScript(detected);
-      if (toScript === detected) {
-        setToScript(detected === "cyrillic" ? "latin-new" : "cyrillic");
-      }
-    }
+    if (nextAuto && input.trim()) applyDetectedScript(input);
   };
 
   const handleSwap = () => {
@@ -422,13 +432,7 @@ export function ConverterPage() {
     setInput(text);
     setFileConverted(null);
 
-    if (autoDetect) {
-      const detected = detectScript(text);
-      setFromScript(detected);
-      if (toScript === detected) {
-        setToScript(detected === "cyrillic" ? "latin-new" : "cyrillic");
-      }
-    }
+    if (autoDetect) applyDetectedScript(text);
     addToast(t("toastFileLoaded").replace("{name}", file.name), "success", 1800);
   };
 
@@ -919,6 +923,7 @@ export function ConverterPage() {
                   type="button"
                   role="switch"
                   aria-checked={autoDetect}
+                  aria-label={t("scriptAuto")}
                   onClick={handleToggleAuto}
                   className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900 ${
                     autoDetect ? "bg-primary-600" : "bg-slate-300 dark:bg-slate-700"
@@ -990,7 +995,7 @@ export function ConverterPage() {
                 </div>
 
                 {/* Counters & Trash Action */}
-                <div className="flex items-center gap-1.5 sm:gap-3 text-[10px] sm:text-xs font-medium text-slate-400 dark:text-slate-500 flex-shrink-0">
+                <div className="flex items-center gap-1.5 sm:gap-3 text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 flex-shrink-0">
                   <span className="tabular-nums">
                     {input.length.toLocaleString()} {t("panelCharCount")}
                   </span>
@@ -1002,7 +1007,7 @@ export function ConverterPage() {
                     type="button"
                     onClick={handleClear}
                     title={t("panelQuickClear")}
-                    className="p-1 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 smooth-transition"
+                    className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 smooth-transition"
                     aria-label={t("panelQuickClear")}
                   >
                     <Trash2 size={14} />
@@ -1017,6 +1022,7 @@ export function ConverterPage() {
                   value={input}
                   onChange={(e) => handleInputChange(e.target.value)}
                   placeholder={t("panelInputPlaceholder")}
+                  aria-label={t("panelInputPlaceholder")}
                   spellCheck="false"
                   className="w-full h-full min-h-[140px] sm:min-h-[180px] md:min-h-[280px] lg:min-h-[380px] p-3.5 sm:p-4 md:p-5 bg-transparent text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-sm sm:text-base md:text-lg leading-relaxed resize-none outline-none"
                 />
@@ -1123,7 +1129,7 @@ export function ConverterPage() {
                 </div>
 
                 {/* Counters & Copy Icon */}
-                <div className="flex items-center gap-1.5 sm:gap-3 text-[10px] sm:text-xs font-medium text-slate-400 dark:text-slate-500 flex-shrink-0">
+                <div className="flex items-center gap-1.5 sm:gap-3 text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 flex-shrink-0">
                   <span className="tabular-nums">
                     {output.length.toLocaleString()} {t("panelCharCount")}
                   </span>
@@ -1135,7 +1141,7 @@ export function ConverterPage() {
                     type="button"
                     onClick={handleCopy}
                     title={t("panelOutputCopy")}
-                    className="p-1 rounded-lg text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-100 dark:hover:bg-slate-800 smooth-transition"
+                    className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-100 dark:hover:bg-slate-800 smooth-transition"
                     aria-label={t("panelOutputCopy")}
                   >
                     <Copy size={14} />
@@ -1150,6 +1156,7 @@ export function ConverterPage() {
                   value={output}
                   readOnly
                   placeholder={t("panelOutputPlaceholder")}
+                  aria-label={t("panelOutputPlaceholder")}
                   className="w-full h-full min-h-[140px] sm:min-h-[180px] md:min-h-[280px] lg:min-h-[380px] p-3.5 sm:p-4 md:p-5 bg-transparent text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-sm sm:text-base md:text-lg leading-relaxed resize-none outline-none cursor-default"
                 />
               </div>
@@ -1683,7 +1690,7 @@ export function ConverterPage() {
               <button
                 type="button"
                 onClick={() => setContactOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 aria-label={t("modalClose")}
               >
                 <X size={16} />

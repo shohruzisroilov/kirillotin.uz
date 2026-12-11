@@ -20,7 +20,7 @@ const config: Config = {
           300: "#7dd3fc",
           400: "#38bdf8",
           500: "#0788D1",
-          600: "#0284c7",
+          600: "#0277b6", // darker than sky-600 so white text passes WCAG AA (4.9:1)
           700: "#0369a1",
           800: "#075985",
           900: "#0c3d66",

@@ -3,10 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Clock, Calendar, Sparkles, ArrowRight, Share2, Check, User, ExternalLink } from "lucide-react";
-import { Post } from "@/lib/posts";
+import type { Post } from "@/lib/posts";
 import { Script } from "@/lib/converter";
 import { useLanguage } from "@/components/LanguageContext";
-import { targetScriptFromLocale, transliterateReactNodes } from "@/lib/blogTransliteration";
+import { targetScriptFromLocale } from "@/lib/blogTransliteration";
 import { convertText } from "@/lib/converter";
 import { AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_NAME, AUTHOR_TELEGRAM } from "@/lib/site";
 
@@ -15,10 +15,11 @@ export type PostMetadata = Omit<Post, "content">;
 interface BlogPostViewProps {
   post: PostMetadata;
   related: PostMetadata[];
-  children: React.ReactNode;
+  /** The post body pre-rendered in each script. */
+  bodies: Record<Script, React.ReactNode>;
 }
 
-export function BlogPostView({ post, related, children }: BlogPostViewProps) {
+export function BlogPostView({ post, related, bodies }: BlogPostViewProps) {
   const { locale, t } = useLanguage();
   const defaultScript = targetScriptFromLocale(locale);
   const [manualScript, setManualScript] = useState<Script | null>(null);
@@ -39,10 +40,7 @@ export function BlogPostView({ post, related, children }: BlogPostViewProps) {
       : convertText(post.description, "cyrillic", activeScript);
 
   // Transliterate JSX content
-  const renderedContent =
-    activeScript === "cyrillic"
-      ? children
-      : transliterateReactNodes(children, activeScript);
+  const renderedContent = bodies[activeScript];
 
   const handleCopyLink = () => {
     if (typeof window !== "undefined") {

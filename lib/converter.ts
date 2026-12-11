@@ -19,27 +19,31 @@ const cyrillicToLatinMap: Record<string, string> = {
 };
 
 // ─── Latin → Cyrillic map ────────────────────────────────────────────────────
+// Every apostrophe people type for oʻ / gʻ / tutuq belgisi:
+// ' (U+0027), ʻ (U+02BB), ’ (U+2019), ‘ (U+2018), ` (U+0060), ʼ (U+02BC).
+const APOSTROPHES = "'ʻ’‘`ʼ";
+
 // Ordered longest-first so multi-char sequences match before single chars.
-// Apostrophe variants: ' (U+0027), ʻ (U+02BB), ’ (U+2019).
+// "ts" is deliberately absent: in Latin text it is almost always т + с
+// (ketsa, aytsam); ц is handled separately in latinToCyrillic.
 const latinToCyrillicPairs: [string, string][] = [
   // 4-char
   ["shch", "щ"],
   // 2-char
   ["sh", "ш"],
   ["ch", "ч"],
-  ["ts", "ц"],
   ["yo", "ё"],
   ["yu", "ю"],
   ["ya", "я"],
-  ["gʻ", "ғ"], ["g'", "ғ"], ["g’", "ғ"],
-  ["oʻ", "ў"], ["o'", "ў"], ["o’", "ў"],
+  ["ye", "е"],
+  ...[...APOSTROPHES].map((ap): [string, string] => [`g${ap}`, "ғ"]),
+  ...[...APOSTROPHES].map((ap): [string, string] => [`o${ap}`, "ў"]),
   // 1-char
   ["a", "а"], ["b", "б"], ["v", "в"], ["g", "г"], ["d", "д"],
   ["f", "ф"], ["h", "ҳ"], ["i", "и"], ["j", "ж"], ["k", "к"],
   ["l", "л"], ["m", "м"], ["n", "н"], ["o", "о"], ["p", "п"],
   ["q", "қ"], ["r", "р"], ["s", "с"], ["t", "т"], ["u", "у"],
   ["w", "в"], ["x", "х"], ["y", "й"], ["z", "з"],
-  ["'", "ъ"], ["ʼ", "ъ"], ["’", "ъ"],
 ];
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -52,22 +56,62 @@ function isLetter(ch: string | undefined): boolean {
   return !!ch && /[a-zA-Zа-яА-ЯёЁўЎқҚғҒҳҲ]/.test(ch);
 }
 
+function isCyrLetter(ch: string | undefined): boolean {
+  return !!ch && /[а-яА-ЯёЁўЎқҚғҒҳҲ]/.test(ch);
+}
+
+function isUpper(ch: string | undefined): boolean {
+  return !!ch && ch !== ch.toLowerCase() && ch === ch.toUpperCase();
+}
+
+const CYR_VOWELS = "аеёиоуэюяўАЕЁИОУЭЮЯЎ";
+
+/**
+ * Invisible separator for text split into pieces that must be converted as
+ * one (the runs of a Word paragraph). It passes through every converter
+ * unchanged and is skipped when looking at a letter's neighbours, so a word
+ * split across runs keeps its spelling rules.
+ */
+export const RUN_BREAK = "\uE000";
+
+function neighbour(text: string, i: number, step: 1 | -1): string | undefined {
+  let j = i + step;
+  while (text[j] === RUN_BREAK) j += step;
+  return text[j];
+}
+
 // ─── Cyrillic → Latin ────────────────────────────────────────────────────────
 
 export function cyrillicToLatin(text: string): string {
   let result = "";
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
-    let lat = cyrillicToLatinMap[ch] ?? ch;
-    // If multi-char mapping and in uppercase context, make all letters uppercase (e.g. SH, CH, TS, YO, YU, YA)
-    if (lat.length > 1 && ch >= "А" && ch <= "Я") {
-      const next = text[i + 1];
-      const prev = text[i - 1];
-      const isNextUpper = !!next && /[А-ЯЁЎҚҒҲA-Z]/.test(next);
-      const isPrevUpper = !!prev && /[А-ЯЁЎҚҒҲA-Z]/.test(prev);
-      if (isNextUpper || isPrevUpper) {
-        lat = lat.toUpperCase();
-      }
+    const prev = neighbour(text, i, -1);
+    const next = neighbour(text, i, 1);
+    const lower = ch.toLowerCase();
+    let lat: string;
+
+    if (lower === "е") {
+      // Е is "ye" at the start of a word, after a vowel and after ъ / ь.
+      const ye =
+        !isCyrLetter(prev) || CYR_VOWELS.includes(prev!) || "ъьЪЬ".includes(prev!);
+      lat = ye ? "ye" : "e";
+    } else if (lower === "ц") {
+      // Ц is "ts" after a vowel, otherwise "s" (sirk, konsert, militsiya).
+      lat = prev && CYR_VOWELS.includes(prev) ? "ts" : "s";
+    } else if (lower === "ъ" && "еёюяЕЁЮЯ".includes(next ?? "-")) {
+      // ъ before е/ё/ю/я is not written: объект → obyekt, подъезд → podyezd.
+      lat = "";
+    } else {
+      lat = cyrillicToLatinMap[lower] ?? ch;
+    }
+
+    if (isUpper(ch) && lat.length > 0) {
+      // Whole-word capitals (ШАҲАР → SHAHAR) vs. title case (Шаҳар → Shahar).
+      lat =
+        lat.length > 1 && (isUpper(next) || isUpper(prev))
+          ? lat.toUpperCase()
+          : lat.charAt(0).toUpperCase() + lat.slice(1);
     }
     result += lat;
   }
@@ -81,10 +125,52 @@ export function latinToCyrillic(text: string): string {
   let i = 0;
   const lower = text.toLowerCase();
 
+  const withCase = (cyr: string, src: string) =>
+    isUpper(src) ? cyr.toUpperCase() : cyr;
+
   while (i < text.length) {
+    const prev = neighbour(text, i, -1);
+    const next = neighbour(text, i, 1);
+
+    // Apostrophes not consumed by oʻ / gʻ: ъ between letters (maʼno),
+    // otherwise punctuation that is kept as typed ('salom').
+    if (APOSTROPHES.includes(text[i])) {
+      result += isLetter(prev) && isLetter(next) ? "ъ" : text[i];
+      i++;
+      continue;
+    }
+
+    // s + apostrophe + h separates с and ҳ (Isʼhoq → Исҳоқ), unlike "sh".
+    if (lower[i] === "s" && next && APOSTROPHES.includes(next) && lower[i + 2] === "h") {
+      result += withCase("с", text[i]) + withCase("ҳ", text[i + 2]);
+      i += 3;
+      continue;
+    }
+
+    // yoʻl / yoʻq: й + ў, not ё + ъ.
+    if (lower[i] === "y" && lower[i + 1] === "o" && APOSTROPHES.includes(text[i + 2] ?? "")) {
+      result += withCase("й", text[i]);
+      i++;
+      continue;
+    }
+
+    // ц only where Latin spelling keeps "ts" for it: -tsiya (militsiya) and
+    // word-initial ts (tsement). Elsewhere "ts" is т + с (ketsa, aytsam).
+    if (
+      lower[i] === "t" &&
+      lower[i + 1] === "s" &&
+      (lower.startsWith("tsiya", i) || !isLetter(prev))
+    ) {
+      result +=
+        isUpper(text[i]) && isUpper(text[i + 1])
+          ? "Ц"
+          : withCase("ц", text[i]);
+      i += 2;
+      continue;
+    }
+
     // Word-initial / post-vowel "e" → "э"; otherwise "е"
     if (lower[i] === "e") {
-      const prev = text[i - 1];
       const atStart =
         !isLetter(prev) ||
         /[aeiouAEIOUаеиоуэыюяёАЕИОУЭЫЮЯЁ]/.test(prev ?? "");

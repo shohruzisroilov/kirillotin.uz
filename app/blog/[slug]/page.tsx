@@ -1,7 +1,9 @@
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPost, posts } from "@/lib/posts";
-import { convertText } from "@/lib/converter";
+import { convertText, type Script } from "@/lib/converter";
+import { transliterateReactNodes } from "@/lib/blogTransliteration";
 import { BlogPostView } from "@/components/BlogPostView";
 import { buildPageMetadata } from "@/lib/seo";
 import { AUTHOR_PERSON_LD } from "@/lib/schema";
@@ -52,7 +54,17 @@ export default async function BlogPostPage({ params }: Props) {
   const latinTitle = convertText(post.title, "cyrillic", "latin-old");
   const latinDesc = convertText(post.description, "cyrillic", "latin-old");
 
-  const Content = post.content;
+  // Post bodies are written in Cyrillic with plain JSX (no hooks), so they are
+  // rendered here and transliterated on the server for every script. A server
+  // component passed to a client component as children arrives pre-rendered
+  // and cannot be walked there, which left the script switcher changing only
+  // the title.
+  const body = post.content();
+  const bodies: Record<Script, ReactNode> = {
+    cyrillic: body,
+    "latin-old": transliterateReactNodes(body, "latin-old"),
+    "latin-new": transliterateReactNodes(body, "latin-new"),
+  };
   const postMetadata = {
     slug: post.slug,
     title: post.title,
@@ -125,9 +137,7 @@ export default async function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
-      <BlogPostView post={postMetadata} related={related}>
-        <Content />
-      </BlogPostView>
+      <BlogPostView post={postMetadata} related={related} bodies={bodies} />
     </>
   );
 }

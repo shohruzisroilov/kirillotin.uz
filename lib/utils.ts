@@ -1,3 +1,5 @@
+import { RUN_BREAK } from "./converter.ts";
+
 export function saveToLocalStorage(key: string, value: string): void {
   if (typeof window !== "undefined") {
     try {
@@ -53,6 +55,52 @@ export function downloadAsTextFile(content: string, filename: string): void {
   document.body.removeChild(element);
 }
 
+function decodeXml(s: string): string {
+  return s
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, "\"")
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
+const WORD_TEXT = /(<w:t(?:\s[^>]*)?>)([\s\S]*?)(<\/w:t>)/g;
+
+/**
+ * Convert the text of a WordprocessingML part. Word splits a paragraph into
+ * runs wherever formatting, spell-check or revisions change — often in the
+ * middle of a word — so the runs of each paragraph are converted together
+ * (joined by RUN_BREAK) and the result is written back run by run.
+ */
+export function transformWordXml(
+  xml: string,
+  transform: (text: string) => string,
+): string {
+  const groups: string[][] = [[]];
+  const token = /(<w:t(?:\s[^>]*)?>)([\s\S]*?)<\/w:t>|<w:p[\s>/]|<\/w:p>/g;
+  for (const m of xml.matchAll(token)) {
+    if (m[1] === undefined) {
+      if (groups[groups.length - 1].length) groups.push([]);
+    } else {
+      groups[groups.length - 1].push(decodeXml(m[2]));
+    }
+  }
+
+  const converted: string[] = [];
+  for (const runs of groups) {
+    if (!runs.length) continue;
+    const parts = transform(runs.join(RUN_BREAK)).split(RUN_BREAK);
+    converted.push(...(parts.length === runs.length ? parts : runs.map(transform)));
+  }
+
+  let k = 0;
+  return xml.replace(
+    WORD_TEXT,
+    (_m, open: string, _inner: string, close: string) =>
+      open + escapeXml(converted[k++] ?? "") + close,
+  );
+}
+
 function escapeXml(s: string): string {
   return s
     .replace(/&/g, "&amp;")
@@ -95,19 +143,7 @@ export async function downloadConvertedDocx(
     const entry = zip.file(path);
     if (!entry) continue;
     const xml = await entry.async("string");
-    const updated = xml.replace(
-      /(<w:t(?:\s[^>]*)?>)([\s\S]*?)(<\/w:t>)/g,
-      (_m, open, inner, close) => {
-        const decoded = inner
-          .replace(/&amp;/g, "&")
-          .replace(/&lt;/g, "<")
-          .replace(/&gt;/g, ">")
-          .replace(/&quot;/g, "\"")
-          .replace(/&apos;/g, "'");
-        return open + escapeXml(transform(decoded)) + close;
-      },
-    );
-    zip.file(path, updated);
+    zip.file(path, transformWordXml(xml, transform));
   }
 
   const blob = await zip.generateAsync({

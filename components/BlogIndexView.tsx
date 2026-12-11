@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { ArrowLeft, Clock, Calendar, Search, ArrowRight, BookOpen } from "lucide-react";
-import { Post } from "@/lib/posts";
+import type { Post } from "@/lib/posts";
 import { Script } from "@/lib/converter";
 import { useLanguage } from "@/components/LanguageContext";
 import { targetScriptFromLocale } from "@/lib/blogTransliteration";

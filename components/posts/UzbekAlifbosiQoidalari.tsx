@@ -158,7 +158,10 @@ export function UzbekAlifbosiQoidalari() {
 
       <h3>4. Ts ва Ch</h3>
       <ul>
-        <li>Кирил «Ц» → лотин <strong>Ts</strong> (Tsirk → Tsirk)</li>
+        <li>
+          Кирил «Ц» → унлидан кейин <strong>Ts</strong>, бошқа ҳолларда{" "}
+          <strong>S</strong> (Милиция → Militsiya, Цирк → Sirk)
+        </li>
         <li>Кирил «Ч» → лотин <strong>Ch</strong> (Choy → Choy)</li>
       </ul>
 
