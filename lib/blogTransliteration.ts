@@ -57,6 +57,12 @@ export function transliterateReactNodes(
       return node;
     }
 
+    // Elements marked lang="uz-Cyrl" (e.g. the Cyrillic column of an alphabet
+    // table) must stay in Cyrillic whatever script the reader picked.
+    if (props.lang === "uz-Cyrl") {
+      return node;
+    }
+
     return cloneElement(
       node as React.ReactElement<{ children?: ReactNode }>,
       undefined,

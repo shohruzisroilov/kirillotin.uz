@@ -11,7 +11,10 @@ import {
 export interface PageMetadataOptions {
   /** Concise page title (keep <= 60 chars total including any suffix). */
   title: string;
-  /** Concise description (target 90-124 chars to satisfy Meta, OG, and X Card limits). */
+  /**
+   * Search snippet description. The meta description keeps up to 160 chars
+   * (what Google shows); OG and X copies are clamped to 124 chars.
+   */
   description: string;
   /** Path relative to SITE_URL, e.g. "/" or "/blog/my-post". */
   path: string;
@@ -51,12 +54,13 @@ export function buildPageMetadata({
   const normalizedPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
   const fullUrl = `${SITE_URL}${normalizedPath}` || SITE_URL;
   const safeSocialTitle = clampText(title, 60);
+  const metaDesc = clampText(description, 160);
   const safeDesc = clampText(description, 124);
   const resolvedAlt = imageAlt || safeSocialTitle;
 
   return {
     title: useAbsoluteTitle ? { absolute: title } : title,
-    description: safeDesc,
+    description: metaDesc,
     keywords,
     authors: [{ name: AUTHOR_NAME, url: AUTHOR_URL }],
     alternates: {

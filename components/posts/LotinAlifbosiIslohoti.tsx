@@ -54,25 +54,25 @@ export function LotinAlifbosiIslohoti() {
           </thead>
           <tbody>
             <tr>
-              <td className="p-3 border border-gray-200 dark:border-gray-800 font-bold">Ў ў</td>
+              <td className="p-3 border border-gray-200 dark:border-gray-800 font-bold" lang="uz-Cyrl">Ў ў</td>
               <td className="p-3 border border-gray-200 dark:border-gray-800">Oʻ oʻ</td>
               <td className="p-3 border border-gray-200 dark:border-gray-800 font-bold text-primary-600 dark:text-primary-400">Ö ö</td>
               <td className="p-3 border border-gray-200 dark:border-gray-800">Битта белгилик тўлиқ диакритик ҳарф</td>
             </tr>
             <tr>
-              <td className="p-3 border border-gray-200 dark:border-gray-800 font-bold">Ғ ғ</td>
+              <td className="p-3 border border-gray-200 dark:border-gray-800 font-bold" lang="uz-Cyrl">Ғ ғ</td>
               <td className="p-3 border border-gray-200 dark:border-gray-800">Gʻ gʻ</td>
               <td className="p-3 border border-gray-200 dark:border-gray-800 font-bold text-primary-600 dark:text-primary-400">Ğ ğ</td>
               <td className="p-3 border border-gray-200 dark:border-gray-800">Бошқа туркий алифболар билан бир хиллик</td>
             </tr>
             <tr>
-              <td className="p-3 border border-gray-200 dark:border-gray-800 font-bold">Ш ш</td>
+              <td className="p-3 border border-gray-200 dark:border-gray-800 font-bold" lang="uz-Cyrl">Ш ш</td>
               <td className="p-3 border border-gray-200 dark:border-gray-800">Sh sh</td>
               <td className="p-3 border border-gray-200 dark:border-gray-800 font-bold text-primary-600 dark:text-primary-400">Ş ş</td>
               <td className="p-3 border border-gray-200 dark:border-gray-800">Седелкали ихчам шакл</td>
             </tr>
             <tr>
-              <td className="p-3 border border-gray-200 dark:border-gray-800 font-bold">Ч ч</td>
+              <td className="p-3 border border-gray-200 dark:border-gray-800 font-bold" lang="uz-Cyrl">Ч ч</td>
               <td className="p-3 border border-gray-200 dark:border-gray-800">Ch ch</td>
               <td className="p-3 border border-gray-200 dark:border-gray-800 font-bold text-primary-600 dark:text-primary-400">Ç ç</td>
               <td className="p-3 border border-gray-200 dark:border-gray-800">Халқаро стандартларга мос</td>

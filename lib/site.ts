@@ -1,6 +1,11 @@
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.kirillotin.uz"
-).replace(/\/+$/, "");
+const CANONICAL_ORIGIN = "https://www.kirillotin.uz";
+
+// The apex domain (kirillotin.uz) redirects to www on Vercel. Canonical,
+// sitemap and hreflang URLs must point at the host that answers 200, so an
+// apex value in NEXT_PUBLIC_SITE_URL is normalised to www here.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || CANONICAL_ORIGIN)
+  .replace(/\/+$/, "")
+  .replace(/^https?:\/\/kirillotin\.uz$/i, CANONICAL_ORIGIN);
 
 export const SITE_NAME = "Kirillotin.uz";
 export const SITE_BRAND = "Kiril Lotin Konvertor";

@@ -205,8 +205,8 @@ export interface TranslationDict {
 
 export const translations: Record<Locale, TranslationDict> = {
   "uz-lat": {
-    metaTitle: "Kiril Lotin Konvertor — Lotin Kiril Onlayn | Kirillotin.uz",
-    metaDesc: "Kiril lotin konvertor: kirildan lotinga va lotindan kirilga bepul o'girish. Matn, .txt va .docx fayllarni tez aylantiring.",
+    metaTitle: "Kirildan Lotinga va Lotindan Kirilga — Кирил Лотин Онлайн",
+    metaDesc: "Кирилдан лотинга ва лотиндан кирилга бепул ўгириш. Kiril lotin konvertor: matn, Word (.docx) va .txt fayllarni bir zumda, ro'yxatdan o'tmasdan o'giring.",
     logoSub: "kirillotin.uz",
     navAbout: "Sayt haqida",
     navFeatures: "Imkoniyatlar",
@@ -395,8 +395,8 @@ export const translations: Record<Locale, TranslationDict> = {
   },
 
   "uz-cyr": {
-    metaTitle: "Кирил Лотин Конвертор — Лотин Кирил Онлайн | Kirillotin.uz",
-    metaDesc: "Кирил лотин конвертор: кирилдан лотинга ва лотиндан кирилга бепул ўгириш. Матн, .txt ва .docx файлларни тез айлантиринг.",
+    metaTitle: "Кирилдан лотинга ва лотиндан кирилга — Kiril Lotin Onlayn",
+    metaDesc: "Kirildan lotinga va lotindan kirilga bepul o'girish. Кирил лотин конвертор: матн, Word (.docx) ва .txt файлларни бир зумда, рўйхатдан ўтмасдан ўгиринг.",
     logoSub: "kirillotin.uz",
     navAbout: "Сайт ҳақида",
     navFeatures: "Имкониятлар",
@@ -585,8 +585,8 @@ export const translations: Record<Locale, TranslationDict> = {
   },
 
   "ru": {
-    metaTitle: "Конвертер узбекской кириллицы в латиницу | Kirillotin.uz",
-    metaDesc: "Бесплатный онлайн-конвертер узбекского текста между кириллицей и латиницей. Поддержка .txt и .docx с сохранением стилей.",
+    metaTitle: "Перевод с кириллицы на латиницу узбекский — онлайн",
+    metaDesc: "Бесплатный переводчик узбекского текста с кириллицы на латиницу и обратно. Мгновенно, без регистрации; Word (.docx) и .txt с сохранением форматирования.",
     logoSub: "kirillotin.uz",
     navAbout: "О сервисе",
     navFeatures: "Возможности",

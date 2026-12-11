@@ -20,7 +20,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const latinTitle = convertText(post.title, "cyrillic", "latin-old");
   const latinDesc = convertText(post.description, "cyrillic", "latin-old");
-  const pageTitle = `${latinTitle} | ${SITE_NAME}`;
+  // Keep the brand suffix only while the whole title fits Google's ~60 chars;
+  // otherwise show the article title alone (never the brand twice).
+  const brandedTitle = `${latinTitle} | ${SITE_NAME}`;
+  const pageTitle = brandedTitle.length <= 60 ? brandedTitle : latinTitle;
 
   const latinKeywords = post.keywords.map((k) =>
     convertText(k, "cyrillic", "latin-old")
@@ -31,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: pageTitle,
     description: latinDesc,
     path: `/blog/${post.slug}`,
-    useAbsoluteTitle: pageTitle.length <= 60,
+    useAbsoluteTitle: true,
     keywords: allKeywords,
     ogType: "article",
     publishedTime: post.date,

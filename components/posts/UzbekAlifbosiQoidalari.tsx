@@ -1,5 +1,46 @@
 import Link from "next/link";
 
+// Cyrillic → Latin (1995 standard) letter pairs for the alphabet table.
+const ALPHABET: Array<[string, string, string?]> = [
+  ["А а", "A a"],
+  ["Б б", "B b"],
+  ["В в", "V v"],
+  ["Г г", "G g"],
+  ["Д д", "D d"],
+  ["Е е", "E e / Ye ye", "сўз бошида ва унлидан кейин — Ye"],
+  ["Ё ё", "Yo yo"],
+  ["Ж ж", "J j"],
+  ["З з", "Z z"],
+  ["И и", "I i"],
+  ["Й й", "Y y"],
+  ["К к", "K k"],
+  ["Л л", "L l"],
+  ["М м", "M m"],
+  ["Н н", "N n"],
+  ["О о", "O o"],
+  ["П п", "P p"],
+  ["Р р", "R r"],
+  ["С с", "S s"],
+  ["Т т", "T t"],
+  ["У у", "U u"],
+  ["Ф ф", "F f"],
+  ["Х х", "X x"],
+  ["Ц ц", "S s / Ts ts", "унлидан кейин — Ts"],
+  ["Ч ч", "Ch ch"],
+  ["Ш ш", "Sh sh"],
+  ["Ъ ъ", "ʼ", "тутуқ белгиси"],
+  ["Ь ь", "—", "ёзилмайди"],
+  ["Э э", "E e"],
+  ["Ю ю", "Yu yu"],
+  ["Я я", "Ya ya"],
+  ["Ў ў", "Oʻ oʻ"],
+  ["Қ қ", "Q q"],
+  ["Ғ ғ", "Gʻ gʻ"],
+  ["Ҳ ҳ", "H h"],
+];
+
+const cell = "p-2 sm:p-3 border border-gray-200 dark:border-gray-800";
+
 export function UzbekAlifbosiQoidalari() {
   return (
     <>
@@ -40,6 +81,34 @@ export function UzbekAlifbosiQoidalari() {
           <strong>H (h)</strong> — «ҳ» ҳарфи учун (inglizcha H)
         </li>
       </ul>
+
+      <h2>Ўзбек кирил ва лотин алифбоси жадвали</h2>
+      <p>
+        Қуйидаги жадвалда ҳар бир кирил ҳарфининг лотин ёзувидаги (1995 йилги
+        стандарт) мослиги келтирилган:
+      </p>
+      <div className="overflow-x-auto my-6">
+        <table className="w-full text-sm border-collapse border border-gray-200 dark:border-gray-800">
+          <thead>
+            <tr className="bg-gray-100 dark:bg-gray-800 text-left">
+              <th className={cell}>Кирил</th>
+              <th className={cell}>Лотин</th>
+              <th className={cell}>Изоҳ</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ALPHABET.map(([cyr, lat, note]) => (
+              <tr key={cyr}>
+                <td className={`${cell} font-bold`} lang="uz-Cyrl">
+                  {cyr}
+                </td>
+                <td className={`${cell} font-bold`}>{lat}</td>
+                <td className={cell}>{note ?? ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <h2>Энг кўп адашиладиган ҳарфлар</h2>
 
