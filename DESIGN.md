@@ -2,50 +2,50 @@
 name: Кирил ↔ Лотин Конвертор
 description: Browser-only Uzbek Cyrillic-Latin converter. Calm, trustworthy, native-Uzbek.
 colors:
-  signal-blue: "#0284c7"
-  signal-blue-deep: "#0369a1"
-  signal-blue-soft: "#e0f2fe"
-  signal-blue-ink: "#0c3d66"
+  signal-blue: "#2553b0"
+  signal-blue-deep: "#1e4391"
+  signal-blue-soft: "#eff4fc"
+  signal-blue-ink: "#1c3263"
   paper-cream: "#f6f5f1"
   manuscript: "#fbfaf7"
-  rule: "#e5e7eb"
-  whisper: "#6b7280"
-  ink-soft: "#374151"
-  ink: "#111827"
-  night: "#030712"
-  night-surface: "#111827"
-  night-elev: "#1f2937"
-  night-rule: "#374151"
+  rule: "#e4e2da"
+  whisper: "#6f6c63"
+  ink-soft: "#3e3c37"
+  ink: "#1c1b19"
+  night: "#131311"
+  night-surface: "#1c1b19"
+  night-elev: "#2a2926"
+  night-rule: "#2a2926"
   affirm: "#10b981"
   affirm-deep: "#059669"
   alert: "#ef4444"
 typography:
   display:
-    fontFamily: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "Literata, Georgia, Cambria, serif"
     fontSize: "clamp(1.875rem, 4vw, 3rem)"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.02em"
   headline:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Literata, Georgia, Cambria, serif"
     fontSize: "clamp(1.5rem, 2.5vw, 1.875rem)"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Onest, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: "normal"
   body:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Onest, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.625
     letterSpacing: "normal"
   label:
-    fontFamily: "Inter, system-ui, sans-serif"
+    fontFamily: "Onest, system-ui, sans-serif"
     fontSize: "0.6875rem"
     fontWeight: 600
     lineHeight: 1.2
@@ -125,7 +125,7 @@ components:
 
 The site should feel like a well-printed reference book opened on a desk: warm paper-white surface, generous margins, one ink color, type doing the work. Decoration is absent because it would interrupt. The user came to convert text, the way someone opens a dictionary to check a spelling — the page acknowledges that with composure, not enthusiasm.
 
-This is a brand register where the brand is restraint. The system rejects the prevailing utility-tool aesthetic (sky-blue + Inter + check-mark feature grids + gradient text) that the current implementation partially inherits. Every change moves the page closer to a published artifact and away from a SaaS landing. Closer to Stripe's documentation set than to a Tailwind starter; closer to Are.na or a quiet editorial site than to Google Translate. The result must read as native Uzbek work, not as an English template translated into Cyrillic.
+This is a brand register where the brand is restraint. The system rejects the prevailing utility-tool aesthetic (sky-blue + Inter + check-mark feature grids + gradient text) that the previous implementation inherited. Every change moves the page closer to a published artifact and away from a SaaS landing. Closer to Stripe's documentation set than to a Tailwind starter; closer to Are.na or a quiet editorial site than to Google Translate. The result must read as native Uzbek work, not as an English template translated into Cyrillic.
 
 **Key Characteristics:**
 - **Warm, paper-toned neutrals.** Never `#fff` or `#000`. The background is `paper-cream` (`#f6f5f1`), the surface is `manuscript` (`#fbfaf7`).
@@ -137,10 +137,10 @@ This is a brand register where the brand is restraint. The system rejects the pr
 
 ## 2. Colors
 
-The palette is paper-warm neutrals plus a single confident blue. There is no secondary or tertiary accent — that absence is the point.
+The palette is paper-warm neutrals plus a single deep lapis blue (a quiet nod to Samarkand tilework, never used as a motif). There is no secondary or tertiary accent — that absence is the point.
 
 ### Primary
-- **Signal Blue** (`#0284c7`): Reserved for the primary action of the converter (Download), the toggle's active state, the chip border around the loaded file, focus rings, and link hover. It does not appear in decoration, headings, gradients, or backgrounds outside of small, semantic moments. The current implementation overuses it; future work should pull back.
+- **Signal Blue / Lapis** (`#2553b0`): Reserved for the primary action (Copy, or Download when a file is loaded), the active script-tab underline, the loaded-file strip, focus rings, and Latin italics in type specimens. It does not appear in decoration, gradients, or large backgrounds.
 - **Signal Blue Deep** (`#0369a1`): Hover/active state for Signal Blue. Also used as text on the soft tint.
 - **Signal Blue Soft** (`#e0f2fe`): Background of the loaded-file card only. Not a general background.
 - **Signal Blue Ink** (`#0c3d66`): Reserved for dark-mode focus rings on tinted surfaces.
@@ -171,11 +171,13 @@ The palette is paper-warm neutrals plus a single confident blue. There is no sec
 
 ## 3. Typography
 
-**Display Font:** Inter (with `system-ui`, `-apple-system`, `Segoe UI`, `Roboto`, `sans-serif` fallbacks).
-**Body Font:** Inter (same stack).
-**Subsets loaded:** `latin`, `cyrillic`, `cyrillic-ext` — both alphabets render from the same family, which is a non-negotiable requirement for this product.
+**Display Font:** Literata (variable, optical sizes), with `Georgia`, `Cambria`, `serif` fallbacks. Used for H1/H2, the hero type specimen, the alphabet grid, and the special-letter keys. Latin results and transliterated examples are set in Literata *italic* so the two alphabets read as a pair.
+**Body / UI Font:** Onest, a sans drawn Cyrillic-first, with `system-ui` fallbacks.
+**Subsets loaded:** `latin`, `latin-ext`, `cyrillic`, `cyrillic-ext` for both faces. Ў, Қ, Ғ, Ҳ, Oʻ, Gʻ and ʼ render without fallback glyphs (checked in the browser).
 
-**Character:** Inter is a neutral, screen-optimized humanist sans. It carries Uzbek Cyrillic cleanly (Ў, Қ, Ғ, Ҳ render without falling back) and is a defensible single-font choice. It is not, however, distinctive. A future direction may pair Inter with an editorial display face for headlines and reserved type moments; until that happens, hierarchy is built entirely from scale and weight contrast.
+**Character:** A book face for headlines and a native Cyrillic sans for everything you read or type. The pairing replaces the earlier all-Inter stack, which read as a generic SaaS template.
+
+**Implementation:** `tailwind.config.ts` remaps the `slate`/`gray` scales to the warm paper neutrals above and `white` to Manuscript, so `bg-white` never renders `#fff`. `primary` is the single lapis accent. Shared classes live in `globals.css`: `.eyebrow`, `.h-display`, `.h-section`, `.btn-primary`, `.btn-secondary`, `.btn-ghost`, `.kbd`.
 
 ### Hierarchy
 - **Display** (700, `clamp(1.875rem, 4vw, 3rem)`, line-height 1.1, tracking `-0.02em`): Reserved for the page H1 / hero headline. The current implementation under-uses this slot (the H1 ships at `text-lg sm:text-2xl`); future work should reclaim it.

@@ -201,6 +201,19 @@ export interface TranslationDict {
   pwaInstallBtn: string;
   pwaInstallDismiss: string;
   pwaBadgeOffline: string;
+
+  // Redesign
+  heroEyebrow: string;
+  trustLocal: string;
+  panelTrySample: string;
+  panelUploadFile: string;
+  panelDropHere: string;
+  panelDropHint: string;
+  panelSpecialChars: string;
+  panelAutoTag: string;
+  shortcutCopy: string;
+  shortcutClear: string;
+  specimenCaption: string;
 }
 
 export const translations: Record<Locale, TranslationDict> = {
@@ -392,6 +405,17 @@ export const translations: Record<Locale, TranslationDict> = {
     pwaInstallBtn: "O'rnatish",
     pwaInstallDismiss: "Keyinroq",
     pwaBadgeOffline: "Oflayn rejim",
+    heroEyebrow: "Bepul · Ro'yxatdan o'tishsiz · Reklamasiz",
+    trustLocal: "Matn brauzeringizdan chiqmaydi",
+    panelTrySample: "Namuna matnni sinab ko'rish",
+    panelUploadFile: "Fayl yuklash",
+    panelDropHere: "Faylni shu yerga qo'yib yuboring",
+    panelDropHint: ".docx yoki .txt · 5 MB gacha",
+    panelSpecialChars: "Maxsus harflar",
+    panelAutoTag: "avto",
+    shortcutCopy: "nusxalash",
+    shortcutClear: "tozalash",
+    specimenCaption: "Bir so'z, ikki yozuv",
   },
 
   "uz-cyr": {
@@ -582,6 +606,17 @@ export const translations: Record<Locale, TranslationDict> = {
     pwaInstallBtn: "Ўрнатиш",
     pwaInstallDismiss: "Кейинроқ",
     pwaBadgeOffline: "Офлайн режим",
+    heroEyebrow: "Бепул · Рўйхатдан ўтишсиз · Рекламасиз",
+    trustLocal: "Матн браузерингиздан чиқмайди",
+    panelTrySample: "Намуна матнни синаб кўриш",
+    panelUploadFile: "Файл юклаш",
+    panelDropHere: "Файлни шу ерга қўйиб юборинг",
+    panelDropHint: ".docx ёки .txt · 5 МБ гача",
+    panelSpecialChars: "Махсус ҳарфлар",
+    panelAutoTag: "авто",
+    shortcutCopy: "нусхалаш",
+    shortcutClear: "тозалаш",
+    specimenCaption: "Бир сўз, икки ёзув",
   },
 
   "ru": {
@@ -772,6 +807,17 @@ export const translations: Record<Locale, TranslationDict> = {
     pwaInstallBtn: "Установить",
     pwaInstallDismiss: "Позже",
     pwaBadgeOffline: "Офлайн-режим",
+    heroEyebrow: "Бесплатно · Без регистрации · Без рекламы",
+    trustLocal: "Текст не покидает ваш браузер",
+    panelTrySample: "Попробовать на примере",
+    panelUploadFile: "Загрузить файл",
+    panelDropHere: "Отпустите файл здесь",
+    panelDropHint: ".docx или .txt · до 5 МБ",
+    panelSpecialChars: "Особые буквы",
+    panelAutoTag: "авто",
+    shortcutCopy: "копировать",
+    shortcutClear: "очистить",
+    specimenCaption: "Одно слово, два алфавита",
   },
 
   "en": {
@@ -962,5 +1008,16 @@ export const translations: Record<Locale, TranslationDict> = {
     pwaInstallBtn: "Install App",
     pwaInstallDismiss: "Later",
     pwaBadgeOffline: "Offline mode",
+    heroEyebrow: "Free · No sign-up · No ads",
+    trustLocal: "Your text never leaves your browser",
+    panelTrySample: "Try it with a sample",
+    panelUploadFile: "Upload file",
+    panelDropHere: "Drop the file here",
+    panelDropHint: ".docx or .txt · up to 5 MB",
+    panelSpecialChars: "Special letters",
+    panelAutoTag: "auto",
+    shortcutCopy: "copy",
+    shortcutClear: "clear",
+    specimenCaption: "One word, two alphabets",
   },
 };
