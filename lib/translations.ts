@@ -214,6 +214,28 @@ export interface TranslationDict {
   shortcutCopy: string;
   shortcutClear: string;
   specimenCaption: string;
+  navHome: string;
+  blogToc: string;
+  blogShare: string;
+  blogLinkCopied: string;
+  blogNoResults: string;
+  blogClearSearch: string;
+  blogPostsCount: string;
+  blogLatest: string;
+  blogPublished: string;
+  quickTitle: string;
+  quickHint: string;
+  quickPlaceholder: string;
+  quickResult: string;
+  quickOpenFull: string;
+  notFoundEyebrow: string;
+  notFoundTitle: string;
+  notFoundText: string;
+  notFoundHome: string;
+  notFoundPopular: string;
+  errorTitle: string;
+  errorText: string;
+  errorRetry: string;
 }
 
 export const translations: Record<Locale, TranslationDict> = {
@@ -416,6 +438,28 @@ export const translations: Record<Locale, TranslationDict> = {
     shortcutCopy: "nusxalash",
     shortcutClear: "tozalash",
     specimenCaption: "Bir so'z, ikki yozuv",
+    navHome: "Bosh sahifa",
+    blogToc: "Mundarija",
+    blogShare: "Ulashish",
+    blogLinkCopied: "Havola nusxalandi",
+    blogNoResults: "Bu so'rov bo'yicha maqola topilmadi.",
+    blogClearSearch: "Qidiruvni tozalash",
+    blogPostsCount: "{n} ta maqola",
+    blogLatest: "Yangi maqola",
+    blogPublished: "Chop etilgan",
+    quickTitle: "Tezkor o'giruvchi",
+    quickHint: "Kirill yoki lotin matn yozing — yozuv avtomatik aniqlanadi.",
+    quickPlaceholder: "Matnni shu yerga yozing yoki qo'ying…",
+    quickResult: "Natija",
+    quickOpenFull: "To'liq konvertor",
+    notFoundEyebrow: "404 · Xato",
+    notFoundTitle: "Sahifa topilmadi",
+    notFoundText: "Havola eskirgan yoki manzil noto'g'ri yozilgan bo'lishi mumkin. Konvertorga qayting yoki quyidagi maqolalardan birini oching.",
+    notFoundHome: "Konvertorga qaytish",
+    notFoundPopular: "Ko'p o'qiladigan maqolalar",
+    errorTitle: "Nimadir noto'g'ri ketdi",
+    errorText: "Sahifani qayta yuklab ko'ring. Kiritgan matningiz brauzeringizda saqlanib qoladi.",
+    errorRetry: "Qayta urinish",
   },
 
   "uz-cyr": {
@@ -617,6 +661,28 @@ export const translations: Record<Locale, TranslationDict> = {
     shortcutCopy: "нусхалаш",
     shortcutClear: "тозалаш",
     specimenCaption: "Бир сўз, икки ёзув",
+    navHome: "Бош саҳифа",
+    blogToc: "Мундарижа",
+    blogShare: "Улашиш",
+    blogLinkCopied: "Ҳавола нусхаланди",
+    blogNoResults: "Бу сўров бўйича мақола топилмади.",
+    blogClearSearch: "Қидирувни тозалаш",
+    blogPostsCount: "{n} та мақола",
+    blogLatest: "Янги мақола",
+    blogPublished: "Чоп этилган",
+    quickTitle: "Тезкор ўгирувчи",
+    quickHint: "Кирилл ёки лотин матн ёзинг — ёзув автоматик аниқланади.",
+    quickPlaceholder: "Матнни шу ерга ёзинг ёки қўйинг…",
+    quickResult: "Натижа",
+    quickOpenFull: "Тўлиқ конвертор",
+    notFoundEyebrow: "404 · Хато",
+    notFoundTitle: "Саҳифа топилмади",
+    notFoundText: "Ҳавола эскирган ёки манзил нотўғри ёзилган бўлиши мумкин. Конверторга қайтинг ёки қуйидаги мақолалардан бирини очинг.",
+    notFoundHome: "Конверторга қайтиш",
+    notFoundPopular: "Кўп ўқиладиган мақолалар",
+    errorTitle: "Нимадир нотўғри кетди",
+    errorText: "Саҳифани қайта юклаб кўринг. Киритган матнингиз браузерингизда сақланиб қолади.",
+    errorRetry: "Қайта уриниш",
   },
 
   "ru": {
@@ -818,6 +884,28 @@ export const translations: Record<Locale, TranslationDict> = {
     shortcutCopy: "копировать",
     shortcutClear: "очистить",
     specimenCaption: "Одно слово, два алфавита",
+    navHome: "Главная",
+    blogToc: "Содержание",
+    blogShare: "Поделиться",
+    blogLinkCopied: "Ссылка скопирована",
+    blogNoResults: "По этому запросу статей не найдено.",
+    blogClearSearch: "Сбросить поиск",
+    blogPostsCount: "Статей: {n}",
+    blogLatest: "Новая статья",
+    blogPublished: "Опубликовано",
+    quickTitle: "Быстрый конвертер",
+    quickHint: "Введите текст кириллицей или латиницей — алфавит определится сам.",
+    quickPlaceholder: "Введите или вставьте текст…",
+    quickResult: "Результат",
+    quickOpenFull: "Полный конвертер",
+    notFoundEyebrow: "404 · Ошибка",
+    notFoundTitle: "Страница не найдена",
+    notFoundText: "Ссылка устарела или адрес набран с ошибкой. Вернитесь к конвертеру или откройте одну из статей ниже.",
+    notFoundHome: "Вернуться к конвертеру",
+    notFoundPopular: "Популярные статьи",
+    errorTitle: "Что-то пошло не так",
+    errorText: "Попробуйте перезагрузить страницу. Введённый текст сохранён в вашем браузере.",
+    errorRetry: "Повторить",
   },
 
   "en": {
@@ -1019,5 +1107,27 @@ export const translations: Record<Locale, TranslationDict> = {
     shortcutCopy: "copy",
     shortcutClear: "clear",
     specimenCaption: "One word, two alphabets",
+    navHome: "Home",
+    blogToc: "Contents",
+    blogShare: "Share",
+    blogLinkCopied: "Link copied",
+    blogNoResults: "No articles match this search.",
+    blogClearSearch: "Clear search",
+    blogPostsCount: "{n} articles",
+    blogLatest: "Latest",
+    blogPublished: "Published",
+    quickTitle: "Quick converter",
+    quickHint: "Type Cyrillic or Latin text — the script is detected automatically.",
+    quickPlaceholder: "Type or paste text…",
+    quickResult: "Result",
+    quickOpenFull: "Full converter",
+    notFoundEyebrow: "404 · Error",
+    notFoundTitle: "Page not found",
+    notFoundText: "The link may be outdated or the address mistyped. Go back to the converter or open one of the articles below.",
+    notFoundHome: "Back to the converter",
+    notFoundPopular: "Popular articles",
+    errorTitle: "Something went wrong",
+    errorText: "Try reloading the page. Your text is kept in your browser.",
+    errorRetry: "Try again",
   },
 };

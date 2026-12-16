@@ -9,51 +9,24 @@ import { convertText } from "@/lib/converter";
 
 /* ── Hero ─────────────────────────────────────────────────────────── */
 
-const SPECIMEN = [
-  { cyr: "Ўзбек", lat: "Oʻzbek" },
-  { cyr: "Ғалаба", lat: "Gʻalaba" },
-  { cyr: "Ҳаёт", lat: "Hayot" },
-  { cyr: "Қалб", lat: "Qalb" },
-];
-
+/*
+ * The converter is the hero: this row only names the page (one h1 for
+ * search engines) and states the promise, so the tool fills the first screen.
+ */
 export function Hero() {
   const { t } = useLanguage();
   return (
-    <section aria-labelledby="hero-heading" className="pt-6 sm:pt-12 pb-5 sm:pb-8">
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-8 lg:gap-16 items-end">
-        <div className="min-w-0">
-          <p className="eyebrow inline-flex items-center gap-2">
-            <ShieldCheck size={14} className="text-slate-600 dark:text-slate-300" />
-            {t("heroEyebrow")}
-          </p>
-          <h1
-            id="hero-heading"
-            className="h-display mt-3 text-[2rem] leading-[1.08] sm:text-5xl sm:leading-[1.05] lg:text-[3.6rem]"
-          >
-            {t("heroTitlePre")}
-            {t("heroTitleHighlight")}
-            <span className="block sm:inline font-normal italic text-slate-500 dark:text-slate-400">
-              {t("heroTitlePost")}
-            </span>
-          </h1>
-          <p className="mt-3 sm:mt-4 max-w-2xl text-[15px] sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-            {t("heroSubtitle")}
-          </p>
-        </div>
-
-        {/* Type specimen: one word, two alphabets */}
-        <figure className="hidden lg:block w-[300px] pb-2" aria-hidden>
-          <div className="border-y border-slate-300 dark:border-slate-700 divide-y divide-slate-200 dark:divide-slate-800">
-            {SPECIMEN.map((row) => (
-              <div key={row.cyr} className="grid grid-cols-[1fr_auto_1fr] items-baseline gap-3 py-2">
-                <span className="font-display text-2xl text-slate-900 dark:text-slate-50">{row.cyr}</span>
-                <span className="text-slate-400 dark:text-slate-600 text-sm">↔</span>
-                <span className="font-display text-2xl italic text-primary-700 dark:text-primary-300 text-right">{row.lat}</span>
-              </div>
-            ))}
-          </div>
-          <figcaption className="eyebrow mt-2.5">{t("specimenCaption")}</figcaption>
-        </figure>
+    <section aria-labelledby="hero-heading" className="pt-4 sm:pt-6 pb-3 sm:pb-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5">
+        <h1 id="hero-heading" className="font-display font-semibold tracking-[-0.01em] text-slate-900 dark:text-slate-50 text-xl sm:text-[1.65rem] leading-tight">
+          {t("heroTitlePre")}
+          {t("heroTitleHighlight")}
+          <span className="font-normal italic text-slate-500 dark:text-slate-400">{t("heroTitlePost")}</span>
+        </h1>
+        <p className="eyebrow inline-flex items-center gap-2">
+          <ShieldCheck size={14} className="text-slate-600 dark:text-slate-300" />
+          {t("heroEyebrow")}
+        </p>
       </div>
     </section>
   );

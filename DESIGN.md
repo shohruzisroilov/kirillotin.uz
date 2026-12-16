@@ -21,13 +21,13 @@ colors:
   alert: "#ef4444"
 typography:
   display:
-    fontFamily: "Literata, Georgia, Cambria, serif"
+    fontFamily: "Source Serif 4, Georgia, Cambria, serif"
     fontSize: "clamp(1.875rem, 4vw, 3rem)"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.02em"
   headline:
-    fontFamily: "Literata, Georgia, Cambria, serif"
+    fontFamily: "Source Serif 4, Georgia, Cambria, serif"
     fontSize: "clamp(1.5rem, 2.5vw, 1.875rem)"
     fontWeight: 700
     lineHeight: 1.2
@@ -171,7 +171,7 @@ The palette is paper-warm neutrals plus a single deep lapis blue (a quiet nod to
 
 ## 3. Typography
 
-**Display Font:** Literata (variable, optical sizes), with `Georgia`, `Cambria`, `serif` fallbacks. Used for H1/H2, the hero type specimen, the alphabet grid, and the special-letter keys. Latin results and transliterated examples are set in Literata *italic* so the two alphabets read as a pair.
+**Display Font:** Source Serif 4 (variable, optical sizes; chosen over Literata because Literata has no Ҳ/ҳ), with `Georgia`, `Cambria`, `serif` fallbacks. Used for H1/H2, the hero type specimen, the alphabet grid, and the special-letter keys. Latin results and transliterated examples are set in Source Serif 4 *italic* so the two alphabets read as a pair.
 **Body / UI Font:** Onest, a sans drawn Cyrillic-first, with `system-ui` fallbacks.
 **Subsets loaded:** `latin`, `latin-ext`, `cyrillic`, `cyrillic-ext` for both faces. Ў, Қ, Ғ, Ҳ, Oʻ, Gʻ and ʼ render without fallback glyphs (checked in the browser).
 

@@ -2,13 +2,21 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Clock, Calendar, Sparkles, ArrowRight, Share2, Check, User, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Check, ChevronRight, Link2, Share2 } from "lucide-react";
 import type { Post } from "@/lib/posts";
-import { Script } from "@/lib/converter";
+import { convertText, type Script } from "@/lib/converter";
 import { useLanguage } from "@/components/LanguageContext";
+import { useToast } from "@/components/ToastContext";
 import { targetScriptFromLocale } from "@/lib/blogTransliteration";
-import { convertText } from "@/lib/converter";
+import { formatPostDate } from "@/lib/formatDate";
+import { copyToClipboard } from "@/lib/utils";
 import { AUTHOR_GITHUB, AUTHOR_LINKEDIN, AUTHOR_NAME, AUTHOR_TELEGRAM } from "@/lib/site";
+import { SiteShell } from "@/components/home/SiteShell";
+import { useHomeAnchors } from "@/components/home/useHomeAnchors";
+import { ScriptSwitch } from "@/components/blog/ScriptSwitch";
+import { QuickConvert } from "@/components/blog/QuickConvert";
+import { ReadingProgress } from "@/components/blog/ReadingProgress";
+import { TocList, useArticleHeadings } from "@/components/blog/TableOfContents";
 
 export type PostMetadata = Omit<Post, "content">;
 
@@ -19,348 +27,267 @@ interface BlogPostViewProps {
   bodies: Record<Script, React.ReactNode>;
 }
 
-export function BlogPostView({ post, related, bodies }: BlogPostViewProps) {
+const ARTICLE_ID = "article-body";
+const EDITORIAL_NOTE_CYR =
+  "Таҳририят изоҳи: ушбу мақола AI ёрдамида тайёрланган ва муаллиф — Шоҳруз Исроилов томонидан ўзбек тили имло қоидалари ҳамда амалий аниқлик бўйича текширилган.";
+
+const inScript = (text: string, script: Script) =>
+  script === "cyrillic" ? text : convertText(text, "cyrillic", script);
+
+export function BlogPostView(props: BlogPostViewProps) {
+  return (
+    <SiteShell>
+      <BlogPostContent {...props} />
+    </SiteShell>
+  );
+}
+
+function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
   const { locale, t } = useLanguage();
-  const defaultScript = targetScriptFromLocale(locale);
+  const { addToast } = useToast();
+  const { homeHref } = useHomeAnchors();
   const [manualScript, setManualScript] = useState<Script | null>(null);
   const [copied, setCopied] = useState(false);
+  const [tocOpen, setTocOpen] = useState(false);
+  const script: Script = manualScript ?? targetScriptFromLocale(locale);
+  const { items: toc, activeId } = useArticleHeadings(ARTICLE_ID, [script]);
 
-  // Active script: user manual selection has priority, otherwise site locale
-  const activeScript: Script = manualScript ?? defaultScript;
+  const title = inScript(post.title, script);
+  const description = inScript(post.description, script);
+  const date = formatPostDate(post.date, locale, script);
+  const uz = locale === "uz-lat" || locale === "uz-cyr";
+  const cyr = script === "cyrillic";
 
-  // Transliterate post metadata
-  const currentTitle =
-    activeScript === "cyrillic"
-      ? post.title
-      : convertText(post.title, "cyrillic", activeScript);
-
-  const currentDesc =
-    activeScript === "cyrillic"
-      ? post.description
-      : convertText(post.description, "cyrillic", activeScript);
-
-  // Transliterate JSX content
-  const renderedContent = bodies[activeScript];
-
-  const handleCopyLink = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard.writeText(window.location.href);
+  const share = async () => {
+    const url = window.location.href.split("#")[0];
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch {
+        /* cancelled: fall through to copying the link */
+      }
+    }
+    if (await copyToClipboard(url)) {
       setCopied(true);
+      addToast(t("blogLinkCopied"), "success", 1600);
       setTimeout(() => setCopied(false), 2000);
     }
   };
 
-  return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-14">
-        
-        {/* Navigation Breadcrumb */}
-        <nav className="flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 mb-6 sm:mb-8">
-          <div className="flex items-center gap-2 flex-wrap">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1 hover:text-primary-600 dark:hover:text-primary-400 transition-colors font-medium"
-            >
-              <ArrowLeft size={13} />
-              <span>{t("blogBackToHome")}</span>
-            </Link>
-            <span className="text-slate-300 dark:text-slate-700">/</span>
-            <Link
-              href="/blog"
-              className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors font-medium"
-            >
-              {t("navBlog")}
-            </Link>
-          </div>
+  const role =
+    locale === "en" ? "Author & creator" : locale === "ru" ? "Автор и разработчик" : cyr ? "Муаллиф ва дастурчи" : "Muallif va dasturchi";
+  const bio =
+    locale === "en"
+      ? "Software engineer and founder of Kirillotin.uz."
+      : locale === "ru"
+      ? "Инженер-программист и создатель Kirillotin.uz."
+      : cyr
+      ? "Дастурий таъминот муҳандиси ва Kirillotin.uz асосчиси."
+      : "Dasturiy ta'minot muhandisi va Kirillotin.uz asoschisi.";
+  const note =
+    locale === "en"
+      ? "Editorial note: this guide was prepared with AI assistance and reviewed by Shohruz Isroilov for Uzbek orthography and practical accuracy."
+      : locale === "ru"
+      ? "Примечание редакции: материал подготовлен с помощью ИИ и проверен автором, Шохрузом Исроиловым, на соответствие правилам узбекской орфографии."
+      : inScript(EDITORIAL_NOTE_CYR, script);
 
-          <button
-            type="button"
-            onClick={handleCopyLink}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors"
-            title="Havoladan nusxa olish"
-          >
-            {copied ? <Check size={12} className="text-emerald-500" /> : <Share2 size={12} />}
-            <span>{copied ? "Nusxalandi" : "Ulashish"}</span>
-          </button>
+  return (
+    <>
+      <ReadingProgress targetId={ARTICLE_ID} />
+
+      <main id="main" className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 min-w-0">
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="pt-6 sm:pt-10">
+          <ol className="flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400 min-w-0">
+            <li>
+              <Link href={homeHref} className="hover:text-slate-900 dark:hover:text-slate-100 smooth-transition">
+                {t("navHome")}
+              </Link>
+            </li>
+            <li aria-hidden>
+              <ChevronRight size={14} />
+            </li>
+            <li>
+              <Link href="/blog" className="hover:text-slate-900 dark:hover:text-slate-100 smooth-transition">
+                {t("navBlog")}
+              </Link>
+            </li>
+            <li aria-hidden className="hidden md:block">
+              <ChevronRight size={14} />
+            </li>
+            <li aria-current="page" className="hidden md:block truncate max-w-[28rem] text-slate-400 dark:text-slate-500">
+              {title}
+            </li>
+          </ol>
         </nav>
 
-        {/* Article Container */}
-        <article className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-card">
-          
-          {/* Header */}
-          <header className="border-b border-slate-100 dark:border-slate-800 pb-6 mb-8">
-            
-            {/* Script Switcher Bar (Interactive) */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 p-2 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
-              <span className="text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5 px-2">
-                <Sparkles size={14} className="text-primary-500" />
-                <span>{t("blogScriptToggle")}</span>
-              </span>
-
-              <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto scrollbar-none">
-                <button
-                  type="button"
-                  onClick={() => setManualScript("latin-old")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                    activeScript === "latin-old"
-                      ? "bg-primary-600 text-white shadow-subtle"
-                      : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
-                  }`}
-                >
-                  <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black ${
-                    activeScript === "latin-old" ? "bg-white/20 text-white" : "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
-                  }`}>
-                    Oʻ
-                  </span>
-                  <span>{t("scriptLatinOld")}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setManualScript("cyrillic")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                    activeScript === "cyrillic"
-                      ? "bg-primary-600 text-white shadow-subtle"
-                      : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
-                  }`}
-                >
-                  <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black ${
-                    activeScript === "cyrillic" ? "bg-white/20 text-white" : "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
-                  }`}>
-                    К
-                  </span>
-                  <span>{t("scriptCyrillic")}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setManualScript("latin-new")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                    activeScript === "latin-new"
-                      ? "bg-primary-600 text-white shadow-subtle"
-                      : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
-                  }`}
-                >
-                  <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black ${
-                    activeScript === "latin-new" ? "bg-white/20 text-white" : "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
-                  }`}>
-                    A
-                  </span>
-                  <span>{t("scriptLatinNew")}</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Meta (Date, Reading Time & Author) */}
-            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400 mb-3 font-medium">
-              <a
-                href={AUTHOR_LINKEDIN}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-              >
-                <User size={13} className="text-primary-500" />
-                <span>{AUTHOR_NAME}</span>
-              </a>
-              <span>•</span>
-              <span className="flex items-center gap-1">
-                <Calendar size={13} />
-                <time dateTime={post.date}>{post.date}</time>
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1">
-                <Clock size={13} />
-                <span>{post.readingMinutes} {t("blogReadTime")}</span>
-              </span>
-            </div>
-
-            {/* Title */}
-            <h1 className="h-display text-[1.9rem] sm:text-4xl md:text-[2.75rem] leading-[1.1] mb-4">
-              {currentTitle}
-            </h1>
-
-            {/* Description */}
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-              {currentDesc}
-            </p>
-          </header>
-
-          {/* Body Content */}
-          <div className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-semibold prose-headings:text-slate-900 dark:prose-headings:text-slate-50 prose-h2:text-xl prose-h2:sm:text-2xl prose-h2:mt-8 prose-h2:mb-3 prose-h3:text-lg prose-h3:mt-6 prose-h3:mb-2 prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:leading-relaxed prose-li:text-slate-700 dark:prose-li:text-slate-300 prose-strong:text-slate-900 dark:prose-strong:text-white prose-a:text-primary-600 dark:prose-a:text-primary-400 hover:prose-a:underline prose-code:text-primary-700 dark:prose-code:text-primary-300 prose-code:bg-primary-50 dark:prose-code:bg-primary-950/40 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-lg prose-code:font-mono prose-code:before:content-none prose-code:after:content-none">
-            {renderedContent}
-          </div>
-
-          {/* Author & Editorial Transparency (E-E-A-T) */}
-          <footer className="mt-10 pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60">
-              <div className="flex items-start sm:items-center gap-3.5">
-                <div className="w-11 h-11 rounded-2xl bg-primary-600 text-white font-black text-sm flex items-center justify-center flex-shrink-0 shadow-subtle">
-                  SI
-                </div>
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <a
-                      href={AUTHOR_LINKEDIN}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-bold text-slate-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                    >
-                      {AUTHOR_NAME}
-                    </a>
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary-50 dark:bg-primary-950/50 text-primary-700 dark:text-primary-300 border border-primary-200/80 dark:border-primary-800/60">
-                      {locale === "en"
-                        ? "Author & Creator"
-                        : locale === "ru"
-                        ? "Автор и разработчик"
-                        : activeScript === "cyrillic"
-                        ? "Муаллиф ва дастурчи"
-                        : "Muallif va dasturchi"}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-                    {locale === "en"
-                      ? "Software engineer and founder of Kirillotin.uz."
-                      : locale === "ru"
-                      ? "Инженер-программист и создатель платформы Kirillotin.uz."
-                      : activeScript === "cyrillic"
-                      ? "Дастурий таъминот муҳандиси ва Kirillotin.uz асосчиси."
-                      : "Dasturiy ta'minot muhandisi va Kirillotin.uz asoschisi."}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={AUTHOR_LINKEDIN}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                >
-                  <span>LinkedIn</span>
-                  <ExternalLink size={12} />
-                </a>
-                <a
-                  href={AUTHOR_TELEGRAM}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                >
-                  <span>Telegram</span>
-                  <ExternalLink size={12} />
-                </a>
-                <a
-                  href={AUTHOR_GITHUB}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                >
-                  <span>GitHub</span>
-                  <ExternalLink size={12} />
-                </a>
-              </div>
-            </div>
-
-            <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex items-start gap-2 px-1">
-              <Sparkles size={14} className="text-primary-500 flex-shrink-0 mt-0.5" />
-              <span>
-                {locale === "en"
-                  ? "Editorial note: This guide was prepared with AI assistance and reviewed by Shohruz Isroilov for Uzbek orthography and practical accuracy."
-                  : locale === "ru"
-                  ? "Примечание редакции: материал подготовлен с помощью ИИ и проверен автором Шохрузом Исроиловым на точность правил узбекской орфографии."
-                  : activeScript === "cyrillic"
-                  ? "Таҳририят изоҳи: ушбу мақола AI ёрдамида тайёрланган ва муаллиф — Шоҳруз Исроилов томонидан ўзбек тили имло қоидалари ҳамда амалий аниқлик бўйича текширилган."
-                  : convertText(
-                      "Таҳририят изоҳи: ушбу мақола AI ёрдамида тайёрланган ва муаллиф — Шоҳруз Исроилов томонидан ўзбек тили имло қоидалари ҳамда амалий аниқлик бўйича текширилган.",
-                      "cyrillic",
-                      activeScript
-                    )}
-              </span>
-            </p>
-          </footer>
-
-        </article>
-
-        {/* CTA Box */}
-        <div className="mt-8 p-6 sm:p-8 rounded-3xl border border-primary-200 dark:border-primary-900/60 bg-gradient-to-br from-primary-50/60 to-sky-50/40 dark:from-primary-950/30 dark:to-slate-900/40 text-center shadow-card">
-          <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-50 mb-2">
-            {t("blogCtaTitle")}
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-5 max-w-md mx-auto">
-            {t("blogCtaSubtitle")}
+        {/* Article header */}
+        <header className="mt-8 sm:mt-12 max-w-3xl">
+          <p className="flex flex-wrap gap-x-2.5 text-sm text-slate-500 dark:text-slate-400 tabular">
+            <time dateTime={post.date}>{date}</time>
+            <span aria-hidden>·</span>
+            <span>
+              {post.readingMinutes} {t("blogReadTime")}
+            </span>
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-primary-600 hover:bg-primary-700 active:scale-95 text-white text-sm font-bold shadow-subtle transition-all"
-            >
-              <span>{t("blogCtaButton")}</span>
-              <ArrowRight size={15} />
-            </Link>
-            <Link
-              href="/en"
-              className="inline-flex items-center justify-center px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-400 transition-colors"
-            >
-              English Converter
-            </Link>
-            <Link
-              href="/ru"
-              className="inline-flex items-center justify-center px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-primary-400 transition-colors"
-            >
-              Русский конвертер
-            </Link>
+          <h1 className="mt-4 h-display text-[2.1rem] sm:text-5xl lg:text-[3.35rem] leading-[1.07]">{title}</h1>
+          <p className="mt-5 text-lg sm:text-xl leading-relaxed text-slate-600 dark:text-slate-400">{description}</p>
+        </header>
+
+        {/* Byline + reading controls */}
+        <div className="mt-8 sm:mt-10 py-4 border-y border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+          <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener noreferrer author" className="group flex items-center gap-3 min-w-0">
+            <span aria-hidden className="w-10 h-10 rounded-full bg-slate-900 dark:bg-slate-100 text-slate-50 dark:text-slate-900 font-display font-semibold text-sm flex items-center justify-center flex-shrink-0">
+              SI
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold text-slate-900 dark:text-slate-50 group-hover:underline underline-offset-4">{AUTHOR_NAME}</span>
+              <span className="block text-xs text-slate-500 dark:text-slate-400">{role}</span>
+            </span>
+          </a>
+          <div className="flex items-center gap-2 max-w-full">
+            <ScriptSwitch value={script} onChange={setManualScript} className="max-w-full overflow-x-auto scrollbar-none" />
+            <button type="button" onClick={share} className="btn-secondary h-11 w-11 sm:w-auto sm:px-3.5 text-sm flex-shrink-0" aria-label={t("blogShare")}>
+              {copied ? <Check size={16} /> : <Share2 size={16} />}
+              <span className="hidden sm:inline">{copied ? t("blogLinkCopied") : t("blogShare")}</span>
+            </button>
           </div>
         </div>
 
-        {/* Related Posts */}
-        {related.length > 0 && (
-          <section className="mt-12 sm:mt-16">
-            <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-50 mb-6">
-              {t("blogRelatedTitle")}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {related.map((rel) => {
-                const relTitle =
-                  activeScript === "cyrillic"
-                    ? rel.title
-                    : convertText(rel.title, "cyrillic", activeScript);
-                const relDesc =
-                  activeScript === "cyrillic"
-                    ? rel.description
-                    : convertText(rel.description, "cyrillic", activeScript);
+        <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_15.5rem] xl:gap-20">
+          <div className="min-w-0">
+            {/* Contents on small screens */}
+            {toc.length > 2 && (
+              <div className="lg:hidden mb-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                <button
+                  type="button"
+                  onClick={() => setTocOpen((o) => !o)}
+                  aria-expanded={tocOpen}
+                  aria-controls="toc-mobile"
+                  className="w-full flex items-center justify-between h-12 px-4 text-sm font-semibold text-slate-900 dark:text-slate-50"
+                >
+                  {t("blogToc")}
+                  <ChevronRight size={16} className={`smooth-transition ${tocOpen ? "rotate-90" : ""}`} />
+                </button>
+                {tocOpen && (
+                  <div id="toc-mobile" className="px-4 pb-4">
+                    <TocList items={toc} activeId={activeId} onNavigate={() => setTocOpen(false)} />
+                  </div>
+                )}
+              </div>
+            )}
 
-                return (
-                  <article
-                    key={rel.slug}
-                    className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between group"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2 text-[11px] text-slate-400 dark:text-slate-500 mb-2 font-medium">
-                        <Clock size={12} />
-                        <span>{rel.readingMinutes} {t("blogReadTime")}</span>
-                      </div>
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2 mb-2">
-                        <Link href={`/blog/${rel.slug}`}>{relTitle}</Link>
-                      </h3>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mb-3">
-                        {relDesc}
-                      </p>
-                    </div>
+            <article
+              id={ARTICLE_ID}
+              lang={uz ? (cyr ? "uz-Cyrl" : "uz-Latn") : undefined}
+              className="max-w-prose prose prose-slate dark:prose-invert prose-lg text-[17px] sm:text-[18px]
+                prose-headings:font-display prose-headings:font-semibold prose-headings:tracking-[-0.01em] prose-headings:text-slate-900 dark:prose-headings:text-slate-50
+                prose-h2:text-[1.6rem] sm:prose-h2:text-[1.85rem] prose-h2:leading-tight prose-h2:mt-14 prose-h2:mb-4
+                prose-h3:text-[1.25rem] prose-h3:mt-9 prose-h3:mb-3
+                prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:leading-[1.75]
+                prose-li:text-slate-700 dark:prose-li:text-slate-300 prose-li:my-1.5 prose-li:marker:text-slate-400
+                prose-strong:text-slate-900 dark:prose-strong:text-slate-50
+                prose-a:text-primary-700 dark:prose-a:text-primary-300 prose-a:underline-offset-4 prose-a:decoration-primary-300 dark:prose-a:decoration-primary-700 hover:prose-a:decoration-current
+                prose-code:font-mono prose-code:text-[0.88em] prose-code:font-medium prose-code:text-slate-900 dark:prose-code:text-slate-100 prose-code:bg-slate-200/60 dark:prose-code:bg-slate-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
+                prose-blockquote:border-l-primary-600 prose-blockquote:font-display prose-blockquote:not-italic prose-blockquote:text-slate-800 dark:prose-blockquote:text-slate-200
+                prose-table:text-[15px] prose-th:text-left prose-th:font-semibold prose-th:text-slate-900 dark:prose-th:text-slate-50 prose-thead:border-slate-300 dark:prose-thead:border-slate-700 prose-tr:border-slate-200 dark:prose-tr:border-slate-800
+                prose-hr:border-slate-200 dark:prose-hr:border-slate-800"
+            >
+              {bodies[script]}
+            </article>
 
-                    <Link
-                      href={`/blog/${rel.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-primary-600 dark:text-primary-400 group-hover:translate-x-1 transition-transform"
-                    >
-                      <span>{t("blogReadMore")}</span>
-                      <ArrowRight size={12} />
-                    </Link>
-                  </article>
-                );
-              })}
+            {/* Author & editorial transparency (E-E-A-T) */}
+            <footer className="max-w-prose mt-14 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div className="flex items-center gap-4">
+                  <span aria-hidden className="w-12 h-12 rounded-full bg-slate-900 dark:bg-slate-100 text-slate-50 dark:text-slate-900 font-display font-semibold flex items-center justify-center flex-shrink-0">
+                    SI
+                  </span>
+                  <div>
+                    <p className="font-semibold text-slate-900 dark:text-slate-50">{AUTHOR_NAME}</p>
+                    <p className="text-sm text-slate-600 dark:text-slate-400">{bio}</p>
+                  </div>
+                </div>
+                <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
+                  {[
+                    ["LinkedIn", AUTHOR_LINKEDIN],
+                    ["Telegram", AUTHOR_TELEGRAM],
+                    ["GitHub", AUTHOR_GITHUB],
+                  ].map(([name, href]) => (
+                    <li key={name}>
+                      <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-50 underline-offset-4 hover:underline">
+                        {name}
+                        <ArrowUpRight size={13} aria-hidden />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p className="mt-6 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">{note}</p>
+            </footer>
+          </div>
+
+          {/* Sticky side rail on desktop */}
+          <aside className="hidden lg:block">
+            <div className="sticky top-24 space-y-8">
+              {toc.length > 0 && (
+                <nav aria-label={t("blogToc")}>
+                  <p className="eyebrow mb-3">{t("blogToc")}</p>
+                  <TocList items={toc} activeId={activeId} />
+                </nav>
+              )}
+              <div className="space-y-2">
+                <button type="button" onClick={share} className="btn-ghost h-10 px-3 text-sm w-full justify-start">
+                  {copied ? <Check size={15} /> : <Link2 size={15} />}
+                  {copied ? t("blogLinkCopied") : t("blogShare")}
+                </button>
+                <Link href={`${homeHref}#converter`} className="btn-ghost h-10 px-3 text-sm w-full justify-start">
+                  <ArrowUpRight size={15} />
+                  {t("blogCtaButton")}
+                </Link>
+              </div>
             </div>
+          </aside>
+        </div>
+
+        {/* Try it right here */}
+        <div className="mt-16 sm:mt-20">
+          <QuickConvert />
+        </div>
+
+        {/* Related posts */}
+        {related.length > 0 && (
+          <section aria-labelledby="related-heading" className="mt-20 sm:mt-24">
+            <div className="flex items-end justify-between gap-4">
+              <h2 id="related-heading" className="h-section text-2xl sm:text-3xl">
+                {t("blogRelatedTitle")}
+              </h2>
+              <Link href="/blog" className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-primary-700 dark:text-primary-300 hover:underline underline-offset-4">
+                {t("blogAllPosts")} <ArrowUpRight size={15} />
+              </Link>
+            </div>
+            <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-x-8">
+              {related.map((rel) => (
+                <article key={rel.slug} className="group relative border-t border-slate-300 dark:border-slate-700 py-6">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 tabular">
+                    {formatPostDate(rel.date, locale, script)} · {rel.readingMinutes} {t("blogReadTime")}
+                  </p>
+                  <h3 className="mt-2 font-display text-xl leading-snug font-semibold text-slate-900 dark:text-slate-50">
+                    <Link href={`/blog/${rel.slug}`} className="after:absolute after:inset-0 group-hover:text-primary-800 dark:group-hover:text-primary-200 smooth-transition">
+                      {inScript(rel.title, script)}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-3">{inScript(rel.description, script)}</p>
+                </article>
+              ))}
+            </div>
+            <Link href="/blog" className="sm:hidden btn-secondary h-11 px-4 text-sm mt-4">
+              {t("blogAllPosts")} <ArrowUpRight size={15} />
+            </Link>
           </section>
         )}
-
-      </div>
-    </div>
+      </main>
+    </>
   );
 }

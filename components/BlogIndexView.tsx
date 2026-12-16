@@ -1,13 +1,15 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Clock, Calendar, Search, ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
 import type { Post } from "@/lib/posts";
-import { Script } from "@/lib/converter";
+import { convertText, type Script } from "@/lib/converter";
 import { useLanguage } from "@/components/LanguageContext";
 import { targetScriptFromLocale } from "@/lib/blogTransliteration";
-import { convertText } from "@/lib/converter";
+import { formatPostDate } from "@/lib/formatDate";
+import { SiteShell } from "@/components/home/SiteShell";
+import { ScriptSwitch } from "@/components/blog/ScriptSwitch";
 
 export type PostMetadata = Omit<Post, "content">;
 
@@ -15,199 +17,199 @@ interface BlogIndexViewProps {
   posts: PostMetadata[];
 }
 
+const inScript = (text: string, script: Script) =>
+  script === "cyrillic" ? text : convertText(text, "cyrillic", script);
+
 export function BlogIndexView({ posts }: BlogIndexViewProps) {
+  return (
+    <SiteShell>
+      <BlogIndexContent posts={posts} />
+    </SiteShell>
+  );
+}
+
+function BlogIndexContent({ posts }: BlogIndexViewProps) {
   const { locale, t } = useLanguage();
-  const defaultScript = targetScriptFromLocale(locale);
   const [manualScript, setManualScript] = useState<Script | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
+  const script: Script = manualScript ?? targetScriptFromLocale(locale);
 
-  const activeScript: Script = manualScript ?? defaultScript;
+  /* "/" focuses search, as on most reference sites. */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (e.key !== "/" || el.closest("input, textarea, [contenteditable]")) return;
+      e.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
-  // Filtered and transliterated posts
-  const processedPosts = useMemo(() => {
-    return posts.map((post) => {
-      const title =
-        activeScript === "cyrillic"
-          ? post.title
-          : convertText(post.title, "cyrillic", activeScript);
-      const description =
-        activeScript === "cyrillic"
-          ? post.description
-          : convertText(post.description, "cyrillic", activeScript);
+  const shown = useMemo(
+    () =>
+      posts.map((p) => ({
+        ...p,
+        displayTitle: inScript(p.title, script),
+        displayDescription: inScript(p.description, script),
+        displayDate: formatPostDate(p.date, locale, script),
+      })),
+    [posts, script, locale]
+  );
 
-      return {
-        ...post,
-        displayTitle: title,
-        displayDescription: description,
-      };
-    });
-  }, [posts, activeScript]);
-
-  const filteredPosts = useMemo(() => {
-    if (!searchQuery.trim()) return processedPosts;
-    const q = searchQuery.toLowerCase().trim();
-    // Also transliterate query to match Cyrillic posts if user typed Latin
+  const q = query.toLowerCase().trim();
+  const filtered = useMemo(() => {
+    if (!q) return shown;
+    // Match Latin queries against the Cyrillic source as well.
     const qCyr = convertText(q, "latin-old", "cyrillic").toLowerCase();
+    return shown.filter(
+      (p) =>
+        p.displayTitle.toLowerCase().includes(q) ||
+        p.displayDescription.toLowerCase().includes(q) ||
+        p.title.toLowerCase().includes(qCyr) ||
+        p.description.toLowerCase().includes(qCyr) ||
+        p.keywords.some((k) => k.toLowerCase().includes(q) || k.toLowerCase().includes(qCyr))
+    );
+  }, [shown, q]);
 
-    return processedPosts.filter((post) => {
-      return (
-        post.displayTitle.toLowerCase().includes(q) ||
-        post.displayDescription.toLowerCase().includes(q) ||
-        post.title.toLowerCase().includes(qCyr) ||
-        post.description.toLowerCase().includes(qCyr) ||
-        post.keywords.some((k) => k.toLowerCase().includes(q) || k.toLowerCase().includes(qCyr))
-      );
-    });
-  }, [processedPosts, searchQuery]);
+  const [featured, ...rest] = filtered;
+  const showFeatured = !q && featured;
+  const list = showFeatured ? rest : filtered;
+  const other: Script = script === "cyrillic" ? "latin-old" : "cyrillic";
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-14">
-        
-        {/* Navigation */}
-        <nav className="mb-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-          >
-            <ArrowLeft size={14} />
-            <span>{t("blogBackToHome")}</span>
-          </Link>
-        </nav>
-
-        {/* Page Header */}
-        <header className="mb-10 text-center sm:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-950/50 border border-primary-200 dark:border-primary-800/60 text-primary-600 dark:text-primary-400 text-xs font-bold mb-3">
-            <BookOpen size={13} />
-            <span>{t("blogEyebrow")}</span>
-          </div>
-          <h1 className="h-display text-[2.1rem] sm:text-5xl leading-[1.08]">
-            {t("blogTitle")}
-          </h1>
-          <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
-            {t("blogSubtitle")}
-          </p>
-        </header>
-
-        {/* Controls Bar: Search & Script Switcher */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-8 bg-white dark:bg-slate-900 p-2.5 sm:p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-card">
-          
-          {/* Search Box */}
-          <div className="relative flex-1">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={t("blogSearchPlaceholder")}
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 border border-transparent focus:border-primary-500 transition-all"
-            />
-          </div>
-
-          {/* Script Switcher */}
-          <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto scrollbar-none self-end sm:self-auto">
-            <button
-              type="button"
-              onClick={() => setManualScript("latin-old")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                activeScript === "latin-old"
-                  ? "bg-primary-600 text-white shadow-subtle"
-                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700"
-              }`}
-            >
-              <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black ${
-                activeScript === "latin-old" ? "bg-white/20 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
-              }`}>
-                Oʻ
-              </span>
-              <span>{t("scriptLatinOld")}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setManualScript("cyrillic")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                activeScript === "cyrillic"
-                  ? "bg-primary-600 text-white shadow-subtle"
-                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700"
-              }`}
-            >
-              <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black ${
-                activeScript === "cyrillic" ? "bg-white/20 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
-              }`}>
-                К
-              </span>
-              <span>{t("scriptCyrillic")}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setManualScript("latin-new")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                activeScript === "latin-new"
-                  ? "bg-primary-600 text-white shadow-subtle"
-                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700"
-              }`}
-            >
-              <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-black ${
-                activeScript === "latin-new" ? "bg-white/20 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
-              }`}>
-                A
-              </span>
-              <span>{t("scriptLatinNew")}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Posts List */}
-        {filteredPosts.length === 0 ? (
-          <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8">
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              Hech qanday maqola topilmadi.
+    <main id="main" className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 min-w-0">
+      {/* Masthead */}
+      <header className="pt-10 sm:pt-16 pb-8 sm:pb-10">
+        <p className="eyebrow">{t("blogEyebrow")}</p>
+        <div className="mt-3 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <div>
+            <h1 className="h-display text-[2.3rem] sm:text-6xl leading-[1.04] max-w-3xl">{t("blogTitle")}</h1>
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
+              {t("blogSubtitle")}
             </p>
           </div>
-        ) : (
-          <div className="space-y-4">
-            {filteredPosts.map((post) => (
-              <article
-                key={post.slug}
-                className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-card hover:shadow-card-hover transition-all group"
-              >
-                <div className="flex items-center gap-3 text-xs text-slate-400 dark:text-slate-500 mb-2 font-medium">
-                  <span className="flex items-center gap-1">
-                    <Calendar size={12} />
-                    <time dateTime={post.date}>{post.date}</time>
-                  </span>
-                  <span>•</span>
-                  <span className="flex items-center gap-1">
-                    <Clock size={12} />
-                    <span>{post.readingMinutes} {t("blogReadTime")}</span>
-                  </span>
-                </div>
+          <p className="text-sm text-slate-500 dark:text-slate-400 tabular lg:text-right">
+            {t("blogPostsCount").replace("{n}", String(posts.length))}
+          </p>
+        </div>
+      </header>
 
-                <h2 className="font-display text-xl sm:text-[1.4rem] font-semibold text-slate-900 dark:text-slate-50 group-hover:text-primary-700 dark:group-hover:text-primary-300 transition-colors mb-2 leading-snug">
-                  <Link href={`/blog/${post.slug}`}>
+      {/* Toolbar */}
+      <div className="sticky top-14 sm:top-16 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-md border-y border-slate-200 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+          <label className="relative flex-1 sm:max-w-md">
+            <span className="sr-only">{t("blogSearchPlaceholder")}</span>
+            <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" aria-hidden />
+            <input
+              ref={searchRef}
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => e.key === "Escape" && setQuery("")}
+              placeholder={t("blogSearchPlaceholder")}
+              className="input-base w-full h-11 pl-10 pr-11 text-[15px] [&::-webkit-search-cancel-button]:hidden"
+            />
+            {query ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  searchRef.current?.focus();
+                }}
+                aria-label={t("blogClearSearch")}
+                className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-slate-100"
+              >
+                <X size={16} />
+              </button>
+            ) : (
+              <kbd className="kbd hidden sm:inline-flex absolute right-3 top-1/2 -translate-y-1/2">/</kbd>
+            )}
+          </label>
+          <ScriptSwitch value={script} onChange={setManualScript} className="self-start sm:self-auto max-w-full overflow-x-auto scrollbar-none" />
+        </div>
+      </div>
+
+      {/* Featured (latest) post */}
+      {showFeatured && (
+        <article className="group relative grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] py-10 sm:py-14 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-700 dark:text-primary-300">
+              {t("blogLatest")}
+            </p>
+            <h2 className="mt-3 font-display text-[1.9rem] sm:text-[2.6rem] leading-[1.1] font-semibold tracking-[-0.015em] text-slate-900 dark:text-slate-50">
+              <Link href={`/blog/${featured.slug}`} className="after:absolute after:inset-0 group-hover:text-primary-800 dark:group-hover:text-primary-200 smooth-transition">
+                {featured.displayTitle}
+              </Link>
+            </h2>
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
+              {featured.displayDescription}
+            </p>
+            <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500 dark:text-slate-400 tabular">
+              <time dateTime={featured.date}>{featured.displayDate}</time>
+              <span aria-hidden>·</span>
+              <span>
+                {featured.readingMinutes} {t("blogReadTime")}
+              </span>
+              <span className="inline-flex items-center gap-1 ml-auto font-semibold text-primary-700 dark:text-primary-300">
+                {t("blogReadMore")}
+                <ArrowRight size={15} className="smooth-transition group-hover:translate-x-0.5" />
+              </span>
+            </p>
+          </div>
+
+          {/* The same headline in the other alphabet: what this site is for. */}
+          <div aria-hidden className="hidden lg:flex flex-col justify-between rounded-[20px] border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/60 p-7">
+            <p className="eyebrow">{t("specimenCaption")}</p>
+            <p className="mt-6 font-display italic text-[1.7rem] leading-snug text-slate-500 dark:text-slate-400">
+              {inScript(featured.title, other)}
+            </p>
+          </div>
+        </article>
+      )}
+
+      {/* All posts */}
+      {list.length > 0 ? (
+        <ol className="divide-y divide-slate-200 dark:divide-slate-800 border-b border-slate-200 dark:border-slate-800" aria-label={t("blogAllPosts")}>
+          {list.map((post) => (
+            <li key={post.slug} className="group relative grid gap-2 sm:gap-8 sm:grid-cols-[10.5rem_minmax(0,1fr)_auto] py-6 sm:py-7">
+              <p className="text-sm text-slate-500 dark:text-slate-400 tabular sm:pt-1.5">
+                <time dateTime={post.date}>{post.displayDate}</time>
+              </p>
+              <div className="min-w-0">
+                <h2 className="font-display text-xl sm:text-[1.45rem] leading-snug font-semibold text-slate-900 dark:text-slate-50">
+                  <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 group-hover:text-primary-800 dark:group-hover:text-primary-200 smooth-transition">
                     {post.displayTitle}
                   </Link>
                 </h2>
-
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 line-clamp-2">
+                <p className="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-2 max-w-prose">
                   {post.displayDescription}
                 </p>
-
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-primary-600 dark:text-primary-400 group-hover:translate-x-1 transition-transform"
-                >
-                  <span>{t("blogReadMore")}</span>
-                  <ArrowRight size={13} />
-                </Link>
-              </article>
-            ))}
+              </div>
+              <p className="flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400 tabular sm:pt-1.5 whitespace-nowrap">
+                <span>
+                  {post.readingMinutes} {t("blogReadTime")}
+                </span>
+                <ArrowUpRight
+                  size={18}
+                  aria-hidden
+                  className="hidden sm:block text-slate-400 group-hover:text-primary-700 dark:group-hover:text-primary-300 smooth-transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </p>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        !showFeatured && (
+          <div className="py-20 text-center">
+            <p className="font-display text-2xl text-slate-900 dark:text-slate-50">{t("blogNoResults")}</p>
+            <button type="button" onClick={() => setQuery("")} className="btn-secondary h-11 px-4 text-sm mt-6">
+              {t("blogClearSearch")}
+            </button>
           </div>
-        )}
-
-      </div>
-    </div>
+        )
+      )}
+    </main>
   );
 }

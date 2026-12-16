@@ -1,10 +1,19 @@
 import { ImageResponse } from "next/og";
+import { OG, OG_SIZE, OgBrand, loadOgFonts, loadOgLogo } from "@/lib/og";
 
-export const alt = "Кирил ↔ Лотин Конвертор";
-export const size = { width: 1200, height: 630 };
+export const alt = "Kiril ↔ Lotin konvertor — kirillotin.uz";
+export const size = OG_SIZE;
 export const contentType = "image/png";
 
-export default async function OG() {
+const PAIRS: [string, string][] = [
+  ["Ўзбекистон", "Oʻzbekiston"],
+  ["Ғалаба", "Gʻalaba"],
+  ["Ҳаёт", "Hayot"],
+];
+
+export default async function OGImage() {
+  const [fonts, logo] = await Promise.all([loadOgFonts(), loadOgLogo()]);
+
   return new ImageResponse(
     (
       <div
@@ -13,24 +22,53 @@ export default async function OG() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)",
-          color: "white",
-          fontFamily: "sans-serif",
+          justifyContent: "space-between",
+          padding: "64px 72px",
+          background: OG.paper,
+          color: OG.ink,
+          fontFamily: "Onest",
         }}
       >
-        <div style={{ fontSize: 32, opacity: 0.85, marginBottom: 16 }}>
-          Ўзбек ёзуви конвертори
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <OgBrand logo={logo} />
+          <div style={{ fontSize: 22, color: OG.muted, letterSpacing: 2 }}>BEPUL · REKLAMASIZ</div>
         </div>
-        <div style={{ fontSize: 110, fontWeight: 800, letterSpacing: -2 }}>
-          Кирил ↔ Лотин
-        </div>
-        <div style={{ fontSize: 28, opacity: 0.85, marginTop: 24, maxWidth: 900, textAlign: "center" }}>
-          Матн ва .docx файлларни бир зумда ўгиринг
+
+        <div style={{ display: "flex", gap: 56, alignItems: "flex-end" }}>
+          <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+            <div style={{ fontFamily: "Source Serif", fontWeight: 600, fontSize: 84, lineHeight: 1.02, letterSpacing: -2 }}>
+              Kiril Lotin
+            </div>
+            <div style={{ fontFamily: "Source Serif", fontStyle: "italic", fontWeight: 500, fontSize: 84, lineHeight: 1.08, color: OG.muted, letterSpacing: -2 }}>
+              konvertor
+            </div>
+            <div style={{ marginTop: 28, fontSize: 28, lineHeight: 1.4, color: OG.muted, maxWidth: 560 }}>
+              Matn va .docx fayllarni brauzerning oʻzida bir zumda oʻgiring.
+            </div>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", width: 430, borderTop: `2px solid ${OG.rule}` }}>
+            {PAIRS.map(([cyr, lat]) => (
+              <div
+                key={cyr}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "baseline",
+                  padding: "18px 0",
+                  borderBottom: `2px solid ${OG.rule}`,
+                  fontFamily: "Source Serif",
+                  fontSize: 36,
+                }}
+              >
+                <span style={{ fontWeight: 600 }}>{cyr}</span>
+                <span style={{ fontStyle: "italic", fontWeight: 500, color: OG.lapis }}>{lat}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     ),
-    size,
+    { ...size, fonts }
   );
 }

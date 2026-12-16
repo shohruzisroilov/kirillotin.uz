@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Literata, Onest } from "next/font/google";
+import { Onest, Source_Serif_4 } from "next/font/google";
 import Script from "next/script";
 import { ToastProvider } from "@/components/ToastContext";
 import { ToastContainer } from "@/components/ToastContainer";
@@ -28,8 +28,9 @@ const sans = Onest({
   variable: "--font-sans",
 });
 
-// Headlines and type specimens: Literata, a book face with optical sizes.
-const display = Literata({
+// Headlines and type specimens: Source Serif 4, a book face with optical
+// sizes that, unlike Literata, also draws Ҳ ҳ (checked for every Uzbek letter).
+const display = Source_Serif_4({
   subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
   display: "swap",
   variable: "--font-display",
@@ -133,7 +134,7 @@ export default function RootLayout({
   const sitewideJsonLd = getSitewideJsonLd();
 
   return (
-    <html lang="uz" className={`${sans.variable} ${display.variable} overflow-x-hidden`} suppressHydrationWarning>
+    <html lang="uz" className={`${sans.variable} ${display.variable} overflow-x-clip`} suppressHydrationWarning>
       <head>
         <link rel="apple-touch-icon" href="/icons/icon-192.png" />
         <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
@@ -175,7 +176,7 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <body className="font-sans bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased min-h-screen w-full max-w-full overflow-x-hidden">
+      <body className="font-sans bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased min-h-screen w-full max-w-full overflow-x-clip">
         {GTM_ID && (
           <noscript>
             <iframe
