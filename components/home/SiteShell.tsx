@@ -22,7 +22,7 @@ export function useSiteShell(): ShellActions {
 }
 
 /** Header, footer and the contact/donate dialogs shared by every page. */
-export function SiteShell({ children }: { children: React.ReactNode }) {
+export function SiteShell({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
   const [contactOpen, setContactOpen] = useState(false);
   const [donateOpen, setDonateOpen] = useState(false);
 
@@ -39,7 +39,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <ShellContext.Provider value={actions}>
       <div className="flex flex-col min-h-screen w-full max-w-full overflow-x-clip">
-        <SiteHeader onContact={openContact} onDonate={openDonate} />
+        <SiteHeader onContact={openContact} onDonate={openDonate} wide={wide} />
         {children}
         <SiteFooter onDonate={openDonate} />
       </div>

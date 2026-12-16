@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Lock, Plus, ShieldCheck, WifiOff } from "lucide-react";
+import { ArrowRight, Lock, Plus, WifiOff } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { postMeta as posts } from "@/lib/postMeta";
 import { convertText } from "@/lib/converter";
@@ -11,23 +11,17 @@ import { convertText } from "@/lib/converter";
 
 /*
  * The converter is the hero: this row only names the page (one h1 for
- * search engines) and states the promise, so the tool fills the first screen.
+ * search engines), so the tool fills the first screen.
  */
 export function Hero() {
   const { t } = useLanguage();
   return (
     <section aria-labelledby="hero-heading" className="pt-4 sm:pt-6 pb-3 sm:pb-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5">
-        <h1 id="hero-heading" className="font-display font-semibold tracking-[-0.01em] text-slate-900 dark:text-slate-50 text-xl sm:text-[1.65rem] leading-tight">
-          {t("heroTitlePre")}
-          {t("heroTitleHighlight")}
-          <span className="font-normal italic text-slate-500 dark:text-slate-400">{t("heroTitlePost")}</span>
-        </h1>
-        <p className="eyebrow inline-flex items-center gap-2">
-          <ShieldCheck size={14} className="text-slate-600 dark:text-slate-300" />
-          {t("heroEyebrow")}
-        </p>
-      </div>
+      <h1 id="hero-heading" className="font-display font-semibold tracking-[-0.01em] text-slate-900 dark:text-slate-50 text-xl sm:text-[1.65rem] leading-tight">
+        {t("heroTitlePre")}
+        {t("heroTitleHighlight")}
+        <span className="font-normal italic text-slate-500 dark:text-slate-400">{t("heroTitlePost")}</span>
+      </h1>
     </section>
   );
 }
