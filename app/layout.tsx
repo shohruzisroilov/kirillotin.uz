@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Literata, Onest } from "next/font/google";
 import Script from "next/script";
 import { ToastProvider } from "@/components/ToastContext";
 import { ToastContainer } from "@/components/ToastContainer";
@@ -21,16 +21,25 @@ import "../globals.css";
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "";
 
-const inter = Inter({
-  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+// UI and body text: Onest, a sans drawn Cyrillic-first (Ў, Қ, Ғ, Ҳ, ʻ render natively).
+const sans = Onest({
+  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-sans",
+});
+
+// Headlines and type specimens: Literata, a book face with optical sizes.
+const display = Literata({
+  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+  display: "swap",
+  variable: "--font-display",
+  axes: ["opsz"],
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#131311" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -124,7 +133,7 @@ export default function RootLayout({
   const sitewideJsonLd = getSitewideJsonLd();
 
   return (
-    <html lang="uz" className={`${inter.variable} overflow-x-hidden`} suppressHydrationWarning>
+    <html lang="uz" className={`${sans.variable} ${display.variable} overflow-x-hidden`} suppressHydrationWarning>
       <head>
         <link rel="apple-touch-icon" href="/icons/icon-192.png" />
         <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
@@ -166,7 +175,7 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <body className="font-sans bg-slate-50 dark:bg-[#0B1120] text-slate-800 dark:text-slate-100 antialiased min-h-screen w-full max-w-full overflow-x-hidden">
+      <body className="font-sans bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased min-h-screen w-full max-w-full overflow-x-hidden">
         {GTM_ID && (
           <noscript>
             <iframe

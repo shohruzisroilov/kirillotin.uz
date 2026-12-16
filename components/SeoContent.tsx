@@ -10,97 +10,99 @@ export function SeoContent() {
   const rules = LOCALIZED_RULES[locale] || LOCALIZED_RULES["uz-cyr"];
 
   return (
-    <div className="space-y-16">
-      {/* Harflar jadvali */}
-      <section id="harflar" className="space-y-6 scroll-mt-20">
-        <div className="text-center space-y-2">
-          <span className="inline-block text-xs font-bold tracking-wider uppercase text-primary-600 dark:text-primary-400">
-            {t("seoAlphabetEyebrow")}
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
-            {t("seoAlphabetTitle")}
-          </h2>
-          <p className="text-base text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-            {t("seoAlphabetDesc")}
+    <div className="space-y-24 sm:space-y-32">
+      {/* Harflar jadvali: letter specimen grid */}
+      <section id="harflar" aria-labelledby="harflar-heading" className="scroll-mt-20">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-6 items-end">
+          <div>
+            <p className="eyebrow">{t("seoAlphabetEyebrow")}</p>
+            <h2 id="harflar-heading" className="h-section mt-2.5">
+              {t("seoAlphabetTitle")}
+            </h2>
+            <p className="mt-3 text-base text-slate-600 dark:text-slate-400 max-w-prose leading-relaxed">
+              {t("seoAlphabetDesc")}
+            </p>
+          </div>
+          <p className="text-xs text-slate-500 dark:text-slate-400 inline-flex items-center gap-2">
+            <span className="font-display text-base text-slate-900 dark:text-slate-50">Ў</span>
+            {t("seoThCyr")}
+            <span aria-hidden>→</span>
+            <span className="font-display italic text-base text-primary-700 dark:text-primary-300">Oʻ</span>
+            {t("seoThLat")}
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto w-full max-w-full overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-card">
-          <table className="min-w-[480px] sm:w-full text-xs sm:text-sm">
-            <thead className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800">
-              <tr className="text-left text-[11px] sm:text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                <th className="px-3 py-3.5 sm:px-4 sm:py-3.5 font-bold">{t("seoThCyr")}</th>
-                <th className="px-3 py-3.5 sm:px-4 sm:py-3.5 font-bold">{t("seoThLat")}</th>
-                <th className="px-3 py-3.5 sm:px-4 sm:py-3.5 font-bold">{t("seoThExCyr")}</th>
-                <th className="px-3 py-3.5 sm:px-4 sm:py-3.5 font-bold">{t("seoThExLat")}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
-              {LETTER_TABLE.map((row) => (
-                <tr key={row.cyr} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                  <td className="px-3 py-3 sm:px-4 sm:py-3 font-black text-slate-900 dark:text-white">{row.cyr}</td>
-                  <td className="px-3 py-3 sm:px-4 sm:py-3 font-black text-primary-600 dark:text-primary-400">{row.lat}</td>
-                  <td className="px-3 py-3 sm:px-4 sm:py-3 font-medium text-slate-700 dark:text-slate-300">{row.exCyr}</td>
-                  <td className="px-3 py-3 sm:px-4 sm:py-3 font-medium text-slate-700 dark:text-slate-300">{row.exLat}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <dl className="mt-10 grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-7 gap-px rounded-[20px] overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-200 dark:bg-slate-800">
+          {LETTER_TABLE.map((row) => {
+            const special = SPECIAL_LETTERS.has(row.cyr);
+            return (
+              <div
+                key={row.cyr}
+                className={`flex flex-col justify-between gap-3 p-3 sm:p-4 min-h-[118px] ${
+                  special ? "bg-primary-50 dark:bg-primary-950/50" : "bg-white dark:bg-slate-900"
+                }`}
+              >
+                <dt className="font-display text-[1.65rem] sm:text-3xl leading-none text-slate-900 dark:text-slate-50">
+                  {row.cyr}
+                </dt>
+                <dd>
+                  <span className="block font-display italic text-lg leading-none text-primary-700 dark:text-primary-300">
+                    {row.lat}
+                  </span>
+                  <span className="block mt-1.5 text-[11px] leading-tight text-slate-500 dark:text-slate-400 truncate">
+                    {row.exCyr} → {row.exLat}
+                  </span>
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
       </section>
 
       {/* Qoidalar */}
-      <section id="qoidalar" className="space-y-6 scroll-mt-20">
-        <div className="text-center space-y-2">
-          <span className="inline-block text-xs font-bold tracking-wider uppercase text-primary-600 dark:text-primary-400">
-            {t("seoRulesEyebrow")}
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
-            {t("seoRulesTitle")}
-          </h2>
-        </div>
+      <section id="qoidalar" aria-labelledby="qoidalar-heading" className="scroll-mt-20">
+        <p className="eyebrow">{t("seoRulesEyebrow")}</p>
+        <h2 id="qoidalar-heading" className="h-section mt-2.5 max-w-3xl">
+          {t("seoRulesTitle")}
+        </h2>
 
-        <div className="max-w-3xl mx-auto space-y-4">
-          {rules.map((rule) => (
-            <article
-              key={rule.title}
-              className="p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-card"
-            >
-              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">
-                {rule.title}
-              </h3>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-                {rule.text}
-              </p>
-              {rule.examples && (
-                <div className="flex flex-wrap gap-2">
-                  {rule.examples.map((ex) => (
-                    <span
-                      key={ex}
-                      className="inline-block px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-mono font-bold text-slate-800 dark:text-slate-200"
-                    >
-                      {ex}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </article>
+        <ol className="mt-10 grid md:grid-cols-2 gap-x-12">
+          {rules.map((rule, i) => (
+            <li key={rule.title} className="border-t border-slate-300 dark:border-slate-700 py-6 grid grid-cols-[2.25rem_1fr] gap-x-3">
+              <span className="font-display text-lg text-slate-400 dark:text-slate-600 tabular leading-7">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="text-lg font-semibold leading-7 text-slate-900 dark:text-slate-50">{rule.title}</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">{rule.text}</p>
+                {rule.examples && (
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                    {rule.examples.map((ex) => (
+                      <li
+                        key={ex}
+                        className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-display text-[15px] text-slate-800 dark:text-slate-200"
+                      >
+                        {ex}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       {/* Haqida / Tarix */}
-      <section id="haqida" className="space-y-6 scroll-mt-20">
-        <div className="text-center space-y-2">
-          <span className="inline-block text-xs font-bold tracking-wider uppercase text-primary-600 dark:text-primary-400">
-            {t("seoHistoryEyebrow")}
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+      <section id="haqida" aria-labelledby="haqida-heading" className="scroll-mt-20 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-8 lg:gap-16">
+        <div>
+          <p className="eyebrow">{t("seoHistoryEyebrow")}</p>
+          <h2 id="haqida-heading" className="h-section mt-2.5">
             {t("seoHistoryTitle")}
           </h2>
         </div>
 
-        <div className="max-w-3xl mx-auto prose prose-base sm:prose-lg dark:prose-invert prose-headings:font-bold prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-p:leading-relaxed">
+        <div className="prose prose-base sm:prose-lg dark:prose-invert max-w-prose prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:leading-relaxed prose-a:text-primary-700 dark:prose-a:text-primary-300 prose-a:underline-offset-4 prose-strong:text-slate-900 dark:prose-strong:text-slate-50">
           {locale === "uz-cyr" && (
             <>
               <p>
@@ -111,17 +113,17 @@ export function SeoContent() {
               </p>
               <p>
                 <strong>Kirillotin.uz</strong> — ўзбек тили учун бепул онлайн транслитерация (Uzbek Cyrillic ↔ Latin transliteration) платформаси. Сайт орқали матн, <code>.txt</code> ва{" "}
-                <Link href="/blog/docx-faylni-konvertatsiya-qilish" className="text-primary-600 dark:text-primary-400 hover:underline">.docx файлларни</Link>{" "}
+                <Link href="/blog/docx-faylni-konvertatsiya-qilish" className="underline">.docx файлларни</Link>{" "}
                 браузернинг ўзида серверга юбормасдан 100% махфий ўгириш мумкин.
               </p>
               <p>
                 Алгоритм{" "}
-                <Link href="/blog/uzbek-alifbosi-qoidalari" className="text-primary-600 dark:text-primary-400 hover:underline">ўзбек лотин алифбоси қоидалари</Link>{" "}
+                <Link href="/blog/uzbek-alifbosi-qoidalari" className="underline">ўзбек лотин алифбоси қоидалари</Link>{" "}
                 ҳамда{" "}
-                <Link href="/blog/yangi-lotin-alifbosi-islohoti" className="text-primary-600 dark:text-primary-400 hover:underline">янги лотин ислоҳоти</Link>{" "}
+                <Link href="/blog/yangi-lotin-alifbosi-islohoti" className="underline">янги лотин ислоҳоти</Link>{" "}
                 талаблари асосида{" "}
-                <Link href="/blog/apostrof-qachon-ishlatiladi" className="text-primary-600 dark:text-primary-400 hover:underline">апостроф</Link>,{" "}
-                <Link href="/blog/x-va-h-farqi" className="text-primary-600 dark:text-primary-400 hover:underline">Х ва Ҳ</Link>, Ye/E, Ё, Ю, Я ва Ц ҳарфларини аниқ ўгиради.
+                <Link href="/blog/apostrof-qachon-ishlatiladi" className="underline">апостроф</Link>,{" "}
+                <Link href="/blog/x-va-h-farqi" className="underline">Х ва Ҳ</Link>, Ye/E, Ё, Ю, Я ва Ц ҳарфларини аниқ ўгиради.
               </p>
             </>
           )}
@@ -136,17 +138,17 @@ export function SeoContent() {
               </p>
               <p>
                 <strong>Kirillotin.uz</strong> — matn va hujjatlarni <span className="font-semibold text-slate-900 dark:text-white">kirildan lotinga</span> hamda lotindan kirilga o&apos;giruvchi bepul Uzbek Cyrillic to Latin transliteration vositasi. Barcha amallar brauzeringizda bajariladi va{" "}
-                <Link href="/blog/docx-faylni-konvertatsiya-qilish" className="text-primary-600 dark:text-primary-400 hover:underline">.docx Word fayllari</Link>{" "}
+                <Link href="/blog/docx-faylni-konvertatsiya-qilish" className="underline">.docx Word fayllari</Link>{" "}
                 formatlashini buzmaydi.
               </p>
               <p>
                 Konvertor{" "}
-                <Link href="/blog/uzbek-alifbosi-qoidalari" className="text-primary-600 dark:text-primary-400 hover:underline">o&apos;zbek lotin alifbosi qoidalari</Link>{" "}
+                <Link href="/blog/uzbek-alifbosi-qoidalari" className="underline">o&apos;zbek lotin alifbosi qoidalari</Link>{" "}
                 va{" "}
-                <Link href="/blog/yangi-lotin-alifbosi-islohoti" className="text-primary-600 dark:text-primary-400 hover:underline">2021-yil yangi lotin loyihasi</Link>{" "}
+                <Link href="/blog/yangi-lotin-alifbosi-islohoti" className="underline">2021-yil yangi lotin loyihasi</Link>{" "}
                 bo&apos;yicha{" "}
-                <Link href="/blog/apostrof-qachon-ishlatiladi" className="text-primary-600 dark:text-primary-400 hover:underline">apostrof</Link>,{" "}
-                <Link href="/blog/x-va-h-farqi" className="text-primary-600 dark:text-primary-400 hover:underline">X va H harflari</Link>, Ye/E, Yo, Yu, Ya va Ts qoidalarini aniq bajaradi.
+                <Link href="/blog/apostrof-qachon-ishlatiladi" className="underline">apostrof</Link>,{" "}
+                <Link href="/blog/x-va-h-farqi" className="underline">X va H harflari</Link>, Ye/E, Yo, Yu, Ya va Ts qoidalarini aniq bajaradi.
               </p>
             </>
           )}
@@ -161,15 +163,15 @@ export function SeoContent() {
               </p>
               <p>
                 <strong>Kirillotin.uz</strong> — бесплатный сервис узбекской транслитерации (transliteration) в реальном времени. Переводите текст, <code>.txt</code> и{" "}
-                <Link href="/blog/docx-faylni-konvertatsiya-qilish" className="text-primary-600 dark:text-primary-400 hover:underline">документы Word (.docx)</Link>{" "}
+                <Link href="/blog/docx-faylni-konvertatsiya-qilish" className="underline">документы Word (.docx)</Link>{" "}
                 напрямую в браузере без отправки данных на сервер.
               </p>
               <p>
                 Алгоритм учитывает{" "}
-                <Link href="/blog/uzbek-alifbosi-qoidalari" className="text-primary-600 dark:text-primary-400 hover:underline">правила узбекской латиницы</Link>,{" "}
-                <Link href="/blog/apostrof-qachon-ishlatiladi" className="text-primary-600 dark:text-primary-400 hover:underline">апостроф (Oʻ, Gʻ)</Link>,{" "}
-                <Link href="/blog/x-va-h-farqi" className="text-primary-600 dark:text-primary-400 hover:underline">различие Х и Ҳ</Link> и{" "}
-                <Link href="/blog/yangi-lotin-alifbosi-islohoti" className="text-primary-600 dark:text-primary-400 hover:underline">новый проект алфавита 2021</Link>.
+                <Link href="/blog/uzbek-alifbosi-qoidalari" className="underline">правила узбекской латиницы</Link>,{" "}
+                <Link href="/blog/apostrof-qachon-ishlatiladi" className="underline">апостроф (Oʻ, Gʻ)</Link>,{" "}
+                <Link href="/blog/x-va-h-farqi" className="underline">различие Х и Ҳ</Link> и{" "}
+                <Link href="/blog/yangi-lotin-alifbosi-islohoti" className="underline">новый проект алфавита 2021</Link>.
               </p>
             </>
           )}
@@ -184,14 +186,14 @@ export function SeoContent() {
               </p>
               <p>
                 <strong>Kirillotin.uz</strong> provides free, instant Uzbek transliteration directly inside your browser. Convert plain text, <code>.txt</code>, and{" "}
-                <Link href="/blog/docx-faylni-konvertatsiya-qilish" className="text-primary-600 dark:text-primary-400 hover:underline">Microsoft Word (.docx) files</Link>{" "}
+                <Link href="/blog/docx-faylni-konvertatsiya-qilish" className="underline">Microsoft Word (.docx) files</Link>{" "}
                 while keeping fonts, tables, and styles intact with zero server uploads.
               </p>
               <p>
                 Our converter supports Traditional Latin (1995) and{" "}
-                <Link href="/blog/yangi-lotin-alifbosi-islohoti" className="text-primary-600 dark:text-primary-400 hover:underline">New Latin (2021)</Link>, accurately handling{" "}
-                <Link href="/blog/apostrof-qachon-ishlatiladi" className="text-primary-600 dark:text-primary-400 hover:underline">apostrophes</Link>,{" "}
-                <Link href="/blog/x-va-h-farqi" className="text-primary-600 dark:text-primary-400 hover:underline">X vs H</Link>, contextual E/Ye, Yo, Yu, Ya, and Ts rules.
+                <Link href="/blog/yangi-lotin-alifbosi-islohoti" className="underline">New Latin (2021)</Link>, accurately handling{" "}
+                <Link href="/blog/apostrof-qachon-ishlatiladi" className="underline">apostrophes</Link>,{" "}
+                <Link href="/blog/x-va-h-farqi" className="underline">X vs H</Link>, contextual E/Ye, Yo, Yu, Ya, and Ts rules.
               </p>
             </>
           )}
@@ -201,18 +203,21 @@ export function SeoContent() {
   );
 }
 
+/** Letters where Uzbek differs from Russian Cyrillic. */
+const SPECIAL_LETTERS = new Set(["Ў ў", "Қ қ", "Ғ ғ", "Ҳ ҳ"]);
+
 const LETTER_TABLE = [
   { cyr: "А а", lat: "A a", exCyr: "Ака", exLat: "Aka" },
   { cyr: "Б б", lat: "B b", exCyr: "Бола", exLat: "Bola" },
   { cyr: "В в", lat: "V v", exCyr: "Вақт", exLat: "Vaqt" },
   { cyr: "Г г", lat: "G g", exCyr: "Гул", exLat: "Gul" },
-  { cyr: "Д д", lat: "D d", exCyr: "Дўст", exLat: "Do'st" },
+  { cyr: "Д д", lat: "D d", exCyr: "Дўст", exLat: "Doʻst" },
   { cyr: "Е е", lat: "E / Ye", exCyr: "Ер, Сел", exLat: "Yer, Sel" },
   { cyr: "Ё ё", lat: "Yo", exCyr: "Ёш", exLat: "Yosh" },
   { cyr: "Ж ж", lat: "J j", exCyr: "Жон", exLat: "Jon" },
   { cyr: "З з", lat: "Z z", exCyr: "Заҳмат", exLat: "Zahmat" },
   { cyr: "И и", lat: "I i", exCyr: "Иш", exLat: "Ish" },
-  { cyr: "Й й", lat: "Y y", exCyr: "Йўл", exLat: "Yo'l" },
+  { cyr: "Й й", lat: "Y y", exCyr: "Йўл", exLat: "Yoʻl" },
   { cyr: "К к", lat: "K k", exCyr: "Китоб", exLat: "Kitob" },
   { cyr: "Л л", lat: "L l", exCyr: "Лола", exLat: "Lola" },
   { cyr: "М м", lat: "M m", exCyr: "Меҳр", exLat: "Mehr" },
@@ -228,14 +233,14 @@ const LETTER_TABLE = [
   { cyr: "Ц ц", lat: "S / Ts", exCyr: "Цех", exLat: "Sex" },
   { cyr: "Ч ч", lat: "Ch", exCyr: "Чой", exLat: "Choy" },
   { cyr: "Ш ш", lat: "Sh", exCyr: "Шаҳар", exLat: "Shahar" },
-  { cyr: "Ъ ъ", lat: "'", exCyr: "Маъно", exLat: "Ma'no" },
+  { cyr: "Ъ ъ", lat: "ʼ", exCyr: "Маъно", exLat: "Maʼno" },
   { cyr: "Ь ь", lat: "(тушади)", exCyr: "Конький", exLat: "Konkiy" },
   { cyr: "Э э", lat: "E e", exCyr: "Эшик", exLat: "Eshik" },
   { cyr: "Ю ю", lat: "Yu", exCyr: "Юлдуз", exLat: "Yulduz" },
   { cyr: "Я я", lat: "Ya", exCyr: "Ярим", exLat: "Yarim" },
-  { cyr: "Ў ў", lat: "O'", exCyr: "Ўзбек", exLat: "O'zbek" },
+  { cyr: "Ў ў", lat: "Oʻ", exCyr: "Ўзбек", exLat: "Oʻzbek" },
   { cyr: "Қ қ", lat: "Q", exCyr: "Қалам", exLat: "Qalam" },
-  { cyr: "Ғ ғ", lat: "G'", exCyr: "Ғоя", exLat: "G'oya" },
+  { cyr: "Ғ ғ", lat: "Gʻ", exCyr: "Ғоя", exLat: "Gʻoya" },
   { cyr: "Ҳ ҳ", lat: "H", exCyr: "Ҳаво", exLat: "Havo" },
 ];
 

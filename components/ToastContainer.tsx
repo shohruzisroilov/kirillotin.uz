@@ -25,7 +25,7 @@ export function ToastContainer() {
   }, [toasts]);
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none">
+    <div className="fixed inset-x-4 bottom-4 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-full sm:max-w-sm z-50 flex flex-col gap-2 pointer-events-none">
       {visible.map((toast) => (
         <ToastItem
           key={toast.id}
@@ -70,7 +70,7 @@ function ToastItem({
       onTransitionEnd={(e) => {
         if (state === "closed" && e.propertyName === "opacity") onClosed();
       }}
-      className={`toast pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl shadow-md text-sm font-medium bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-gray-200 dark:border-gray-700 border-l-2 ${stripe}`}
+      className={`toast pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl shadow-elevated text-sm font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 border border-slate-200 dark:border-slate-700 border-l-[3px] ${stripe}`}
     >
       <span className="flex-1 leading-snug">{toast.message}</span>
       {toast.action && (

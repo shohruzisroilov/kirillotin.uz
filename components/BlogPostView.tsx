@@ -51,7 +51,7 @@ export function BlogPostView({ post, related, bodies }: BlogPostViewProps) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B1120] text-slate-800 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-14">
         
         {/* Navigation Breadcrumb */}
@@ -175,7 +175,7 @@ export function BlogPostView({ post, related, bodies }: BlogPostViewProps) {
             </div>
 
             {/* Title */}
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 dark:text-white leading-tight tracking-tight mb-4">
+            <h1 className="h-display text-[1.9rem] sm:text-4xl md:text-[2.75rem] leading-[1.1] mb-4">
               {currentTitle}
             </h1>
 
@@ -186,7 +186,7 @@ export function BlogPostView({ post, related, bodies }: BlogPostViewProps) {
           </header>
 
           {/* Body Content */}
-          <div className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-bold prose-h2:text-xl prose-h2:sm:text-2xl prose-h2:mt-8 prose-h2:mb-3 prose-h3:text-lg prose-h3:mt-6 prose-h3:mb-2 prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:leading-relaxed prose-li:text-slate-700 dark:prose-li:text-slate-300 prose-strong:text-slate-900 dark:prose-strong:text-white prose-a:text-primary-600 dark:prose-a:text-primary-400 hover:prose-a:underline prose-code:text-primary-700 dark:prose-code:text-primary-300 prose-code:bg-primary-50 dark:prose-code:bg-primary-950/40 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-lg prose-code:font-mono prose-code:before:content-none prose-code:after:content-none">
+          <div className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-semibold prose-headings:text-slate-900 dark:prose-headings:text-slate-50 prose-h2:text-xl prose-h2:sm:text-2xl prose-h2:mt-8 prose-h2:mb-3 prose-h3:text-lg prose-h3:mt-6 prose-h3:mb-2 prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-p:leading-relaxed prose-li:text-slate-700 dark:prose-li:text-slate-300 prose-strong:text-slate-900 dark:prose-strong:text-white prose-a:text-primary-600 dark:prose-a:text-primary-400 hover:prose-a:underline prose-code:text-primary-700 dark:prose-code:text-primary-300 prose-code:bg-primary-50 dark:prose-code:bg-primary-950/40 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-lg prose-code:font-mono prose-code:before:content-none prose-code:after:content-none">
             {renderedContent}
           </div>
 
@@ -282,7 +282,7 @@ export function BlogPostView({ post, related, bodies }: BlogPostViewProps) {
 
         {/* CTA Box */}
         <div className="mt-8 p-6 sm:p-8 rounded-3xl border border-primary-200 dark:border-primary-900/60 bg-gradient-to-br from-primary-50/60 to-sky-50/40 dark:from-primary-950/30 dark:to-slate-900/40 text-center shadow-card">
-          <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mb-2">
+          <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-50 mb-2">
             {t("blogCtaTitle")}
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-5 max-w-md mx-auto">
@@ -314,7 +314,7 @@ export function BlogPostView({ post, related, bodies }: BlogPostViewProps) {
         {/* Related Posts */}
         {related.length > 0 && (
           <section className="mt-12 sm:mt-16">
-            <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mb-6">
+            <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-50 mb-6">
               {t("blogRelatedTitle")}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

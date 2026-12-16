@@ -61,7 +61,7 @@ export function BlogIndexView({ posts }: BlogIndexViewProps) {
   }, [processedPosts, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B1120] text-slate-800 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-14">
         
         {/* Navigation */}
@@ -81,7 +81,7 @@ export function BlogIndexView({ posts }: BlogIndexViewProps) {
             <BookOpen size={13} />
             <span>{t("blogEyebrow")}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+          <h1 className="h-display text-[2.1rem] sm:text-5xl leading-[1.08]">
             {t("blogTitle")}
           </h1>
           <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
@@ -185,7 +185,7 @@ export function BlogIndexView({ posts }: BlogIndexViewProps) {
                   </span>
                 </div>
 
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors mb-2 leading-snug">
+                <h2 className="font-display text-xl sm:text-[1.4rem] font-semibold text-slate-900 dark:text-slate-50 group-hover:text-primary-700 dark:group-hover:text-primary-300 transition-colors mb-2 leading-snug">
                   <Link href={`/blog/${post.slug}`}>
                     {post.displayTitle}
                   </Link>
