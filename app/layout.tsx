@@ -192,7 +192,7 @@ export default function RootLayout({
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary-600 focus:text-white focus:rounded-lg focus:shadow-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
         >
-          Asosiy mazmunga o&apos;tish
+          Asosiy mazmunga oʻtish
         </a>
         <ThemeProvider>
           <LanguageProvider>

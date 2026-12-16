@@ -96,7 +96,7 @@
     transition-duration: 90ms;
   }
   .btn-primary {
-    @apply btn bg-primary-600 text-white hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-400 dark:text-slate-950;
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-600 dark:text-white;
   }
   .btn-secondary {
     @apply btn bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-100
@@ -272,5 +272,12 @@ html.theme-fade *::after {
 @media (prefers-reduced-motion: reduce) {
   .theme-icon {
     animation: none;
+  }
+}
+
+/* Keep toasts above the phone copy bar (Converter sets data-copybar). */
+@media (max-width: 767px) {
+  body[data-copybar] .toast-stack {
+    bottom: calc(5rem + env(safe-area-inset-bottom));
   }
 }

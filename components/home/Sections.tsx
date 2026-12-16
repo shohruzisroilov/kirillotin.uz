@@ -148,7 +148,7 @@ function DocMock() {
     <div aria-hidden className="relative w-[220px] mx-auto sm:mx-0 h-[190px]">
       <div className="absolute left-0 top-0 w-[170px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3.5 rotate-[-4deg] shadow-card">
         <p className="font-display font-bold text-[15px] text-slate-900 dark:text-slate-100">Ҳисобот</p>
-        <p className="mt-1 text-[10px] leading-snug text-slate-500"><b className="text-slate-700 dark:text-slate-300">Қарор:</b> йиғилиш</p>
+        <p className="mt-1 text-[10px] leading-snug text-slate-500 dark:text-slate-400"><b className="text-slate-700 dark:text-slate-300">Қарор:</b> йиғилиш</p>
         <div className="mt-2 grid grid-cols-2 border border-slate-300 dark:border-slate-700 text-[9px] text-slate-600 dark:text-slate-400">
           <span className="px-1 py-0.5 border-r border-b border-slate-300 dark:border-slate-700">Ой</span>
           <span className="px-1 py-0.5 border-b border-slate-300 dark:border-slate-700">Сумма</span>
@@ -159,7 +159,7 @@ function DocMock() {
       </div>
       <div className="absolute right-0 bottom-0 w-[170px] rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 p-3.5 rotate-[3deg] shadow-card-hover">
         <p className="font-display font-bold text-[15px] text-slate-900 dark:text-slate-100">Hisobot</p>
-        <p className="mt-1 text-[10px] leading-snug text-slate-500"><b className="text-slate-700 dark:text-slate-300">Qaror:</b> yigʻilish</p>
+        <p className="mt-1 text-[10px] leading-snug text-slate-500 dark:text-slate-400"><b className="text-slate-700 dark:text-slate-300">Qaror:</b> yigʻilish</p>
         <div className="mt-2 grid grid-cols-2 border border-slate-300 dark:border-slate-700 text-[9px] text-slate-600 dark:text-slate-400">
           <span className="px-1 py-0.5 border-r border-b border-slate-300 dark:border-slate-700">Oy</span>
           <span className="px-1 py-0.5 border-b border-slate-300 dark:border-slate-700">Summa</span>

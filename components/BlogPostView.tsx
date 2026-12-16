@@ -84,7 +84,7 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
       ? "Инженер-программист и создатель Kirillotin.uz."
       : cyr
       ? "Дастурий таъминот муҳандиси ва Kirillotin.uz асосчиси."
-      : "Dasturiy ta'minot muhandisi va Kirillotin.uz asoschisi.";
+      : "Dasturiy taʼminot muhandisi va Kirillotin.uz asoschisi.";
   const note =
     locale === "en"
       ? "Editorial note: this guide was prepared with AI assistance and reviewed by Shohruz Isroilov for Uzbek orthography and practical accuracy."
@@ -116,7 +116,7 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
             <li aria-hidden className="hidden md:block">
               <ChevronRight size={14} />
             </li>
-            <li aria-current="page" className="hidden md:block truncate max-w-[28rem] text-slate-400 dark:text-slate-500">
+            <li aria-current="page" className="hidden md:block truncate max-w-[28rem] text-slate-500 dark:text-slate-400">
               {title}
             </li>
           </ol>

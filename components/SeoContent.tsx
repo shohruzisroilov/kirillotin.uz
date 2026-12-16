@@ -69,7 +69,7 @@ export function SeoContent() {
         <ol className="mt-10 grid md:grid-cols-2 gap-x-12">
           {rules.map((rule, i) => (
             <li key={rule.title} className="border-t border-slate-300 dark:border-slate-700 py-6 grid grid-cols-[2.25rem_1fr] gap-x-3">
-              <span className="font-display text-lg text-slate-400 dark:text-slate-600 tabular leading-7">
+              <span className="font-display text-lg text-slate-500 dark:text-slate-400 tabular leading-7">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>
@@ -131,22 +131,22 @@ export function SeoContent() {
           {locale === "uz-lat" && (
             <>
               <p>
-                O&apos;zbek tili XX asrda bir necha bor alifbosini almashtirdi: 1929-yilgacha arab yozuvi, 1929–1940-yillarda lotin, 1940-yildan esa kiril (Cyrillic) yozuvi ishlatilgan. 1993-yildan boshlab O&apos;zbekiston rasman lotin (Latin) alifbosiga o&apos;tishni boshladi.
+                Oʻzbek tili XX asrda bir necha bor alifbosini almashtirdi: 1929-yilgacha arab yozuvi, 1929–1940-yillarda lotin, 1940-yildan esa kiril (Cyrillic) yozuvi ishlatilgan. 1993-yildan boshlab Oʻzbekiston rasman lotin (Latin) alifbosiga oʻtishni boshladi.
               </p>
               <p>
-                Bugun davlat hujjatlari va darsliklar lotin yozuvida yuritiladi, ammo ko&apos;plab kitoblar va matnlar hali ham kiril yozuvida uchraydi. Shu sababli tezkor <span className="font-semibold text-slate-900 dark:text-white">lotin kiril</span> va <span className="font-semibold text-slate-900 dark:text-white">kiril lotin</span> transliteratsiyasi har kuni kerak bo&apos;ladi.
+                Bugun davlat hujjatlari va darsliklar lotin yozuvida yuritiladi, ammo koʻplab kitoblar va matnlar hali ham kiril yozuvida uchraydi. Shu sababli tezkor <span className="font-semibold text-slate-900 dark:text-white">lotin kiril</span> va <span className="font-semibold text-slate-900 dark:text-white">kiril lotin</span> transliteratsiyasi har kuni kerak boʻladi.
               </p>
               <p>
-                <strong>Kirillotin.uz</strong> — matn va hujjatlarni <span className="font-semibold text-slate-900 dark:text-white">kirildan lotinga</span> hamda lotindan kirilga o&apos;giruvchi bepul Uzbek Cyrillic to Latin transliteration vositasi. Barcha amallar brauzeringizda bajariladi va{" "}
+                <strong>Kirillotin.uz</strong> — matn va hujjatlarni <span className="font-semibold text-slate-900 dark:text-white">kirildan lotinga</span> hamda lotindan kirilga oʻgiruvchi bepul Uzbek Cyrillic to Latin transliteration vositasi. Barcha amallar brauzeringizda bajariladi va{" "}
                 <Link href="/blog/docx-faylni-konvertatsiya-qilish" className="underline">.docx Word fayllari</Link>{" "}
                 formatlashini buzmaydi.
               </p>
               <p>
                 Konvertor{" "}
-                <Link href="/blog/uzbek-alifbosi-qoidalari" className="underline">o&apos;zbek lotin alifbosi qoidalari</Link>{" "}
+                <Link href="/blog/uzbek-alifbosi-qoidalari" className="underline">oʻzbek lotin alifbosi qoidalari</Link>{" "}
                 va{" "}
                 <Link href="/blog/yangi-lotin-alifbosi-islohoti" className="underline">2021-yil yangi lotin loyihasi</Link>{" "}
-                bo&apos;yicha{" "}
+                boʻyicha{" "}
                 <Link href="/blog/apostrof-qachon-ishlatiladi" className="underline">apostrof</Link>,{" "}
                 <Link href="/blog/x-va-h-farqi" className="underline">X va H harflari</Link>, Ye/E, Yo, Yu, Ya va Ts qoidalarini aniq bajaradi.
               </p>
@@ -249,7 +249,7 @@ const LOCALIZED_RULES: Record<Locale, { title: string; text: string; examples?: 
     {
       title: "Апостроф (') ишлатиш",
       text: "Ўзбек лотин алифбосида апостроф иккита асосий вазифани бажаради: 'O ва 'G ҳарфларининг бир қисми сифатида ва унлидан кейин қаттиқ талаффуз учун.",
-      examples: ["Ўзбек → O'zbek", "Маъно → Ma'no", "Сирғалмоқ → Sirg'almoq", "Ғалаба → G'alaba"],
+      examples: ["Ўзбек → Oʻzbek", "Маъно → Maʼno", "Сирғалмоқ → Sirgʻalmoq", "Ғалаба → Gʻalaba"],
     },
     {
       title: "Ш, Ч, Нг — иккита ҳарф билан ёзилади",
@@ -290,22 +290,22 @@ const LOCALIZED_RULES: Record<Locale, { title: string; text: string; examples?: 
   "uz-lat": [
     {
       title: "Apostrof (') ishlatish",
-      text: "O'zbek lotin alifbosida apostrof ikkita asosiy vazifani bajaradi: O' va G' harflarining bir qismi sifatida va unlidan keyin qattiq talaffuz uchun.",
-      examples: ["O'zbek", "Ma'no", "Sirg'almoq", "G'alaba"],
+      text: "Oʻzbek lotin alifbosida apostrof ikkita asosiy vazifani bajaradi: Oʻ va Gʻ harflarining bir qismi sifatida va unlidan keyin qattiq talaffuz uchun.",
+      examples: ["Oʻzbek", "Maʼno", "Sirgʻalmoq", "Gʻalaba"],
     },
     {
       title: "Sh, Ch, Ng — ikkita harf bilan yoziladi",
-      text: "Kiril alifbosidagi bitta harf Sh, Ch va Ng lotin yozuvida ikkita harf bilan ifodalanadi: Sh, Ch, Ng. Bu harflarni yozishda katta-kichik jihat to'g'ri saqlanishi kerak (misol: SHAHAR emas, Shahar).",
+      text: "Kiril alifbosidagi bitta harf Sh, Ch va Ng lotin yozuvida ikkita harf bilan ifodalanadi: Sh, Ch, Ng. Bu harflarni yozishda katta-kichik jihat toʻgʻri saqlanishi kerak (misol: SHAHAR emas, Shahar).",
       examples: ["Shahar", "Choy", "Singil"],
     },
     {
       title: "E harfining ikki talaffuzi",
-      text: "Kiril E harfi so'z boshida va unlidan keyin 'Ye' deb o'giriladi, undoshdan keyin esa faqat 'E' bo'ladi. Bu o'zbek tilidagi eng ko'p xato qilinadigan qoidalardan biri.",
+      text: "Kiril E harfi soʻz boshida va unlidan keyin 'Ye' deb oʻgiriladi, undoshdan keyin esa faqat 'E' boʻladi. Bu oʻzbek tilidagi eng koʻp xato qilinadigan qoidalardan biri.",
       examples: ["Yer", "Yemak", "Men", "Kel"],
     },
     {
       title: "Yo, Yu, Ya — doimo ikkita harf",
-      text: "Yo, Yu, Ya harflari har doim Yo, Yu, Ya shaklida yoziladi (qaerda kelishidan qat'iy nazar). So'z o'rtasida ham birlashmaydi.",
+      text: "Yo, Yu, Ya harflari har doim Yo, Yu, Ya shaklida yoziladi (qaerda kelishidan qatʼiy nazar). Soʻz oʻrtasida ham birlashmaydi.",
       examples: ["Yosh", "Yulduz", "Yarim", "Daryo"],
     },
     {
@@ -314,26 +314,26 @@ const LOCALIZED_RULES: Record<Locale, { title: string; text: string; examples?: 
       examples: ["Xayr", "Havo", "Xato", "Halol"],
     },
     {
-      title: "Ts harfining o'girilishi",
-      text: "Kiril Ts harfi so'z boshida va unlidan keyin 'S' deb, undoshdan keyin esa 'Ts' deb yoziladi. Bu asosan rus tilidan kirgan so'zlarda uchraydi.",
+      title: "Ts harfining oʻgirilishi",
+      text: "Kiril Ts harfi soʻz boshida va unlidan keyin 'S' deb, undoshdan keyin esa 'Ts' deb yoziladi. Bu asosan rus tilidan kirgan soʻzlarda uchraydi.",
       examples: ["Sement", "Sirk", "Konsert"],
     },
     {
       title: "Ь yumshoqlik belgisi tushib qoladi",
-      text: "Kirildagi yumshoqlik belgisi (Ь) lotinda hech qanday belgi bilan ifodalanmaydi — oddiygina tushib qoladi. So'zning qolgan qismi yozilaveradi.",
+      text: "Kirildagi yumshoqlik belgisi (Ь) lotinda hech qanday belgi bilan ifodalanmaydi — oddiygina tushib qoladi. Soʻzning qolgan qismi yozilaveradi.",
       examples: ["Konkiy", "Albom"],
     },
     {
       title: "Bosh harflar va tinish belgilari",
-      text: "Konvertatsiya jarayonida bosh harflar, tinish belgilari (nuqta, vergul, savol belgisi), raqamlar va bo'sh joylar o'z holicha saqlanib qoladi. Faqat harflar almashadi.",
+      text: "Konvertatsiya jarayonida bosh harflar, tinish belgilari (nuqta, vergul, savol belgisi), raqamlar va boʻsh joylar oʻz holicha saqlanib qoladi. Faqat harflar almashadi.",
       examples: ["Salom, dunyo!"],
     },
   ],
   "ru": [
     {
       title: "Использование апострофа (')",
-      text: "В узбекской латинице апостроф выполняет две основные функции: является частью букв O' и G', а также используется после гласных для твердого произношения (разделительный знак).",
-      examples: ["O'zbek", "Ma'no", "Sirg'almoq", "G'alaba"],
+      text: "В узбекской латинице апостроф выполняет две основные функции: является частью букв Oʻ и Gʻ, а также используется после гласных для твердого произношения (разделительный знак).",
+      examples: ["Oʻzbek", "Maʼno", "Sirgʻalmoq", "Gʻalaba"],
     },
     {
       title: "Буквосочетания Sh, Ch, Ng",
@@ -374,8 +374,8 @@ const LOCALIZED_RULES: Record<Locale, { title: string; text: string; examples?: 
   "en": [
     {
       title: "Using the Apostrophe (')",
-      text: "In the Uzbek Latin alphabet, the apostrophe serves two main purposes: it is an organic part of the letters O' and G', and it acts as a hard pronunciation sign after vowels.",
-      examples: ["O'zbek", "Ma'no", "Sirg'almoq", "G'alaba"],
+      text: "In the Uzbek Latin alphabet, the apostrophe serves two main purposes: it is an organic part of the letters Oʻ and Gʻ, and it acts as a hard pronunciation sign after vowels.",
+      examples: ["Oʻzbek", "Maʼno", "Sirgʻalmoq", "Gʻalaba"],
     },
     {
       title: "Digraphs Sh, Ch, Ng",

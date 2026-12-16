@@ -108,7 +108,7 @@ export function SiteHeader({ onContact, onDonate, wide = false }: SiteHeaderProp
         >
           <Image src="/logo.png" alt="" width={32} height={32} priority className="w-8 h-8 object-contain flex-shrink-0" />
           <span className="font-display text-[19px] sm:text-xl font-semibold tracking-[-0.01em] text-slate-900 dark:text-slate-50 whitespace-nowrap">
-            kirillotin<span className="hidden min-[380px]:inline text-slate-400 dark:text-slate-500">.uz</span>
+            kirillotin<span className="hidden min-[380px]:inline text-slate-500 dark:text-slate-400">.uz</span>
           </span>
         </Link>
 
