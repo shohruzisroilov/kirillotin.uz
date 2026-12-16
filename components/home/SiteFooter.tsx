@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Lock } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
+import { useHomeAnchors } from "@/components/home/useHomeAnchors";
 
 export function SiteFooter({ onDonate }: { onDonate: () => void }) {
   const { t } = useLanguage();
+  const { anchor } = useHomeAnchors();
   const year = new Date().getFullYear();
   const linkCls =
     "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-50 underline-offset-4 hover:underline smooth-transition";
@@ -29,10 +31,10 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
           </div>
 
           <FooterCol title={t("footerNavTitle")}>
-            <li><a href="#how-it-works" className={linkCls}>{t("navHowItWorks")}</a></li>
-            <li><a href="#features" className={linkCls}>{t("navFeatures")}</a></li>
-            <li><a href="#harflar" className={linkCls}>{t("navAbout")}</a></li>
-            <li><a href="#faq" className={linkCls}>{t("navFaq")}</a></li>
+            <li><Link href={anchor("#how-it-works")} className={linkCls}>{t("navHowItWorks")}</Link></li>
+            <li><Link href={anchor("#features")} className={linkCls}>{t("navFeatures")}</Link></li>
+            <li><Link href={anchor("#harflar")} className={linkCls}>{t("navAbout")}</Link></li>
+            <li><Link href={anchor("#faq")} className={linkCls}>{t("navFaq")}</Link></li>
             <li><Link href="/blog" className={linkCls}>{t("navBlog")}</Link></li>
           </FooterCol>
 

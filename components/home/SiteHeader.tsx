@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Check, ChevronDown, Heart, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { useLanguage } from "@/components/LanguageContext";
 import type { Locale } from "@/lib/translations";
+import { useHomeAnchors } from "@/components/home/useHomeAnchors";
 
 const LANGUAGES: { code: Locale; short: string; label: string }[] = [
   { code: "uz-lat", short: "Oʻz", label: "Oʻzbekcha (lotin)" },
@@ -25,7 +26,7 @@ export function SiteHeader({ onContact, onDonate }: SiteHeaderProps) {
   const { theme, toggleTheme } = useTheme();
   const { locale, setLocale, t } = useLanguage();
   const router = useRouter();
-  const pathname = usePathname();
+  const { isHome, anchor, pathname } = useHomeAnchors();
   const [mounted, setMounted] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -65,16 +66,18 @@ export function SiteHeader({ onContact, onDonate }: SiteHeaderProps) {
   const selectLanguage = (code: Locale) => {
     setLocale(code);
     setLangOpen(false);
+    // Only the converter has per-language URLs; other pages just re-render.
+    if (!isHome) return;
     if (code === "en" && pathname !== "/en") router.push("/en");
     else if (code === "ru" && pathname !== "/ru") router.push("/ru");
     else if ((code === "uz-lat" || code === "uz-cyr") && (pathname === "/en" || pathname === "/ru")) router.push("/");
   };
 
-  const links: { href: string; label: string; internal?: boolean }[] = [
-    { href: "#how-it-works", label: t("navHowItWorks") },
-    { href: "#harflar", label: t("navAbout") },
-    { href: "#faq", label: t("navFaq") },
-    { href: "/blog", label: t("navBlog"), internal: true },
+  const links: { href: string; label: string; internal?: boolean; active?: boolean }[] = [
+    { href: anchor("#how-it-works"), label: t("navHowItWorks"), internal: !isHome },
+    { href: anchor("#harflar"), label: t("navAbout"), internal: !isHome },
+    { href: anchor("#faq"), label: t("navFaq"), internal: !isHome },
+    { href: "/blog", label: t("navBlog"), internal: true, active: pathname.startsWith("/blog") },
   ];
 
   const current = LANGUAGES.find((l) => l.code === locale) ?? LANGUAGES[0];
@@ -91,7 +94,7 @@ export function SiteHeader({ onContact, onDonate }: SiteHeaderProps) {
         <Link
           href="/"
           onClick={(e) => {
-            if (window.location.pathname === "/") {
+            if (isHome) {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }
@@ -107,7 +110,16 @@ export function SiteHeader({ onContact, onDonate }: SiteHeaderProps) {
         <nav aria-label="Asosiy menyu" className="hidden lg:flex items-center gap-1 text-sm font-medium">
           {links.map((l) =>
             l.internal ? (
-              <Link key={l.href} href={l.href} className="px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-slate-900 smooth-transition">
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={l.active ? "page" : undefined}
+                className={`px-3 py-2 rounded-lg smooth-transition ${
+                  l.active
+                    ? "text-slate-900 dark:text-slate-50 bg-slate-100 dark:bg-slate-900"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-slate-900"
+                }`}
+              >
                 {l.label}
               </Link>
             ) : (
@@ -174,12 +186,17 @@ export function SiteHeader({ onContact, onDonate }: SiteHeaderProps) {
 
           <button
             type="button"
-            onClick={toggleTheme}
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              toggleTheme({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
+            }}
             aria-label={mounted && theme === "dark" ? t("themeToggleLight") : t("themeToggleDark")}
             title={mounted && theme === "dark" ? t("themeToggleLight") : t("themeToggleDark")}
             className="btn-ghost w-10 h-10"
           >
-            {mounted && theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            <span key={mounted ? theme : "ssr"} className="theme-icon inline-flex">
+              {mounted && theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            </span>
           </button>
 
           <button

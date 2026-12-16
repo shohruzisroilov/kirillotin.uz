@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // OG images read these at request time (lib/og.tsx).
+  outputFileTracingIncludes: {
+    "/opengraph-image": ["./assets/fonts/*.ttf", "./public/logo.png"],
+    "/blog/[slug]/opengraph-image": ["./assets/fonts/*.ttf", "./public/logo.png"],
+  },
   async headers() {
     return [
       {

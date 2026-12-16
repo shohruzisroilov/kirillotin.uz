@@ -361,10 +361,10 @@ export function Converter({ onSuccess }: ConverterProps) {
 
   const isDocx = !!sourceFile && sourceFile.name.toLowerCase().endsWith(".docx");
   const textareaClass =
-    "block w-full flex-1 min-h-[168px] md:min-h-[300px] lg:min-h-[340px] max-h-[65vh] [field-sizing:content] px-4 sm:px-5 py-4 bg-transparent text-[17px] sm:text-lg leading-relaxed text-slate-900 dark:text-slate-50 placeholder:text-slate-400 dark:placeholder:text-slate-500 resize-none outline-none focus-visible:outline-none";
+    "block w-full flex-1 min-h-[180px] md:min-h-[max(360px,calc(100svh_-_17.5rem))] max-h-[80vh] [field-sizing:content] px-4 sm:px-5 py-4 bg-transparent text-[17px] sm:text-lg leading-relaxed text-slate-900 dark:text-slate-50 placeholder:text-slate-400 dark:placeholder:text-slate-500 resize-none outline-none focus-visible:outline-none";
 
   return (
-    <div>
+    <div id="converter" className="scroll-mt-24">
       <section
         aria-label={t("panelInputHeader")}
         onDragEnter={onDragEnter}
