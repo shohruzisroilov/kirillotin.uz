@@ -10,6 +10,9 @@ import { useLanguage } from "@/components/LanguageContext";
 import type { Locale } from "@/lib/translations";
 import { useHomeAnchors } from "@/components/home/useHomeAnchors";
 
+/** Width of the converter row on the home page (header aligns to it). */
+export const WIDE_CONTAINER = "max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8";
+
 const LANGUAGES: { code: Locale; short: string; label: string }[] = [
   { code: "uz-lat", short: "Oʻz", label: "Oʻzbekcha (lotin)" },
   { code: "uz-cyr", short: "Ўз", label: "Ўзбекча (кирилл)" },
@@ -20,9 +23,11 @@ const LANGUAGES: { code: Locale; short: string; label: string }[] = [
 interface SiteHeaderProps {
   onContact: () => void;
   onDonate: () => void;
+  /** Match the full-width converter on the home page. */
+  wide?: boolean;
 }
 
-export function SiteHeader({ onContact, onDonate }: SiteHeaderProps) {
+export function SiteHeader({ onContact, onDonate, wide = false }: SiteHeaderProps) {
   const { theme, toggleTheme } = useTheme();
   const { locale, setLocale, t } = useLanguage();
   const router = useRouter();
@@ -90,7 +95,7 @@ export function SiteHeader({ onContact, onDonate }: SiteHeaderProps) {
           : "border-transparent bg-slate-50 dark:bg-slate-950"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+      <div className={`${wide ? WIDE_CONTAINER : "max-w-6xl mx-auto px-4 sm:px-6"} h-14 sm:h-16 flex items-center justify-between gap-3`}>
         <Link
           href="/"
           onClick={(e) => {

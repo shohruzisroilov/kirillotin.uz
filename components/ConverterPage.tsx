@@ -5,6 +5,7 @@ import { useLanguage } from "@/components/LanguageContext";
 import { SeoContent } from "@/components/SeoContent";
 import { Converter } from "@/components/home/Converter";
 import { DONATE_KEY, SiteShell, useSiteShell } from "@/components/home/SiteShell";
+import { WIDE_CONTAINER } from "@/components/home/SiteHeader";
 import { BlogTeaser, Faq, Features, Hero, HowItWorks } from "@/components/home/Sections";
 import { getFromLocalStorage, saveToLocalStorage } from "@/lib/utils";
 
@@ -12,7 +13,7 @@ const DONATE_COOLDOWN_MS = 5 * 24 * 60 * 60 * 1000;
 
 export function ConverterPage() {
   return (
-    <SiteShell>
+    <SiteShell wide>
       <HomeContent />
     </SiteShell>
   );
@@ -36,11 +37,14 @@ function HomeContent() {
   }, [openDonate]);
 
   return (
-    <main id="main" className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 min-w-0">
-      <Hero />
-      <Converter onSuccess={onConvertSuccess} />
+    <main id="main" className="flex-1 w-full min-w-0">
+      {/* The tool uses the full width; the reading sections below stay narrow. */}
+      <div className={`${WIDE_CONTAINER} w-full min-w-0`}>
+        <Hero />
+        <Converter onSuccess={onConvertSuccess} />
+      </div>
 
-      <div className="mt-24 sm:mt-32 space-y-24 sm:space-y-32">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 min-w-0 mt-24 sm:mt-32 space-y-24 sm:space-y-32">
         <HowItWorks />
         <Features />
         <div id="about" className="scroll-mt-20">
