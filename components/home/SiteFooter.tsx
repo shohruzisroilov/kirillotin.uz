@@ -11,7 +11,7 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
   const { anchor } = useHomeAnchors();
   const year = new Date().getFullYear();
   const linkCls =
-    "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-50 underline-offset-4 hover:underline smooth-transition";
+    "inline-block py-1.5 md:py-0.5 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-50 underline-offset-4 hover:underline smooth-transition";
 
   return (
     <footer className="mt-24 border-t border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 text-sm">
@@ -21,7 +21,7 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
             <Link href="/" className="inline-flex items-center gap-2.5">
               <Image src="/logo.png" alt="" width={28} height={28} className="w-7 h-7 object-contain" />
               <span className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
-                kirillotin<span className="text-slate-400 dark:text-slate-500">.uz</span>
+                kirillotin<span className="text-slate-500 dark:text-slate-400">.uz</span>
               </span>
             </Link>
             <p className="leading-relaxed text-slate-600 dark:text-slate-400">{t("footerDesc")}</p>
@@ -50,7 +50,7 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
             <li><a href="https://t.me/Shohruz_Isroilov" target="_blank" rel="noopener noreferrer" className={linkCls}>Telegram</a></li>
             <li><a href="https://www.linkedin.com/in/shohruzisroilov/" target="_blank" rel="noopener noreferrer" className={linkCls}>LinkedIn</a></li>
             <li><button type="button" onClick={onDonate} className={`${linkCls} text-left`}>{t("navDonate")}</button></li>
-            <li className="pt-2 flex gap-3 text-xs">
+            <li className="pt-2 flex flex-wrap gap-x-4">
               <Link href="/" className={linkCls}>Oʻzbekcha</Link>
               <Link href="/ru" className={linkCls}>Русский</Link>
               <Link href="/en" className={linkCls}>English</Link>
@@ -77,7 +77,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
   return (
     <div>
       <h2 className="eyebrow mb-4">{title}</h2>
-      <ul className="space-y-2.5">{children}</ul>
+      <ul className="space-y-1 md:space-y-2">{children}</ul>
     </div>
   );
 }

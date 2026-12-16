@@ -89,7 +89,7 @@ export function QuickConvert() {
             aria-live="polite"
             className="block min-h-[8rem] px-5 sm:px-6 py-4 pb-14 text-[16px] leading-relaxed whitespace-pre-wrap break-words text-slate-900 dark:text-slate-50"
           >
-            {output || <span className="text-slate-400 dark:text-slate-500">{t("quickResult")}</span>}
+            {output || <span className="text-slate-500 dark:text-slate-400">{t("quickResult")}</span>}
           </output>
           <div className="absolute right-3 bottom-3 flex gap-2">
             <button

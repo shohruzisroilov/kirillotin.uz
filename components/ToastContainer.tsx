@@ -25,7 +25,7 @@ export function ToastContainer() {
   }, [toasts]);
 
   return (
-    <div className="fixed inset-x-4 bottom-4 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-full sm:max-w-sm z-50 flex flex-col gap-2 pointer-events-none">
+    <div className="toast-stack fixed inset-x-4 bottom-4 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-full sm:max-w-sm z-50 flex flex-col gap-2 pointer-events-none">
       {visible.map((toast) => (
         <ToastItem
           key={toast.id}

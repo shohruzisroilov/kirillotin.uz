@@ -84,6 +84,39 @@ export function Converter({ onSuccess }: ConverterProps) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const downloadMenuRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const outputActionsRef = useRef<HTMLDivElement>(null);
+  const [toolInView, setToolInView] = useState(false);
+  const [actionsInView, setActionsInView] = useState(true);
+
+  /*
+   * On phones a long text pushes the result's Copy button below the fold.
+   * Track whether the tool is on screen but its own Copy button is not.
+   */
+  useEffect(() => {
+    const root = rootRef.current;
+    const actions = outputActionsRef.current;
+    if (!root || !actions || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === root) setToolInView(e.isIntersecting);
+        else setActionsInView(e.isIntersecting);
+      }
+    });
+    io.observe(root);
+    io.observe(actions);
+    return () => io.disconnect();
+  }, []);
+
+  const copyBarVisible = !!output && toolInView && !actionsInView;
+  /* Lift toasts above the bar while it is shown (see ToastContainer). */
+  useEffect(() => {
+    if (copyBarVisible) document.body.dataset.copybar = "";
+    else delete document.body.dataset.copybar;
+    return () => {
+      delete document.body.dataset.copybar;
+    };
+  }, [copyBarVisible]);
   const dragDepth = useRef(0);
 
   const nf = useCallback(
@@ -364,7 +397,7 @@ export function Converter({ onSuccess }: ConverterProps) {
     "block w-full flex-1 min-h-[180px] md:min-h-[max(360px,calc(100svh_-_17.5rem))] max-h-[80vh] [field-sizing:content] px-4 sm:px-5 py-4 bg-transparent text-[17px] sm:text-lg leading-relaxed text-slate-900 dark:text-slate-50 placeholder:text-slate-400 dark:placeholder:text-slate-500 resize-none outline-none focus-visible:outline-none";
 
   return (
-    <div id="converter" className="scroll-mt-24">
+    <div id="converter" ref={rootRef} className="scroll-mt-24">
       <section
         aria-label={t("panelInputHeader")}
         onDragEnter={onDragEnter}
@@ -558,7 +591,7 @@ export function Converter({ onSuccess }: ConverterProps) {
               <span className="text-xs text-slate-500 dark:text-slate-400 tabular truncate">
                 {nf(output.length)} {t("panelCharCount")} · {nf(countWords(output))} {t("panelWordCount")}
               </span>
-              <div className="flex items-center gap-1.5 flex-shrink-0">
+              <div ref={outputActionsRef} className="flex items-center gap-1.5 flex-shrink-0">
                 <div className="relative" ref={downloadMenuRef}>
                   <button
                     type="button"
@@ -619,10 +652,6 @@ export function Converter({ onSuccess }: ConverterProps) {
         <p className="inline-flex items-center gap-1.5">
           <Lock size={13} className="text-slate-600 dark:text-slate-300" />
           <span>{t("trustLocal")}</span>
-          <span aria-hidden className="text-slate-300 dark:text-slate-700">·</span>
-          <span className="tabular">
-            {nf(input.length)} {t("panelCharCount")} · {nf(countWords(input))} {t("panelWordCount")}
-          </span>
         </p>
         <p className="hidden md:inline-flex items-center gap-3">
           <span className="inline-flex items-center gap-1">
@@ -637,6 +666,21 @@ export function Converter({ onSuccess }: ConverterProps) {
           </span>
         </p>
       </div>
+
+      {/* Phones: keep Copy reachable while the result's own button is off screen. */}
+      {copyBarVisible && (
+        <div className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 dark:border-slate-800 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-md px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] animate-fade-in">
+          <div className="flex items-center gap-3">
+            <p className="flex-1 min-w-0 text-sm text-slate-700 dark:text-slate-300 truncate" aria-hidden>
+              {output}
+            </p>
+            <button type="button" onClick={handleCopy} className="btn-primary h-11 px-4 text-sm flex-shrink-0">
+              {copied ? <Check size={16} /> : <Copy size={16} />}
+              <span>{copied ? t("panelOutputCopied") : t("panelOutputCopy")}</span>
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
