@@ -10,17 +10,16 @@ import { convertText } from "@/lib/converter";
 /* ── Hero ─────────────────────────────────────────────────────────── */
 
 /*
- * The converter is the hero: one plain heading and one line of help,
- * so the tool still fills the first screen.
+ * The converter is the hero, so the page heading is not shown. The h1 stays
+ * for search engines and screen readers and repeats the page title.
  */
 export function Hero() {
   const { t } = useLanguage();
   return (
-    <section aria-labelledby="hero-heading" className="pt-5 sm:pt-8 pb-4 sm:pb-5">
-      <h1 id="hero-heading" className="font-display font-semibold tracking-[-0.01em] text-slate-900 dark:text-slate-50 text-2xl sm:text-[2rem] leading-tight">
+    <section aria-labelledby="hero-heading" className="pt-4 sm:pt-6">
+      <h1 id="hero-heading" className="sr-only">
         {t("heroTitlePre")}
       </h1>
-      <p className="mt-2 text-base sm:text-lg text-slate-600 dark:text-slate-400">{t("heroSubtitle")}</p>
     </section>
   );
 }
