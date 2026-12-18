@@ -75,8 +75,6 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
     }
   };
 
-  const role =
-    locale === "en" ? "Author & creator" : locale === "ru" ? "Автор и разработчик" : cyr ? "Муаллиф ва дастурчи" : "Muallif va dasturchi";
   const bio =
     locale === "en"
       ? "Software engineer and founder of Kirillotin.uz."
@@ -141,10 +139,7 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
             <span aria-hidden className="w-10 h-10 rounded-full bg-slate-900 dark:bg-slate-100 text-slate-50 dark:text-slate-900 font-display font-semibold text-sm flex items-center justify-center flex-shrink-0">
               SI
             </span>
-            <span className="min-w-0">
-              <span className="block text-sm font-semibold text-slate-900 dark:text-slate-50 group-hover:underline underline-offset-4">{AUTHOR_NAME}</span>
-              <span className="block text-xs text-slate-500 dark:text-slate-400">{role}</span>
-            </span>
+            <span className="min-w-0 text-sm font-semibold text-slate-900 dark:text-slate-50 group-hover:underline underline-offset-4">{AUTHOR_NAME}</span>
           </a>
           <div className="flex items-center gap-2 max-w-full">
             <ScriptSwitch value={script} onChange={setManualScript} className="max-w-full overflow-x-auto scrollbar-none" />

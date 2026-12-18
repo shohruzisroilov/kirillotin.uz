@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy, Heart, Lightbulb, Send, X } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Heart, Send, X } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
 import { copyToClipboard } from "@/lib/utils";
@@ -58,10 +58,8 @@ function Dialog({
 
 export function ContactModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useLanguage();
-  const items = [
-    { icon: Send, title: t("modalContactItServices"), desc: t("modalContactItDesc") },
-    { icon: Lightbulb, title: t("modalContactSuggest"), desc: t("modalContactSuggestDesc") },
-  ];
+  // Only feedback about this site; no other services are offered here.
+  const items = [{ icon: Send, title: t("modalContactSuggest"), desc: t("modalContactSuggestDesc") }];
   return (
     <Dialog open={open} onClose={onClose} labelledBy="contact-title">
       <div className="flex items-center justify-between px-6 pt-5 pb-3">

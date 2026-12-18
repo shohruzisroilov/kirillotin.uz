@@ -173,8 +173,6 @@ export interface TranslationDict {
   modalContactTitle: string;
   modalContactDesc: string;
   modalContactLink: string;
-  modalContactItServices: string;
-  modalContactItDesc: string;
   modalContactSuggest: string;
   modalContactSuggestDesc: string;
   modalClose: string;
@@ -254,7 +252,7 @@ export const translations: Record<Locale, TranslationDict> = {
     navTools: "Vositalar",
     navContact: "Bogʻlanish",
     navDonate: "Donat",
-    contactTooltip: "Dasturchi bilan bogʻlanish",
+    contactTooltip: "Bogʻlanish",
     themeToggleDark: "Tungi rejimga oʻtish",
     themeToggleLight: "Kun rejimiga oʻtish",
 
@@ -402,10 +400,8 @@ export const translations: Record<Locale, TranslationDict> = {
     modalDonateCardLabel: "Humo karta raqami",
     modalDonateCardHolderLabel: "Karta egasi",
     modalContactTitle: "Bogʻlanish",
-    modalContactDesc: "Agar sizda takliflar boʻlsa yoki IT loyihalar boʻyicha hamkorlik qilmoqchi boʻlsangiz, men bilan bogʻlanishingiz mumkin:",
+    modalContactDesc: "Sayt boʻyicha taklif yoki muammo boʻlsa, Telegramda yozing.",
     modalContactLink: "Telegram orqali yozish",
-    modalContactItServices: "IT xizmatlari",
-    modalContactItDesc: "Veb-sayt, mobil ilova, dastur yoki boshqa IT loyiha buyurtmasi uchun",
     modalContactSuggest: "Muammo yoki taklif",
     modalContactSuggestDesc: "Saytda xato topdingizmi yoki yaxshilash uchun taklifingiz bormi?",
     modalClose: "Yopish",
@@ -480,7 +476,7 @@ export const translations: Record<Locale, TranslationDict> = {
     navTools: "Воситалар",
     navContact: "Боғланиш",
     navDonate: "Донат",
-    contactTooltip: "Дастурчи билан боғланиш",
+    contactTooltip: "Боғланиш",
     themeToggleDark: "Тунги режимга ўтиш",
     themeToggleLight: "Кун режимига ўтиш",
 
@@ -628,10 +624,8 @@ export const translations: Record<Locale, TranslationDict> = {
     modalDonateCardLabel: "Humo карта рақами",
     modalDonateCardHolderLabel: "Карта эгаси",
     modalContactTitle: "Боғланиш",
-    modalContactDesc: "Агар сизда таклифлар бўлса ёки IT лойиҳалар бўйича ҳамкорлик қилмоқчи бўлсангиз, мен билан боғланишингиз мумкин:",
+    modalContactDesc: "Сайт бўйича таклиф ёки муаммо бўлса, Телеграмда ёзинг.",
     modalContactLink: "Телеграм орқали ёзиш",
-    modalContactItServices: "IT хизматлари",
-    modalContactItDesc: "Веб-сайт, мобил илова, дастур ёки бошқа IT лойиҳа буюртмаси учун",
     modalContactSuggest: "Муаммо ёки таклиф",
     modalContactSuggestDesc: "Сайтда хато топдингизми ёки яхшилаш учун таклифингиз борми?",
     modalClose: "Ёпиш",
@@ -706,7 +700,7 @@ export const translations: Record<Locale, TranslationDict> = {
     navTools: "Инструменты",
     navContact: "Контакты",
     navDonate: "Донат",
-    contactTooltip: "Связаться с разработчиком",
+    contactTooltip: "Связаться",
     themeToggleDark: "Перейти на тёмную тему",
     themeToggleLight: "Перейти на светлую тему",
 
@@ -854,12 +848,10 @@ export const translations: Record<Locale, TranslationDict> = {
     modalDonateCardLabel: "Карта Humo",
     modalDonateCardHolderLabel: "Владелец карты",
     modalContactTitle: "Контакты",
-    modalContactDesc: "Для предложений по сайту или сотрудничества в сфере веб/мобильной разработки:",
+    modalContactDesc: "Если есть предложение или проблема с сайтом, напишите в Telegram.",
     modalContactLink: "Написать в Telegram",
-    modalContactItServices: "IT-услуги",
-    modalContactItDesc: "Заказ веб-сайтов, мобильных приложений или других IT-решений",
-    modalContactSuggest: "Вопрос или идея",
-    modalContactSuggestDesc: "Нашли неточность или хотите предложить улучшение?",
+    modalContactSuggest: "Проблема или предложение",
+    modalContactSuggestDesc: "Нашли ошибку на сайте или есть идея, как его улучшить?",
     modalClose: "Закрыть",
 
     footerDesc: "Бесплатный сайт для перевода узбекского текста и файлов Word с кириллицы на латиницу и обратно.",
@@ -932,7 +924,7 @@ export const translations: Record<Locale, TranslationDict> = {
     navTools: "Tools",
     navContact: "Contact",
     navDonate: "Donate",
-    contactTooltip: "Contact developer",
+    contactTooltip: "Contact",
     themeToggleDark: "Switch to dark mode",
     themeToggleLight: "Switch to light mode",
 
@@ -1080,12 +1072,10 @@ export const translations: Record<Locale, TranslationDict> = {
     modalDonateCardLabel: "Humo card number",
     modalDonateCardHolderLabel: "Cardholder",
     modalContactTitle: "Contact",
-    modalContactDesc: "For inquiries, suggestions, or software development collaboration:",
+    modalContactDesc: "If you have a suggestion or a problem with the site, write on Telegram.",
     modalContactLink: "Message on Telegram",
-    modalContactItServices: "IT Services",
-    modalContactItDesc: "Custom web development, mobile apps, or enterprise solutions",
-    modalContactSuggest: "Feedback & Bug Reports",
-    modalContactSuggestDesc: "Found an issue or want to suggest a new feature?",
+    modalContactSuggest: "Problem or suggestion",
+    modalContactSuggestDesc: "Found a mistake on the site or have an idea to make it better?",
     modalClose: "Close",
 
     footerDesc: "A free site that converts Uzbek text and Word files from Cyrillic to Latin and back.",
