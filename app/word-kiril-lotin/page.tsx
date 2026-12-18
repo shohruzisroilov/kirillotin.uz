@@ -63,8 +63,7 @@ export default function WordKirilLotinPage() {
         wide
         breadcrumb="Word fayl (.docx)"
         title="Word faylni kirildan lotinga oʻgirish"
-        lead="«Fayl» tugmasini bosing yoki .docx hujjatni oynaga tashlang. Oʻgirilgan nusxani .docx holida yuklab olasiz — formatlash oʻzgarmaydi."
-        leadCyrillic="Word файлни кирилдан лотинга ёки лотиндан кирилга ўгириш, форматлаш сақланади."
+        lead="Word faylni yuklang va oʻgirilganini yuklab oling. Jadval, rasm va shriftlar oʻz joyida qoladi."
         tool={<ConverterTool from="cyrillic" to="latin-old" />}
         faqs={FAQS}
         article={

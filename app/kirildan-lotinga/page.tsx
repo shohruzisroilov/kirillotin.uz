@@ -63,8 +63,7 @@ export default function KirildanLotingaPage() {
         wide
         breadcrumb="Kirildan lotinga"
         title="Kirildan lotinga oʻgirish"
-        lead="Kirill yozuvidagi matnni chap oynaga qoʻying, lotincha natija oʻng oynada darhol chiqadi. Word (.docx) va .txt fayllarni ham yuklashingiz mumkin."
-        leadCyrillic="Кирилдан лотинга ўгириш: матнни киритинг ёки файлни юкланг, натижани нусхалаб олинг."
+        lead="Kirillcha matnni yozing yoki qoʻying, lotinchasi darhol chiqadi. Word faylni ham yuklash mumkin."
         tool={<ConverterTool from="cyrillic" to="latin-old" />}
         faqs={FAQS}
         article={

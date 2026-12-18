@@ -43,10 +43,7 @@ export default function RussianHomePage() {
       { q: t.faqQ3, a: t.faqA3 },
       { q: t.faqQ4, a: t.faqA4 },
       { q: t.faqQ5, a: t.faqA5 },
-      { q: t.faqQ6, a: t.faqA6 },
-      { q: t.faqQ7, a: t.faqA7 },
-      { q: t.faqQ8, a: t.faqA8 },
-    ],
+      { q: t.faqQ6, a: t.faqA6 },    ],
   });
 
   return (

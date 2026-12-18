@@ -567,11 +567,11 @@ export function Converter({ onSuccess, preset }: ConverterProps) {
                   onClick={() => fileInputRef.current?.click()}
                   disabled={fileBusy}
                   title={t("panelUploadFile")}
-                  className="btn-ghost h-10 sm:h-8 px-2.5 text-xs"
+                  className="btn-ghost h-10 px-3 text-sm"
                 >
-                  {fileBusy ? <Loader2 size={15} className="animate-spin" /> : <FileUp size={15} />}
-                  <span className="hidden lg:inline">{t("panelUploadFile")}</span>
-                  <span className="sr-only lg:hidden">{t("panelUploadFile")}</span>
+                  {fileBusy ? <Loader2 size={16} className="animate-spin" /> : <FileUp size={16} />}
+                  <span className="hidden sm:inline">{t("panelUploadFile")}</span>
+                  <span className="sr-only sm:hidden">{t("panelUploadFile")}</span>
                 </button>
                 {input && (
                   <button
@@ -620,8 +620,8 @@ export function Converter({ onSuccess, preset }: ConverterProps) {
             </div>
 
             <PaneFooter>
-              <span className="text-xs text-slate-500 dark:text-slate-400 tabular truncate">
-                {nf(output.length)} {t("panelCharCount")} · {nf(countWords(output))} {t("panelWordCount")}
+              <span className="text-sm text-slate-500 dark:text-slate-400 tabular truncate">
+                {output && <>{nf(countWords(output))} {t("panelWordCount")}</>}
               </span>
               <div ref={outputActionsRef} className="flex items-center gap-1.5 flex-shrink-0">
                 <div className="relative" ref={downloadMenuRef}>
@@ -688,25 +688,11 @@ export function Converter({ onSuccess, preset }: ConverterProps) {
         )}
       </section>
 
-      {/* Trust + shortcuts line */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-1 text-xs text-slate-500 dark:text-slate-400">
-        <p className="inline-flex items-center gap-1.5">
-          <Lock size={13} className="text-slate-600 dark:text-slate-300" />
-          <span>{t("trustLocal")}</span>
-        </p>
-        <p className="hidden md:inline-flex items-center gap-3">
-          <span className="inline-flex items-center gap-1">
-            <kbd className="kbd">Ctrl</kbd>
-            <kbd className="kbd">Enter</kbd>
-            <span className="ml-0.5">{t("shortcutCopy")}</span>
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <kbd className="kbd">Ctrl</kbd>
-            <kbd className="kbd">K</kbd>
-            <span className="ml-0.5">{t("shortcutClear")}</span>
-          </span>
-        </p>
-      </div>
+      {/* One reassurance line; the keyboard shortcuts still work, they are just not advertised. */}
+      <p className="mt-3 px-1 inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+        <Lock size={14} />
+        <span>{t("trustLocal")}</span>
+      </p>
 
       {/* Phones: keep Copy reachable while the result's own button is off screen. */}
       {copyBarVisible && (

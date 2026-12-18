@@ -4,13 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Lock } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
-import { useHomeAnchors } from "@/components/home/useHomeAnchors";
 import { toolText } from "@/components/tools/ToolLinks";
 import { TOOLS } from "@/lib/tools";
 
 export function SiteFooter({ onDonate }: { onDonate: () => void }) {
   const { t, locale } = useLanguage();
-  const { anchor } = useHomeAnchors();
   const year = new Date().getFullYear();
   const linkCls =
     "inline-block py-1.5 md:py-0.5 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-50 underline-offset-4 hover:underline smooth-transition";
@@ -18,7 +16,7 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
   return (
     <footer className="mt-24 border-t border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 text-sm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="space-y-4 max-w-sm">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <Image src="/logo.png" alt="" width={28} height={28} className="w-7 h-7 object-contain" />
@@ -32,20 +30,12 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
             </p>
           </div>
 
-          <FooterCol title={t("footerNavTitle")}>
-            <li><Link href={anchor("#how-it-works")} className={linkCls}>{t("navHowItWorks")}</Link></li>
-            <li><Link href={anchor("#features")} className={linkCls}>{t("navFeatures")}</Link></li>
-            <li><Link href={anchor("#harflar")} className={linkCls}>{t("navAbout")}</Link></li>
-            <li><Link href={anchor("#faq")} className={linkCls}>{t("navFaq")}</Link></li>
-            <li><Link href="/blog" className={linkCls}>{t("navBlog")}</Link></li>
-          </FooterCol>
-
-          <FooterCol title={t("footerScriptsTitle")}>
+          <FooterCol title={t("blogTitle")}>
             <li><Link href="/blog/uzbek-alifbosi-qoidalari" className={linkCls}>Oʻzbek lotin alifbosi</Link></li>
             <li><Link href="/blog/word-kiril-lotin-otkazish" className={linkCls}>Word (.docx) konvertor</Link></li>
             <li><Link href="/blog/apostrof-qachon-ishlatiladi" className={linkCls}>Apostrof qoidalari</Link></li>
             <li><Link href="/blog/x-va-h-farqi" className={linkCls}>X va H farqi</Link></li>
-            <li><Link href="/blog/yangi-lotin-alifbosi-islohoti" className={linkCls}>{t("scriptLatinNew")} (2021)</Link></li>
+            <li><Link href="/blog" className={linkCls}>{t("blogViewAll")}</Link></li>
           </FooterCol>
 
           <FooterCol title={t("navTools")}>
@@ -89,7 +79,7 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="eyebrow mb-4">{title}</h2>
+      <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-slate-50">{title}</h2>
       <ul className="space-y-1 md:space-y-2">{children}</ul>
     </div>
   );

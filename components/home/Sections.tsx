@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Lock, Plus, WifiOff } from "lucide-react";
+import { ArrowRight, Check, Plus } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { postMeta as posts } from "@/lib/postMeta";
 import { convertText } from "@/lib/converter";
@@ -10,18 +10,17 @@ import { convertText } from "@/lib/converter";
 /* ── Hero ─────────────────────────────────────────────────────────── */
 
 /*
- * The converter is the hero: this row only names the page (one h1 for
- * search engines), so the tool fills the first screen.
+ * The converter is the hero: one plain heading and one line of help,
+ * so the tool still fills the first screen.
  */
 export function Hero() {
   const { t } = useLanguage();
   return (
-    <section aria-labelledby="hero-heading" className="pt-4 sm:pt-6 pb-3 sm:pb-4">
-      <h1 id="hero-heading" className="font-display font-semibold tracking-[-0.01em] text-slate-900 dark:text-slate-50 text-xl sm:text-[1.65rem] leading-tight">
+    <section aria-labelledby="hero-heading" className="pt-5 sm:pt-8 pb-4 sm:pb-5">
+      <h1 id="hero-heading" className="font-display font-semibold tracking-[-0.01em] text-slate-900 dark:text-slate-50 text-2xl sm:text-[2rem] leading-tight">
         {t("heroTitlePre")}
-        {t("heroTitleHighlight")}
-        <span className="font-normal italic text-slate-500 dark:text-slate-400">{t("heroTitlePost")}</span>
       </h1>
+      <p className="mt-2 text-base sm:text-lg text-slate-600 dark:text-slate-400">{t("heroSubtitle")}</p>
     </section>
   );
 }
@@ -30,21 +29,20 @@ export function Hero() {
 
 export function SectionHeading({
   id,
-  eyebrow,
   title,
   subtitle,
   className = "",
 }: {
   id: string;
-  eyebrow: string;
+  /** Kept for older call sites; the small caps label above headings is gone. */
+  eyebrow?: string;
   title: string;
   subtitle?: string;
   className?: string;
 }) {
   return (
     <div className={className}>
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 id={id} className="h-section mt-2.5">
+      <h2 id={id} className="h-section">
         {title}
       </h2>
       {subtitle && (
@@ -65,15 +63,15 @@ export function HowItWorks() {
   ];
   return (
     <section id="how-it-works" aria-labelledby="how-heading" className="scroll-mt-20">
-      <SectionHeading id="how-heading" eyebrow={t("howItWorksEyebrow")} title={t("howItWorksTitle")} subtitle={t("howItWorksSubtitle")} />
-      <ol className="mt-10 grid md:grid-cols-3 gap-x-10 gap-y-8">
+      <SectionHeading id="how-heading" title={t("howItWorksTitle")} />
+      <ol className="mt-8 grid md:grid-cols-3 gap-x-10 gap-y-8">
         {steps.map((s, i) => (
           <li key={s.title} className="border-t border-slate-300 dark:border-slate-700 pt-5">
-            <span className="font-display text-5xl font-light leading-none text-slate-300 dark:text-slate-700 tabular">
+            <span className="font-display text-4xl font-semibold leading-none text-primary-600 dark:text-primary-400 tabular">
               {i + 1}
             </span>
             <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-50">{s.title}</h3>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">{s.desc}</p>
+            <p className="mt-1.5 text-base leading-relaxed text-slate-600 dark:text-slate-400">{s.desc}</p>
           </li>
         ))}
       </ol>
@@ -81,63 +79,33 @@ export function HowItWorks() {
   );
 }
 
-/* ── Features (unequal blocks, no identical icon grid) ────────────── */
+/* ── Why it is handy: three plain promises and a Word picture ───── */
 
 export function Features() {
   const { t } = useLanguage();
-  const minor = [
+  const points = [
     { title: t("feat1Title"), desc: t("feat1Desc") },
-    { title: t("feat3Title"), desc: t("feat3Desc") },
     { title: t("feat2Title"), desc: t("feat2Desc") },
-    { title: t("feat5Title"), desc: t("feat5Desc") },
+    { title: t("feat3Title"), desc: t("feat3Desc") },
   ];
 
   return (
     <section id="features" aria-labelledby="features-heading" className="scroll-mt-20">
-      <SectionHeading id="features-heading" eyebrow={t("featuresEyebrow")} title={t("featuresTitle")} subtitle={t("featuresSubtitle")} />
-
-      <div className="mt-10 grid lg:grid-cols-5 gap-4">
-        {/* Privacy: the core promise */}
-        <article className="lg:col-span-2 rounded-[20px] bg-slate-900 dark:bg-slate-900 text-slate-100 p-7 sm:p-8 flex flex-col justify-between min-h-[300px] border border-slate-900 dark:border-slate-800">
-          <div>
-            <p className="eyebrow !text-slate-400 inline-flex items-center gap-2">
-              <Lock size={13} /> {t("featuresPrivacyEyebrow")}
-            </p>
-            <h3 className="font-display text-[1.7rem] leading-[1.15] font-semibold mt-3 text-slate-50">
-              {t("featuresPrivacyTitle")}
-            </h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-slate-300">{t("featuresPrivacyDesc")}</p>
-          </div>
-          <p className="mt-6 inline-flex items-center gap-2 text-sm text-slate-400">
-            <WifiOff size={15} /> {t("pwaBadgeOffline")}
-          </p>
-        </article>
-
-        {/* Word documents: show, don't tell */}
-        <article className="lg:col-span-3 rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7 sm:p-8 grid sm:grid-cols-[1fr_auto] gap-8 items-center">
-          <div>
-            <p className="eyebrow">{t("featuresWordEyebrow")}</p>
-            <h3 className="font-display text-[1.7rem] leading-[1.15] font-semibold mt-3 text-slate-900 dark:text-slate-50">
-              {t("featuresWordTitle")}
-            </h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">{t("featuresWordDesc")}</p>
-          </div>
-          <DocMock />
-        </article>
+      <SectionHeading id="features-heading" title={t("featuresTitle")} />
+      <div className="mt-8 grid lg:grid-cols-[minmax(0,1fr)_auto] gap-10 items-center">
+        <ul className="space-y-6">
+          {points.map((p) => (
+            <li key={p.title} className="flex gap-4">
+              <Check size={22} className="mt-0.5 flex-shrink-0 text-primary-600 dark:text-primary-400" aria-hidden />
+              <div>
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">{p.title}</h3>
+                <p className="mt-1 text-base leading-relaxed text-slate-600 dark:text-slate-400">{p.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <DocMock />
       </div>
-
-      <dl className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 rounded-[20px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 divide-y sm:divide-y-0 divide-slate-200 dark:divide-slate-800 overflow-hidden">
-        {minor.map((f, i) => (
-          <div
-            key={f.title}
-            className={`p-6 ${i > 0 ? "lg:border-l" : ""} ${i % 2 === 1 ? "sm:border-l" : ""} ${i >= 2 ? "sm:border-t lg:border-t-0" : ""} border-slate-200 dark:border-slate-800`}
-          >
-            <dt className="font-semibold text-slate-900 dark:text-slate-50">{f.title}</dt>
-            <dd className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{f.desc}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">{t("featuresFootnote")}</p>
     </section>
   );
 }
@@ -177,7 +145,7 @@ function DocMock() {
 export function Faq({ onContact }: { onContact: () => void }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState<number | null>(0);
-  const items = ([1, 2, 3, 4, 5, 6, 7, 8] as const).map((n) => ({
+  const items = ([1, 2, 3, 4, 5, 6] as const).map((n) => ({
     q: t(`faqQ${n}` as const),
     a: t(`faqA${n}` as const),
   }));
@@ -185,7 +153,7 @@ export function Faq({ onContact }: { onContact: () => void }) {
   return (
     <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-10 lg:gap-16">
       <div className="lg:sticky lg:top-24 self-start">
-        <SectionHeading id="faq-heading" eyebrow={t("faqEyebrow")} title={t("faqTitle")} subtitle={t("faqSubtitle")} />
+        <SectionHeading id="faq-heading" title={t("faqTitle")} subtitle={t("faqSubtitle")} />
         <button type="button" onClick={onContact} className="btn-secondary h-11 px-4 text-sm mt-6">
           {t("navContact")} <ArrowRight size={15} />
         </button>
@@ -217,7 +185,7 @@ export function Faq({ onContact }: { onContact: () => void }) {
               </h3>
               <div className="faq-body" id={`faq-a-${idx}`} role="region" aria-labelledby={`faq-q-${idx}`}>
                 <div>
-                  <p className="pb-6 pr-10 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 max-w-prose">{item.a}</p>
+                  <p className="pb-6 pr-10 text-base leading-relaxed text-slate-600 dark:text-slate-300 max-w-prose">{item.a}</p>
                 </div>
               </div>
             </div>
@@ -232,13 +200,13 @@ export function Faq({ onContact }: { onContact: () => void }) {
 
 export function BlogTeaser() {
   const { t, locale } = useLanguage();
-  const featured = [...posts].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 6);
+  const featured = [...posts].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3);
   const latin = locale === "uz-lat" || locale === "en";
 
   return (
     <section aria-labelledby="blog-heading">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <SectionHeading id="blog-heading" eyebrow={t("blogEyebrow")} title={t("blogTitle")} subtitle={t("blogSubtitle")} />
+        <SectionHeading id="blog-heading" title={t("blogTitle")} />
         <Link href="/blog" className="btn-secondary h-11 px-4 text-sm self-start sm:self-auto flex-shrink-0">
           {t("blogViewAll")} <ArrowRight size={15} />
         </Link>
@@ -250,10 +218,7 @@ export function BlogTeaser() {
           const desc = latin ? convertText(post.description, "cyrillic", "latin-old") : post.description;
           return (
             <article key={post.slug} className="group border-t border-slate-300 dark:border-slate-700 py-6">
-              <p className="text-xs text-slate-500 dark:text-slate-400 tabular">
-                {post.date} · {post.readingMinutes} {t("blogReadTime")}
-              </p>
-              <h3 className="mt-2 font-display text-xl leading-snug font-semibold text-slate-900 dark:text-slate-50">
+              <h3 className="font-display text-xl leading-snug font-semibold text-slate-900 dark:text-slate-50">
                 <Link
                   href={`/blog/${post.slug}`}
                   className="bg-[length:0%_1px] bg-no-repeat bg-left-bottom bg-gradient-to-r from-current to-current group-hover:bg-[length:100%_1px] transition-[background-size] duration-300"
@@ -261,7 +226,7 @@ export function BlogTeaser() {
                   {title}
                 </Link>
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-3">{desc}</p>
+              <p className="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-2">{desc}</p>
             </article>
           );
         })}

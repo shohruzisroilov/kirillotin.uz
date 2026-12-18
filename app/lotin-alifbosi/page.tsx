@@ -102,8 +102,7 @@ export default function LotinAlifbosiPage() {
         slug="lotin-alifbosi"
         breadcrumb="Lotin alifbosi jadvali"
         title="Oʻzbek lotin alifbosi jadvali"
-        lead="Kirill alifbosining har bir harfi amaldagi lotin va 2021-yilgi yangi lotin loyihasida qanday yozilishi, misol soʻzlar bilan."
-        leadCyrillic="Лотин алифбоси жадвали: кирилл, лотин ва янги лотин ҳарфлари ёнма-ён."
+        lead="Har bir kirill harfi lotinda qanday yozilishi, misol bilan."
         tool={
           <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
             <table className="w-full min-w-[640px] text-left text-[15px]">

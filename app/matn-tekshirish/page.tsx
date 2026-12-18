@@ -58,8 +58,7 @@ export default function MatnTekshirishPage() {
         slug="matn-tekshirish"
         breadcrumb="Matnni tekshirish"
         title="Matnni tekshirish: aralash harflar va apostroflar"
-        lead="Matnni qoʻying — soʻz ichida aralashgan kirill va lotin harflari, Oʻ va Gʻ dagi notoʻgʻri belgi va tutuq belgisi xatolari koʻrsatiladi. Hammasini bir tugma bilan tuzatasiz."
-        leadCyrillic="Матндаги аралаш кирилл ва лотин ҳарфларини топиш ва тузатиш."
+        lead="Matnni qoʻying. Aralashib ketgan kirill va lotin harflarini va notoʻgʻri apostroflarni topib, tuzatib beradi."
         tool={<TextCheckTool />}
         faqs={FAQS}
         article={

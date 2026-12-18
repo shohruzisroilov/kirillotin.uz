@@ -63,8 +63,7 @@ export default function LotindanKirilgaPage() {
         wide
         breadcrumb="Lotindan kirilga"
         title="Lotindan kirilga oʻgirish"
-        lead="Lotin yozuvidagi matnni chap oynaga qoʻying, kirillcha natija oʻng oynada darhol chiqadi. Oʻ va Gʻ ni qaysi apostrof bilan yozgan boʻlsangiz ham toʻgʻri taniladi."
-        leadCyrillic="Лотиндан кирилга ўгириш: матнни киритинг ёки Word файлни юкланг."
+        lead="Lotincha matnni yozing yoki qoʻying, kirillchasi darhol chiqadi."
         tool={<ConverterTool from="latin-old" to="cyrillic" />}
         faqs={FAQS}
         article={

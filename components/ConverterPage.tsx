@@ -35,7 +35,7 @@ function HomeContent() {
         <Converter onSuccess={onConvertSuccess} />
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 min-w-0 mt-24 sm:mt-32 space-y-24 sm:space-y-32">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 min-w-0 mt-20 sm:mt-28 space-y-20 sm:space-y-28">
         <HowItWorks />
         <Features />
         <div id="about" className="scroll-mt-20">

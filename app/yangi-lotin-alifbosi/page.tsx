@@ -37,7 +37,7 @@ const FAQS: ToolFaq[] = [
     a: "Toʻrttasi: Oʻ → Ö, Gʻ → Ğ, Sh → Ş, Ch → Ç. Qolgan harflar, jumladan Ng va tutuq belgisi, avvalgidek yoziladi.",
   },
   {
-    q: "Yangi lotindagi matnni eski lotinga qaytarsa boʻladimi?",
+    q: "Yangi lotindagi matnni oddiy lotinga qaytarsa boʻladimi?",
     a: "Ha. Konvertorda chap tomonda «Yangi lotin», oʻng tomonda «Lotin» yoki «Kirill»ni tanlang — oʻgirish ikki tomonga ishlaydi.",
   },
 ];
@@ -59,8 +59,7 @@ export default function YangiLotinPage() {
         wide
         breadcrumb="Yangi lotin alifbosi"
         title="Yangi lotin alifbosiga oʻgirish"
-        lead="Amaldagi lotin yoki kirill yozuvidagi matnni 2021-yilgi loyiha harflariga — Ö, Ğ, Ş, Ç — oʻgiring. Teskari yoʻnalish ham ishlaydi."
-        leadCyrillic="Янги лотин алифбосига ўгириш: Ў → Ö, Ғ → Ğ, Ш → Ş, Ч → Ç."
+        lead="Matnni 2021-yilgi yangi lotin harflariga oʻgiring: Ö, Ğ, Ş, Ç."
         tool={<ConverterTool from="latin-old" to="latin-new" />}
         faqs={FAQS}
         article={

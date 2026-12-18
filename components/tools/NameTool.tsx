@@ -8,10 +8,10 @@ import { nameForms, type NameForms } from "@/lib/names";
 import { copyToClipboard } from "@/lib/utils";
 
 const FORMS: { key: keyof NameForms; label: string; hint: string }[] = [
-  { key: "latin", label: "Lotin", hint: "Rasmiy yozuv" },
-  { key: "upper", label: "Katta harfda", hint: "Hujjat va anketalar uchun" },
-  { key: "plain", label: "Belgisiz", hint: "Email, login, ʻ va ʼ qabul qilmaydigan shakllar" },
-  { key: "cyrillic", label: "Kirill", hint: "Кирилл ёзувида" },
+  { key: "latin", label: "Lotincha", hint: "" },
+  { key: "upper", label: "Katta harfda", hint: "" },
+  { key: "plain", label: "Belgisiz", hint: "email va login uchun" },
+  { key: "cyrillic", label: "Kirillcha", hint: "" },
 ];
 
 /** Writes a full name in every common form at once, one name per line. */
@@ -43,10 +43,10 @@ export function NameTool() {
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
       <div className="rounded-[20px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-tool p-4 sm:p-5">
-        <label htmlFor="names-input" className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+        <label htmlFor="names-input" className="text-base font-semibold text-slate-900 dark:text-slate-50">
           Ism, familiya, otasining ismi
         </label>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Kirill yoki lotinda. Bir nechta odam boʻlsa — har birini yangi qatordan.</p>
+        <p className="mt-1 text-base text-slate-500 dark:text-slate-400">Bir nechta odam boʻlsa, har birini yangi qatorga yozing.</p>
         <textarea
           id="names-input"
           value={input}
@@ -71,8 +71,9 @@ export function NameTool() {
               return (
                 <div key={f.key} className="flex items-center gap-3 px-4 py-3">
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      <span className="font-semibold text-slate-700 dark:text-slate-300">{f.label}</span> · {f.hint}
+                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                      <span className="font-semibold text-slate-700 dark:text-slate-300">{f.label}</span>
+                      {f.hint && <> · {f.hint}</>}
                     </p>
                     <p lang={f.key === "cyrillic" ? "uz-Cyrl" : "uz"} className="mt-0.5 font-display text-lg text-slate-900 dark:text-slate-50 break-words">
                       {row[f.key]}

@@ -57,8 +57,7 @@ export default function IsmFamiliyaPage() {
         slug="ism-familiya-lotincha"
         breadcrumb="Ism-familiya lotincha"
         title="Ism-familiyani lotincha yozish"
-        lead="Ismni kirill yoki lotinda yozing — rasmiy lotin shakli, katta harfdagi varianti, belgisiz varianti va kirillchasi birdaniga chiqadi."
-        leadCyrillic="Исм-фамилияни лотинча ва кирилча ёзиш."
+        lead="Ismni kirill yoki lotinda yozing. Lotincha, katta harfda va kirillcha shakllari birdaniga chiqadi."
         tool={<NameTool />}
         faqs={FAQS}
         article={

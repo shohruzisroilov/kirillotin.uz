@@ -32,7 +32,7 @@ export function SiteHeader({ onContact, onDonate, wide = false }: SiteHeaderProp
   const { theme, toggleTheme } = useTheme();
   const { locale, setLocale, t } = useLanguage();
   const router = useRouter();
-  const { isHome, anchor, pathname } = useHomeAnchors();
+  const { isHome, pathname } = useHomeAnchors();
   const [mounted, setMounted] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -79,9 +79,6 @@ export function SiteHeader({ onContact, onDonate, wide = false }: SiteHeaderProp
   };
 
   const links: { href: string; label: string; internal?: boolean; active?: boolean; wideOnly?: boolean }[] = [
-    { href: anchor("#how-it-works"), label: t("navHowItWorks"), internal: !isHome },
-    { href: anchor("#harflar"), label: t("navAbout"), internal: !isHome, wideOnly: true },
-    { href: anchor("#faq"), label: t("navFaq"), internal: !isHome },
     { href: "/vositalar", label: t("navTools"), internal: true, active: pathname.startsWith("/vositalar") },
     { href: "/blog", label: t("navBlog"), internal: true, active: pathname.startsWith("/blog") },
   ];

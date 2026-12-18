@@ -58,8 +58,7 @@ export default function KlaviaturaPage() {
         slug="ozbek-klaviaturasi"
         breadcrumb="Oʻzbek klaviaturasi"
         title="Onlayn oʻzbek klaviaturasi"
-        lead="Klaviaturangizda yoʻq harflarni bosib yozing: lotinda Oʻ, Gʻ va tutuq belgisi, kirillda Ў, Қ, Ғ, Ҳ. Oddiy klaviaturada ham yozaverishingiz mumkin."
-        leadCyrillic="Ўзбек кирилл ва лотин ҳарфларини экрандаги клавиатурада ёзинг."
+        lead="Klaviaturada yoʻq harflarni shu yerda bosib yozing: Oʻ, Gʻ, Ў, Қ, Ғ, Ҳ."
         tool={<KeyboardTool />}
         faqs={FAQS}
         article={
