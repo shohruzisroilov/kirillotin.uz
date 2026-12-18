@@ -11,9 +11,7 @@ import {
   FileText,
   FileUp,
   Loader2,
-  Lock,
   Send,
-  Sparkles,
   Trash2,
   X,
 } from "lucide-react";
@@ -512,9 +510,7 @@ export function Converter({ onSuccess, preset }: ConverterProps) {
                     : "text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                 }`}
               >
-                <Sparkles size={13} />
-                <span className="hidden sm:inline">{t("panelAutoTag")}</span>
-                <span className="sr-only sm:hidden">{t("scriptAuto")}</span>
+                <span>{t("panelAutoTag")}</span>
               </button>
             </PaneHeader>
 
@@ -532,7 +528,6 @@ export function Converter({ onSuccess, preset }: ConverterProps) {
               {!input && (
                 <div className="absolute left-4 sm:left-5 top-[3.75rem] flex flex-wrap items-center gap-2 animate-fade-in">
                   <button type="button" onClick={trySample} className="btn-secondary h-9 px-3 text-sm">
-                    <Sparkles size={14} className="text-primary-600 dark:text-primary-400" />
                     {t("panelTrySample")}
                   </button>
                   <button type="button" onClick={handlePaste} className="btn-ghost h-9 px-3 text-sm">
@@ -688,11 +683,6 @@ export function Converter({ onSuccess, preset }: ConverterProps) {
         )}
       </section>
 
-      {/* One reassurance line; the keyboard shortcuts still work, they are just not advertised. */}
-      <p className="mt-3 px-1 inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
-        <Lock size={14} />
-        <span>{t("trustLocal")}</span>
-      </p>
 
       {/* Phones: keep Copy reachable while the result's own button is off screen. */}
       {copyBarVisible && (

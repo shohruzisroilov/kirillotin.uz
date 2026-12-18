@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Copy, Wand2 } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { useToast } from "@/components/ToastContext";
 import { track } from "@/lib/analytics";
 import { checkText, type IssueKind } from "@/lib/textCheck";
@@ -76,7 +76,7 @@ export function TextCheckTool() {
               <p className="font-display text-xl font-semibold text-slate-900 dark:text-slate-50">{total} ta tuzatish</p>
               <div className="flex gap-2">
                 <button type="button" onClick={applyFix} className="btn-secondary h-10 px-3.5 text-sm">
-                  <Wand2 size={15} /> Hammasini tuzatish
+                  Hammasini tuzatish
                 </button>
                 <button type="button" onClick={copyFixed} className="btn-primary h-10 px-3.5 text-sm">
                   {copied ? <Check size={15} /> : <Copy size={15} />} Nusxalash

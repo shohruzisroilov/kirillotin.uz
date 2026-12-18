@@ -258,7 +258,7 @@ export const translations: Record<Locale, TranslationDict> = {
     themeToggleDark: "Tungi rejimga oʻtish",
     themeToggleLight: "Kun rejimiga oʻtish",
 
-    heroBadge: "✨ 100% Bepul, Tezkor va Maxfiy Konvertor",
+    heroBadge: "100% Bepul, Tezkor va Maxfiy Konvertor",
     heroTitlePre: "Kirildan lotinga va lotindan kirilga",
     heroTitleHighlight: "",
     heroTitlePost: "",
@@ -484,7 +484,7 @@ export const translations: Record<Locale, TranslationDict> = {
     themeToggleDark: "Тунги режимга ўтиш",
     themeToggleLight: "Кун режимига ўтиш",
 
-    heroBadge: "✨ 100% Бепул, Тезкор ва Махфий Конвертор",
+    heroBadge: "100% Бепул, Тезкор ва Махфий Конвертор",
     heroTitlePre: "Кирилдан лотинга ва лотиндан кирилга",
     heroTitleHighlight: "",
     heroTitlePost: "",
@@ -710,7 +710,7 @@ export const translations: Record<Locale, TranslationDict> = {
     themeToggleDark: "Перейти на тёмную тему",
     themeToggleLight: "Перейти на светлую тему",
 
-    heroBadge: "✨ 100% Бесплатно, Быстро и Конфиденциально",
+    heroBadge: "100% Бесплатно, Быстро и Конфиденциально",
     heroTitlePre: "Узбекская кириллица в латиницу и обратно",
     heroTitleHighlight: "",
     heroTitlePost: "",
@@ -936,7 +936,7 @@ export const translations: Record<Locale, TranslationDict> = {
     themeToggleDark: "Switch to dark mode",
     themeToggleLight: "Switch to light mode",
 
-    heroBadge: "✨ 100% Free, Instant & Private Transliteration",
+    heroBadge: "100% Free, Instant & Private Transliteration",
     heroTitlePre: "Uzbek Cyrillic to Latin and back",
     heroTitleHighlight: "",
     heroTitlePost: "",

@@ -105,8 +105,7 @@ export function QuickConvert() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-t border-slate-200 dark:border-slate-800">
-        <p className="text-xs text-slate-500 dark:text-slate-400">{t("trustLocal")}</p>
+      <div className="flex flex-wrap items-center justify-end gap-3 px-5 sm:px-6 py-4 border-t border-slate-200 dark:border-slate-800">
         <button type="button" onClick={openFull} className="btn-primary h-11 px-4 text-sm">
           {t("quickOpenFull")} <ArrowRight size={15} />
         </button>

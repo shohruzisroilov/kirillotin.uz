@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Lock } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { toolText } from "@/components/tools/ToolLinks";
 import { TOOLS } from "@/lib/tools";
@@ -25,9 +24,6 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
               </span>
             </Link>
             <p className="leading-relaxed text-slate-600 dark:text-slate-400">{t("footerDesc")}</p>
-            <p className="inline-flex items-center gap-2 text-slate-700 dark:text-slate-300 font-medium">
-              <Lock size={14} /> {t("footerPrivacyNote")}
-            </p>
           </div>
 
           <FooterCol title={t("blogTitle")}>
