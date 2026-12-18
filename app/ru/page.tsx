@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ConverterPage } from "@/components/ConverterPage";
 import { buildPageMetadata } from "@/lib/seo";
 import { getConverterPageJsonLd } from "@/lib/schema";
+import { HOME_LANGUAGES } from "@/lib/routes";
 import { SITE_URL } from "@/lib/site";
 import { translations } from "@/lib/translations";
 
@@ -14,11 +15,7 @@ export const metadata: Metadata = buildPageMetadata({
   useAbsoluteTitle: true,
   locale: "ru_RU",
   alternateLocales: ["uz_UZ", "en_US"],
-  languages: {
-    uz: SITE_URL,
-    en: `${SITE_URL}/en`,
-    ru: `${SITE_URL}/ru`,
-  },
+  languages: HOME_LANGUAGES,
   keywords: [
     "конвертер кириллица латиница",
     "узбекская кириллица в латиницу",

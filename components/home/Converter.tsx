@@ -12,6 +12,7 @@ import {
   FileUp,
   Loader2,
   Lock,
+  Send,
   Sparkles,
   Trash2,
   X,
@@ -19,6 +20,8 @@ import {
 import { useToast } from "@/components/ToastContext";
 import { useLanguage } from "@/components/LanguageContext";
 import { Script, convertText, detectScript } from "@/lib/converter";
+import { track } from "@/lib/analytics";
+import { SITE_URL } from "@/lib/site";
 import {
   copyToClipboard,
   downloadAsTextFile,
@@ -61,16 +64,24 @@ function countWords(str: string) {
 interface ConverterProps {
   /** Called after a successful copy or download (used for the gentle donate prompt). */
   onSuccess?: () => void;
+  /**
+   * Fixed starting direction for a landing page (e.g. /lotindan-kirilga).
+   * The visitor's saved direction is ignored there, so the page does what
+   * its title promises; auto-detection still flips it for pasted text.
+   */
+  preset?: { from: Script; to: Script };
 }
 
-export function Converter({ onSuccess }: ConverterProps) {
+export function Converter({ onSuccess, preset }: ConverterProps) {
   const { addToast } = useToast();
   const { t, locale } = useLanguage();
 
+  /* A landing page keeps its own draft so it never shows the home page's text in the wrong direction. */
+  const inputKey = preset ? `converter-input-${preset.from}-${preset.to}` : "converter-input";
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
-  const [fromScript, setFromScript] = useState<Script>("cyrillic");
-  const [toScript, setToScript] = useState<Script>("latin-old");
+  const [fromScript, setFromScript] = useState<Script>(preset?.from ?? "cyrillic");
+  const [toScript, setToScript] = useState<Script>(preset?.to ?? "latin-old");
   const [autoDetect, setAutoDetect] = useState(true);
 
   const [fileName, setFileName] = useState("");
@@ -126,21 +137,30 @@ export function Converter({ onSuccess }: ConverterProps) {
 
   /* ── Persisted settings ─────────────────────────────────────────── */
   useEffect(() => {
-    const savedIn = getFromLocalStorage("converter-input");
+    const savedIn = getFromLocalStorage(inputKey);
     const savedFrom = getFromLocalStorage("converter-from-script");
     const savedTo = getFromLocalStorage(TO_SCRIPT_KEY);
     const savedAuto = getFromLocalStorage("converter-auto-detect");
     if (savedIn) setInput(savedIn);
+    if (preset) return;
     if (isScript(savedFrom)) setFromScript(savedFrom);
     if (isScript(savedTo)) setToScript(savedTo);
     if (savedAuto !== null) setAutoDetect(savedAuto === "true");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => saveToLocalStorage("converter-input", input), [input]);
+  useEffect(() => saveToLocalStorage(inputKey, input), [input, inputKey]);
   useEffect(() => saveToLocalStorage("converter-output", output), [output]);
-  useEffect(() => saveToLocalStorage("converter-from-script", fromScript), [fromScript]);
-  useEffect(() => saveToLocalStorage(TO_SCRIPT_KEY, toScript), [toScript]);
-  useEffect(() => saveToLocalStorage("converter-auto-detect", String(autoDetect)), [autoDetect]);
+  /* Landing pages keep their own direction and leave the home page's choice alone. */
+  useEffect(() => {
+    if (!preset) saveToLocalStorage("converter-from-script", fromScript);
+  }, [fromScript, preset]);
+  useEffect(() => {
+    if (!preset) saveToLocalStorage(TO_SCRIPT_KEY, toScript);
+  }, [toScript, preset]);
+  useEffect(() => {
+    if (!preset) saveToLocalStorage("converter-auto-detect", String(autoDetect));
+  }, [autoDetect, preset]);
 
   /* ── Conversion ─────────────────────────────────────────────────── */
   useEffect(() => {
@@ -217,11 +237,20 @@ export function Converter({ onSuccess }: ConverterProps) {
       setCopied(true);
       addToast(t("toastCopied"), "success", 1500);
       setTimeout(() => setCopied(false), 2000);
+      track("copy_result", { from: fromScript, to: toScript, chars: output.length });
       onSuccess?.();
     } else {
       addToast(t("toastCopyError"), "error");
     }
-  }, [output, addToast, t, onSuccess]);
+  }, [output, addToast, t, onSuccess, fromScript, toScript]);
+
+  /* Shares the site, never the visitor's text: that stays in the browser. */
+  const handleShareTelegram = useCallback(() => {
+    const url = `${SITE_URL}${window.location.pathname === "/" ? "" : window.location.pathname}`;
+    const href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(t("shareText"))}`;
+    window.open(href, "_blank", "noopener,noreferrer");
+    track("share_telegram", { from: fromScript, to: toScript });
+  }, [t, fromScript, toScript]);
 
   const baseName = () => (fileName ? fileName.replace(/\.[^/.]+$/, "") : "kirillotin");
 
@@ -232,9 +261,10 @@ export function Converter({ onSuccess }: ConverterProps) {
       return;
     }
     downloadAsTextFile(output, `${baseName()}_converted.txt`);
+    track("download_result", { format: "txt", from: fromScript, to: toScript });
     onSuccess?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [output, fileName, addToast, t, onSuccess]);
+  }, [output, fileName, addToast, t, onSuccess, fromScript, toScript]);
 
   const handleDownloadDocx = useCallback(async () => {
     setDownloadOpen(false);
@@ -249,6 +279,7 @@ export function Converter({ onSuccess }: ConverterProps) {
         (txt) => convertText(txt, fromScript, toScript),
         `${sourceFile.name.replace(/\.[^/.]+$/, "")}_converted.docx`
       );
+      track("download_result", { format: "docx", from: fromScript, to: toScript });
       onSuccess?.();
     } catch (err) {
       addToast(err instanceof Error ? err.message : t("toastFileLoadError"), "error");
@@ -338,6 +369,7 @@ export function Converter({ onSuccess }: ConverterProps) {
       setAutoDetect(true);
       applyDetectedScript(text);
       addToast(t("toastFileLoaded").replace("{name}", file.name), "success", 1800);
+      track("file_upload", { format: isDocx ? "docx" : "txt" });
     } catch (err) {
       addToast(err instanceof Error ? err.message : t("uploaderErrRead"), "error");
     } finally {
@@ -624,6 +656,15 @@ export function Converter({ onSuccess }: ConverterProps) {
                     </div>
                   )}
                 </div>
+                <button
+                  type="button"
+                  onClick={handleShareTelegram}
+                  aria-label={t("shareTelegram")}
+                  title={t("shareTelegram")}
+                  className="btn-ghost h-10 sm:h-9 w-10 sm:w-9 text-sm"
+                >
+                  <Send size={15} />
+                </button>
                 <button
                   type="button"
                   onClick={handleCopy}

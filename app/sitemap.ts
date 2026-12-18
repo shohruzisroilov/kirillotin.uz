@@ -1,57 +1,35 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/lib/posts";
+import { HOME_LANGUAGES } from "@/lib/routes";
 import { SITE_URL } from "@/lib/site";
+import { TOOLS } from "@/lib/tools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: SITE_URL,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1.0,
-      alternates: {
-        languages: {
-          uz: SITE_URL,
-          en: `${SITE_URL}/en`,
-          ru: `${SITE_URL}/ru`,
-        },
-      },
-    },
-    {
-      url: `${SITE_URL}/en`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-      alternates: {
-        languages: {
-          uz: SITE_URL,
-          en: `${SITE_URL}/en`,
-          ru: `${SITE_URL}/ru`,
-        },
-      },
-    },
-    {
-      url: `${SITE_URL}/ru`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-      alternates: {
-        languages: {
-          uz: SITE_URL,
-          en: `${SITE_URL}/en`,
-          ru: `${SITE_URL}/ru`,
-        },
-      },
-    },
-    {
-      url: `${SITE_URL}/blog`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
+  const homePages: MetadataRoute.Sitemap = [
+    { url: SITE_URL, priority: 1.0 },
+    { url: `${SITE_URL}/uz-cyrl`, priority: 0.9 },
+    { url: `${SITE_URL}/en`, priority: 0.9 },
+    { url: `${SITE_URL}/ru`, priority: 0.9 },
+  ].map((p) => ({
+    ...p,
+    lastModified: now,
+    changeFrequency: "weekly" as const,
+    alternates: { languages: HOME_LANGUAGES },
+  }));
+
+  const hubPages: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}/vositalar`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
   ];
+
+  const toolPages: MetadataRoute.Sitemap = TOOLS.map((tool) => ({
+    url: `${SITE_URL}/${tool.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
 
   const postPages: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
@@ -60,5 +38,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticPages, ...postPages];
+  return [...homePages, ...hubPages, ...toolPages, ...postPages];
 }

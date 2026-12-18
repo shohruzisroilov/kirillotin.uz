@@ -5,9 +5,11 @@ import Link from "next/link";
 import { Lock } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { useHomeAnchors } from "@/components/home/useHomeAnchors";
+import { toolText } from "@/components/tools/ToolLinks";
+import { TOOLS } from "@/lib/tools";
 
 export function SiteFooter({ onDonate }: { onDonate: () => void }) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const { anchor } = useHomeAnchors();
   const year = new Date().getFullYear();
   const linkCls =
@@ -16,7 +18,7 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
   return (
     <footer className="mt-24 border-t border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 text-sm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
           <div className="space-y-4 max-w-sm">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <Image src="/logo.png" alt="" width={28} height={28} className="w-7 h-7 object-contain" />
@@ -46,12 +48,23 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
             <li><Link href="/blog/yangi-lotin-alifbosi-islohoti" className={linkCls}>{t("scriptLatinNew")} (2021)</Link></li>
           </FooterCol>
 
+          <FooterCol title={t("navTools")}>
+            {TOOLS.map((tool) => (
+              <li key={tool.slug}>
+                <Link href={`/${tool.slug}`} className={linkCls}>
+                  {toolText(tool, "name", locale)}
+                </Link>
+              </li>
+            ))}
+          </FooterCol>
+
           <FooterCol title={t("footerContactTitle")}>
             <li><a href="https://t.me/Shohruz_Isroilov" target="_blank" rel="noopener noreferrer" className={linkCls}>Telegram</a></li>
             <li><a href="https://www.linkedin.com/in/shohruzisroilov/" target="_blank" rel="noopener noreferrer" className={linkCls}>LinkedIn</a></li>
             <li><button type="button" onClick={onDonate} className={`${linkCls} text-left`}>{t("navDonate")}</button></li>
             <li className="pt-2 flex flex-wrap gap-x-4">
               <Link href="/" className={linkCls}>Oʻzbekcha</Link>
+              <Link href="/uz-cyrl" className={linkCls}>Ўзбекча</Link>
               <Link href="/ru" className={linkCls}>Русский</Link>
               <Link href="/en" className={linkCls}>English</Link>
             </li>

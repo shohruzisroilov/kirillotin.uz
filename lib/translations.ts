@@ -9,6 +9,7 @@ export interface TranslationDict {
   navHowItWorks: string;
   navFaq: string;
   navBlog: string;
+  navTools: string;
   navContact: string;
   navDonate: string;
   contactTooltip: string;
@@ -44,6 +45,8 @@ export interface TranslationDict {
   panelOutputHeader: string;
   panelOutputCopy: string;
   panelOutputCopied: string;
+  shareTelegram: string;
+  shareText: string;
   panelOutputDownload: string;
   panelOutputPlaceholder: string;
   panelCharCount: string;
@@ -248,6 +251,7 @@ export const translations: Record<Locale, TranslationDict> = {
     navHowItWorks: "Qanday ishlaydi?",
     navFaq: "Savollar",
     navBlog: "Blog",
+    navTools: "Vositalar",
     navContact: "Bogʻlanish",
     navDonate: "Donat",
     contactTooltip: "Dasturchi bilan bogʻlanish",
@@ -280,6 +284,8 @@ export const translations: Record<Locale, TranslationDict> = {
     panelOutputHeader: "Natija",
     panelOutputCopy: "Nusxalash",
     panelOutputCopied: "Nusxalandi!",
+    shareTelegram: "Telegramda ulashish",
+    shareText: "Kiril ↔ lotin: matn va Word fayllarni bepul oʻgiradigan sayt",
     panelOutputDownload: "Yuklab olish",
     panelOutputPlaceholder: "Natija shu yerda koʻrinadi...",
     panelCharCount: "belgi",
@@ -471,6 +477,7 @@ export const translations: Record<Locale, TranslationDict> = {
     navHowItWorks: "Қандай ишлайди?",
     navFaq: "Саволлар",
     navBlog: "Блог",
+    navTools: "Воситалар",
     navContact: "Боғланиш",
     navDonate: "Донат",
     contactTooltip: "Дастурчи билан боғланиш",
@@ -503,6 +510,8 @@ export const translations: Record<Locale, TranslationDict> = {
     panelOutputHeader: "Натижа",
     panelOutputCopy: "Нусхалаш",
     panelOutputCopied: "Нусхаланди!",
+    shareTelegram: "Телеграмда улашиш",
+    shareText: "Кирил ↔ лотин: матн ва Word файлларни бепул ўгирадиган сайт",
     panelOutputDownload: "Юклаб олиш",
     panelOutputPlaceholder: "Натижа шу ерда кўринади...",
     panelCharCount: "белги",
@@ -694,6 +703,7 @@ export const translations: Record<Locale, TranslationDict> = {
     navHowItWorks: "Как это работает?",
     navFaq: "Вопросы",
     navBlog: "Блог",
+    navTools: "Инструменты",
     navContact: "Контакты",
     navDonate: "Донат",
     contactTooltip: "Связаться с разработчиком",
@@ -726,6 +736,8 @@ export const translations: Record<Locale, TranslationDict> = {
     panelOutputHeader: "Результат",
     panelOutputCopy: "Копировать",
     panelOutputCopied: "Скопировано!",
+    shareTelegram: "Поделиться в Telegram",
+    shareText: "Бесплатный перевод узбекского текста и Word-файлов с кириллицы на латиницу",
     panelOutputDownload: "Скачать",
     panelOutputPlaceholder: "Результат появится здесь...",
     panelCharCount: "знаков",
@@ -917,6 +929,7 @@ export const translations: Record<Locale, TranslationDict> = {
     navHowItWorks: "How It Works",
     navFaq: "FAQ",
     navBlog: "Blog",
+    navTools: "Tools",
     navContact: "Contact",
     navDonate: "Donate",
     contactTooltip: "Contact developer",
@@ -949,6 +962,8 @@ export const translations: Record<Locale, TranslationDict> = {
     panelOutputHeader: "Result",
     panelOutputCopy: "Copy",
     panelOutputCopied: "Copied!",
+    shareTelegram: "Share on Telegram",
+    shareText: "Free Uzbek Cyrillic ↔ Latin converter for text and Word files",
     panelOutputDownload: "Download",
     panelOutputPlaceholder: "Conversion result appears here...",
     panelCharCount: "chars",

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kiril ↔ Lotin</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <strong>Kiril ↔ Lotin</strong>
+      <label class="dir">
+        <span class="sr-only">Yoʻnalish</span>
+        <select id="dir">
+          <option value="auto:latin-old">Avto → Lotin</option>
+          <option value="auto:cyrillic">Avto → Kirill</option>
+          <option value="auto:latin-new">Avto → Yangi lotin</option>
+        </select>
+      </label>
+    </header>
+    <label class="sr-only" for="in">Matn</label>
+    <textarea id="in" rows="5" placeholder="Matnni shu yerga yozing yoki qoʻying" autofocus></textarea>
+    <label class="sr-only" for="out">Natija</label>
+    <textarea id="out" rows="5" readonly placeholder="Natija"></textarea>
+    <footer>
+      <a href="https://www.kirillotin.uz/word-kiril-lotin" target="_blank" rel="noopener">Word fayl uchun — kirillotin.uz</a>
+      <button id="copy" type="button">Nusxalash</button>
+    </footer>
+    <script src="converter.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

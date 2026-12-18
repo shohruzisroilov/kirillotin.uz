@@ -146,3 +146,79 @@ export function getConverterPageJsonLd({
     ],
   };
 }
+
+export interface ToolSchemaInput {
+  /** Path such as "/kirildan-lotinga". */
+  path: string;
+  name: string;
+  description: string;
+  breadcrumb: string;
+  faqs?: { q: string; a: string }[];
+  /** "WebApplication" for interactive tools, "WebPage" for reference pages. */
+  kind?: "WebApplication" | "WebPage";
+}
+
+/** JSON-LD for a standalone tool page: the tool, its breadcrumb and FAQ. */
+export function getToolPageJsonLd({
+  path,
+  name,
+  description,
+  breadcrumb,
+  faqs = [],
+  kind = "WebApplication",
+}: ToolSchemaInput) {
+  const url = `${SITE_URL}${path}`;
+  const main =
+    kind === "WebApplication"
+      ? {
+          "@type": "WebApplication",
+          "@id": `${url}#webapp`,
+          name,
+          url,
+          description,
+          applicationCategory: "UtilitiesApplication",
+          operatingSystem: "Any",
+          inLanguage: "uz",
+          isAccessibleForFree: true,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "UZS" },
+          publisher: { "@id": `${SITE_URL}/#org` },
+          author: AUTHOR_PERSON_LD,
+        }
+      : {
+          "@type": "WebPage",
+          "@id": `${url}#webpage`,
+          name,
+          url,
+          description,
+          inLanguage: "uz",
+          publisher: { "@id": `${SITE_URL}/#org` },
+          author: AUTHOR_PERSON_LD,
+        };
+
+  const graph: Record<string, unknown>[] = [
+    main,
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Bosh sahifa", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Vositalar", item: `${SITE_URL}/vositalar` },
+        { "@type": "ListItem", position: 3, name: breadcrumb, item: url },
+      ],
+    },
+  ];
+
+  if (faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    });
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
+}

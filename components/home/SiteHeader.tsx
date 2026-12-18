@@ -9,6 +9,7 @@ import { useTheme } from "@/components/ThemeProvider";
 import { useLanguage } from "@/components/LanguageContext";
 import type { Locale } from "@/lib/translations";
 import { useHomeAnchors } from "@/components/home/useHomeAnchors";
+import { HOME_PATH_BY_LOCALE } from "@/lib/routes";
 
 /** Width of the converter row on the home page (header aligns to it). */
 export const WIDE_CONTAINER = "max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8";
@@ -73,15 +74,15 @@ export function SiteHeader({ onContact, onDonate, wide = false }: SiteHeaderProp
     setLangOpen(false);
     // Only the converter has per-language URLs; other pages just re-render.
     if (!isHome) return;
-    if (code === "en" && pathname !== "/en") router.push("/en");
-    else if (code === "ru" && pathname !== "/ru") router.push("/ru");
-    else if ((code === "uz-lat" || code === "uz-cyr") && (pathname === "/en" || pathname === "/ru")) router.push("/");
+    const target = HOME_PATH_BY_LOCALE[code];
+    if (pathname !== target) router.push(target);
   };
 
-  const links: { href: string; label: string; internal?: boolean; active?: boolean }[] = [
+  const links: { href: string; label: string; internal?: boolean; active?: boolean; wideOnly?: boolean }[] = [
     { href: anchor("#how-it-works"), label: t("navHowItWorks"), internal: !isHome },
-    { href: anchor("#harflar"), label: t("navAbout"), internal: !isHome },
+    { href: anchor("#harflar"), label: t("navAbout"), internal: !isHome, wideOnly: true },
     { href: anchor("#faq"), label: t("navFaq"), internal: !isHome },
+    { href: "/vositalar", label: t("navTools"), internal: true, active: pathname.startsWith("/vositalar") },
     { href: "/blog", label: t("navBlog"), internal: true, active: pathname.startsWith("/blog") },
   ];
 
@@ -119,7 +120,7 @@ export function SiteHeader({ onContact, onDonate, wide = false }: SiteHeaderProp
                 key={l.href}
                 href={l.href}
                 aria-current={l.active ? "page" : undefined}
-                className={`px-3 py-2 rounded-lg smooth-transition ${
+                className={`px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap smooth-transition ${l.wideOnly ? "hidden xl:inline-block " : ""}${
                   l.active
                     ? "text-slate-900 dark:text-slate-50 bg-slate-100 dark:bg-slate-900"
                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-slate-900"
@@ -128,12 +129,12 @@ export function SiteHeader({ onContact, onDonate, wide = false }: SiteHeaderProp
                 {l.label}
               </Link>
             ) : (
-              <a key={l.href} href={l.href} className="px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-slate-900 smooth-transition">
+              <a key={l.href} href={l.href} className={`${l.wideOnly ? "hidden xl:inline-block " : ""}px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-slate-900 smooth-transition`}>
                 {l.label}
               </a>
             )
           )}
-          <button type="button" onClick={onContact} className="px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-slate-900 smooth-transition">
+          <button type="button" onClick={onContact} className="px-2.5 xl:px-3 py-2 rounded-lg whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-50 dark:hover:bg-slate-900 smooth-transition">
             {t("navContact")}
           </button>
         </nav>

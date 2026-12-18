@@ -119,6 +119,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  verification: {
+    yandex: "e208caae4409ea30",
+  },
   formatDetection: {
     email: false,
     address: false,

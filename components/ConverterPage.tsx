@@ -1,15 +1,14 @@
 "use client";
 
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 import { useLanguage } from "@/components/LanguageContext";
 import { SeoContent } from "@/components/SeoContent";
 import { Converter } from "@/components/home/Converter";
-import { DONATE_KEY, SiteShell, useSiteShell } from "@/components/home/SiteShell";
+import { SiteShell, useSiteShell } from "@/components/home/SiteShell";
 import { WIDE_CONTAINER } from "@/components/home/SiteHeader";
 import { BlogTeaser, Faq, Features, Hero, HowItWorks } from "@/components/home/Sections";
-import { getFromLocalStorage, saveToLocalStorage } from "@/lib/utils";
-
-const DONATE_COOLDOWN_MS = 5 * 24 * 60 * 60 * 1000;
+import { useDonatePrompt } from "@/components/home/useDonatePrompt";
+import { ToolLinks } from "@/components/tools/ToolLinks";
 
 export function ConverterPage() {
   return (
@@ -21,20 +20,12 @@ export function ConverterPage() {
 
 function HomeContent() {
   const { locale, t } = useLanguage();
-  const { openContact, openDonate } = useSiteShell();
+  const { openContact } = useSiteShell();
+  const onConvertSuccess = useDonatePrompt();
 
   useEffect(() => {
     document.title = t("metaTitle");
   }, [locale, t]);
-
-  /* A gentle, rate-limited donate prompt after a successful copy/download. */
-  const onConvertSuccess = useCallback(() => {
-    const last = Number(getFromLocalStorage(DONATE_KEY) || 0);
-    const now = Date.now();
-    if (now - last < DONATE_COOLDOWN_MS) return;
-    saveToLocalStorage(DONATE_KEY, String(now));
-    setTimeout(openDonate, 1200);
-  }, [openDonate]);
 
   return (
     <main id="main" className="flex-1 w-full min-w-0">
@@ -51,6 +42,7 @@ function HomeContent() {
           <SeoContent />
         </div>
         <Faq onContact={openContact} />
+        <ToolLinks />
         <BlogTeaser />
       </div>
     </main>

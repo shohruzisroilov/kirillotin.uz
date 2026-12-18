@@ -6,8 +6,20 @@
 - [Uzbek Home (Kiril ↔ Lotin)](https://www.kirillotin.uz/): Primary online converter for Uzbek text, `.txt`, and `.docx` files.
 - [English Converter](https://www.kirillotin.uz/en): Uzbek Cyrillic to Latin and Latin to Cyrillic converter in English.
 - [Russian Converter](https://www.kirillotin.uz/ru): Конвертер узбекской кириллицы в латиницу на русском языке.
+- [Uzbek Cyrillic Converter](https://www.kirillotin.uz/uz-cyrl): Кирилдан лотинга ва лотиндан кирилга — the converter with an Uzbek Cyrillic interface.
 - [Blog & Guides](https://www.kirillotin.uz/blog): 18 guides on Uzbek orthography, apostrophe rules, X vs H, keyboards, and `.docx` conversion.
 - [Author — Shohruz Isroilov (LinkedIn)](https://www.linkedin.com/in/shohruzisroilov/): Creator and technical reviewer of all guides.
+
+## Tools
+- [All tools](https://www.kirillotin.uz/vositalar): Index of every free Uzbek-language tool on the site.
+- [Cyrillic to Latin](https://www.kirillotin.uz/kirildan-lotinga): Converter preset to Cyrillic → Latin, with letter-by-letter rules.
+- [Latin to Cyrillic](https://www.kirillotin.uz/lotindan-kirilga): Converter preset to Latin → Cyrillic; any apostrophe variant in Oʻ/Gʻ is accepted.
+- [Word (.docx) Cyrillic ↔ Latin](https://www.kirillotin.uz/word-kiril-lotin): Convert a Word document while keeping its formatting.
+- [New Latin alphabet (2021 draft)](https://www.kirillotin.uz/yangi-lotin-alifbosi): Convert to Ö, Ğ, Ş, Ç and see which letters change.
+- [Uzbek Latin alphabet table](https://www.kirillotin.uz/lotin-alifbosi): All 35 Cyrillic letters with Latin and 2021-draft equivalents and examples.
+- [Names in Latin](https://www.kirillotin.uz/ism-familiya-lotincha): Write a full name in Latin, UPPERCASE, apostrophe-free and Cyrillic forms.
+- [Uzbek on-screen keyboard](https://www.kirillotin.uz/ozbek-klaviaturasi): Type Oʻ, Gʻ, ʼ and Ў, Қ, Ғ, Ҳ without changing the system layout.
+- [Text checker](https://www.kirillotin.uz/matn-tekshirish): Find mixed Cyrillic/Latin look-alike letters and wrong apostrophes, and fix them.
 
 ## Supported Writing Systems (6 Directions)
 - **Uzbek Cyrillic** (`Кирилл`: А–Я, Ў, Қ, Ғ, Ҳ)

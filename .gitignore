@@ -56,3 +56,7 @@ Thumbs.db
 .agents/
 .impeccable/
 skills-lock.json
+
+# Chrome extension build output
+extension/dist/
+extension/*.zip

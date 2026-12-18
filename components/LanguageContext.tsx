@@ -16,6 +16,7 @@ function resolveRouteLocale(pathname: string | null): Locale | null {
   if (!pathname) return null;
   if (pathname === "/en" || pathname.startsWith("/en/")) return "en";
   if (pathname === "/ru" || pathname.startsWith("/ru/")) return "ru";
+  if (pathname === "/uz-cyrl" || pathname.startsWith("/uz-cyrl/")) return "uz-cyr";
   return null;
 }
 
