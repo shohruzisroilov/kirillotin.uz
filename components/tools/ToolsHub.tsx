@@ -7,20 +7,20 @@ import type { Locale } from "@/lib/translations";
 
 const COPY: Record<Locale, { title: string; lead: string }> = {
   "uz-lat": {
-    title: "Oʻzbek tili uchun vositalar",
-    lead: "Hammasi bepul, roʻyxatdan oʻtishsiz va brauzeringizda ishlaydi: matn hech qayerga yuborilmaydi.",
+    title: "Imkoniyatlar",
+    lead: "Matnni oʻgirishdan tashqari shu yerda yana nimalar qilish mumkin. Hammasi bepul.",
   },
   "uz-cyr": {
-    title: "Ўзбек тили учун воситалар",
-    lead: "Ҳаммаси бепул, рўйхатдан ўтишсиз ва браузерингизда ишлайди: матн ҳеч қаерга юборилмайди.",
+    title: "Имкониятлар",
+    lead: "Матнни ўгиришдан ташқари шу ерда яна нималар қилиш мумкин. Ҳаммаси бепул.",
   },
   ru: {
-    title: "Инструменты для узбекского языка",
-    lead: "Всё бесплатно, без регистрации и работает в браузере: текст никуда не отправляется.",
+    title: "Возможности",
+    lead: "Что ещё можно сделать на сайте, кроме перевода текста. Всё бесплатно.",
   },
   en: {
-    title: "Tools for the Uzbek language",
-    lead: "Free, no sign-up, and everything runs in your browser: your text is never uploaded.",
+    title: "Features",
+    lead: "What else you can do here besides converting text. All free.",
   },
 };
 

@@ -9,10 +9,10 @@ import type { Locale } from "@/lib/translations";
 import { TOOLS, type ToolInfo, type ToolSlug } from "@/lib/tools";
 
 const HEADINGS: Record<Locale, string> = {
-  "uz-lat": "Boshqa vositalar",
-  "uz-cyr": "Бошқа воситалар",
-  ru: "Другие инструменты",
-  en: "More tools",
+  "uz-lat": "Boshqa imkoniyatlar",
+  "uz-cyr": "Бошқа имкониятлар",
+  ru: "Другие возможности",
+  en: "More features",
 };
 
 export function toolText(tool: ToolInfo, field: "name" | "blurb", locale: Locale): string {

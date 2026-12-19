@@ -202,7 +202,7 @@ export function getToolPageJsonLd({
       "@id": `${url}#breadcrumb`,
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Bosh sahifa", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "Vositalar", item: `${SITE_URL}/vositalar` },
+        { "@type": "ListItem", position: 2, name: "Imkoniyatlar", item: `${SITE_URL}/vositalar` },
         { "@type": "ListItem", position: 3, name: breadcrumb, item: url },
       ],
     },
