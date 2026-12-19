@@ -28,8 +28,8 @@ const nextConfig: NextConfig = {
   },
   // OG images read these at request time (lib/og.tsx).
   outputFileTracingIncludes: {
-    "/opengraph-image": ["./assets/fonts/*.ttf", "./public/logo.png"],
-    "/blog/[slug]/opengraph-image": ["./assets/fonts/*.ttf", "./public/logo.png"],
+    "/opengraph-image": ["./assets/fonts/*.ttf", "./public/logo-kl.png"],
+    "/blog/[slug]/opengraph-image": ["./assets/fonts/*.ttf", "./public/logo-kl.png"],
   },
   async headers() {
     return [

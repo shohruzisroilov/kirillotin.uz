@@ -40,8 +40,8 @@ for (const file of ["manifest.json", "background.js", "inject.js", "popup.html",
   await copyFile(join(src, file), join(dist, file));
 }
 
-// 3. Icons in the sizes Chrome asks for, from the site icon.
-const icon = join(root, "public", "icons", "icon-512.png");
+// 3. Icons in the sizes Chrome asks for, from the transparent site logo.
+const icon = join(root, "public", "logo-kl.png");
 for (const size of [16, 32, 48, 128]) {
   await sharp(icon).resize(size, size).png().toFile(join(dist, "icons", `icon-${size}.png`));
 }

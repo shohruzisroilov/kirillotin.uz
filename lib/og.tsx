@@ -37,7 +37,7 @@ let logoPromise: Promise<string> | null = null;
 
 /** The site logo as a data URL (satori cannot read files by path). */
 export function loadOgLogo() {
-  logoPromise ??= readFile(join(process.cwd(), "public/logo.png")).then(
+  logoPromise ??= readFile(join(process.cwd(), "public/logo-kl.png")).then(
     (buf) => `data:image/png;base64,${buf.toString("base64")}`
   );
   return logoPromise;

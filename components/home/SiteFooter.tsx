@@ -18,7 +18,7 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="space-y-4 max-w-sm">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <Image src="/logo.png" alt="" width={28} height={28} className="w-7 h-7 object-contain" />
+              <Image src="/logo-kl.png" alt="" width={28} height={28} className="w-7 h-7 object-contain" />
               <span className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
                 kirillotin<span className="text-slate-500 dark:text-slate-400">.uz</span>
               </span>
