@@ -241,7 +241,7 @@ export interface TranslationDict {
 
 export const translations: Record<Locale, TranslationDict> = {
   "uz-lat": {
-    metaTitle: "Kirildan Lotinga va Lotindan Kirilga — Кирил Лотин Онлайн",
+    metaTitle: "Kiril lotin — kirildan lotinga, lotindan kirilga",
     metaDesc: "Кирилдан лотинга ва лотиндан кирилга бепул ўгириш. Kiril lotin konvertor: matn, Word (.docx) va .txt fayllarni bir zumda, ro'yxatdan o'tmasdan o'giring.",
     logoSub: "kirillotin.uz",
     navAbout: "Sayt haqida",
@@ -465,7 +465,7 @@ export const translations: Record<Locale, TranslationDict> = {
   },
 
   "uz-cyr": {
-    metaTitle: "Кирилдан лотинга ва лотиндан кирилга — Kiril Lotin Onlayn",
+    metaTitle: "Кирил лотин — кирилдан лотинга, лотиндан кирилга",
     metaDesc: "Kirildan lotinga va lotindan kirilga bepul o'girish. Кирил лотин конвертор: матн, Word (.docx) ва .txt файлларни бир зумда, рўйхатдан ўтмасдан ўгиринг.",
     logoSub: "kirillotin.uz",
     navAbout: "Сайт ҳақида",
