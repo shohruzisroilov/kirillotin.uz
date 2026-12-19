@@ -7,7 +7,7 @@ import typography from "@tailwindcss/typography";
  * - `slate` and `gray` are remapped to one warm, paper-toned neutral scale so
  *   every page (converter, blog, posts) shares the same surface family.
  * - `white` is remapped to "manuscript" (#fbfaf7): no pure white anywhere.
- * - `primary` is a single deep lapis blue, the only accent in the system.
+ * - `primary` is the logo blue, the only accent in the system.
  */
 const paper = {
   50: "#f6f5f1", // paper-cream: page background
@@ -42,20 +42,20 @@ const config: Config = {
         slate: paper,
         gray: paper,
         primary: {
-          50: "#eff4fc",
-          100: "#dce6f8",
-          200: "#bfd1f2",
-          300: "#93b3e8",
-          400: "#6d96e0",
-          500: "#3a6bcc",
-          600: "#2553b0", // white text 7:1
-          700: "#1e4391",
-          800: "#1d3a77",
-          900: "#1c3263",
-          950: "#132040",
+          50: "#eef4ff",
+          100: "#dbe7ff",
+          200: "#bfd3ff",
+          300: "#93b4ff",
+          400: "#6290ff", // text on night 6.2:1
+          500: "#3268f8",
+          600: "#1450e6", // logo blue, toned down for white text 6.3:1
+          700: "#1041c2",
+          800: "#12379a",
+          900: "#15317a",
+          950: "#0f1f4d",
         },
         brand: {
-          blue: "#2553b0",
+          blue: "#1450e6",
           dark: "#1c1b19",
           bg: "#f6f5f1",
           surface: "#fbfaf7",

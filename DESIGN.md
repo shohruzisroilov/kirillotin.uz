@@ -2,8 +2,8 @@
 name: Кирил ↔ Лотин Конвертор
 description: Browser-only Uzbek Cyrillic-Latin converter. Calm, trustworthy, native-Uzbek.
 colors:
-  signal-blue: "#2553b0"
-  signal-blue-deep: "#1e4391"
+  signal-blue: "#1450e6"
+  signal-blue-deep: "#1041c2"
   signal-blue-soft: "#eff4fc"
   signal-blue-ink: "#1c3263"
   paper-cream: "#f6f5f1"
@@ -140,7 +140,7 @@ This is a brand register where the brand is restraint. The system rejects the pr
 The palette is paper-warm neutrals plus a single deep lapis blue (a quiet nod to Samarkand tilework, never used as a motif). There is no secondary or tertiary accent — that absence is the point.
 
 ### Primary
-- **Signal Blue / Lapis** (`#2553b0`): Reserved for the primary action (Copy, or Download when a file is loaded), the active script-tab underline, the loaded-file strip, focus rings, and Latin italics in type specimens. It does not appear in decoration, gradients, or large backgrounds.
+- **Signal Blue** (`#1450e6`, the logo blue toned for white text): Reserved for the primary action (Copy, or Download when a file is loaded), the active script-tab underline, the loaded-file strip, focus rings, and Latin italics in type specimens. It does not appear in decoration, gradients, or large backgrounds.
 - **Signal Blue Deep** (`#0369a1`): Hover/active state for Signal Blue. Also used as text on the soft tint.
 - **Signal Blue Soft** (`#e0f2fe`): Background of the loaded-file card only. Not a general background.
 - **Signal Blue Ink** (`#0c3d66`): Reserved for dark-mode focus rings on tinted surfaces.

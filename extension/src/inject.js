@@ -24,8 +24,8 @@
         .text{max-height:240px;overflow:auto;padding:12px 14px;white-space:pre-wrap;word-break:break-word}
         .foot{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px;border-top:1px solid #e7e4dc}
         button{font:inherit;font-size:14px;font-weight:600;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid #d9d6cc;background:#fff;color:#1c1b19}
-        .primary{background:#2553b0;border-color:#2553b0;color:#fff}
-        a{color:#2553b0;font-size:12px;text-decoration:none}
+        .primary{background:#1450e6;border-color:#1450e6;color:#fff}
+        a{color:#1450e6;font-size:12px;text-decoration:none}
       </style>
       <div class="box" role="dialog" aria-label="Kiril ↔ Lotin">
         <div class="head"><span>Kiril ↔ Lotin</span><a href="https://www.kirillotin.uz" target="_blank" rel="noopener">kirillotin.uz</a></div>

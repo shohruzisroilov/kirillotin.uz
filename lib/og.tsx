@@ -10,7 +10,7 @@ export const OG = {
   rule: "#d2cfc5",
   ink: "#1c1b19",
   muted: "#6f6c63",
-  lapis: "#2553b0",
+  lapis: "#1450e6",
 };
 
 let fontsPromise: Promise<{ name: string; data: Buffer; weight: 500 | 600; style: "normal" | "italic" }[]> | null = null;
