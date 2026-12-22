@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cyr, ext, lat, table } from "./parts";
 
 // Cyrillic → Latin (1995 standard) letter pairs for the alphabet table.
 const ALPHABET: Array<[string, string, string?]> = [
@@ -7,7 +8,7 @@ const ALPHABET: Array<[string, string, string?]> = [
   ["В в", "V v"],
   ["Г г", "G g"],
   ["Д д", "D d"],
-  ["Е е", "E e / Ye ye", "сўз бошида ва унлидан кейин — Ye"],
+  ["Е е", "E e / Ye ye", "сўз бошида ва унлидан кейин Ye"],
   ["Ё ё", "Yo yo"],
   ["Ж ж", "J j"],
   ["З з", "Z z"],
@@ -25,11 +26,11 @@ const ALPHABET: Array<[string, string, string?]> = [
   ["У у", "U u"],
   ["Ф ф", "F f"],
   ["Х х", "X x"],
-  ["Ц ц", "S s / Ts ts", "унлидан кейин — Ts"],
+  ["Ц ц", "S s / Ts ts", "унлидан кейин Ts, бошқа жойда S"],
   ["Ч ч", "Ch ch"],
   ["Ш ш", "Sh sh"],
   ["Ъ ъ", "ʼ", "тутуқ белгиси"],
-  ["Ь ь", "—", "ёзилмайди"],
+  ["Ь ь", "", "ёзилмайди"],
   ["Э э", "E e"],
   ["Ю ю", "Yu yu"],
   ["Я я", "Ya ya"],
@@ -39,138 +40,118 @@ const ALPHABET: Array<[string, string, string?]> = [
   ["Ҳ ҳ", "H h"],
 ];
 
-const cell = "p-2 sm:p-3 border border-gray-200 dark:border-gray-800";
-
 export function UzbekAlifbosiQoidalari() {
   return (
     <>
       <p>
-        1993 йилда Ўзбекистон расмий равишда лотин ёзувига ўтди ва 2019 йилда
-        айрим ҳарфлар янгиланди. Шунга қарамасдан, ҳозир ҳам кўпчилик лотин
-        ёзувининг тўғри қоидаларини билмайди. Ушбу мақолада энг асосий
-        қоидаларни кўриб чиқамиз.
+        Кирилда бемалол ёзасиз, лотинда эса {cyr("ц")} ёки {cyr("ъ")} га келганда
+        тўхтаб қоласиз. Кўпчиликда шундай: 35 та кирил ҳарфидан фақат бир нечтаси
+        қийин, қолгани бирга-бир мос келади.
+      </p>
+      <p>Қуйида тўлиқ жадвал, кейин ўша қийин ҳарфларнинг қоидалари.</p>
+
+      <h2>Кирил ва лотин ҳарфлари жадвали</h2>
+      {table(
+        ["Кирил", "Лотин", "Изоҳ"],
+        ALPHABET.map(([c, l, note]) => [
+          <strong key="c" lang="uz-Cyrl">
+            {c}
+          </strong>,
+          <strong key="l" translate="no">
+            {l}
+          </strong>,
+          note ?? "",
+        ]),
+      )}
+      <p>
+        Мисол сўзлари билан жадвал:{" "}
+        <Link href="/lotin-alifbosi">лотин алифбоси саҳифаси</Link>.
       </p>
 
-      <h2>Ўзбек лотин алифбоси — 29 ҳариф</h2>
+      <h2>Ҳозирги алифбода нечта ҳарф бор?</h2>
       <p>
-        Ҳозирги расмий ўзбек лотин алифбоси 29 ҳарифдан иборат. Уларнинг
-        аксарияти инглиз алифбосига ўхшайди, аммо бир нечтаси ўзига хос:
+        26 та ҳарф, учта ҳарф бирикмаси ({lat("Sh, Ch, Ng")}) ва тутуқ белгиси.
+        Баъзан 29 та дейишади, бунда бирикмалар ҳам қўшиб саналган бўлади.
+      </p>
+      <p>
+        2027 йил 22 апрелдан янги алифбо кучга киради: 28 ҳарф ва тутуқ белгиси.
+        Унгача шу жадвалдаги ёзув амалда.
+      </p>
+
+      <h2>{lat("X")} ва {lat("H")}</h2>
+      <p>
+        Кирилдаги {cyr("Х")} лотинда {lat("X")}, {cyr("Ҳ")} эса {lat("H")}:{" "}
+        {cyr("бахт")} → {lat("baxt")}, {cyr("маҳалла")} → {lat("mahalla")}.
+        Русчадаги каби {cyr("х")} ни {lat("h")} ёки {lat("kh")} деб ёзиш хато.
+      </p>
+      <p>
+        <Link href="/blog/x-va-h-farqi">Х ва Ҳ ни қандай ажратиш мумкин</Link>
+      </p>
+
+      <h2>{lat("E")} ва {lat("Ye")}</h2>
+      <p>
+        {cyr("Е")} сўз бошида ва унлидан кейин {lat("ye")}, ундошдан кейин{" "}
+        {lat("e")} бўлади:
       </p>
       <ul>
-        <li>
-          <strong>Oʻ (oʻ)</strong> — «ў» ҳарфи учун, тескари апостроф билан
-          ёзилади
-        </li>
-        <li>
-          <strong>Gʻ (gʻ)</strong> — «ғ» ҳарфи учун, тескари апостроф билан
-          ёзилади
-        </li>
-        <li>
-          <strong>Sh (sh)</strong> — «ш» ҳарфи учун, икки ҳариф
-        </li>
-        <li>
-          <strong>Ch (ch)</strong> — «ч» ҳарфи учун, икки ҳариф
-        </li>
-        <li>
-          <strong>Ng (ng)</strong> — «нг» товуши учун
-        </li>
-        <li>
-          <strong>X (x)</strong> — «х» ҳарфи учун (inglizcha H эмас)
-        </li>
-        <li>
-          <strong>H (h)</strong> — «ҳ» ҳарфи учун (inglizcha H)
-        </li>
+        <li>{cyr("ер")} → {lat("yer")};</li>
+        <li>{cyr("поезд")} → {lat("poyezd")};</li>
+        <li>{cyr("лекин")} → {lat("lekin")}.</li>
       </ul>
-
-      <h2>Ўзбек кирил ва лотин алифбоси жадвали</h2>
       <p>
-        Қуйидаги жадвалда ҳар бир кирил ҳарфининг лотин ёзувидаги (1995 йилги
-        стандарт) мослиги келтирилган:
+        {cyr("Э")} эса ҳар доим {lat("e")}: {cyr("эшик")} → {lat("eshik")}.
       </p>
-      <div className="overflow-x-auto my-6">
-        <table className="w-full text-sm border-collapse border border-gray-200 dark:border-gray-800">
-          <thead>
-            <tr className="bg-gray-100 dark:bg-gray-800 text-left">
-              <th className={cell}>Кирил</th>
-              <th className={cell}>Лотин</th>
-              <th className={cell}>Изоҳ</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ALPHABET.map(([cyr, lat, note]) => (
-              <tr key={cyr}>
-                <td className={`${cell} font-bold`} lang="uz-Cyrl">
-                  {cyr}
-                </td>
-                <td className={`${cell} font-bold`}>{lat}</td>
-                <td className={cell}>{note ?? ""}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
 
-      <h2>Энг кўп адашиладиган ҳарфлар</h2>
-
-      <h3>1. X ва H фарқи</h3>
+      <h2>{cyr("Ц")} ҳарфи</h2>
       <p>
-        Бу энг кўп хато қилинадиган жой. Кирилдаги «Х» лотинда{" "}
-        <strong>X</strong> билан, «Ҳ» эса <strong>H</strong> билан ёзилади:
+        Унлидан кейин {lat("ts")}, сўз бошида ва ундошдан кейин {lat("s")}:
       </p>
       <ul>
-        <li>Хайр → <strong>X</strong>ayr (X билан)</li>
-        <li>Ҳаво → <strong>H</strong>avo (H билан)</li>
-        <li>Бахт → Ba<strong>x</strong>t</li>
-        <li>Маҳалла → Ma<strong>h</strong>alla</li>
+        <li>{cyr("милиция")} → {lat("militsiya")};</li>
+        <li>{cyr("цирк")} → {lat("sirk")};</li>
+        <li>{cyr("концерт")} → {lat("konsert")}.</li>
       </ul>
-      <p>
-        Батафсил:{" "}
-        <Link href="/blog/x-va-h-farqi">Х ва Ҳ ҳарфларининг фарқи</Link>.
-      </p>
 
-      <h3>2. Apostrof (ʼ) ишлатиш</h3>
+      <h2>Апострофга ўхшаш икки белги</h2>
       <p>
-        Апостроф икки ҳолда ишлатилади: Oʻ ва Gʻ ҳарфларида ва айрим сўзларда
-        маъно фарқлаш учун:
+        {lat("Oʻ")} ва {lat("Gʻ")} ичидаги белги ҳарфнинг бир қисми. Тутуқ
+        белгиси эса алоҳида: {cyr("маъно")} → {lat("maʼno")}, {cyr("таълим")} →{" "}
+        {lat("taʼlim")}.
       </p>
-      <ul>
-        <li>Oʻzbek, Gʻarb — ҳарф таркибида</li>
-        <li>Maʼno, jaʼm — маъно фарқлайдиган жойда</li>
-      </ul>
       <p>
-        Батафсил:{" "}
         <Link href="/blog/apostrof-qachon-ishlatiladi">
           Апостроф қачон ишлатилади
         </Link>
-        .
       </p>
 
-      <h3>3. Ye ва E фарқи</h3>
+      <h2>{lat("Sh, Ch")} ва {lat("Ng")}</h2>
       <p>
-        Сўз бошида ва товул ундошидан кейин кирил «Е» лотинда{" "}
-        <strong>Ye</strong> билан ёзилади:
+        Ҳар бири битта товуш, сатрга сиғмаса бўлинмайди: {lat("pe-shona")},{" "}
+        {lat("si-ngil")}. {lat("Ng")} янги алифбода рўйхатдан чиқади, лекин
+        ёзилиши ўзгармайди.
       </p>
-      <ul>
-        <li>Ер → <strong>Ye</strong>r</li>
-        <li>Ейди → <strong>Ye</strong>ydi</li>
-        <li>Лекин → L<strong>e</strong>kin (ундошдан кейин — E)</li>
-      </ul>
+      <p>
+        <Link href="/blog/ng-harfi-yangi-alifboda">
+          Ng ҳақида батафсил
+        </Link>
+      </p>
 
-      <h3>4. Ts ва Ch</h3>
+      <h2>Тайёр матнни ўгириш</h2>
+      <p>
+        Матн узун бўлса, <Link href="/kirildan-lotinga">конверторга</Link> қўйинг:
+        жадвалдаги қоидаларни ўзи қўллайди. Кейин исмлар ва чет эл номларини
+        кўздан кечиринг, уларда қоидадан ташқари ёзилиш кўп.
+      </p>
+
+      <h2>Манба</h2>
       <ul>
         <li>
-          Кирил «Ц» → унлидан кейин <strong>Ts</strong>, бошқа ҳолларда{" "}
-          <strong>S</strong> (Милиция → Militsiya, Цирк → Sirk)
+          {ext(
+            "https://lex.uz/docs/1625271",
+            "Ўзбек тилининг асосий имло қоидалари (1995 йил, 339-сон), lex.uz",
+          )}
         </li>
-        <li>Кирил «Ч» → лотин <strong>Ch</strong> (Чой → Choy)</li>
       </ul>
-
-      <h2>Матнни автоматик ўгириш</h2>
-      <p>
-        Бу қоидаларни ёдлаш шарт эмас —{" "}
-        <Link href="/">Kirillotin.uz</Link> ҳаммасини автоматик ва тўғри
-        бажаради. Матнни юборинг, натижани бир сонияда олинг.
-      </p>
     </>
   );
 }

@@ -103,7 +103,7 @@ export default function KirildanLotingaPage() {
             <h2>Teskari yoʻnalish va boshqa yozuvlar</h2>
             <p>
               Lotin matnni kirillga oʻgirish uchun <Link href="/lotindan-kirilga">lotindan kirilga</Link> sahifasidan,
-              2021-yilgi loyiha harflari (Ö, Ğ, Ş, Ç) uchun{" "}
+              yangi alifbo harflari (Ö, Ğ, Ş, Ç) uchun{" "}
               <Link href="/yangi-lotin-alifbosi">yangi lotin alifbosi</Link> sahifasidan foydalaning. Harflarning
               toʻliq roʻyxati <Link href="/lotin-alifbosi">alifbo jadvalida</Link>.
             </p>

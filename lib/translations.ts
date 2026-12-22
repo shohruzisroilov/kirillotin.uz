@@ -116,6 +116,7 @@ export interface TranslationDict {
   blogSubtitle: string;
   blogViewAll: string;
   blogReadTime: string;
+  blogUpdated: string;
   blogReadMore: string;
   blogBackToHome: string;
   blogAllPosts: string;
@@ -348,6 +349,7 @@ export const translations: Record<Locale, TranslationDict> = {
     blogSubtitle: "Kirill va lotin yozuvi qoidalari, tarixiy bosqichlar va Word hujjatlari bilan ishlash boʻyicha maqolalar",
     blogViewAll: "Hamma maqolalar",
     blogReadTime: "daqiqa oʻqish",
+    blogUpdated: "Yangilangan:",
     blogReadMore: "Batafsil oʻqish",
     blogBackToHome: "Bosh sahifaga",
     blogAllPosts: "Barcha maqolalar",
@@ -370,7 +372,7 @@ export const translations: Record<Locale, TranslationDict> = {
     faqQ4: "Matnim biror joyda saqlanadimi?",
     faqA4: "Yoʻq. Oʻgirish telefoningiz yoki kompyuteringizning oʻzida bajariladi, matn internetga yuborilmaydi.",
     faqQ5: "Lotin va yangi lotin farqi nima?",
-    faqA5: "Lotin — hozir maktab va hujjatlarda ishlatiladigan yozuv: Oʻ, Gʻ, Sh, Ch. Yangi lotin — 2021-yilgi loyiha, unda Ö, Ğ, Ş, Ç harflari bor. Koʻpincha oddiy lotin kerak boʻladi.",
+    faqA5: "Lotin — hozir maktab va hujjatlarda ishlatiladigan yozuv: Oʻ, Gʻ, Sh, Ch. Yangi lotin — 2027-yil 22-apreldan kuchga kiradigan alifbo, unda Ö, Ğ, Ş, Ç harflari bor. Ungacha rasmiy matnga oddiy lotin kerak.",
     faqQ6: "Soʻz notoʻgʻri oʻgirilsa-chi?",
     faqA6: "Telegramda @Shohruz_Isroilov ga yozing, tuzatib qoʻyaman.",
     faqQ7: "Mobil qurilmalarda qulay ishlaydimi?",
@@ -572,6 +574,7 @@ export const translations: Record<Locale, TranslationDict> = {
     blogSubtitle: "Кирилл ва лотин ёзуви қоидалари, тарихий босқичлар ва Word ҳужжатлари билан ишлаш бўйича мақолалар",
     blogViewAll: "Ҳамма мақолалар",
     blogReadTime: "дақиқа ўқиш",
+    blogUpdated: "Янгиланган:",
     blogReadMore: "Батафсил ўқиш",
     blogBackToHome: "Бош саҳифага",
     blogAllPosts: "Барча мақолалар",
@@ -592,9 +595,9 @@ export const translations: Record<Locale, TranslationDict> = {
     faqQ3: "Word файлни ўгирса бўладими?",
     faqA3: "Ҳа. «Файл юклаш» тугмасини босиб, .docx файлни танланг. Жадвал, расм ва шрифтлар ўз жойида қолади, фақат ҳарфлар ўзгаради.",
     faqQ4: "Матним бирор жойда сақланадими?",
-    faqA4: "Йўқ. Ўгириш телефонингиз ёки компютерингизнинг ўзида бажарилади, матн интернетга юборилмайди.",
+    faqA4: "Йўқ. Ўгириш телефонингиз ёки компьютерингизнинг ўзида бажарилади, матн интернетга юборилмайди.",
     faqQ5: "Лотин ва янги лотин фарқи нима?",
-    faqA5: "Лотин — ҳозир мактаб ва ҳужжатларда ишлатиладиган ёзув: Oʻ, Gʻ, Sh, Ch. Янги лотин — 2021 йилги лойиҳа, унда Ö, Ğ, Ş, Ç ҳарфлари бор. Кўпинча оддий лотин керак бўлади.",
+    faqA5: "Лотин — ҳозир мактаб ва ҳужжатларда ишлатиладиган ёзув: Oʻ, Gʻ, Sh, Ch. Янги лотин — 2027 йил 22 апрелдан кучга кирадиган алифбо, унда Ö, Ğ, Ş, Ç ҳарфлари бор. Унгача расмий матнга оддий лотин керак.",
     faqQ6: "Сўз нотўғри ўгирилса-чи?",
     faqA6: "Телеграмда @Shohruz_Isroilov га ёзинг, тузатиб қўяман.",
     faqQ7: "Мобил қурилмаларда қулай ишлайдими?",
@@ -796,6 +799,7 @@ export const translations: Record<Locale, TranslationDict> = {
     blogSubtitle: "Правила правописания, различия алфавитов и руководства по работе с документами",
     blogViewAll: "Все статьи",
     blogReadTime: "мин. чтения",
+    blogUpdated: "Обновлено:",
     blogReadMore: "Читать далее",
     blogBackToHome: "На главную",
     blogAllPosts: "Все статьи",
@@ -818,7 +822,7 @@ export const translations: Record<Locale, TranslationDict> = {
     faqQ4: "Где-то сохраняется мой текст?",
     faqA4: "Нет. Перевод выполняется на вашем телефоне или компьютере, текст не отправляется в интернет.",
     faqQ5: "Чем латиница отличается от новой латиницы?",
-    faqA5: "Латиница — алфавит, который сейчас используют в школе и документах: Oʻ, Gʻ, Sh, Ch. Новая латиница — проект 2021 года с буквами Ö, Ğ, Ş, Ç. Чаще всего нужна обычная латиница.",
+    faqA5: "Латиница — алфавит, который сейчас используют в школе и документах: Oʻ, Gʻ, Sh, Ch. Новая латиница — алфавит с буквами Ö, Ğ, Ş, Ç, который вступает в силу 22 апреля 2027 года. До этого для официальных текстов нужна обычная латиница.",
     faqQ6: "А если слово переведено неправильно?",
     faqA6: "Напишите в Telegram @Shohruz_Isroilov, я исправлю.",
     faqQ7: "Удобно ли пользоваться на телефоне?",
@@ -1020,6 +1024,7 @@ export const translations: Record<Locale, TranslationDict> = {
     blogSubtitle: "Guides on alphabet reforms, spelling rules, and document workflows",
     blogViewAll: "All articles",
     blogReadTime: "min read",
+    blogUpdated: "Updated:",
     blogReadMore: "Read more",
     blogBackToHome: "Back to home",
     blogAllPosts: "All articles",
@@ -1042,7 +1047,7 @@ export const translations: Record<Locale, TranslationDict> = {
     faqQ4: "Is my text stored anywhere?",
     faqA4: "No. The conversion runs on your own phone or computer and the text is not sent to the internet.",
     faqQ5: "What is the difference between Latin and New Latin?",
-    faqA5: "Latin is the alphabet used in schools and documents today: Oʻ, Gʻ, Sh, Ch. New Latin is a 2021 draft with Ö, Ğ, Ş, Ç. Most people need plain Latin.",
+    faqA5: "Latin is the alphabet used in schools and documents today: Oʻ, Gʻ, Sh, Ch. New Latin, with Ö, Ğ, Ş, Ç, takes effect on 22 April 2027. Until then, official texts need plain Latin.",
     faqQ6: "What if a word comes out wrong?",
     faqA6: "Write to @Shohruz_Isroilov on Telegram and I will fix it.",
     faqQ7: "Does it work well on mobile devices?",

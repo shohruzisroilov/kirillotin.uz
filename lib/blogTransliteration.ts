@@ -85,8 +85,9 @@ export function transliterateReactNodes(
     }
 
     // Elements marked lang="uz-Cyrl" (e.g. the Cyrillic column of an alphabet
-    // table) must stay in Cyrillic whatever script the reader picked.
-    if (props.lang === "uz-Cyrl") {
+    // table) must stay in Cyrillic whatever script the reader picked, and
+    // translate="no" (letters, brand names, addresses) stays exactly as typed.
+    if (props.lang === "uz-Cyrl" || props.translate === "no") {
       return node;
     }
 

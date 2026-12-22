@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo";
 const PATH = "/lotin-alifbosi";
 const TITLE = "Oʻzbek lotin alifbosi jadvali — Лотин алифбоси жадвали";
 const DESCRIPTION =
-  "Oʻzbek alifbosining barcha harflari: kirill, amaldagi lotin va yangi lotin (2021) yozuvi yonma-yon, har biriga misol soʻz bilan. Ye, Ts va tutuq belgisi qoidalari.";
+  "Oʻzbek alifbosining barcha harflari: kirill, amaldagi lotin va yangi lotin yozuvi yonma-yon, har biriga misol soʻz bilan. Ye, Ts va tutuq belgisi qoidalari.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -146,7 +146,7 @@ export default function LotinAlifbosiPage() {
           <>
             <h2>Jadvalni qanday oʻqish kerak</h2>
             <p>
-              Koʻk rang bilan yangi lotin loyihasida oʻzgaradigan toʻrt harf ajratilgan: Oʻ → Ö, Gʻ → Ğ, Sh → Ş,
+              Koʻk rang bilan yangi alifboda (2027-yil 22-apreldan) oʻzgaradigan toʻrt harf ajratilgan: Oʻ → Ö, Gʻ → Ğ, Sh → Ş,
               Ch → Ç. Qolgan harflar ikkala lotin yozuvida bir xil. Е, Ц va Ъ harflari soʻzdagi oʻrniga qarab har xil
               yoziladi — izoh ustunida qoida berilgan.
             </p>

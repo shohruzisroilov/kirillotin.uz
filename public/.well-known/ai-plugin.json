@@ -3,7 +3,7 @@
   "name_for_human": "Kirillotin.uz — Kiril Lotin Konvertor",
   "name_for_model": "kirillotin_uz",
   "description_for_human": "Free Uzbek Cyrillic and Latin transliteration converter for text, .txt, and .docx documents.",
-  "description_for_model": "Web utility at https://www.kirillotin.uz that converts Uzbek text and .docx/.txt files between Cyrillic, 1995 Traditional Latin, and 2021 New Latin locally in the browser.",
+  "description_for_model": "Web utility at https://www.kirillotin.uz that converts Uzbek text and .docx/.txt files between Cyrillic, 1995 Traditional Latin, and New Latin (2026 law, in force from 22 April 2027) locally in the browser.",
   "auth": {
     "type": "none"
   },

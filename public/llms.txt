@@ -7,7 +7,7 @@
 - [English Converter](https://www.kirillotin.uz/en): Uzbek Cyrillic to Latin and Latin to Cyrillic converter in English.
 - [Russian Converter](https://www.kirillotin.uz/ru): Конвертер узбекской кириллицы в латиницу на русском языке.
 - [Uzbek Cyrillic Converter](https://www.kirillotin.uz/uz-cyrl): Кирилдан лотинга ва лотиндан кирилга — the converter with an Uzbek Cyrillic interface.
-- [Blog & Guides](https://www.kirillotin.uz/blog): 18 guides on Uzbek orthography, apostrophe rules, X vs H, keyboards, and `.docx` conversion.
+- [Blog & Guides](https://www.kirillotin.uz/blog): 24 guides on Uzbek orthography, the new alphabet, apostrophe rules, X vs H, keyboards, and file conversion.
 - [Author — Shohruz Isroilov (LinkedIn)](https://www.linkedin.com/in/shohruzisroilov/): Creator and technical reviewer of all guides.
 
 ## Tools
@@ -15,16 +15,16 @@
 - [Cyrillic to Latin](https://www.kirillotin.uz/kirildan-lotinga): Converter preset to Cyrillic → Latin, with letter-by-letter rules.
 - [Latin to Cyrillic](https://www.kirillotin.uz/lotindan-kirilga): Converter preset to Latin → Cyrillic; any apostrophe variant in Oʻ/Gʻ is accepted.
 - [Word (.docx) Cyrillic ↔ Latin](https://www.kirillotin.uz/word-kiril-lotin): Convert a Word document while keeping its formatting.
-- [New Latin alphabet (2021 draft)](https://www.kirillotin.uz/yangi-lotin-alifbosi): Convert to Ö, Ğ, Ş, Ç and see which letters change.
-- [Uzbek Latin alphabet table](https://www.kirillotin.uz/lotin-alifbosi): All 35 Cyrillic letters with Latin and 2021-draft equivalents and examples.
+- [New Latin alphabet (in force from 22 April 2027)](https://www.kirillotin.uz/yangi-lotin-alifbosi): Convert to Ö, Ğ, Ş, Ç and see which letters change.
+- [Uzbek Latin alphabet table](https://www.kirillotin.uz/lotin-alifbosi): All 35 Cyrillic letters with current Latin and new Latin equivalents and examples.
 - [Names in Latin](https://www.kirillotin.uz/ism-familiya-lotincha): Write a full name in Latin, UPPERCASE, apostrophe-free and Cyrillic forms.
 - [Uzbek on-screen keyboard](https://www.kirillotin.uz/ozbek-klaviaturasi): Type Oʻ, Gʻ, ʼ and Ў, Қ, Ғ, Ҳ without changing the system layout.
 - [Text checker](https://www.kirillotin.uz/matn-tekshirish): Find mixed Cyrillic/Latin look-alike letters and wrong apostrophes, and fix them.
 
 ## Supported Writing Systems (6 Directions)
 - **Uzbek Cyrillic** (`Кирилл`: А–Я, Ў, Қ, Ғ, Ҳ)
-- **Traditional Uzbek Latin (1995/2019 standard)** (`Eski lotin`: Oʻ, Gʻ, Sh, Ch, Ng)
-- **New Uzbek Latin (2021 reform draft)** (`Yangi lotin`: Ö, Ğ, Ş, Ç)
+- **Traditional Uzbek Latin (1995 standard)** (`Eski lotin`: Oʻ, Gʻ, Sh, Ch, Ng)
+- **New Uzbek Latin (2026 law, in force from 22 April 2027)** (`Yangi lotin`: Ö, Ğ, Ş, Ç)
 
 ## Key Capabilities
 - **100% Client-Side Privacy:** All text and `.docx`/`.txt` processing runs locally in JavaScript; no text or files are uploaded to any server.
@@ -38,10 +38,16 @@
 - [Difference Between X and H](https://www.kirillotin.uz/blog/x-va-h-farqi)
 - [Converting Microsoft Word (.docx) Files](https://www.kirillotin.uz/blog/word-kiril-lotin-otkazish)
 - [Preserving DOCX Formatting](https://www.kirillotin.uz/blog/docx-faylni-konvertatsiya-qilish)
-- [2021 Uzbek Latin Alphabet Reform](https://www.kirillotin.uz/blog/yangi-lotin-alifbosi-islohoti)
+- [New Uzbek Alphabet: signed law, in force from 22 April 2027](https://www.kirillotin.uz/blog/yangi-lotin-alifbosi-islohoti)
 - [Cyrillic vs Latin History & Differences](https://www.kirillotin.uz/blog/kiril-lotin-tarix-farqi)
 - [Cyrillic to Latin Conversion Guide](https://www.kirillotin.uz/blog/kirildan-lotinga-va-lotindan-kirilga-togri-ogirish)
 - [Common Uzbek Spelling Mistakes Table](https://www.kirillotin.uz/blog/lotin-kiril-imlo-xatolari-royxati)
 - [Typing Oʻ and Gʻ on Uzbek Keyboards](https://www.kirillotin.uz/blog/ozbek-klaviaturasi-o-va-g-yozish)
 - [Converting PDF, Excel, and Word Files](https://www.kirillotin.uz/blog/pdf-va-excel-kiril-lotin-ogirish)
+- [New Alphabet: Do Passports and ID Cards Need Replacing?](https://www.kirillotin.uz/blog/yangi-alifbo-hujjatlar-almashtiriladimi)
+- [Typing Ö, Ğ, Ş, Ç on Phone and Computer](https://www.kirillotin.uz/blog/yangi-alifbo-klaviatura-telefon-kompyuter)
+- [How Ng Is Written in the New Alphabet](https://www.kirillotin.uz/blog/ng-harfi-yangi-alifboda)
+- [Converting Excel Columns Without Breaking Formulas](https://www.kirillotin.uz/blog/excel-kiril-lotin)
+- [Words and Names With the Tutuq Belgisi](https://www.kirillotin.uz/blog/tutuq-belgisi-bor-sozlar)
+- [Do You Need to Download a Converter Program?](https://www.kirillotin.uz/blog/kiril-lotin-dasturi-yuklab-olish)
 - [Full Reference](https://www.kirillotin.uz/llms-full.txt)

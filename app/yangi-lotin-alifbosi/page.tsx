@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo";
 const PATH = "/yangi-lotin-alifbosi";
 const TITLE = "Yangi lotin alifbosiga oʻgirish — Ö, Ğ, Ş, Ç | Kirillotin.uz";
 const DESCRIPTION =
-  "Matnni 2021-yilgi yangi oʻzbek lotin alifbosi loyihasiga oʻgiring: Oʻ → Ö, Gʻ → Ğ, Sh → Ş, Ch → Ç. Kirill va amaldagi lotin yozuvidan ham ishlaydi.";
+  "Matnni 2027-yil 22-apreldan kuchga kiradigan yangi oʻzbek alifbosiga oʻgiring: Oʻ → Ö, Gʻ → Ğ, Sh → Ş, Ch → Ç. Kirill va hozirgi lotindan ishlaydi.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -30,7 +30,7 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Yangi lotin alifbosi rasman qabul qilinganmi?",
-    a: "2021-yilda alifboni takomillashtirish loyihasi muhokamaga qoʻyilgan. Hozir rasmiy hujjatlarda amaldagi (1995-yilgi) lotin alifbosi — Oʻ, Gʻ, Sh, Ch — ishlatiladi. Rasmiy matn uchun aynan shu yozuvni tanlang.",
+    a: "Ha. Qonun 2026-yil 21-oktabrda imzolangan va 2027-yil 22-apreldan kuchga kiradi. Ungacha rasmiy matnni 1995-yilgi lotin alifbosida — Oʻ, Gʻ, Sh, Ch bilan yozing.",
   },
   {
     q: "Qaysi harflar oʻzgaradi?",
@@ -59,7 +59,7 @@ export default function YangiLotinPage() {
         wide
         breadcrumb="Yangi lotin alifbosi"
         title="Yangi lotin alifbosiga oʻgirish"
-        lead="Matnni 2021-yilgi yangi lotin harflariga oʻgiring: Ö, Ğ, Ş, Ç."
+        lead="Matnni yangi alifbo harflariga oʻgiring: Ö, Ğ, Ş, Ç. U 2027-yil 22-apreldan kuchga kiradi."
         tool={<ConverterTool from="latin-old" to="latin-new" />}
         faqs={FAQS}
         article={
@@ -70,7 +70,7 @@ export default function YangiLotinPage() {
                 <tr>
                   <th>Kirill</th>
                   <th>Amaldagi lotin</th>
-                  <th>Yangi lotin (loyiha)</th>
+                  <th>Yangi lotin</th>
                   <th>Misol</th>
                 </tr>
               </thead>
@@ -82,8 +82,8 @@ export default function YangiLotinPage() {
               </tbody>
             </table>
             <p>
-              Islohot sabablari va muhokama tarixi haqida:{" "}
-              <Link href="/blog/yangi-lotin-alifbosi-islohoti">yangi lotin alifbosi islohoti</Link>. Barcha harflar
+              Nima oʻzgardi va qachondan kuchga kiradi:{" "}
+              <Link href="/blog/yangi-lotin-alifbosi-islohoti">yangi oʻzbek alifbosi haqida maqola</Link>. Barcha harflar
               yonma-yon: <Link href="/lotin-alifbosi">oʻzbek alifbosi jadvali</Link>.
             </p>
           </>

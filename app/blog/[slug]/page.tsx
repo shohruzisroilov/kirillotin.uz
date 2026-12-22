@@ -70,6 +70,7 @@ export default async function BlogPostPage({ params }: Props) {
     title: post.title,
     description: post.description,
     date: post.date,
+    updated: post.updated,
     readingMinutes: post.readingMinutes,
     keywords: post.keywords,
   };
@@ -97,7 +98,7 @@ export default async function BlogPostPage({ params }: Props) {
     description: latinDesc,
     image: `${SITE_URL}/blog/${post.slug}/opengraph-image`,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     keywords: post.keywords.join(", "),
     author: AUTHOR_PERSON_LD,
     editor: AUTHOR_PERSON_LD,

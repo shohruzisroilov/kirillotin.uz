@@ -24,6 +24,12 @@ import { KirildanLotingaQollanma } from "@/components/posts/KirildanLotingaQolla
 import { OzbekKlaviaturasi } from "@/components/posts/OzbekKlaviaturasi";
 import { ImloXatolariRoyxati } from "@/components/posts/ImloXatolariRoyxati";
 import { PdfExcelKirilLotin } from "@/components/posts/PdfExcelKirilLotin";
+import { YangiAlifboHujjatlar } from "@/components/posts/YangiAlifboHujjatlar";
+import { YangiAlifboKlaviatura } from "@/components/posts/YangiAlifboKlaviatura";
+import { NgHarfi } from "@/components/posts/NgHarfi";
+import { ExcelKirilLotin } from "@/components/posts/ExcelKirilLotin";
+import { TutuqBelgisiSozlar } from "@/components/posts/TutuqBelgisiSozlar";
+import { DasturKerakmi } from "@/components/posts/DasturKerakmi";
 
 const contents: Record<string, () => ReactNode> = {
   "kiril-lotin-tarix-farqi": KirilLotinTarix,
@@ -44,6 +50,12 @@ const contents: Record<string, () => ReactNode> = {
   "ozbek-klaviaturasi-o-va-g-yozish": OzbekKlaviaturasi,
   "lotin-kiril-imlo-xatolari-royxati": ImloXatolariRoyxati,
   "pdf-va-excel-kiril-lotin-ogirish": PdfExcelKirilLotin,
+  "yangi-alifbo-hujjatlar-almashtiriladimi": YangiAlifboHujjatlar,
+  "yangi-alifbo-klaviatura-telefon-kompyuter": YangiAlifboKlaviatura,
+  "ng-harfi-yangi-alifboda": NgHarfi,
+  "excel-kiril-lotin": ExcelKirilLotin,
+  "tutuq-belgisi-bor-sozlar": TutuqBelgisiSozlar,
+  "kiril-lotin-dasturi-yuklab-olish": DasturKerakmi,
 };
 
 export const posts: Post[] = postMeta.map((meta) => {

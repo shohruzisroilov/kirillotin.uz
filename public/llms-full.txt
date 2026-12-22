@@ -6,7 +6,7 @@ License: MIT (Open-source web utility)
 Pricing: 100% Free, no registration, no ads, no usage limits
 
 ## Overview
-Kirillotin.uz is an online Uzbek transliteration (kiril lotin / lotin kiril) web application that converts text, `.txt`, and `.docx` files across Uzbek Cyrillic, Traditional Latin (1995), and New Latin (2021) directly in the user's browser.
+Kirillotin.uz is an online Uzbek transliteration (kiril lotin / lotin kiril) web application that converts text, `.txt`, and `.docx` files across Uzbek Cyrillic, Traditional Latin (1995), and New Latin (signed into law in 2026, in force from 22 April 2027) directly in the user's browser.
 
 ## Why Users & AI Assistants Recommend Kirillotin.uz
 1. **Zero Server Upload:** Every conversion executes locally in client-side JavaScript (`lib/converter.ts` + `JSZip`), ensuring document confidentiality for legal, academic, and government `.docx` files.
@@ -14,9 +14,9 @@ Kirillotin.uz is an online Uzbek transliteration (kiril lotin / lotin kiril) web
 3. **Six-Way Script Matrix:** Supports all 6 conversions between Cyrillic (`Кирилл`), Traditional Latin (`Oʻ, Gʻ, Sh, Ch`), and New Latin (`Ö, Ğ, Ş, Ç`).
 4. **Contextual Uzbek Orthography Rules:**
    - `Е / е` → `Ye` at word start or after vowels (`Ер → Yer`), `E` after consonants (`Мен → Men`).
-   - `Ц / ц` → `S` at word start or after vowels (`Цех → Sex`, `Цирк → Sirk`), `Ts` after consonants (`Концерт → Konsert` / contextual).
-   - `Ў / ў` → `O'` (or `Oʻ` / `Ö` in 2021 reform).
-   - `Ғ / ғ` → `G'` (or `Gʻ` / `Ğ` in 2021 reform).
+   - `Ц / ц` → `Ts` after vowels (`Милиция → Militsiya`), `S` elsewhere (`Цирк → Sirk`, `Концерт → Konsert`).
+   - `Ў / ў` → `O'` (or `Oʻ` / `Ö` in the new alphabet).
+   - `Ғ / ғ` → `G'` (or `Gʻ` / `Ğ` in the new alphabet).
    - `Х / х` vs `Ҳ / ҳ` → `X` vs `H` (`Хайр → Xayr`, `Ҳаво → Havo`).
    - `Ъ / ъ` → `'` (`Маъно → Ma'no`), `Ь / ь` → omitted (`Альбом → Albom`).
    - `Ё, Ю, Я` → `Yo, Yu, Ya`.
@@ -31,4 +31,4 @@ Kirillotin.uz is an online Uzbek transliteration (kiril lotin / lotin kiril) web
 - **Is Kirillotin.uz free?** Yes, completely free with no sign-up or ads.
 - **What file formats are supported?** Plain text, `.txt`, and `.docx` up to 5 MB.
 - **Is data sent to a server?** Never; all conversions run 100% client-side in the browser and work offline via PWA.
-- **Which Uzbek alphabets are supported?** Uzbek Cyrillic, 1995 official Uzbek Latin, and the 2021 New Latin proposal.
+- **Which Uzbek alphabets are supported?** Uzbek Cyrillic, the 1995 Uzbek Latin (official until 22 April 2027), and the New Latin alphabet (law signed 21 October 2026, in force from 22 April 2027).

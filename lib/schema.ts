@@ -106,7 +106,7 @@ export function getConverterPageJsonLd({
         },
         featureList: [
           "Uzbek Cyrillic to Traditional Latin (1995) conversion",
-          "Uzbek Cyrillic to New Latin (2021) conversion",
+          "Uzbek Cyrillic to New Latin (2026 law) conversion",
           "Uzbek Latin to Cyrillic conversion",
           "Automatic script detection",
           "Client-side .txt and .docx file conversion with formatting preserved",

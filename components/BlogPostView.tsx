@@ -128,6 +128,15 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
             <span>
               {post.readingMinutes} {t("blogReadTime")}
             </span>
+            {post.updated && (
+              <>
+                <span aria-hidden>·</span>
+                <span>
+                  {t("blogUpdated")}{" "}
+                  <time dateTime={post.updated}>{formatPostDate(post.updated, locale, script)}</time>
+                </span>
+              </>
+            )}
           </p>
           <h1 className="mt-4 h-display text-[2.1rem] sm:text-5xl lg:text-[3.35rem] leading-[1.07]">{title}</h1>
           <p className="mt-5 text-lg sm:text-xl leading-relaxed text-slate-600 dark:text-slate-400">{description}</p>

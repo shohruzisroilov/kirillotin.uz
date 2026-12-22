@@ -8,6 +8,8 @@ export type PostMeta = {
   title: string;
   description: string;
   date: string;
+  /** Date of the last rewrite, when it is later than `date`. */
+  updated?: string;
   readingMinutes: number;
   keywords: string[];
 };
@@ -15,11 +17,12 @@ export type PostMeta = {
 export const postMeta: PostMeta[] = [
   {
     slug: "kiril-lotin-tarix-farqi",
-    title: "Кирил ва Лотин ёзуви тарихи ва фарқи",
+    title: "Кирил ва лотин ёзуви тарихи: 1929 йилдан янги алифбогача",
     description:
-      "Ўзбек тилидаги кирил ва лотин ёзуви тарихи, асосий фарқлари ҳамда бугунги кунда қандай қўлланилиши.",
+      "Ўзбек ёзуви қачон ва қандай ўзгарган: араб, лотин, кирил, 1993 ва 1995 йиллар, 2026 йилги янги алифбо қонуни.",
     date: "2026-05-15",
-    readingMinutes: 8,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "кирил лотин тарих",
       "ўзбек алифбоси",
@@ -32,9 +35,10 @@ export const postMeta: PostMeta[] = [
     slug: "word-kiril-lotin-otkazish",
     title: "Word'да кирил матнни лотинга ўтказиш",
     description:
-      "Microsoft Word (.docx) ҳужжатини кирилдан лотинга форматлаш ва жадвалларни бузмай ўтказиш қўлланмаси.",
+      "Word (.docx) ҳужжатни жадвал ва шрифтини бузмай кирилдан лотинга ўтказиш: қадамлар ва юборишдан олдин текшириладиган жойлар.",
     date: "2026-05-18",
-    readingMinutes: 6,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "word kiril lotin",
       "docx kiril lotin",
@@ -46,9 +50,10 @@ export const postMeta: PostMeta[] = [
     slug: "apostrof-qachon-ishlatiladi",
     title: "Ўзбек лотин ёзувида апостроф қоидаси",
     description:
-      "Ўзбек лотин алифбосида апостроф (') қачон ишлатилиши, Oʻ ва Gʻ ёзилиши ҳамда кенг тарқалган хатолар.",
+      "Oʻ ва Gʻ ичидаги белги билан тутуқ белгиси фарқи, қачон қайси бири қўйилади, истиснолар ва тўғри белгини танлаш.",
     date: "2026-05-20",
-    readingMinutes: 5,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "апостроф қачон ишлатилади",
       "o'zbek apostrof",
@@ -60,18 +65,25 @@ export const postMeta: PostMeta[] = [
     slug: "x-va-h-farqi",
     title: "Х ва Ҳ ҳарфларининг фарқи ва мисоллар",
     description:
-      "Кирил Х ва Ҳ ҳарфлари лотинда X ва H шаклида ёзилади. Талаффуз, имло фарқлари ва осон эслаб қолиш.",
+      "Rahmat ёки raxmat? X ва H ҳарфи билан ёзиладиган сўзлар рўйхати, талаффуз фарқи ва маъноси ўзгарадиган жуфтликлар.",
     date: "2026-05-21",
-    readingMinutes: 4,
-    keywords: ["x va h farqi", "х ва ҳ фарқи", "uzbek x h", "lotin x h"],
+    updated: "2026-12-21",
+    readingMinutes: 2,
+    keywords: [
+      "x va h farqi",
+      "х ва ҳ фарқи",
+      "uzbek x h",
+      "lotin x h",
+    ],
   },
   {
     slug: "docx-faylni-konvertatsiya-qilish",
-    title: "Docx файлни кирилдан лотинга ўгириш",
+    title: "Docx файлда нима ўгирилади, нима қолади",
     description:
-      "Word (.docx) ҳужжатларини шрифт, ранг ва жадвалларни тўлиқ сақлаб қолган ҳолда кирилдан лотинга ўгириш.",
+      "Word (.docx) файлни кирилдан лотинга ўгирганда жадвал, расм, колонтитул ва шрифт билан нима бўлади. Кўп учрайдиган муаммолар ечими.",
     date: "2026-05-22",
-    readingMinutes: 5,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "docx konvertatsiya",
       ".docx файл ўгириш",
@@ -83,9 +95,10 @@ export const postMeta: PostMeta[] = [
     slug: "onlayn-kiril-lotin-konvertor",
     title: "Онлайн кирил лотин конвертор танлаш",
     description:
-      "Кирил лотин конверторини танлашда имло аниқлиги, форматлашни сақлаш ва махфийлик бўйича муҳим мезонлар.",
+      "Кирил лотин конверторни бир дақиқада синаш: етти сўзлик текширув, файл махфийлиги ва Word форматини сақлаш.",
     date: "2026-06-01",
-    readingMinutes: 5,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "onlayn kiril lotin konvertor",
       "онлайн конвертор",
@@ -98,9 +111,10 @@ export const postMeta: PostMeta[] = [
     slug: "uzbek-alifbosi-qoidalari",
     title: "Ўзбек лотин алифбоси жадвали ва ёзилиш қоидалари",
     description:
-      "Ўзбек лотин алифбоси жадвали: кирил ва лотин ҳарфлари мослиги, X/H, апостроф, Ye/E, Sh, Ch, Oʻ, Gʻ ҳарфларини тўғри ёзиш қоидалари мисоллар билан.",
+      "Ўзбек лотин алифбоси жадвали: 35 та кирил ҳарфининг лотинчаси, Ye ва E, Ts ва S, X ва H, Oʻ, Gʻ ҳарфларини ёзиш қоидалари.",
     date: "2026-06-03",
-    readingMinutes: 7,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "лотин алифбоси жадвали",
       "lotin alifbosi jadvali",
@@ -115,11 +129,12 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "txt-faylni-kiril-lotinga-otkazish",
-    title: "Кирил лотин файл: TXT файлни кирилдан лотинга ўтказиш",
+    title: "TXT файлни кирилдан лотинга ўтказиш",
     description:
-      "Кирил лотин файл конвертори: .txt файлни кирилдан лотинга ёки лотиндан кирилга бепул ўгириш ва UTF-8 кодировка муаммосини ҳал қилиш.",
+      "TXT файлни кирилдан лотинга ўгириш, бузуқ чиққан ҳарфлар ва сўроқ белгиларини UTF-8 кодировка орқали тузатиш.",
     date: "2026-06-05",
-    readingMinutes: 4,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "кирил лотин файл",
       "kiril lotin fayl",
@@ -133,11 +148,12 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "kiril-lotin-nima-farqi",
-    title: "Кирил ва Лотин ёзувлари ўртасидаги фарқ",
+    title: "Кирил ёки лотин: қачон қайси бирида ёзиш керак",
     description:
-      "Ўзбекистонда кирил ва лотин ёзувларининг қўлланилиши, фарқлари, ҳарфлар жадвали ва тезкор ўгириш.",
+      "Ариза, эълон, сайт ва шахсий хабарда кирил ёки лотинни танлаш. Икки ёзув ҳарфларидаги асосий фарқлар мисоллар билан.",
     date: "2026-06-07",
-    readingMinutes: 5,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "kiril lotin farqi",
       "кирил лотин фарқи",
@@ -148,11 +164,12 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "transliteratsiya-nima",
-    title: "Транслитерация нима ва қандай ишлайди?",
+    title: "Транслитерация нима ва таржимадан фарқи",
     description:
-      "Транслитерация ва таржима фарқи, ўзбек тилидаги автоматик кирил-лотин транслитерацияси қоидалари.",
+      "Транслитерация таржимадан нимаси билан фарқ қилади, кирилдан лотинга ўгиришда қандай ишлайди ва қаерда адашиши мумкин.",
     date: "2026-06-10",
-    readingMinutes: 5,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "transliteratsiya nima",
       "транслитерация",
@@ -163,11 +180,12 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "yangi-lotin-alifbosi-islohoti",
-    title: "Лотин алифбосидаги ўзгаришлар: янги Ö, Ğ, Ş, Ç ҳарфлари",
+    title: "Янги ўзбек алифбоси: Ö, Ğ, Ş, Ç ҳарфлари ва муддати",
     description:
-      "Янги ўзбек лотин алифбосидаги ўзгаришлар: Oʻ → Ö, Gʻ → Ğ, Sh → Ş, Ch → Ç, апостроф тақдири ва матнни янги лотинга бепул ўгириш.",
+      "Янги ўзбек алифбоси 2027 йил 22 апрелдан кучга киради. Қайси ҳарфлар ўзгарди, нима қолди, паспорт ва дарсликлар нима бўлади.",
     date: "2026-11-10",
-    readingMinutes: 7,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "лотин алифбосидаги ўзгаришлар",
       "lotin alifbosidagi o'zgarishlar",
@@ -178,15 +196,19 @@ export const postMeta: PostMeta[] = [
       "o'zbek lotin islohoti",
       "lotin harflari ozgarishi",
       "yangi harflar uzbek",
+      "янги алифбо",
+      "yangi alifbo 2027",
+      "yangi alifbo qachon kuchga kiradi",
     ],
   },
   {
     slug: "suniy-intellekt-va-ozbek-tili",
-    title: "Сунъий интеллект ва ўзбек тили ёзуви",
+    title: "Сунъий интеллект ва ўзбекча матн: кирил ёки лотин?",
     description:
-      "ChatGPT, Gemini ва Claude каби LLM моделларда ўзбек тили токенизацияси: кирил ва лотин ёзуви фарқлари.",
+      "ChatGPT, Gemini ва Claude билан ўзбекча ишлаш: кирил ёки лотинни танлаш, кўп учрайдиган камчиликлар ва уларни тузатиш.",
     date: "2026-11-12",
-    readingMinutes: 6,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "сунъий интеллект ўзбек тили",
       "chatgpt ozbekcha",
@@ -197,11 +219,12 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "davlat-tilida-ish-yuritish-lotin-yozuvi",
-    title: "Давлат тилида иш юритиш: лотин ёзуви",
+    title: "Расмий хатни лотинда ёзиш: беш хато ва текширув",
     description:
-      "Ijro.gov.uz ва E-qaror тизимларида лотин ёзувида иш юритиш, кўп учрайдиган хатолар ва .docx ўгириш.",
+      "Расмий ҳужжатни кирилдан лотинга ўтказишда кўп учрайдиган хатолар, атамалар жадвали ва юборишдан олдинги беш қадам.",
     date: "2026-11-15",
-    readingMinutes: 6,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "давлат тилида иш юритиш",
       "ijro gov uz lotin",
@@ -212,11 +235,12 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "seo-google-kiril-yoki-lotin",
-    title: "Google ва SEO: кирил ёки лотин афзалми?",
+    title: "Сайт учун кирил ёки лотин: Google'да қайси бири?",
     description:
-      "Ўзбекистон бозорида Google ва Yandex қидирувлари, икки ёзувли сайтлар учун техник SEO стратегияси.",
+      "Ўз мавзуингиз Google'да қайси ёзувда қидирилишини текшириш, икки ёзувли сайт ва hreflang созламаси.",
     date: "2026-11-18",
-    readingMinutes: 6,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "seo ozbekiston",
       "google kiril yoki lotin",
@@ -229,9 +253,10 @@ export const postMeta: PostMeta[] = [
     slug: "kirildan-lotinga-va-lotindan-kirilga-togri-ogirish",
     title: "Кирилдан лотинга тўғри ўгириш қоидалари",
     description:
-      "Кирилдан лотинга ва лотиндан кириллга ўгиришда Е, Ц, Ў, Ғ, Х, Ҳ, Ъ ва Ь ҳарфларининг аниқ қоидалари.",
+      "Кирилдан лотинга ўгиришда адаштирадиган ҳарфлар: Ye ва E, Ts ва S, X ва H. Истисно сўзлар ва лотиндан кирилга ўгиришнинг қийин жойлари.",
     date: "2026-11-25",
-    readingMinutes: 6,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "kirildan lotinga",
       "lotindan kirilga",
@@ -242,11 +267,12 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "ozbek-klaviaturasi-o-va-g-yozish",
-    title: "Ўзбек клавиатурасида Oʻ ва Gʻ ёзиш усули",
+    title: "Клавиатурада Oʻ ва Gʻ ёзиш: телефон ва компьютер",
     description:
-      "Windows, macOS, Android ва iPhone қурилмаларида ўзбек лотинча Oʻ, Gʻ ва тутуқ белгисини тўғри ёзиш.",
+      "Android, iPhone, Windows, Word ва Mac'да Oʻ, Gʻ ва тутуқ белгисини тўғри ёзиш йўллари.",
     date: "2026-11-27",
-    readingMinutes: 5,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "o'zbekcha klaviatura",
       "o' va g' yozish",
@@ -257,11 +283,12 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "lotin-kiril-imlo-xatolari-royxati",
-    title: "Кирил лотин: энг кўп 14 та имло хатоси",
+    title: "Лотинда энг кўп учрайдиган 20 та имло хатоси",
     description:
-      "Матнни кирилдан лотинга ўгиришда Х/Ҳ, апостроф, Е/Ye ва Ц бўйича энг кўп учрайдиган хатолар жадвали.",
+      "Hujjat ёки xujjat, maʼno ёки mano? Лотин ёзувида энг кўп учрайдиган 20 та имло хатоси ва тўғри шакли жадвалда.",
     date: "2026-11-29",
-    readingMinutes: 5,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "lotin kiril xatolar",
       "o'zbekcha imlo xatolari",
@@ -272,17 +299,107 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "pdf-va-excel-kiril-lotin-ogirish",
-    title: "PDF ва Excel файлларни кирил лотин ўгириш",
+    title: "PDF файлни кирилдан лотинга ўтказиш йўллари",
     description:
-      "Word (.docx), PDF ва Excel жадвалларини форматлашни бузмай кирилдан лотинга бепул ўтказиш йўллари.",
+      "Матнли ва сканерланган PDF, Excel ва PowerPoint матнини кирилдан лотинга ўтказиш тартиби, файл махфийлиги.",
     date: "2026-12-01",
-    readingMinutes: 5,
+    updated: "2026-12-21",
+    readingMinutes: 2,
     keywords: [
       "pdf kiril lotin",
       "excel kiril lotin",
       "docx kiril lotin",
       "hujjat o'girish onlayn",
       "файлларни кирил лотин ўгириш",
+    ],
+  },
+  {
+    slug: "yangi-alifbo-hujjatlar-almashtiriladimi",
+    title: "Янги алифбо: паспорт ва ID картани алмаштириш керакми?",
+    description:
+      "Янги алифбо кучга киргач паспорт, ID карта ва диплом алмаштириладими? Қонунда нима ёзилган, нима ҳали лойиҳа ва ҳозир нима қилиш керак.",
+    date: "2026-12-21",
+    readingMinutes: 2,
+    keywords: [
+      "янги алифбо паспорт",
+      "yangi alifbo pasport",
+      "id karta almashtirish yangi alifbo",
+      "янги алифбо ҳужжатлар",
+      "yangi alifbo qachon kuchga kiradi",
+    ],
+  },
+  {
+    slug: "yangi-alifbo-klaviatura-telefon-kompyuter",
+    title: "Янги алифбо клавиатураси: Ö, Ğ, Ş, Ç ни қандай ёзиш",
+    description:
+      "Телефон ва компьютерда янги алифбо ҳарфларини ёзишнинг уч йўли, номаълум APK файл хавфи ва турк клавиатураси нега тўғри келмайди.",
+    date: "2026-12-21",
+    readingMinutes: 2,
+    keywords: [
+      "yangi alifbo klaviatura",
+      "янги алифбо клавиатураси",
+      "yangi alifbo klaviatura yuklab olish",
+      "yangi alifbo klaviatura o'rnatish",
+      "ş ç ö ğ harflarini yozish",
+    ],
+  },
+  {
+    slug: "ng-harfi-yangi-alifboda",
+    title: "Ng ҳарфи янги алифбода қандай ёзилади?",
+    description:
+      "Ng янги алифбодан чиқди, лекин singil ва dengiz ёзилиши ўзгармади. Сатрга кўчириш қоидаси ва адаштирадиган сўзлар.",
+    date: "2026-12-21",
+    readingMinutes: 2,
+    keywords: [
+      "ng harfi yangi alifbo",
+      "ng harfi imlosi",
+      "ng harfi bor so'zlar",
+      "нг ҳарфи янги алифбода",
+    ],
+  },
+  {
+    slug: "excel-kiril-lotin",
+    title: "Excel жадвални кирилдан лотинга ўтказиш",
+    description:
+      "Excel устунини кирилдан лотинга ўгириш: формула, бошидаги ноллар ва узун рақамларни бузмаслик тартиби.",
+    date: "2026-12-21",
+    readingMinutes: 2,
+    keywords: [
+      "excel kiril lotin",
+      "kiril lotin excel",
+      "excel кирил лотин",
+      "excel kirildan lotinga",
+      "xlsx kiril lotin",
+    ],
+  },
+  {
+    slug: "tutuq-belgisi-bor-sozlar",
+    title: "Тутуқ белгиси бор сўзлар ва исмлар рўйхати",
+    description:
+      "Тутуқ белгиси қўйиладиган сўзлар ва исмлар рўйхати, moʻjiza каби истиснолар ва белги қайси ҳарфдан кейин тушиши.",
+    date: "2026-12-21",
+    readingMinutes: 2,
+    keywords: [
+      "tutuq belgisi bor so'zlar",
+      "tutuq belgisi bor ismlar",
+      "tutuq belgisi misollar",
+      "тутуқ белгиси бор сўзлар",
+      "tutuq belgisi imlosi",
+    ],
+  },
+  {
+    slug: "kiril-lotin-dasturi-yuklab-olish",
+    title: "Кирил лотин дастури: юклаб олиш керакми?",
+    description:
+      "Кирил лотин дастурини юклаб олмасдан Word ва матнни ўгириш, интернетсиз ишлатиш ва хавфли .exe, .apk файлдан сақланиш.",
+    date: "2026-12-21",
+    readingMinutes: 2,
+    keywords: [
+      "kiril lotin dasturi",
+      "kiril lotin programma skachat",
+      "кирил лотин дастури",
+      "kiril lotin yuklab olish",
+      "word kiril lotin dasturi",
     ],
   },
 ];
