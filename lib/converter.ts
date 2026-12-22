@@ -1,3 +1,5 @@
+import { LOANWORDS } from "./loanwords.ts";
+
 // ─── Cyrillic → Latin map ────────────────────────────────────────────────────
 const cyrillicToLatinMap: Record<string, string> = {
   // Uppercase
@@ -80,33 +82,86 @@ function neighbour(text: string, i: number, step: 1 | -1): string | undefined {
   return text[j];
 }
 
+/** Up to `max` letters right before (step -1) or after (step 1) position i, lower-cased. */
+function lettersFrom(text: string, i: number, step: 1 | -1, max: number): string {
+  let out = "";
+  for (let j = i + step; out.length < max; j += step) {
+    if (text[j] === RUN_BREAK) continue;
+    if (!isLetter(text[j]) && !(text[j] && APOSTROPHES.includes(text[j]))) break;
+    out = step === 1 ? out + text[j] : text[j] + out;
+  }
+  return out.toLowerCase();
+}
+
+/** What follows "moʻ" in words written with ъ in Cyrillic: moʻjiza → мўъжиза. */
+const TUTUQ_AFTER_MO = /^(jiza|jaz|tabar|tadil|min)/;
+
+/**
+ * -siya / -sion after k, p, n is -ция / -цион (funksiya, korrupsiya, auksion)
+ * except in words with these letters before it: pensiya, refleksiya, jinsiyat.
+ */
+const KEEPS_S =
+  /(jin|pen|pan|vakan|valen|flek|anne?k|oplek|orek|dislek|asfik|filak|ilep|biop|autop|pep|lamp)$/;
+
 // ─── Cyrillic → Latin ────────────────────────────────────────────────────────
+
+/** Lower-case Latin spelling of the Cyrillic letter at position i. */
+function latinLetterAt(text: string, i: number): string {
+  const ch = text[i];
+  const prev = neighbour(text, i, -1);
+  const next = neighbour(text, i, 1);
+  const lower = ch.toLowerCase();
+  let lat: string;
+
+  if (lower === "е") {
+    // Е is "ye" at the start of a word, after a vowel and after ъ / ь.
+    const ye =
+      !isCyrLetter(prev) || CYR_VOWELS.includes(prev!) || "ъьЪЬ".includes(prev!);
+    lat = ye ? "ye" : "e";
+  } else if (lower === "ц") {
+    // Ц is "ts" after a vowel, otherwise "s" (sirk, konsert, militsiya);
+    // цц is written once (пицца → pitsa).
+    lat =
+      prev?.toLowerCase() === "ц" ? "" : prev && CYR_VOWELS.includes(prev) ? "ts" : "s";
+  } else if (lower === "о" && prev?.toLowerCase() === "ь") {
+    // бульон → bulyon, батальон → batalyon.
+    lat = "yo";
+  } else if (lower === "ъ" && prev?.toLowerCase() === "ў") {
+    // No tutuq belgisi after oʻ: мўъжиза → moʻjiza, мўътабар → moʻtabar.
+    lat = "";
+  } else if (
+    lower === "ъ" &&
+    "еёюяЕЁЮЯ".includes(next ?? "-") &&
+    !(prev && CYR_VOWELS.includes(prev))
+  ) {
+    // ъ between a consonant and е/ё/ю/я is not written: объект → obyekt.
+    // After a vowel it is a tutuq belgisi and stays: меъёр → meʼyor.
+    lat = "";
+  } else if (lower === "ҳ" && prev?.toLowerCase() === "с") {
+    // ʼ keeps s + h from reading as "sh": Исҳоқ → Isʼhoq, асҳоб → asʼhob.
+    lat = "ʼh";
+  } else if (
+    lower === "я" &&
+    /(сент|окт)$/.test(lettersFrom(text, i, -1, 4)) &&
+    lettersFrom(text, i, 1, 2) === "бр"
+  ) {
+    // Official spelling: сентябрь → sentabr, октябрь → oktabr.
+    lat = "a";
+  } else {
+    lat = cyrillicToLatinMap[lower] ?? ch;
+  }
+  return lat;
+}
 
 export function cyrillicToLatin(text: string): string {
   let result = "";
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
-    const prev = neighbour(text, i, -1);
-    const next = neighbour(text, i, 1);
-    const lower = ch.toLowerCase();
-    let lat: string;
-
-    if (lower === "е") {
-      // Е is "ye" at the start of a word, after a vowel and after ъ / ь.
-      const ye =
-        !isCyrLetter(prev) || CYR_VOWELS.includes(prev!) || "ъьЪЬ".includes(prev!);
-      lat = ye ? "ye" : "e";
-    } else if (lower === "ц") {
-      // Ц is "ts" after a vowel, otherwise "s" (sirk, konsert, militsiya).
-      lat = prev && CYR_VOWELS.includes(prev) ? "ts" : "s";
-    } else if (lower === "ъ" && "еёюяЕЁЮЯ".includes(next ?? "-")) {
-      // ъ before е/ё/ю/я is not written: объект → obyekt, подъезд → podyezd.
-      lat = "";
-    } else {
-      lat = cyrillicToLatinMap[lower] ?? ch;
-    }
+    let lat = latinLetterAt(text, i);
 
     if (isUpper(ch) && lat.length > 0) {
+      const prev = neighbour(text, i, -1);
+      const next = neighbour(text, i, 1);
       // Whole-word capitals (ШАҲАР → SHAHAR) vs. title case (Шаҳар → Shahar).
       lat =
         lat.length > 1 && (isUpper(next) || isUpper(prev))
@@ -116,6 +171,57 @@ export function cyrillicToLatin(text: string): string {
     result += lat;
   }
   return result;
+}
+
+// ─── Loanwords ───────────────────────────────────────────────────────────────
+
+interface Loanword {
+  latin: string;
+  /** Each Cyrillic letter with the Latin letters it stands for ("" for ь / ъ). */
+  letters: [cyr: string, lat: string][];
+  wholeWord: boolean;
+}
+
+const LOANWORD_KEY = 3;
+let loanwordIndex: Map<string, Loanword[]> | undefined;
+let longestLoanword = 0;
+
+/** Loanwords by their first Latin letters, best match first. */
+function getLoanwordIndex(): Map<string, Loanword[]> {
+  if (loanwordIndex) return loanwordIndex;
+  const index = new Map<string, Loanword[]>();
+  const add = (letters: Loanword["letters"], wholeWord: boolean) => {
+    const latin = letters.map(([, lat]) => lat).join("");
+    const key = latin.slice(0, LOANWORD_KEY);
+    index.set(key, [...(index.get(key) ?? []), { latin, letters, wholeWord }]);
+    longestLoanword = Math.max(longestLoanword, latin.length);
+  };
+  for (const word of LOANWORDS) {
+    const letters = [...word].map((cyr, i): [string, string] => [cyr, latinLetterAt(word, i)]);
+    const wholeWord = word.endsWith("ь");
+    add(letters, wholeWord);
+    // People also keep "ts" where the rules give "s": kontsert, tsirk.
+    if (letters.some(([cyr, lat]) => cyr === "ц" && lat === "s")) {
+      add(letters.map(([cyr, lat]) => [cyr, cyr === "ц" && lat ? "ts" : lat]), wholeWord);
+    }
+  }
+  for (const list of index.values()) {
+    list.sort(
+      (a, b) => b.latin.length - a.latin.length || Number(b.wholeWord) - Number(a.wholeWord)
+    );
+  }
+  return (loanwordIndex = index);
+}
+
+/** The loanword that the Latin word starting at position i begins with, if any. */
+function loanwordAt(text: string, i: number): Loanword | undefined {
+  const index = getLoanwordIndex();
+  const entries = index.get(lettersFrom(text, i - 1, 1, LOANWORD_KEY));
+  if (!entries) return undefined;
+  const word = lettersFrom(text, i - 1, 1, longestLoanword + 1).replace(/['ʻ’‘`ʼ]+$/, "");
+  return entries.find((w) =>
+    w.wholeWord ? word === w.latin : word.startsWith(w.latin)
+  );
 }
 
 // ─── Latin → Cyrillic ────────────────────────────────────────────────────────
@@ -132,6 +238,28 @@ export function latinToCyrillic(text: string): string {
     const prev = neighbour(text, i, -1);
     const next = neighbour(text, i, 1);
 
+    const loanword =
+      isLetter(text[i]) && !isLetter(prev) ? loanwordAt(text, i) : undefined;
+    if (loanword) {
+      let upper = false;
+      for (const [cyr, lat] of loanword.letters) {
+        if (lat) {
+          while (text[i] === RUN_BREAK) result += text[i++];
+          upper = isUpper(text[i]);
+          for (let n = 0; n < lat.length; i++) {
+            if (text[i] === RUN_BREAK) result += RUN_BREAK;
+            else n++;
+          }
+        }
+        // ь / ъ have no letter of their own: capital only inside capitals
+        // (СЪЕЗД, but Съезд).
+        const after = lat || i >= text.length ? undefined : text[i] === RUN_BREAK ? neighbour(text, i, 1) : text[i];
+        const capital = upper && (!isLetter(after) || isUpper(after));
+        result += capital ? cyr.toUpperCase() : cyr;
+      }
+      continue;
+    }
+
     // Apostrophes not consumed by oʻ / gʻ: ъ between letters (maʼno),
     // otherwise punctuation that is kept as typed ('salom').
     if (APOSTROPHES.includes(text[i])) {
@@ -147,6 +275,11 @@ export function latinToCyrillic(text: string): string {
       continue;
     }
 
+    // A consonant before "ye" means ь: karyera → карьера, Vasilyev → Васильев.
+    if (lower[i] === "y" && next?.toLowerCase() === "e" && /[pbmvdtnrls]/i.test(prev ?? "")) {
+      result += withCase("ь", text[i]);
+    }
+
     // yoʻl / yoʻq: й + ў, not ё + ъ.
     if (lower[i] === "y" && lower[i + 1] === "o" && APOSTROPHES.includes(text[i + 2] ?? "")) {
       result += withCase("й", text[i]);
@@ -154,18 +287,29 @@ export function latinToCyrillic(text: string): string {
       continue;
     }
 
-    // ц only where Latin spelling keeps "ts" for it: -tsiya (militsiya) and
-    // word-initial ts (tsement). Elsewhere "ts" is т + с (ketsa, aytsam).
+    // ц where Latin spelling keeps "ts" for it: -tsiya, -tsion (militsiya,
+    // operatsion) and word-initial ts (tsement). Elsewhere "ts" is т + с (ketsa, aytsam).
     if (
       lower[i] === "t" &&
       lower[i + 1] === "s" &&
-      (lower.startsWith("tsiya", i) || !isLetter(prev))
+      (lower.startsWith("tsiya", i) || lower.startsWith("tsion", i) || !isLetter(prev))
     ) {
       result +=
         isUpper(text[i]) && isUpper(text[i + 1])
           ? "Ц"
           : withCase("ц", text[i]);
       i += 2;
+      continue;
+    }
+
+    if (
+      lower[i] === "s" &&
+      /[kpn]/i.test(prev ?? "") &&
+      /^i(ya|on)/.test(lettersFrom(text, i, 1, 3)) &&
+      !KEEPS_S.test(lettersFrom(text, i, -1, 6))
+    ) {
+      result += withCase("ц", text[i]);
+      i++;
       continue;
     }
 
@@ -181,6 +325,7 @@ export function latinToCyrillic(text: string): string {
       continue;
     }
 
+    const start = i;
     let matched = false;
     for (const [lat, cyr] of latinToCyrillicPairs) {
       if (lower.startsWith(lat, i)) {
@@ -212,6 +357,17 @@ export function latinToCyrillic(text: string): string {
     if (!matched) {
       result += text[i];
       i++;
+      continue;
+    }
+
+    const last = i - 1;
+    if (
+      lower[start] === "o" &&
+      last > start &&
+      prev?.toLowerCase() === "m" &&
+      TUTUQ_AFTER_MO.test(lettersFrom(text, last, 1, 5))
+    ) {
+      result += isUpper(neighbour(text, last, 1)) ? "Ъ" : "ъ";
     }
   }
 

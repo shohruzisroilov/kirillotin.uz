@@ -8,6 +8,7 @@ import {
   latinOldToLatinNew,
   latinToCyrillic,
 } from "../lib/converter.ts";
+import { LOANWORDS } from "../lib/loanwords.ts";
 
 const c2l = (s: string) => cyrillicToLatin(s);
 const l2c = (s: string) => latinToCyrillic(s);
@@ -41,8 +42,61 @@ test("cyrillic → latin: ц is s after consonants / word start, ts after vowels
 
 test("cyrillic → latin: tutuq belgisi and soft sign", () => {
   assert.equal(c2l("маъно"), "maʼno");
-  assert.equal(c2l("мўъжиза"), "moʻʼjiza");
   assert.equal(c2l("Альбом"), "Albom");
+});
+
+test("cyrillic → latin: no tutuq belgisi after oʻ (imlo qoidalari, 32-band)", () => {
+  assert.equal(c2l("мўъжиза"), "moʻjiza");
+  assert.equal(c2l("Мўътабар"), "Moʻtabar");
+  assert.equal(c2l("мўътадил"), "moʻtadil");
+  assert.equal(c2l("МЎЪЖИЗА"), "MOʻJIZA");
+  assert.equal(convertText("мўъжиза", "cyrillic", "latin-new"), "möjiza");
+});
+
+test("cyrillic → latin: ъ before ё/ю/я stays after a vowel, drops after a consonant", () => {
+  assert.equal(c2l("меъёр"), "meʼyor");
+  assert.equal(c2l("маъюс"), "maʼyus");
+  assert.equal(c2l("МЕЪЁР"), "MEʼYOR");
+  assert.equal(c2l("объект"), "obyekt");
+  assert.equal(c2l("съёмка"), "syomka");
+  assert.equal(c2l("адъютант"), "adyutant");
+});
+
+test("cyrillic → latin: с + ҳ is sʼh, ш is sh", () => {
+  assert.equal(c2l("Исҳоқ"), "Isʼhoq");
+  assert.equal(c2l("асҳоб"), "asʼhob");
+  assert.equal(c2l("ИСҲОҚ"), "ISʼHOQ");
+  assert.equal(c2l("ислоҳ, ишонч"), "isloh, ishonch");
+  // Without ʼ the new alphabet would turn it into Işoq.
+  assert.equal(convertText("Исҳоқ", "cyrillic", "latin-new"), "Isʼhoq");
+});
+
+test("month names follow the official spelling in both directions", () => {
+  const months: [string, string][] = [
+    ["январь", "yanvar"], ["февраль", "fevral"], ["март", "mart"],
+    ["апрель", "aprel"], ["май", "may"], ["июнь", "iyun"],
+    ["июль", "iyul"], ["август", "avgust"], ["сентябрь", "sentabr"],
+    ["октябрь", "oktabr"], ["ноябрь", "noyabr"], ["декабрь", "dekabr"],
+  ];
+  for (const [cyr, lat] of months) {
+    assert.equal(c2l(cyr), lat);
+    assert.equal(l2c(lat), cyr);
+  }
+  assert.equal(c2l("СЕНТЯБРЬ"), "SENTABR");
+  assert.equal(l2c("SENTABR"), "СЕНТЯБРЬ");
+  assert.equal(l2c("1-oktabr, 2026-yil"), "1-октябрь, 2026-йил");
+  // ь is not written before a suffix.
+  assert.equal(c2l("сентябрда"), "sentabrda");
+  assert.equal(l2c("sentabrda"), "сентябрда");
+});
+
+test("latin → cyrillic: ъ comes back in the moʻjiza words only", () => {
+  assert.equal(l2c("moʻjiza"), "мўъжиза");
+  assert.equal(l2c("Mo'tabar"), "Мўътабар");
+  assert.equal(l2c("MOʻJIZA"), "МЎЪЖИЗА");
+  assert.equal(l2c("moʻl, moʻylov"), "мўл, мўйлов");
+  assert.equal(convertText("möjiza", "latin-new", "cyrillic"), "мўъжиза");
+  assert.equal(l2c("meʼyor"), "меъёр");
 });
 
 test("cyrillic → latin: uppercase words keep digraphs uppercase", () => {
@@ -81,6 +135,74 @@ test("latin → cyrillic: ye is е", () => {
   assert.equal(l2c("yetti"), "етти");
   assert.equal(l2c("ekin"), "экин");
   assert.equal(l2c("lekin"), "лекин");
+});
+
+test("latin → cyrillic: ъ comes back in loanwords", () => {
+  const words: [string, string][] = [
+    ["obyekt", "объект"], ["Obyektiv", "Объектив"], ["subyekt", "субъект"],
+    ["podyezd", "подъезд"], ["syezd", "съезд"], ["syomka", "съёмка"],
+    ["konyunktura", "конъюнктура"], ["adyutant", "адъютант"],
+    ["OBYEKT", "ОБЪЕКТ"],
+  ];
+  for (const [lat, cyr] of words) {
+    assert.equal(l2c(lat), cyr);
+    assert.equal(c2l(cyr), lat);
+  }
+  assert.equal(l2c("obyektlarni"), "объектларни");
+  // Same letters, no ъ.
+  assert.equal(l2c("syujet, poyezd, byudjet, yer"), "сюжет, поезд, бюджет, ер");
+});
+
+test("latin → cyrillic: ь comes back in loanwords", () => {
+  const words: [string, string][] = [
+    ["kompyuter", "компьютер"], ["albom", "альбом"], ["film", "фильм"],
+    ["karyera", "карьера"], ["Vasilyev", "Васильев"], ["intervyu", "интервью"],
+    ["bulyon", "бульон"], ["parol", "пароль"], ["neft", "нефть"],
+    ["KOMPYUTER", "КОМПЬЮТЕР"], ["ROL", "РОЛЬ"], ["Myanma", "Мьянма"], ["Syezd", "Съезд"],
+  ];
+  for (const [lat, cyr] of words) {
+    assert.equal(l2c(lat), cyr);
+    assert.equal(c2l(cyr), lat);
+  }
+  assert.equal(l2c("kompyuterlarda, albomni"), "компьютерларда, альбомни");
+  // ь at the end of a word is not written before a suffix.
+  assert.equal(l2c("rollar, neftni, parolim"), "роллар, нефтни, паролим");
+  assert.equal(l2c("'film', 'rol'"), "'фильм', 'роль'");
+});
+
+test("latin → cyrillic: ц comes back in loanwords", () => {
+  const words: [string, string][] = [
+    ["funksiya", "функция"], ["Aksiya", "Акция"], ["korrupsiya", "коррупция"],
+    ["konferensiya", "конференция"], ["inyeksiya", "инъекция"], ["auksion", "аукцион"],
+    ["operatsion", "операцион"], ["konsert", "концерт"], ["sirk", "цирк"],
+    ["litsey", "лицей"], ["protsent", "процент"], ["pitsa", "пицца"],
+  ];
+  for (const [lat, cyr] of words) {
+    assert.equal(l2c(lat), cyr);
+    assert.equal(c2l(cyr), lat);
+  }
+  // People also type "ts" where the rules give "s".
+  assert.equal(l2c("kontsert, tsirk, tsex"), "концерт, цирк, цех");
+  // с stays с.
+  assert.equal(
+    l2c("pensiya, vakansiya, versiya, refleksiya, tavsiya, jinsiyat"),
+    "пенсия, вакансия, версия, рефлексия, тавсия, жинсият"
+  );
+});
+
+test("latin → cyrillic: native words that look like loanwords stay as they are", () => {
+  assert.equal(
+    l2c("belgi, belgilar, sirka, pulsiz, olgan, sulton, talqin, alfavit"),
+    "белги, белгилар, сирка, пулсиз, олган, султон, талқин, алфавит"
+  );
+});
+
+test("every listed loanword survives cyrillic → latin → cyrillic", () => {
+  for (const word of LOANWORDS) {
+    // Some stems are also the start of a whole word in ь: циркул / циркуль.
+    const back = l2c(c2l(word));
+    assert.ok(back === word || back === word + "ь", `${word} → ${c2l(word)} → ${back}`);
+  }
 });
 
 test("latin → cyrillic: t+s in verb forms stays тс, -tsiya is ция", () => {

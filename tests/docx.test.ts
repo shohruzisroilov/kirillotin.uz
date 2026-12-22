@@ -22,6 +22,17 @@ test("a word split across runs keeps its spelling rules", () => {
   assert.deepEqual(texts(transformWordXml(para("мили", "ция"), c2l)), ["mili", "tsiya"]);
 });
 
+test("tutuq belgisi and month rules work across runs", () => {
+  assert.deepEqual(texts(transformWordXml(para("мў", "ъжиза"), c2l)), ["moʻ", "jiza"]);
+  assert.deepEqual(texts(transformWordXml(para("Ис", "ҳоқ"), c2l)), ["Is", "ʼhoq"]);
+  assert.deepEqual(texts(transformWordXml(para("сент", "ябрь"), c2l)), ["sent", "abr"]);
+  assert.deepEqual(texts(transformWordXml(para("senta", "br"), l2c)), ["сентя", "брь"]);
+  assert.deepEqual(texts(transformWordXml(para("ob", "yekt"), l2c)), ["объ", "ект"]);
+  assert.deepEqual(texts(transformWordXml(para("Al", "bo", "mlar"), l2c)), ["Аль", "бо", "млар"]);
+  assert.deepEqual(texts(transformWordXml(para("funk", "siya"), l2c)), ["функ", "ция"]);
+  assert.deepEqual(texts(transformWordXml(para("moʻ", "jiza"), l2c)), ["мўъ", "жиза"]);
+});
+
 test("each paragraph starts fresh", () => {
   const out = transformWordXml(para("Тоғ") + para("ер"), c2l);
   assert.deepEqual(texts(out), ["Togʻ", "yer"]);
