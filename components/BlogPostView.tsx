@@ -77,12 +77,12 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
 
   const bio =
     locale === "en"
-      ? "Software engineer and founder of Kirillotin.uz."
+      ? "Founder of Kirillotin.uz."
       : locale === "ru"
-      ? "Инженер-программист и создатель Kirillotin.uz."
+      ? "Создатель Kirillotin.uz."
       : cyr
-      ? "Дастурий таъминот муҳандиси ва Kirillotin.uz асосчиси."
-      : "Dasturiy taʼminot muhandisi va Kirillotin.uz asoschisi.";
+      ? "Kirillotin.uz асосчиси."
+      : "Kirillotin.uz asoschisi.";
   const note =
     locale === "en"
       ? "Editorial note: this guide was prepared with AI assistance and reviewed by Shohruz Isroilov for Uzbek orthography and practical accuracy."

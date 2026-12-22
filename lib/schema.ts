@@ -15,7 +15,7 @@ export const AUTHOR_PERSON_LD = {
   "@type": "Person",
   name: AUTHOR_NAME,
   url: AUTHOR_URL,
-  jobTitle: "Software Engineer & Founder",
+  jobTitle: "Founder",
   sameAs: [AUTHOR_LINKEDIN, AUTHOR_GITHUB, AUTHOR_TELEGRAM],
 };
 
