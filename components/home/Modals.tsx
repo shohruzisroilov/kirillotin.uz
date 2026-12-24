@@ -122,6 +122,8 @@ export function DonateModal({ open, onClose }: { open: boolean; onClose: () => v
       setCopied(true);
       addToast(t("modalDonateCopiedToast"), "success", 1800);
       setTimeout(() => setCopied(false), 2200);
+    } else {
+      addToast(t("toastCopyError"), "error");
     }
   };
 

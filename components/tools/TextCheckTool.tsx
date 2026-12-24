@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
 import { track } from "@/lib/analytics";
 import { checkText, type IssueKind } from "@/lib/textCheck";
@@ -17,11 +18,15 @@ const KIND_LABEL: Record<IssueKind, { title: string; hint: string }> = {
   spaces: { title: "Ortiqcha boʻsh joy", hint: "Soʻzlar orasida bittadan koʻp boʻsh joy qolgan." },
 };
 
+/** How many finds of one kind are listed. */
+const SHOWN = 12;
+
 const SAMPLE = "Тoшкентда o'qituvchilar ma'naviyat haqida  gapirishdi. Bog'da g`alaba bayrami bo'ldi.";
 
 /** Finds look-alike letters and wrong apostrophes, and fixes them in one click. */
 export function TextCheckTool() {
   const { addToast } = useToast();
+  const { t } = useLanguage();
   const [text, setText] = useState("");
   const [copied, setCopied] = useState(false);
   const result = useMemo(() => checkText(text), [text]);
@@ -31,8 +36,10 @@ export function TextCheckTool() {
     if (await copyToClipboard(result.fixed)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
-      addToast("Tuzatilgan matndan nusxa olindi", "success", 1500);
+      addToast(t("toastCopied"), "success", 1500);
       track("tool_copy", { tool: "matn-tekshirish", issues: total });
+    } else {
+      addToast(t("toastCopyError"), "error");
     }
   };
 
@@ -44,13 +51,16 @@ export function TextCheckTool() {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <div className="panel overflow-hidden flex flex-col">
-        <div className="flex items-center justify-between gap-2 px-4 py-2 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex items-center justify-between gap-2 px-4 py-2 min-h-[3.75rem] sm:min-h-14 border-b border-slate-200 dark:border-slate-800">
           <label htmlFor="check-text" className="text-lg font-semibold text-slate-900 dark:text-slate-50">
             Matningiz
           </label>
-          <button type="button" onClick={() => setText(SAMPLE)} className="btn-ghost h-10 sm:h-9 px-3 text-[15px]">
-            Misol koʻrsatish
-          </button>
+          {/* Only while the field is empty, so the example never replaces the visitor's text. */}
+          {!text && (
+            <button type="button" onClick={() => setText(SAMPLE)} className="btn-ghost h-10 sm:h-9 px-3 text-[15px]">
+              Misol koʻrsatish
+            </button>
+          )}
         </div>
         <textarea
           id="check-text"
@@ -67,9 +77,14 @@ export function TextCheckTool() {
         {!text.trim() ? (
           <p className="text-lg text-slate-600 dark:text-slate-400">Topilgan xatolar shu yerda chiqadi.</p>
         ) : total === 0 ? (
-          <p className="inline-flex items-center gap-2 font-medium text-slate-900 dark:text-slate-50">
-            <Check size={18} className="text-primary-600 dark:text-primary-400" /> Xato topilmadi.
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="inline-flex items-center gap-2 text-lg font-medium text-slate-900 dark:text-slate-50">
+              <Check size={18} className="text-primary-600 dark:text-primary-400" /> Xato topilmadi.
+            </p>
+            <button type="button" onClick={copyFixed} className="btn-primary h-10 px-4 text-[15px]">
+              {copied ? <Check size={15} /> : <Copy size={15} />} Nusxa olish
+            </button>
+          </div>
         ) : (
           <>
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -95,7 +110,7 @@ export function TextCheckTool() {
                     <ul className="mt-2 flex flex-wrap gap-2">
                       {result.issues
                         .filter((i) => i.kind === k)
-                        .slice(0, 12)
+                        .slice(0, SHOWN)
                         .map((i) => (
                           <li key={`${i.index}-${k}`} className="rounded-lg bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-base">
                             {k === "spaces" ? (
@@ -126,6 +141,9 @@ export function TextCheckTool() {
                             )}
                           </li>
                         ))}
+                      {result.counts[k] > SHOWN && (
+                        <li className="px-1 py-1.5 text-base text-slate-600 dark:text-slate-400">va yana {result.counts[k] - SHOWN} ta</li>
+                      )}
                     </ul>
                   </li>
                 ))}

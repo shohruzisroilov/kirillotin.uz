@@ -265,10 +265,12 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
         if (text !== input) offerUndo(t("toastReplaced"));
         handleInputChange(text);
         if (!hasTouchKeyboard()) inputRef.current?.focus();
+      } else {
+        addToast(t("panelPasteEmpty"), "info");
       }
     } catch {
       inputRef.current?.focus();
-      addToast(t("panelPasteShortcut"), "info", 1800);
+      addToast(t(hasTouchKeyboard() ? "panelPasteTouch" : "panelPasteShortcut"), "info", 4000);
     }
   };
 

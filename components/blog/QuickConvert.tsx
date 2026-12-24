@@ -39,6 +39,8 @@ export function QuickConvert() {
       setCopied(true);
       addToast(t("toastCopied"), "success", 1500);
       setTimeout(() => setCopied(false), 1800);
+    } else {
+      addToast(t("toastCopyError"), "error");
     }
   };
 

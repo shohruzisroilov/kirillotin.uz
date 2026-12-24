@@ -41,9 +41,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         savedLocale === "en")
     ) {
       setLocaleState(savedLocale);
-    } else {
-      setLocaleState("uz-lat");
     }
+    // Nothing chosen: a visitor who came to /ru keeps reading in Russian on the other pages.
   }, [routeLocale]);
 
   useEffect(() => {

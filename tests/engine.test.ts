@@ -158,6 +158,9 @@ test("sourceScriptFor follows the text but keeps a choice the text does not cont
 
 test("detectDirection keeps a sensible target and flips the others", () => {
   assert.deepEqual(detectDirection("Салом", "cyrillic", "latin-new"), { from: "cyrillic", to: "latin-new" });
-  assert.deepEqual(detectDirection("Salom", "cyrillic", "latin-new"), { from: "latin-old", to: "cyrillic" });
+  assert.deepEqual(detectDirection("Salom", "cyrillic", "latin-old"), { from: "latin-old", to: "cyrillic" });
+  // The new alphabet is always chosen on purpose, so the other script does not undo it.
+  assert.deepEqual(detectDirection("Shahar", "cyrillic", "latin-new"), { from: "latin-old", to: "latin-new" });
+  assert.deepEqual(detectDirection("Шаҳар", "latin-old", "latin-new"), { from: "cyrillic", to: "latin-new" });
   assert.deepEqual(detectDirection("şahar", "latin-old", "latin-new"), { from: "latin-new", to: "cyrillic" });
 });

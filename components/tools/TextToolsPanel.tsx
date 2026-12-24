@@ -2,6 +2,7 @@
 
 import { useDeferredValue, useMemo, useRef, useState } from "react";
 import { Check, Copy, Undo2, X } from "lucide-react";
+import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
 import { track } from "@/lib/analytics";
 import {
@@ -27,6 +28,7 @@ const number = new Intl.NumberFormat("ru-RU");
 /** Counts words and characters as you type, and cleans the text in place. */
 export function TextToolsPanel() {
   const { addToast } = useToast();
+  const { t } = useLanguage();
   const [text, setText] = useState("");
   const [previous, setPrevious] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -63,7 +65,7 @@ export function TextToolsPanel() {
       addToast("Nusxa olindi", "success", 1500);
       track("tool_copy", { tool: "soz-sanash" });
     } else {
-      addToast("Nusxa olinmadi. Qayta bosing.", "error");
+      addToast(t("toastCopyError"), "error");
     }
   };
 

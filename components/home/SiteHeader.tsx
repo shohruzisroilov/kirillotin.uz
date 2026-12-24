@@ -29,7 +29,7 @@ export function SiteHeader({ onDonate, wide = false }: SiteHeaderProps) {
   const { theme, toggleTheme } = useTheme();
   const { locale, setLocale, t } = useLanguage();
   const router = useRouter();
-  const { isHome, pathname } = useHomeAnchors();
+  const { isHome, homeHref, pathname } = useHomeAnchors();
   const [mounted, setMounted] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -79,7 +79,7 @@ export function SiteHeader({ onDonate, wide = false }: SiteHeaderProps) {
     <header className="on-blue sticky top-0 z-40 w-full bg-primary-600 text-white">
       <div className={`${wide ? WIDE_CONTAINER : "max-w-6xl mx-auto px-4 sm:px-6"} h-16 sm:h-[4.75rem] flex items-center justify-between gap-3`}>
         <Link
-          href="/"
+          href={homeHref}
           onClick={(e) => {
             if (isHome) {
               e.preventDefault();

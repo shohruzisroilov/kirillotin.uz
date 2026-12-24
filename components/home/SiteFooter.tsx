@@ -3,19 +3,30 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { useLanguage } from "@/components/LanguageContext";
+import { useHomeAnchors } from "@/components/home/useHomeAnchors";
+import { HOME_PATH_BY_LOCALE } from "@/lib/routes";
 import { AUTHOR_TELEGRAM } from "@/lib/site";
+import type { Locale } from "@/lib/translations";
+
+const LANGUAGES: [Locale, string][] = [
+  ["uz-lat", "Oʻzbekcha"],
+  ["uz-cyr", "Ўзбекча"],
+  ["ru", "Русский"],
+  ["en", "English"],
+];
 
 const linkCls =
   "inline-block py-2 text-white/90 hover:text-white underline-offset-4 hover:underline smooth-transition";
 
 export function SiteFooter({ onDonate }: { onDonate: () => void }) {
-  const { t } = useLanguage();
+  const { t, setLocale } = useLanguage();
+  const { homeHref } = useHomeAnchors();
 
   return (
     <footer className="on-blue mt-20 sm:mt-28 bg-primary-600 text-white text-base">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          <Link href="/" aria-label="KirilLotin.uz" className="self-start lg:self-auto rounded-lg">
+          <Link href={homeHref} aria-label="KirilLotin.uz" className="self-start lg:self-auto rounded-lg">
             <Logo />
           </Link>
           <ul className="grid grid-cols-2 gap-x-6 sm:flex sm:flex-wrap sm:gap-x-7">
@@ -35,10 +46,12 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
             © {new Date().getFullYear()} KirilLotin.uz. {t("footerRights")}
           </p>
           <p className="flex flex-wrap gap-x-4">
-            <Link href="/" className={linkCls}>Oʻzbekcha</Link>
-            <Link href="/uz-cyrl" className={linkCls}>Ўзбекча</Link>
-            <Link href="/ru" className={linkCls}>Русский</Link>
-            <Link href="/en" className={linkCls}>English</Link>
+            {/* The choice is saved too, or the language picked earlier would come back. */}
+            {LANGUAGES.map(([code, label]) => (
+              <Link key={code} href={HOME_PATH_BY_LOCALE[code]} onClick={() => setLocale(code)} className={linkCls}>
+                {label}
+              </Link>
+            ))}
           </p>
         </div>
       </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { NotFoundView } from "@/components/NotFoundView";
 
 export const metadata: Metadata = {
-  title: "Sahifa topilmadi (404) | Kirillotin.uz",
+  title: "Sahifa topilmadi (404)",
   robots: { index: false, follow: true },
 };
 

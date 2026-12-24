@@ -46,7 +46,7 @@ export function ToolPageLayout({ title, lead, tool, wide = false, article, faqs 
           {faqs && faqs.length > 0 && (
             <section aria-labelledby="tool-faq-heading" className="max-w-3xl">
               <h2 id="tool-faq-heading" className="h-section">
-                Savol va javoblar
+                Savol-javoblar
               </h2>
               <div className="panel mt-6 px-5 sm:px-7">
                 {faqs.map((f) => (

@@ -62,14 +62,17 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
       try {
         await navigator.share({ title, url });
         return;
-      } catch {
-        /* cancelled: fall through to copying the link */
+      } catch (error) {
+        // Closing the share window is a choice, not a failure.
+        if (error instanceof DOMException && error.name === "AbortError") return;
       }
     }
     if (await copyToClipboard(url)) {
       setCopied(true);
       addToast(t("blogLinkCopied"), "success", 1600);
       setTimeout(() => setCopied(false), 2000);
+    } else {
+      addToast(t("toastCopyError"), "error");
     }
   };
 

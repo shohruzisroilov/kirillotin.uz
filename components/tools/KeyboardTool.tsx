@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ArrowBigUp, Check, Copy, Delete, X } from "lucide-react";
+import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
 import { track } from "@/lib/analytics";
 import { copyToClipboard } from "@/lib/utils";
@@ -33,6 +34,7 @@ function applyShift(key: string, shift: boolean): string {
 /** On-screen keyboard for the letters that are hard to type: Oʻ, Gʻ, Ў, Қ, Ғ, Ҳ. */
 export function KeyboardTool() {
   const { addToast } = useToast();
+  const { t } = useLanguage();
   const [layout, setLayout] = useState<Layout>("latin");
   const [shift, setShift] = useState(false);
   const [text, setText] = useState("");
@@ -66,6 +68,13 @@ export function KeyboardTool() {
     });
   };
 
+  const clear = () => {
+    const old = text;
+    setText("");
+    ref.current?.focus();
+    addToast(t("toastCleared"), "info", { duration: 5000, action: { label: t("toastUndo"), onClick: () => setText(old) } });
+  };
+
   const copy = async () => {
     if (!text) return;
     if (await copyToClipboard(text)) {
@@ -73,6 +82,8 @@ export function KeyboardTool() {
       setTimeout(() => setCopied(false), 1500);
       addToast("Nusxa olindi", "success", 1200);
       track("tool_copy", { tool: "klaviatura", layout });
+    } else {
+      addToast(t("toastCopyError"), "error");
     }
   };
 
@@ -99,10 +110,10 @@ export function KeyboardTool() {
           ))}
         </div>
         <div className="flex items-center gap-1">
-          <button type="button" onClick={() => setText("")} className="btn-ghost h-10 sm:h-9 px-3 text-[15px]" aria-label="Oʻchirish">
+          <button type="button" onClick={clear} disabled={!text} className="btn-ghost h-10 sm:h-9 px-3 text-[15px] disabled:opacity-50" aria-label="Oʻchirish">
             <X size={17} /> <span className="hidden sm:inline">Oʻchirish</span>
           </button>
-          <button type="button" onClick={copy} className="btn-primary h-10 px-4 text-[15px]">
+          <button type="button" onClick={copy} disabled={!text} className="btn-primary h-10 px-4 text-[15px] disabled:opacity-50">
             {copied ? <Check size={15} /> : <Copy size={15} />} Nusxa olish
           </button>
         </div>

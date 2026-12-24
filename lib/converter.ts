@@ -420,10 +420,12 @@ export function counterpartScript(s: Script): Script {
 
 /**
  * The direction for a text. The chosen target stays as long as it makes sense;
- * when the text turns out to be in the other alphabet, the target flips.
+ * when the text turns out to be in the other alphabet, the target flips. The
+ * new Latin alphabet is never a default, so once chosen it stays the target.
  */
 export function detectDirection(text: string, from: Script, to: Script): { from: Script; to: Script } {
   const detected = sourceScriptFor(text, from);
+  if (to === "latin-new" && detected !== to) return { from: detected, to };
   const familyChanged = (detected === "cyrillic") !== (from === "cyrillic");
   return { from: detected, to: familyChanged || to === detected ? counterpartScript(detected) : to };
 }

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
 import { track } from "@/lib/analytics";
 import { nameForms, type NameForms } from "@/lib/names";
@@ -14,22 +15,19 @@ const FORMS: { key: keyof NameForms; label: string; hint: string }[] = [
   { key: "cyrillic", label: "Kirillcha", hint: "" },
 ];
 
+const EXAMPLE = "Ўринбоева Гулшан Ғайратовна";
+const MAX_NAMES = 50;
+
 /** Writes a full name in every common form at once, one name per line. */
 export function NameTool() {
   const { addToast } = useToast();
-  const [input, setInput] = useState("Ўринбоева Гулшан Ғайратовна");
+  const { t } = useLanguage();
+  const [input, setInput] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
 
-  const rows = useMemo(
-    () =>
-      input
-        .split("\n")
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .slice(0, 50)
-        .map(nameForms),
-    [input]
-  );
+  const names = useMemo(() => input.split("\n").map((line) => line.trim()).filter(Boolean), [input]);
+  /* Nothing typed yet: an example shows what comes out, and nothing has to be deleted first. */
+  const rows = useMemo(() => (names.length ? names.slice(0, MAX_NAMES) : [EXAMPLE]).map(nameForms), [names]);
 
   const copy = async (text: string, id: string) => {
     if (await copyToClipboard(text)) {
@@ -37,6 +35,8 @@ export function NameTool() {
       setTimeout(() => setCopied(null), 1500);
       addToast("Nusxa olindi", "success", 1200);
       track("tool_copy", { tool: "ism-familiya" });
+    } else {
+      addToast(t("toastCopyError"), "error");
     }
   };
 
@@ -54,18 +54,21 @@ export function NameTool() {
           rows={5}
           spellCheck={false}
           className="input-base mt-3 resize-y text-lg"
-          placeholder="Masalan: Каримов Ботир"
+          placeholder={`Masalan: ${EXAMPLE}`}
         />
+        {names.length > MAX_NAMES && (
+          <p className="mt-2 text-base text-slate-600 dark:text-slate-400">
+            Birinchi {MAX_NAMES} ta ism chiqdi. Qolganini alohida qoʻying.
+          </p>
+        )}
       </div>
 
       <div aria-live="polite" className="space-y-3">
-        {rows.length === 0 && (
-          <p className="panel p-6 text-lg text-slate-600 dark:text-slate-400">
-            Ism yozing, shu yerda chiqadi.
-          </p>
-        )}
         {rows.map((row, r) => (
           <div key={r} className="panel divide-y divide-slate-100 dark:divide-slate-800">
+            {names.length === 0 && (
+              <p className="px-4 py-3 text-base text-slate-600 dark:text-slate-400">Misol. Ism yozsangiz, oʻrniga sizniki chiqadi.</p>
+            )}
             {FORMS.map((f) => {
               const id = `${r}-${f.key}`;
               return (

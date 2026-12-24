@@ -7,7 +7,7 @@ import { useToast } from "@/components/ToastContext";
 import { useScriptLabel } from "@/components/home/DirectionPicker";
 import { track } from "@/lib/analytics";
 import { type Script, convertText, detectDirection } from "@/lib/converter";
-import { FILE_KINDS, type FileKind, convertFile, fileKind, isValidFileSize, readFileText } from "@/lib/files";
+import { EXPLAINED_FILES, FILE_KINDS, type FileKind, convertFile, fileKind, isValidFileSize, readFileText } from "@/lib/files";
 import { downloadBlob } from "@/lib/utils";
 
 interface ChosenFile {
@@ -32,6 +32,9 @@ interface FileConverterProps {
   /** A file dropped anywhere on the converter. */
   dropped: File | null;
 }
+
+/** These messages say what to do next, so they stay long enough to read. */
+const ERROR_MS = 9000;
 
 /** Lets the browser draw the spinner before a big file keeps it busy. */
 const nextPaint = () => new Promise<void>((resolve) => setTimeout(resolve, 50));
@@ -68,7 +71,7 @@ export function FileConverter({ onSuccess, direction, dropped }: FileConverterPr
       try {
         await job();
       } catch {
-        addToast(t("toastFileLoadError"), "error");
+        addToast(t("toastFileLoadError"), "error", ERROR_MS);
       } finally {
         working.current = false;
         setBusy(false);
@@ -80,16 +83,21 @@ export function FileConverter({ onSuccess, direction, dropped }: FileConverterPr
   const load = useCallback(
     (file: File) => {
       const kind = fileKind(file);
-      if (!kind) return addToast(t("uploaderErrFormat"), "error");
-      if (!isValidFileSize(file)) return addToast(t("uploaderErrSize"), "error");
+      if (!kind) {
+        const ending = file.name.toLowerCase().match(/\.[^.]+$/)?.[0] ?? "";
+        const known = EXPLAINED_FILES.includes(ending);
+        const reason = ending === ".pdf" ? "uploaderErrPdf" : known ? "uploaderErrOld" : "uploaderErrFormat";
+        return addToast(t(reason), "error", ERROR_MS);
+      }
+      if (!isValidFileSize(file)) return addToast(t("uploaderErrSize"), "error", ERROR_MS);
       void run(async () => {
         let text: string;
         try {
           text = await readFileText(file, kind);
         } catch {
-          return addToast(t("uploaderErrRead"), "error");
+          return addToast(t("uploaderErrRead"), "error", ERROR_MS);
         }
-        if (!text.trim()) return addToast(t("uploaderErrEmpty"), "error");
+        if (!text.trim()) return addToast(t("uploaderErrEmpty"), "error", ERROR_MS);
         track("file_upload", { format: kind });
         setConverted(null);
         setChosen({ file, kind, text });
@@ -134,7 +142,7 @@ export function FileConverter({ onSuccess, direction, dropped }: FileConverterPr
     <input
       ref={pickerRef}
       type="file"
-      accept={FILE_KINDS.map((kind) => `.${kind}`).join(",")}
+      accept={[...FILE_KINDS.map((kind) => `.${kind}`), ...EXPLAINED_FILES].join(",")}
       className="hidden"
       onChange={(e) => {
         const file = e.target.files?.[0];

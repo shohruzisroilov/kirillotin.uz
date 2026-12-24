@@ -7,6 +7,9 @@ import { RUN_BREAK } from "./letters.ts";
  */
 
 export type FileKind = "docx" | "xlsx" | "pptx" | "txt";
+/** Chosen often but not convertible: the picker lets them in, so the visitor is told what to do. */
+export const EXPLAINED_FILES = [".doc", ".xls", ".ppt", ".pdf"];
+
 export const FILE_KINDS: FileKind[] = ["docx", "xlsx", "pptx", "txt"];
 
 type Transform = (text: string) => string;

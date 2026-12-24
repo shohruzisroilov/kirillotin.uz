@@ -15,6 +15,8 @@ export interface TranslationDict {
 
   // Uploader
   uploaderErrFormat: string;
+  uploaderErrOld: string;
+  uploaderErrPdf: string;
   uploaderErrSize: string;
   uploaderErrEmpty: string;
   uploaderErrRead: string;
@@ -28,6 +30,8 @@ export interface TranslationDict {
   panelOutputDownload: string;
   panelOutputPlaceholder: string;
   panelPasteShortcut: string;
+  panelPasteTouch: string;
+  panelPasteEmpty: string;
   panelPasteAction: string;
   panelQuickClear: string;
 
@@ -167,6 +171,8 @@ export const translations: Record<Locale, TranslationDict> = {
     heroTitlePre: "Kirildan lotinga va lotindan kirilga",
 
     uploaderErrFormat: "Bu fayl toʻgʻri kelmaydi. Word (.docx), Excel (.xlsx), PowerPoint (.pptx) yoki .txt faylni tanlang.",
+    uploaderErrOld: "Fayl eski turda. Uni oʻz dasturida oching, «Boshqa nom bilan saqlash» orqali .docx, .xlsx yoki .pptx qilib saqlang va shu yerga yuklang.",
+    uploaderErrPdf: "PDF fayl toʻgʻridan-toʻgʻri oʻgirilmaydi. Uni Word dasturida oching, .docx qilib saqlang va shu yerga yuklang.",
     uploaderErrSize: "Fayl juda katta. 10 MB dan kichik fayl tanlang.",
     uploaderErrEmpty: "Bu faylda matn topilmadi. Boshqa faylni tanlang.",
     uploaderErrRead: "Faylni ochib boʻlmadi. Uni oʻz dasturida ochib, qayta saqlang va yana yuklang.",
@@ -179,6 +185,8 @@ export const translations: Record<Locale, TranslationDict> = {
     panelOutputDownload: "Yuklab olish",
     panelOutputPlaceholder: "Oʻgirilgan matn shu yerda chiqadi",
     panelPasteShortcut: "Matnni qoʻyish uchun Ctrl va V tugmalarini birga bosing",
+    panelPasteTouch: "Yozish joyini bosib turing, keyin chiqqan menyudan qoʻyishni tanlang",
+    panelPasteEmpty: "Nusxa olingan matn yoʻq. Avval matndan nusxa oling.",
     panelPasteAction: "Nusxani qoʻyish",
     panelQuickClear: "Oʻchirish",
 
@@ -205,7 +213,7 @@ export const translations: Record<Locale, TranslationDict> = {
     faqAll: "Hamma savollar",
     faqQ0: "Kirillotin.uz nima?",
     faqA0: "Oʻzbekcha matn, Word, Excel va PowerPoint fayllarni kirilldan lotinga, lotindan kirillga va yangi lotin alifbosiga (Ö, Ğ, Ş, Ç) oʻgiradigan bepul sayt. Uni Shohruz Isroilov yaratgan.",
-    faqQ1: "Bu saytdan qanday foydalaman?",
+    faqQ1: "Bu saytdan qanday foydalanaman?",
     faqA1: "Matnni yozing yoki nusxa olib qoʻying. Kompyuterda oʻgirilgani oʻng tomonda, telefonda esa pastda chiqadi. Keyin «Nusxa olish» tugmasini bosing.",
     faqQ2: "Pul toʻlash kerakmi?",
     faqA2: "Yoʻq, hammasi bepul. Roʻyxatdan oʻtish ham kerak emas.",
@@ -302,6 +310,8 @@ export const translations: Record<Locale, TranslationDict> = {
     heroTitlePre: "Кирилдан лотинга ва лотиндан кирилга",
 
     uploaderErrFormat: "Бу файл тўғри келмайди. Word (.docx), Excel (.xlsx), PowerPoint (.pptx) ёки .txt файлни танланг.",
+    uploaderErrOld: "Файл эски турда. Уни ўз дастурида очинг, «Бошқа ном билан сақлаш» орқали .docx, .xlsx ёки .pptx қилиб сақланг ва шу ерга юкланг.",
+    uploaderErrPdf: "PDF файл тўғридан-тўғри ўгирилмайди. Уни Word дастурида очинг, .docx қилиб сақланг ва шу ерга юкланг.",
     uploaderErrSize: "Файл жуда катта. 10 MB дан кичик файл танланг.",
     uploaderErrEmpty: "Бу файлда матн топилмади. Бошқа файлни танланг.",
     uploaderErrRead: "Файлни очиб бўлмади. Уни ўз дастурида очиб, қайта сақланг ва яна юкланг.",
@@ -314,6 +324,8 @@ export const translations: Record<Locale, TranslationDict> = {
     panelOutputDownload: "Юклаб олиш",
     panelOutputPlaceholder: "Ўгирилган матн шу ерда чиқади",
     panelPasteShortcut: "Матнни қўйиш учун Ctrl ва V тугмаларини бирга босинг",
+    panelPasteTouch: "Ёзиш жойини босиб туринг, кейин чиққан менюдан қўйишни танланг",
+    panelPasteEmpty: "Нусха олинган матн йўқ. Аввал матндан нусха олинг.",
     panelPasteAction: "Нусхани қўйиш",
     panelQuickClear: "Ўчириш",
 
@@ -340,7 +352,7 @@ export const translations: Record<Locale, TranslationDict> = {
     faqAll: "Ҳамма саволлар",
     faqQ0: "Kirillotin.uz нима?",
     faqA0: "Ўзбекча матн, Word, Excel ва PowerPoint файлларни кириллдан лотинга, лотиндан кириллга ва янги лотин алифбосига (Ö, Ğ, Ş, Ç) ўгирадиган бепул сайт. Уни Шоҳруз Исроилов яратган.",
-    faqQ1: "Бу сайтдан қандай фойдаламан?",
+    faqQ1: "Бу сайтдан қандай фойдаланаман?",
     faqA1: "Матнни ёзинг ёки нусха олиб қўйинг. Компьютерда ўгирилгани ўнг томонда, телефонда эса пастда чиқади. Кейин «Нусха олиш» тугмасини босинг.",
     faqQ2: "Пул тўлаш керакми?",
     faqA2: "Йўқ, ҳаммаси бепул. Рўйхатдан ўтиш ҳам керак эмас.",
@@ -437,6 +449,8 @@ export const translations: Record<Locale, TranslationDict> = {
     heroTitlePre: "Узбекская кириллица в латиницу и обратно",
 
     uploaderErrFormat: "Этот файл не подходит. Выберите файл Word (.docx), Excel (.xlsx), PowerPoint (.pptx) или .txt.",
+    uploaderErrOld: "Это файл старого типа. Откройте его в своей программе, сохраните через «Сохранить как» в .docx, .xlsx или .pptx и загрузите сюда.",
+    uploaderErrPdf: "PDF напрямую не переводится. Откройте его в Word, сохраните как .docx и загрузите сюда.",
     uploaderErrSize: "Файл слишком большой. Выберите файл меньше 10 МБ.",
     uploaderErrEmpty: "В этом файле нет текста. Выберите другой файл.",
     uploaderErrRead: "Файл не открылся. Откройте его в своей программе, сохраните заново и загрузите ещё раз.",
@@ -449,6 +463,8 @@ export const translations: Record<Locale, TranslationDict> = {
     panelOutputDownload: "Скачать",
     panelOutputPlaceholder: "Готовый текст появится здесь",
     panelPasteShortcut: "Чтобы вставить текст, нажмите вместе Ctrl и V",
+    panelPasteTouch: "Нажмите на поле и удерживайте, затем выберите «Вставить»",
+    panelPasteEmpty: "Нет скопированного текста. Сначала скопируйте текст.",
     panelPasteAction: "Вставить",
     panelQuickClear: "Удалить",
 
@@ -572,6 +588,8 @@ export const translations: Record<Locale, TranslationDict> = {
     heroTitlePre: "Uzbek Cyrillic to Latin and back",
 
     uploaderErrFormat: "This file will not work here. Choose a Word (.docx), Excel (.xlsx), PowerPoint (.pptx) or .txt file.",
+    uploaderErrOld: "This is an older file type. Open it in its own program, use “Save as” to make it .docx, .xlsx or .pptx, and choose it here again.",
+    uploaderErrPdf: "A PDF cannot be converted directly. Open it in Word, save it as .docx and choose it here.",
     uploaderErrSize: "The file is too big. Choose one smaller than 10 MB.",
     uploaderErrEmpty: "There is no text in this file. Choose another one.",
     uploaderErrRead: "The file did not open. Open it in its own program, save it again and try once more.",
@@ -584,6 +602,8 @@ export const translations: Record<Locale, TranslationDict> = {
     panelOutputDownload: "Download",
     panelOutputPlaceholder: "The converted text appears here",
     panelPasteShortcut: "To paste your text, press Ctrl and V together",
+    panelPasteTouch: "Press and hold the text field, then choose Paste",
+    panelPasteEmpty: "There is no copied text. Copy some text first.",
     panelPasteAction: "Paste",
     panelQuickClear: "Delete",
 

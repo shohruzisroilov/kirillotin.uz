@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kirillotin-v1.3.0';
+const CACHE_NAME = 'kirillotin-v1.3.1';
 
 // Essential static resources to pre-cache on install
 const PRECACHE_ASSETS = [
