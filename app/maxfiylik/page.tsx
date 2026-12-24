@@ -40,6 +40,11 @@ export default function MaxfiylikPage() {
             fayllardan foydalanadi. Matningizning oʻzi u yerga tushmaydi, faqat qaysi harflardan qaysisiga oʻgirilgani va
             belgilar soni tushadi.
           </p>
+          <h2>Chrome kengaytmasi</h2>
+          <p>
+            Kengaytma ham matnni kompyuteringizning oʻzida oʻgiradi. U hech qanday maʼlumot yigʻmaydi va hech qayerga
+            yubormaydi. Faqat oxirgi tanlagan yozuvingiz brauzeringizda eslab qolinadi.
+          </p>
           <h2>Savol boʻlsa</h2>
           <p>
             Telegramda yozing: <a href={AUTHOR_TELEGRAM} target="_blank" rel="noopener noreferrer">@Shohruz_Isroilov</a>.
