@@ -53,7 +53,7 @@ export function ScriptSwitch({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(s)}
             onKeyDown={(e) => onKey(e, i)}
-            className={`h-10 sm:h-9 px-3 rounded-xl text-[15px] font-medium whitespace-nowrap smooth-transition ${
+            className={`h-11 sm:h-9 px-3 rounded-xl text-[15px] font-medium whitespace-nowrap smooth-transition ${
               active
                 ? "bg-primary-600 text-white"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"

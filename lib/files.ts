@@ -336,9 +336,24 @@ export async function transformLongText(text: string, transform: Transform): Pro
   return out.join("");
 }
 
+/**
+ * Old Windows programs save .txt in Windows-1251 or UTF-16. Read as UTF-8, every
+ * letter would turn into "�" and the visitor would download a ruined file.
+ */
+async function readPlainText(file: Blob): Promise<string> {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder("utf-16be").decode(bytes);
+  const text = new TextDecoder().decode(bytes);
+  const broken = text.match(/\uFFFD/g)?.length ?? 0;
+  // A few damaged letters in a UTF-8 file do not make it another encoding.
+  if (!broken || broken < (text.match(/[^\x00-\x7F\uFFFD]/g)?.length ?? 0)) return text;
+  return new TextDecoder("windows-1251").decode(bytes);
+}
+
 /** The text of a file, to find which script it is in. Throws if the file cannot be read. */
 export async function readFileText(file: Blob, kind: FileKind): Promise<string> {
-  if (kind === "txt") return file.text();
+  if (kind === "txt") return readPlainText(file);
   const zip = await openZip(file);
 
   const main = { docx: "word/document.xml", xlsx: "xl/workbook.xml", pptx: "ppt/presentation.xml" }[kind];
@@ -358,7 +373,7 @@ export async function readFileText(file: Blob, kind: FileKind): Promise<string> 
 /** Converts all the text of a file and keeps the rest: styles, pictures, tables, formulas. */
 export async function convertFile(file: Blob, kind: FileKind, transform: Transform): Promise<Blob> {
   if (kind === "txt") {
-    return new Blob([await transformLongText(await file.text(), transform)], { type: MIME.txt });
+    return new Blob([await transformLongText(await readPlainText(file), transform)], { type: MIME.txt });
   }
   const zip = await openZip(file);
   if (kind === "docx") await convertWord(zip, transform);

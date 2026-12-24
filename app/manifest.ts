@@ -2,15 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Kiril ↔ Lotin Konvertor",
-    short_name: "Kiril ↔ Lotin",
+    name: "Kiril Lotin Konvertor",
+    short_name: "Kiril Lotin",
     description:
       "O'zbek matni, Word, Excel, PowerPoint va .txt fayllarini Kiril va Lotin yozuvlari o'rtasida tez, aniq va oflayn konvertatsiya qilish.",
     start_url: "/",
     scope: "/",
     id: "/",
     display: "standalone",
-    orientation: "portrait",
     background_color: "#0c49f2",
     theme_color: "#0c49f2",
     lang: "uz",

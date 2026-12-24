@@ -1,5 +1,5 @@
 name: "✨ Yangi imkoniyat taklifi"
-description: Loyhaga qo'shilishini istagan funksiya
+description: Loyihaga qo'shilishini istagan funksiya
 title: "[Taklif]: "
 labels: ["enhancement"]
 body:
@@ -7,7 +7,7 @@ body:
     id: problem
     attributes:
       label: Qanday muammoni hal qiladi?
-      description: "Masalan: «.pdf fayllarni konvertatsiya qila olmayapman»"
+      description: "Masalan: «.odt fayllarni o'gira olmayapman»"
     validations:
       required: true
 

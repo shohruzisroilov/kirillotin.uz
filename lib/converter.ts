@@ -400,7 +400,6 @@ export function latinNewToLatinOld(text: string): string {
 
 // ─── Any script to any script ────────────────────────────────────────────────
 
-/** Converts to Uzbek Cyrillic or current Latin first, then to the target. */
 /**
  * The source script to use after the text changed. The current one stays when
  * the text gives no reason to leave it: no letters yet, or plain Latin letters
@@ -430,6 +429,7 @@ export function detectDirection(text: string, from: Script, to: Script): { from:
   return { from: detected, to: familyChanged || to === detected ? counterpartScript(detected) : to };
 }
 
+/** Converts to Uzbek Cyrillic or current Latin first, then to the target. */
 function convertWords(text: string, from: Script, to: Script): string {
   if (from === "cyrillic") {
     const latin = cyrillicToLatin(text);

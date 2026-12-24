@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import { convertText, detectScript, type Script } from "@/lib/converter";
 import { copyToClipboard, saveToLocalStorage } from "@/lib/utils";
 import { useLanguage } from "@/components/LanguageContext";
+import { useEarlyText } from "@/components/useEarlyText";
 import { useToast } from "@/components/ToastContext";
 import { useHomeAnchors } from "@/components/home/useHomeAnchors";
 
@@ -22,6 +23,8 @@ export function QuickConvert() {
   const router = useRouter();
   const [input, setInput] = useState("");
   const [copied, setCopied] = useState(false);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  useEarlyText(inputRef, setInput);
 
   const from = useMemo(() => detectScript(input), [input]);
   const to = target(from);
@@ -76,6 +79,7 @@ export function QuickConvert() {
         <label className="block">
           <span className="sr-only">{t("quickPlaceholder")}</span>
           <textarea
+            ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={t("quickPlaceholder")}
@@ -97,7 +101,7 @@ export function QuickConvert() {
               type="button"
               onClick={copy}
               disabled={!output}
-              className="btn-secondary h-10 sm:h-9 px-3.5 text-[15px] disabled:opacity-50 disabled:pointer-events-none"
+              className="btn-secondary h-11 sm:h-9 px-3.5 text-[15px] disabled:opacity-50 disabled:pointer-events-none"
             >
               {copied ? <Check size={15} /> : <Copy size={15} />}
               <span>{copied ? t("panelOutputCopied") : t("panelOutputCopy")}</span>
@@ -107,7 +111,7 @@ export function QuickConvert() {
       </div>
 
       <div className="flex flex-wrap items-center justify-end gap-3 px-5 sm:px-6 py-4 border-t border-slate-200 dark:border-slate-800">
-        <button type="button" onClick={openFull} className="btn-primary h-10 px-4 text-[15px]">
+        <button type="button" onClick={openFull} className="btn-primary h-11 sm:h-10 px-4 text-[15px]">
           {t("quickOpenFull")}
         </button>
       </div>

@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
+import { useEarlyText } from "@/components/useEarlyText";
 import { useToast } from "@/components/ToastContext";
 import { track } from "@/lib/analytics";
 import { nameForms, type NameForms } from "@/lib/names";
@@ -24,6 +25,8 @@ export function NameTool() {
   const { t } = useLanguage();
   const [input, setInput] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  useEarlyText(inputRef, setInput);
 
   const names = useMemo(() => input.split("\n").map((line) => line.trim()).filter(Boolean), [input]);
   /* Nothing typed yet: an example shows what comes out, and nothing has to be deleted first. */
@@ -49,6 +52,7 @@ export function NameTool() {
         <p className="mt-1 text-base text-slate-500 dark:text-slate-400">Bir necha kishi boʻlsa, har birini yangi qatordan yozing.</p>
         <textarea
           id="names-input"
+          ref={inputRef}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           rows={5}

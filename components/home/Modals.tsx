@@ -28,7 +28,16 @@ function Dialog({
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
     panelRef.current?.querySelector<HTMLElement>("button, a")?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return onClose();
+      if (e.key !== "Tab") return;
+      // Tab stays inside the dialog.
+      const items = [...(panelRef.current?.querySelectorAll<HTMLElement>("button, a, input") ?? [])];
+      const edge = e.shiftKey ? items[0] : items[items.length - 1];
+      if (document.activeElement !== edge && panelRef.current?.contains(document.activeElement)) return;
+      e.preventDefault();
+      (e.shiftKey ? items[items.length - 1] : items[0])?.focus();
+    };
     document.addEventListener("keydown", onKey);
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
@@ -105,7 +114,7 @@ export function ShareModal({
         {copied ? <Check size={17} /> : <Copy size={17} />}
         <span aria-live="polite">{copied ? t("panelOutputCopied") : t(link ? "shareCopyLink" : "panelOutputCopy")}</span>
       </button>
-      <button type="button" onClick={onClose} aria-label={t("modalClose")} className="btn-ghost w-10 h-10 sm:w-9 sm:h-9 absolute top-4 right-4">
+      <button type="button" onClick={onClose} aria-label={t("modalClose")} className="btn-ghost w-11 h-11 sm:w-9 sm:h-9 absolute top-4 right-4">
         <X size={18} />
       </button>
     </Dialog>
@@ -129,7 +138,7 @@ export function DonateModal({ open, onClose }: { open: boolean; onClose: () => v
 
   return (
     <Dialog open={open} onClose={onClose} labelledBy="donate-title" className="p-6 sm:p-7">
-      <button type="button" onClick={onClose} aria-label={t("modalClose")} className="btn-ghost w-10 h-10 sm:w-9 sm:h-9 absolute top-3 right-3">
+      <button type="button" onClick={onClose} aria-label={t("modalClose")} className="btn-ghost w-11 h-11 sm:w-9 sm:h-9 absolute top-3 right-3">
         <X size={18} />
       </button>
       <Heart size={24} fill="currentColor" className="text-primary-600 dark:text-primary-400" />

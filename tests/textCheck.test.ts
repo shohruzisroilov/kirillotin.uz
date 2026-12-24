@@ -61,3 +61,18 @@ test("names: Latin input with any apostrophe is normalised", () => {
   assert.equal(f.cyrillic, "Ғайрат Ўктамов");
   assert.equal(latinForNames("Isʼhoq"), "Isʼhoq");
 });
+
+test("every mark the converter reads is also found by the checker", () => {
+  assert.equal(checkText("o´qish o′quv").fixed, "oʻqish oʻquv");
+  assert.equal(checkText("san´at maʻno Is′hoq").fixed, "sanʼat maʼno Isʼhoq");
+  assert.equal(checkText("sanʼat, bogʻ, oʻgʻil").issues.length, 0);
+});
+
+test("names: rare marks and the new alphabet are read", () => {
+  assert.equal(nameForms("O´rinboyev").latin, "Oʻrinboyev");
+  assert.equal(nameForms("Maʻruf").latin, "Maʼruf");
+  const f = nameForms("Özbekov Şerzod Çoriyev");
+  assert.equal(f.latin, "Oʻzbekov Sherzod Choriyev");
+  assert.equal(f.cyrillic, "Ўзбеков Шерзод Чориев");
+  assert.equal(f.plain, "Ozbekov Sherzod Choriyev");
+});

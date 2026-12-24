@@ -7,7 +7,7 @@
 - [English Converter](https://www.kirillotin.uz/en): Uzbek Cyrillic to Latin and Latin to Cyrillic converter in English.
 - [Russian Converter](https://www.kirillotin.uz/ru): Конвертер узбекской кириллицы в латиницу на русском языке.
 - [Uzbek Cyrillic Converter](https://www.kirillotin.uz/uz-cyrl): Кирилдан лотинга ва лотиндан кирилга — the converter with an Uzbek Cyrillic interface.
-- [Blog & Guides](https://www.kirillotin.uz/blog): 13 guides on Uzbek orthography, the new alphabet, apostrophe rules, X vs H, keyboards, and file conversion.
+- [Blog & Guides](https://www.kirillotin.uz/blog): 13 guides on Uzbek orthography, the new alphabet, apostrophe rules, keyboards, and file conversion.
 - [About the project](https://www.kirillotin.uz/loyiha-haqida): What Kirillotin.uz is, what it can do, how it treats user text, and who made it (opened in 2026).
 - [Questions and answers](https://www.kirillotin.uz/savol-javoblar): How to use the converter, Word files, privacy, price, and how the new Latin alphabet differs.
 - [Author — Shohruz Isroilov (LinkedIn)](https://www.linkedin.com/in/shohruzisroilov/): Creator and technical reviewer of all guides.

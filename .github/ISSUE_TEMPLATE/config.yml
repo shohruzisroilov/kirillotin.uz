@@ -1,8 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 💬 Savol yoki muhokama
-    url: https://github.com/shohruzisroilov/kirillotin.uz/discussions
-    about: Xato emas, oddiy savol bo'lsa — shu yerda so'rang
   - name: 📨 Telegram
     url: https://t.me/Shohruz_Isroilov
-    about: To'g'ridan-to'g'ri bog'lanish
+    about: Savol va takliflar uchun

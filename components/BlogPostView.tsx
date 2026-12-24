@@ -198,7 +198,7 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
                 </article>
               ))}
             </div>
-            <Link href="/blog" className="sm:hidden btn-secondary h-10 sm:h-9 px-3.5 text-[15px] mt-4">
+            <Link href="/blog" className="sm:hidden btn-secondary h-11 sm:h-9 px-3.5 text-[15px] mt-4">
               {t("blogAllPosts")} <ArrowUpRight size={15} />
             </Link>
           </section>

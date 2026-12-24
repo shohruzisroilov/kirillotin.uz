@@ -33,6 +33,7 @@ export function SiteHeader({ onDonate, wide = false }: SiteHeaderProps) {
   const [mounted, setMounted] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const langRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => setMounted(true), []);
@@ -53,9 +54,16 @@ export function SiteHeader({ onDonate, wide = false }: SiteHeaderProps) {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
   }, [menuOpen]);
 
   const selectLanguage = (code: Locale) => {
@@ -76,7 +84,7 @@ export function SiteHeader({ onDonate, wide = false }: SiteHeaderProps) {
   const current = LANGUAGES.find((l) => l.code === locale) ?? LANGUAGES[0];
 
   return (
-    <header className="on-blue sticky top-0 z-40 w-full bg-primary-600 text-white">
+    <header ref={headerRef} className="on-blue sticky top-0 z-40 w-full bg-primary-600 text-white">
       <div className={`${wide ? WIDE_CONTAINER : "max-w-6xl mx-auto px-4 sm:px-6"} h-16 sm:h-[4.75rem] flex items-center justify-between gap-3`}>
         <Link
           href={homeHref}
@@ -86,7 +94,7 @@ export function SiteHeader({ onDonate, wide = false }: SiteHeaderProps) {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }
           }}
-          className="flex rounded-lg min-w-0"
+          className="flex rounded-lg min-w-0 py-1.5"
           aria-label="KirilLotin.uz"
         >
           <Logo />
@@ -109,7 +117,7 @@ export function SiteHeader({ onDonate, wide = false }: SiteHeaderProps) {
           <button
             type="button"
             onClick={onDonate}
-            className="btn-on-blue hidden sm:inline-flex h-10 sm:h-9 px-3 text-[15px]"
+            className="btn-on-blue hidden sm:inline-flex h-11 sm:h-9 px-3 text-[15px]"
           >
             <Heart size={15} fill="currentColor" />
             {t("navDonate")}
@@ -121,8 +129,8 @@ export function SiteHeader({ onDonate, wide = false }: SiteHeaderProps) {
               onClick={() => setLangOpen((o) => !o)}
               aria-haspopup="listbox"
               aria-expanded={langOpen}
-              aria-label="Til / Language"
-              className="btn-on-blue h-10 sm:h-9 px-2.5 text-[15px]"
+              aria-label={`Til / Language: ${mounted ? current.short : "Oʻz"}`}
+              className="btn-on-blue h-11 sm:h-9 px-2.5 text-[15px]"
             >
               <span>{mounted ? current.short : "Oʻz"}</span>
               <ChevronDown size={15} className={`smooth-transition ${langOpen ? "rotate-180" : ""}`} />
@@ -163,7 +171,7 @@ export function SiteHeader({ onDonate, wide = false }: SiteHeaderProps) {
             }}
             aria-label={mounted && theme === "dark" ? t("themeToggleLight") : t("themeToggleDark")}
             title={mounted && theme === "dark" ? t("themeToggleLight") : t("themeToggleDark")}
-            className="btn-on-blue w-10 h-10 sm:w-9 sm:h-9"
+            className="btn-on-blue w-11 h-11 sm:w-9 sm:h-9"
           >
             <span key={mounted ? theme : "ssr"} className="theme-icon inline-flex">
               {mounted && theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
@@ -176,7 +184,7 @@ export function SiteHeader({ onDonate, wide = false }: SiteHeaderProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label="Menyu"
-            className="lg:hidden btn-on-blue w-10 h-10 sm:w-9 sm:h-9"
+            className="lg:hidden btn-on-blue w-11 h-11 sm:w-9 sm:h-9"
           >
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>

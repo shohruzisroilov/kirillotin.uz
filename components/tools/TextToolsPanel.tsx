@@ -3,6 +3,7 @@
 import { useDeferredValue, useMemo, useRef, useState } from "react";
 import { Check, Copy, Undo2, X } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
+import { useEarlyText } from "@/components/useEarlyText";
 import { useToast } from "@/components/ToastContext";
 import { track } from "@/lib/analytics";
 import {
@@ -33,6 +34,7 @@ export function TextToolsPanel() {
   const [previous, setPrevious] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  useEarlyText(inputRef, setText);
   const deferredText = useDeferredValue(text);
   const stats = useMemo(() => textStats(deferredText), [deferredText]);
 
@@ -111,14 +113,14 @@ export function TextToolsPanel() {
             type="button"
             disabled={!text}
             onClick={() => apply(a.id, a.run)}
-            className="btn-secondary min-h-10 sm:min-h-9 py-2 px-4 text-[15px] disabled:opacity-50"
+            className="btn-secondary min-h-11 sm:min-h-9 py-2 px-4 text-[15px] disabled:opacity-50"
           >
             {a.label}
           </button>
         ))}
         <div className="flex items-center gap-2 sm:ml-auto">
           {previous !== null && (
-            <button type="button" onClick={undo} className="btn-ghost h-10 sm:h-9 px-3 text-[15px]">
+            <button type="button" onClick={undo} className="btn-ghost h-11 sm:h-9 px-3 text-[15px]">
               <Undo2 size={15} /> Qaytarish
             </button>
           )}
@@ -131,12 +133,12 @@ export function TextToolsPanel() {
               }}
               aria-label="Oʻchirish"
               title="Oʻchirish"
-              className="btn-ghost w-10 h-10 sm:w-9 sm:h-9"
+              className="btn-ghost w-11 h-11 sm:w-9 sm:h-9"
             >
               <X size={17} />
             </button>
           )}
-          <button type="button" onClick={copy} disabled={!text} className="btn-primary h-10 px-4 text-[15px] disabled:opacity-50">
+          <button type="button" onClick={copy} disabled={!text} className="btn-primary h-11 sm:h-10 px-4 text-[15px] disabled:opacity-50">
             {copied ? <Check size={15} /> : <Copy size={15} />} {copied ? "Nusxa olindi" : "Nusxa olish"}
           </button>
         </div>

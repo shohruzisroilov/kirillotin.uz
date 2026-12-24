@@ -2,8 +2,6 @@
  * The KL mark as vector paths, drawn over the brand picture (1450×1400 grid).
  * Used by the header and footer; the PNG icons in /public are made from it.
  */
-export const BRAND_BLUE = "#0c49f2";
-
 export const LOGO_VIEWBOX = "59 5 1350 1350";
 
 export const LOGO_LETTERS =

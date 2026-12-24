@@ -37,10 +37,10 @@ function NotFoundContent() {
       <PageBand title={t("notFoundTitle")} lead={t("notFoundText")} />
       <div className={CONTAINER}>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href={homeHref} className="btn-primary h-10 px-4 text-[15px]">
+        <Link href={homeHref} className="btn-primary h-11 sm:h-10 px-4 text-[15px]">
           {t("notFoundHome")}
         </Link>
-        <Link href="/blog" className="btn-secondary h-10 px-4 text-[15px]">
+        <Link href="/blog" className="btn-secondary h-11 sm:h-10 px-4 text-[15px]">
           {t("navBlog")}
         </Link>
       </div>

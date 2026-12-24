@@ -152,7 +152,8 @@ export default function RootLayout({
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
               strategy="lazyOnload"
             />
-            <Script id="google-analytics" strategy="lazyOnload">
+            {/* Before the file above: keeps events in a queue until it loads. */}
+            <Script id="google-analytics" strategy="afterInteractive">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}

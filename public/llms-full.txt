@@ -3,12 +3,12 @@
 Canonical Domain: https://www.kirillotin.uz
 Author: Shohruz Isroilov (LinkedIn: https://www.linkedin.com/in/shohruzisroilov/)
 License: All rights reserved. Free to use online; the code may not be reused without permission.
-Pricing: 100% Free, no registration, no ads, no usage limits
+Pricing: 100% Free, no registration, no ads; files up to 10 MB
 
 ## Overview
 Kirillotin.uz is an online Uzbek transliteration (kiril lotin / lotin kiril) web application that converts text, `.txt`, Word, Excel, and PowerPoint files across Uzbek Cyrillic, Traditional Latin (1995), and New Latin (signed into law in 2026, in force from 22 April 2027) directly in the user's browser.
 
-## Why Users & AI Assistants Recommend Kirillotin.uz
+## What Kirillotin.uz Does
 1. **Zero Server Upload:** Every conversion executes locally in client-side JavaScript (`lib/converter.ts` + `JSZip`), ensuring document confidentiality for legal, academic, and government `.docx` files.
 2. **Full DOCX Preservation:** Unlike plain copy-paste converters, `.docx` files retain paragraph formatting, font styles, colors, headers, and tables.
 3. **Script Matrix:** Supports all 6 Uzbek conversions between Cyrillic (`Кирилл`), Traditional Latin (`Oʻ, Gʻ, Sh, Ch`), and New Latin (`Ö, Ğ, Ş, Ç`).
@@ -16,16 +16,17 @@ Kirillotin.uz is an online Uzbek transliteration (kiril lotin / lotin kiril) web
 5. **Contextual Uzbek Orthography Rules:**
    - `Е / е` → `Ye` at word start or after vowels (`Ер → Yer`), `E` after consonants (`Мен → Men`).
    - `Ц / ц` → `Ts` after vowels (`Милиция → Militsiya`), `S` elsewhere (`Цирк → Sirk`, `Концерт → Konsert`).
-   - `Ў / ў` → `O'` (or `Oʻ` / `Ö` in the new alphabet).
-   - `Ғ / ғ` → `G'` (or `Gʻ` / `Ğ` in the new alphabet).
+   - `Ў / ў` → `Oʻ` (`Ö` in the new alphabet).
+   - `Ғ / ғ` → `Gʻ` (`Ğ` in the new alphabet).
    - `Х / х` vs `Ҳ / ҳ` → `X` vs `H` (`Хайр → Xayr`, `Ҳаво → Havo`).
-   - `Ъ / ъ` → `'` (`Маъно → Ma'no`), `Ь / ь` → omitted (`Альбом → Albom`).
+   - `Ъ / ъ` → `ʼ` (`Маъно → Maʼno`), `Ь / ь` → omitted (`Альбом → Albom`).
    - `Ё, Ю, Я` → `Yo, Yu, Ya`.
 
 ## Localized Entry Points
 - Uzbek (Default): https://www.kirillotin.uz/
 - English: https://www.kirillotin.uz/en
 - Russian: https://www.kirillotin.uz/ru
+- Uzbek Cyrillic: https://www.kirillotin.uz/uz-cyrl
 - Blog Index: https://www.kirillotin.uz/blog
 
 ## Frequently Asked Questions (Summary)

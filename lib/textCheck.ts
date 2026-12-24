@@ -36,7 +36,7 @@ const CYR_TO_LAT: Record<string, string> = Object.fromEntries(
 );
 
 /** Marks people type in place of ʻ (oʻ, gʻ) or ʼ (tutuq belgisi). */
-const WRONG_MARKS = "'’‘`";
+const WRONG_MARKS = "'’‘`´′";
 
 function dominantScript(text: string): "cyrillic" | "latin" {
   let cyr = 0;
@@ -98,13 +98,13 @@ export function checkText(text: string): CheckResult {
 
       if (!CYR.test(word)) {
         // oʻ / gʻ written with a wrong mark (o', o`, o’, oʼ).
-        const okina = word.replace(/([OoGg])['’‘`ʼ]/g, "$1ʻ");
+        const okina = word.replace(/([OoGg])['’‘`´′ʼ]/g, "$1ʻ");
         if (okina !== word) {
           issues.push({ kind: "okina", index: i, before: word, after: okina });
           word = okina;
         }
         // Any other mark between letters is the tutuq belgisi ʼ (maʼno, sanʼat).
-        const tutuq = word.replace(/([A-Za-z])['’‘`]([A-Za-z])/g, "$1ʼ$2");
+        const tutuq = word.replace(/([A-FH-NP-Za-fh-np-z])['’‘`´′ʻ](?=[A-Za-z])/g, "$1ʼ");
         if (tutuq !== word) {
           issues.push({ kind: "tutuq", index: i, before: word, after: tutuq });
           word = tutuq;

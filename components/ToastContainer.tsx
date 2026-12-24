@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import { useLanguage } from "./LanguageContext";
 import { useToast } from "./ToastContext";
 import type { Toast } from "./ToastContext";
 
@@ -51,6 +52,7 @@ function ToastItem({
   isExiting: boolean;
   onClosed: () => void;
 }) {
+  const { t } = useLanguage();
   const [state, setState] = useState<"open" | "closed">(isExiting ? "closed" : "open");
 
   useEffect(() => {
@@ -87,7 +89,7 @@ function ToastItem({
       <button
         onClick={() => setState("closed")}
         className="flex-shrink-0 -my-2.5 -mr-2.5 w-11 h-11 flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 active:scale-90 transition-transform duration-150"
-        aria-label="Yopish"
+        aria-label={t("modalClose")}
       >
         <X size={18} />
       </button>

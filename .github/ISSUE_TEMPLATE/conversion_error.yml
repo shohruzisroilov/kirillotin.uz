@@ -1,7 +1,7 @@
 name: "🔤 Konvertatsiya xatosi"
 description: Kiril ↔ Lotin o'girishda noto'g'ri natija chiqdi
 title: "[Konvertatsiya]: "
-labels: ["konvertatsiya", "bug"]
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
@@ -15,6 +15,10 @@ body:
       options:
         - Kiril → Lotin
         - Lotin → Kiril
+        - Kiril → Yangi lotin
+        - Lotin → Yangi lotin
+        - Yangi lotin → Kiril
+        - Yangi lotin → Lotin
     validations:
       required: true
 

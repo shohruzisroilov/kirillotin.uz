@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Search, X } from "lucide-react";
 import type { Post } from "@/lib/posts";
 import { convertText, type Script } from "@/lib/converter";
+import { useEarlyText } from "@/components/useEarlyText";
 import { useLanguage } from "@/components/LanguageContext";
 import { targetScriptFromLocale } from "@/lib/blogTransliteration";
 import { formatPostDate } from "@/lib/formatDate";
@@ -34,6 +35,7 @@ function BlogIndexContent({ posts }: BlogIndexViewProps) {
   const [manualScript, setManualScript] = useState<Script | null>(null);
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
+  useEarlyText(searchRef, setQuery);
   const script: Script = manualScript ?? targetScriptFromLocale(locale);
 
   /* "/" focuses search, as on most reference sites. */
@@ -172,7 +174,7 @@ function BlogIndexContent({ posts }: BlogIndexViewProps) {
         !showFeatured && (
           <div className="py-20 text-center">
             <p className="text-2xl font-semibold text-slate-900 dark:text-slate-50">{t("blogNoResults")}</p>
-            <button type="button" onClick={() => setQuery("")} className="btn-secondary h-10 sm:h-9 px-3.5 text-[15px] mt-6">
+            <button type="button" onClick={() => setQuery("")} className="btn-secondary h-11 sm:h-9 px-3.5 text-[15px] mt-6">
               {t("blogClearSearch")}
             </button>
           </div>

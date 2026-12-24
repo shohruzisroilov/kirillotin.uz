@@ -122,10 +122,14 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
     const savedIn = getFromLocalStorage(inputKey);
     const savedFrom = getFromLocalStorage("converter-from-script");
     const savedTo = getFromLocalStorage(TO_SCRIPT_KEY);
-    if (savedIn) setInput(savedIn);
-    if (preset) return;
-    if (isScript(savedFrom)) setFromScript(savedFrom);
-    if (isScript(savedTo)) setToScript(savedTo);
+    const from = !preset && isScript(savedFrom) ? savedFrom : fromScript;
+    const to = !preset && isScript(savedTo) ? savedTo : toScript;
+    // Typed on a slow connection, before the scripts loaded: newer than the saved text.
+    const typed = inputRef.current?.value;
+    const next = typed?.trim() ? detectDirection(typed, from, to) : { from, to };
+    if (typed || savedIn) setInput(typed || savedIn || "");
+    setFromScript(next.from);
+    setToScript(next.to);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -335,7 +339,7 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
                   onClick={handleClear}
                   title={t("panelQuickClear")}
                   aria-label={t("panelQuickClear")}
-                  className="btn-ghost absolute right-2 top-2 w-10 h-10 sm:w-9 sm:h-9"
+                  className="btn-ghost absolute right-2 top-2 w-11 h-11 sm:w-9 sm:h-9"
                 >
                   <X size={19} />
                 </button>
@@ -343,7 +347,7 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
             </div>
 
             <PaneFooter>
-              <button type="button" onClick={handlePaste} className={`${input ? "btn-secondary" : "btn-primary"} h-10 px-4 text-[15px]`}>
+              <button type="button" onClick={handlePaste} className={`${input ? "btn-secondary" : "btn-primary"} h-11 sm:h-10 px-4 text-[15px]`}>
                 <ClipboardPaste size={16} />
                 {t("panelPasteAction")}
               </button>
@@ -365,7 +369,7 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
             <PaneFooter>
               <div ref={outputActionsRef} className="flex items-center gap-2 flex-shrink-0">
                 {output && (
-                  <button type="button" onClick={handleShare} className="btn-secondary h-10 px-4 text-[15px]">
+                  <button type="button" onClick={handleShare} className="btn-secondary h-11 sm:h-10 px-4 text-[15px]">
                     <Share2 size={16} />
                     {t("blogShare")}
                   </button>
@@ -374,7 +378,7 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
                   type="button"
                   onClick={handleCopy}
                   title="Ctrl + Enter"
-                  className="btn-primary h-10 px-4 text-[15px] min-w-[7.75rem]"
+                  className="btn-primary h-11 sm:h-10 px-4 text-[15px] min-w-[7.75rem]"
                 >
                   {copied ? <Check size={16} /> : <Copy size={16} />}
                   <span>{copied ? t("panelOutputCopied") : t("panelOutputCopy")}</span>
@@ -394,7 +398,7 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
             <p className="flex-1 min-w-0 text-sm text-slate-700 dark:text-slate-300 truncate" aria-hidden>
               {output}
             </p>
-            <button type="button" onClick={handleCopy} className="btn-primary h-10 px-4 text-[15px] flex-shrink-0">
+            <button type="button" onClick={handleCopy} className="btn-primary h-11 sm:h-10 px-4 text-[15px] flex-shrink-0">
               {copied ? <Check size={16} /> : <Copy size={16} />}
               <span>{copied ? t("panelOutputCopied") : t("panelOutputCopy")}</span>
             </button>

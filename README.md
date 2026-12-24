@@ -16,7 +16,7 @@ O'zbek matni, Word, Excel va PowerPoint fayllarini kirill, lotin va yangi lotin 
 
 ## Ishga tushirish
 
-Node.js 20 yoki undan yangi versiya kerak.
+Node.js 22.18 yoki undan yangi versiya kerak (testlar TypeScript fayllarni to'g'ridan-to'g'ri ishga tushiradi).
 
 ```bash
 git clone https://github.com/shohruzisroilov/kirillotin.uz.git

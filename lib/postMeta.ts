@@ -57,7 +57,7 @@ export const postMeta: PostMeta[] = [
     description:
       "TXT файлни кирилдан лотинга ўгириш, бузуқ чиққан ҳарфлар ва сўроқ белгиларини UTF-8 кодировка орқали тузатиш.",
     date: "2026-06-05",
-    updated: "2026-12-21",
+    updated: "2026-12-25",
     readingMinutes: 2,
     keywords: [
       "кирил лотин файл",

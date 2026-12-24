@@ -127,13 +127,13 @@ export function PWAHandler() {
             <LogoMark className="w-9 h-9" />
           </span>
           <p className="min-w-0 flex-1 text-[15px] font-medium leading-snug text-slate-900 dark:text-slate-50">{t("pwaInstallTitle")}</p>
-          <button type="button" onClick={handleInstallClick} className="btn-primary h-10 px-4 text-[15px] flex-shrink-0">
+          <button type="button" onClick={handleInstallClick} className="btn-primary h-11 sm:h-10 px-4 text-[15px] flex-shrink-0">
             {t("pwaInstallBtn")}
           </button>
           <button
             type="button"
             onClick={handleDismissBanner}
-            className="btn-ghost w-10 h-10 sm:w-9 sm:h-9 -ml-1 -mr-1 flex-shrink-0"
+            className="btn-ghost w-11 h-11 sm:w-9 sm:h-9 -ml-1 -mr-1 flex-shrink-0"
             aria-label={t("pwaInstallDismiss")}
           >
             <X size={17} />

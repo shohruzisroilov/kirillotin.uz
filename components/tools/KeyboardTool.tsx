@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { ArrowBigUp, Check, Copy, Delete, X } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
+import { useEarlyText } from "@/components/useEarlyText";
 import { useToast } from "@/components/ToastContext";
 import { track } from "@/lib/analytics";
 import { copyToClipboard } from "@/lib/utils";
@@ -40,6 +41,7 @@ export function KeyboardTool() {
   const [text, setText] = useState("");
   const [copied, setCopied] = useState(false);
   const ref = useRef<HTMLTextAreaElement>(null);
+  useEarlyText(ref, setText);
 
   const insert = (str: string) => {
     const el = ref.current;
@@ -101,7 +103,7 @@ export function KeyboardTool() {
               role="radio"
               aria-checked={layout === l}
               onClick={() => setLayout(l)}
-              className={`h-10 sm:h-9 px-3.5 rounded-xl text-[15px] font-medium smooth-transition ${
+              className={`h-11 sm:h-9 px-3.5 rounded-xl text-[15px] font-medium smooth-transition ${
                 layout === l ? "bg-primary-600 text-white" : "text-slate-600 dark:text-slate-300 hover:bg-primary-50 dark:hover:bg-slate-800"
               }`}
             >
@@ -109,11 +111,11 @@ export function KeyboardTool() {
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-1">
-          <button type="button" onClick={clear} disabled={!text} className="btn-ghost h-10 sm:h-9 px-3 text-[15px] disabled:opacity-50" aria-label="Oʻchirish">
+        <div className="flex w-full sm:w-auto items-center gap-1">
+          <button type="button" onClick={clear} disabled={!text} className="btn-ghost h-11 sm:h-9 px-3 text-[15px] disabled:opacity-50" aria-label="Oʻchirish">
             <X size={17} /> <span className="hidden sm:inline">Oʻchirish</span>
           </button>
-          <button type="button" onClick={copy} disabled={!text} className="btn-primary h-10 px-4 text-[15px] disabled:opacity-50">
+          <button type="button" onClick={copy} disabled={!text} className="btn-primary flex-1 sm:flex-none h-11 sm:h-10 px-4 text-[15px] disabled:opacity-50">
             {copied ? <Check size={15} /> : <Copy size={15} />} Nusxa olish
           </button>
         </div>

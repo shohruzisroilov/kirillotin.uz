@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
+import { useEarlyText } from "@/components/useEarlyText";
 import { useToast } from "@/components/ToastContext";
 import { track } from "@/lib/analytics";
 import { checkText, type IssueKind } from "@/lib/textCheck";
@@ -29,6 +30,8 @@ export function TextCheckTool() {
   const { t } = useLanguage();
   const [text, setText] = useState("");
   const [copied, setCopied] = useState(false);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  useEarlyText(inputRef, setText);
   const result = useMemo(() => checkText(text), [text]);
   const total = result.issues.length;
 
@@ -57,13 +60,14 @@ export function TextCheckTool() {
           </label>
           {/* Only while the field is empty, so the example never replaces the visitor's text. */}
           {!text && (
-            <button type="button" onClick={() => setText(SAMPLE)} className="btn-ghost h-10 sm:h-9 px-3 text-[15px]">
+            <button type="button" onClick={() => setText(SAMPLE)} className="btn-ghost h-11 sm:h-9 px-3 text-[15px]">
               Misol koʻrsatish
             </button>
           )}
         </div>
         <textarea
           id="check-text"
+          ref={inputRef}
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={10}
@@ -81,7 +85,7 @@ export function TextCheckTool() {
             <p className="inline-flex items-center gap-2 text-lg font-medium text-slate-900 dark:text-slate-50">
               <Check size={18} className="text-primary-600 dark:text-primary-400" /> Xato topilmadi.
             </p>
-            <button type="button" onClick={copyFixed} className="btn-primary h-10 px-4 text-[15px]">
+            <button type="button" onClick={copyFixed} className="btn-primary h-11 sm:h-10 px-4 text-[15px]">
               {copied ? <Check size={15} /> : <Copy size={15} />} Nusxa olish
             </button>
           </div>
@@ -89,11 +93,11 @@ export function TextCheckTool() {
           <>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-xl font-semibold text-slate-900 dark:text-slate-50">{total} ta xato topildi</p>
-              <div className="flex gap-2">
-                <button type="button" onClick={applyFix} className="btn-secondary h-10 sm:h-9 px-3.5 text-[15px]">
+              <div className="flex flex-wrap grow sm:grow-0 gap-2">
+                <button type="button" onClick={applyFix} className="btn-secondary grow sm:grow-0 whitespace-nowrap h-11 sm:h-9 px-3.5 text-[15px]">
                   Hammasini tuzatish
                 </button>
-                <button type="button" onClick={copyFixed} className="btn-primary h-10 px-4 text-[15px]">
+                <button type="button" onClick={copyFixed} className="btn-primary grow sm:grow-0 whitespace-nowrap h-11 sm:h-10 px-4 text-[15px]">
                   {copied ? <Check size={15} /> : <Copy size={15} />} Nusxa olish
                 </button>
               </div>

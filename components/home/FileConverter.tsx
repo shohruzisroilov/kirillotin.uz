@@ -211,7 +211,7 @@ export function FileConverter({ onSuccess, direction, dropped }: FileConverterPr
           aria-disabled={busy}
           title={t("fileRemove")}
           aria-label={t("fileRemove")}
-          className="btn-ghost w-10 h-10 sm:w-9 sm:h-9 flex-shrink-0"
+          className="btn-ghost w-11 h-11 sm:w-9 sm:h-9 flex-shrink-0"
         >
           <X size={19} />
         </button>
@@ -238,7 +238,7 @@ export function FileConverter({ onSuccess, direction, dropped }: FileConverterPr
             <Download size={17} />
             {t("panelOutputDownload")}
           </button>
-          <button type="button" onClick={() => pickerRef.current?.click()} className="btn-ghost w-full h-10 px-4 text-[15px]">
+          <button type="button" onClick={() => pickerRef.current?.click()} className="btn-ghost w-full h-11 sm:h-10 px-4 text-[15px]">
             {t("fileOther")}
           </button>
         </div>

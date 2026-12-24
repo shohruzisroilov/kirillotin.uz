@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kirillotin-v1.3.1';
+const CACHE_NAME = 'kirillotin-v1.3.2';
 
 // Essential static resources to pre-cache on install
 const PRECACHE_ASSETS = [
@@ -82,7 +82,7 @@ self.addEventListener('fetch', (event) => {
           if (rootCached) return rootCached;
 
           return new Response(
-            '<html><body><h2>Internet yoʻq</h2><p>Internetga ulaning va qayta urinib koʻring.</p><button onclick="location.reload()">Qayta urinish</button></body></html>',
+            '<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Internet yoʻq</title></head><body><h2>Internet yoʻq</h2><p>Internetga ulaning va qayta urinib koʻring.</p><button onclick="location.reload()">Qayta urinish</button></body></html>',
             { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
           );
         })

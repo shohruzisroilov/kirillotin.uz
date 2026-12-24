@@ -1,7 +1,5 @@
 import { convertText, isCyrillic } from "./converter.ts";
-
-/** Marks people type for oʻ / gʻ / tutuq belgisi. */
-const MARKS = "'ʻ’‘`ʼ";
+import { APOSTROPHES } from "./letters.ts";
 
 function titleCase(word: string): string {
   return word
@@ -13,8 +11,8 @@ function titleCase(word: string): string {
 /** Latin text with the official marks: oʻ, gʻ with ʻ and ʼ elsewhere between letters. */
 export function latinForNames(text: string): string {
   return text
-    .replace(new RegExp(`([OoGg])[${MARKS}]`, "g"), "$1ʻ")
-    .replace(new RegExp(`([A-Za-z])[${MARKS.replace("ʻ", "")}]([A-Za-z])`, "g"), "$1ʼ$2");
+    .replace(new RegExp(`([OoGg])[${APOSTROPHES}]`, "g"), "$1ʻ")
+    .replace(new RegExp(`([A-FH-NP-Za-fh-np-z])[${APOSTROPHES}](?=[A-Za-z])`, "g"), "$1ʼ");
 }
 
 export interface NameForms {
@@ -37,7 +35,8 @@ export function nameForms(input: string): NameForms {
     cyrillic = cased;
     latin = convertText(cased, "cyrillic", "latin-old");
   } else {
-    latin = latinForNames(cased);
+    // Ö, Ğ, Ş, Ç of the new alphabet are read too.
+    latin = latinForNames(convertText(cased, "latin-new", "latin-old"));
     cyrillic = convertText(latin, "latin-old", "cyrillic");
   }
 
