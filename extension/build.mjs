@@ -22,7 +22,14 @@ await mkdir(join(dist, "icons"), { recursive: true });
 
 // 1. The converter, as a classic script that sets a global. It is injected
 //    into pages (content scripts cannot be ES modules) and loaded by the popup.
-const converterTs = await readFile(join(root, "lib", "converter.ts"), "utf8");
+//    Its modules are joined in dependency order, without imports and exports.
+const MODULES = ["letters", "protect", "loanwords", "converter"];
+const sources = await Promise.all(
+  MODULES.map((name) => readFile(join(root, "lib", `${name}.ts`), "utf8"))
+);
+const converterTs = sources
+  .join("\n")
+  .replace(/^import [\s\S]*?from "\.\/[a-z]+\.ts";\r?\n/gm, "");
 const { outputText } = ts.transpileModule(converterTs, {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext },
 });
@@ -40,10 +47,11 @@ for (const file of ["manifest.json", "background.js", "inject.js", "popup.html",
   await copyFile(join(src, file), join(dist, file));
 }
 
-// 3. Icons in the sizes Chrome asks for, from the transparent site logo.
+// 3. Icons in the sizes Chrome asks for. The small ones carry only the letters.
 const icon = join(root, "public", "logo-kl.png");
+const smallIcon = join(root, "app", "icon.png");
 for (const size of [16, 32, 48, 128]) {
-  await sharp(icon).resize(size, size).png().toFile(join(dist, "icons", `icon-${size}.png`));
+  await sharp(size < 48 ? smallIcon : icon).resize(size, size).png().toFile(join(dist, "icons", `icon-${size}.png`));
 }
 
 // 4. Zip for the Chrome Web Store.

@@ -30,15 +30,11 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Ў, Қ, Ғ, Ҳ ni kompyuterda qanday yozaman?",
-    a: "Doimiy yozish uchun Windows yoki telefonga «Oʻzbek (kirill)» tartibini qoʻshing. Bir-ikki soʻz kerak boʻlsa, shu sahifadagi tugmalarni bosib, matnni nusxalab oling.",
+    a: "Bir-ikki soʻz boʻlsa, shu sahifadagi harflarni bosing va nusxa oling. Koʻp yozsangiz, telefon yoki kompyuteringizga oʻzbek klaviaturasini qoʻshing.",
   },
   {
-    q: "Oʻ dagi belgini klaviaturada qanday chiqaraman?",
-    a: "Toʻgʻri belgi — ʻ (U+02BB). Standart klaviaturada yoʻq, shuning uchun bu yerda «oʻ» va «gʻ» tugmalari tayyor belgi bilan qoʻyilgan.",
-  },
-  {
-    q: "Kirillda yozib, keyin lotinga oʻgirsa boʻladimi?",
-    a: "Ha. Yozganingizni nusxalab, kirildan lotinga sahifasiga qoʻying.",
+    q: "Oʻ ning belgisini qanday yozaman?",
+    a: "Bu belgi oddiy klaviaturada yoʻq. Shu sahifada «oʻ» va «gʻ» tugmalarini bossangiz, belgisi bilan yoziladi.",
   },
 ];
 
@@ -55,19 +51,17 @@ export default function KlaviaturaPage() {
         })}
       />
       <ToolPageLayout
-        slug="ozbek-klaviaturasi"
         breadcrumb="Oʻzbek klaviaturasi"
         title="Onlayn oʻzbek klaviaturasi"
-        lead="Klaviaturada yoʻq harflarni shu yerda bosib yozing: Oʻ, Gʻ, Ў, Қ, Ғ, Ҳ."
+        lead="Klaviaturangizda yoʻq harflarni shu yerda bosib yozing."
         tool={<KeyboardTool />}
         faqs={FAQS}
         article={
           <>
-            <h2>Klaviaturani doimiy sozlash</h2>
+            <h2>Oʻzbek klaviaturasini qoʻshish</h2>
             <p>
-              Har kuni yozadigan boʻlsangiz, tizimga oʻzbek tartibini qoʻshgan maʼqul. Windows, macOS, Android va
-              iPhone uchun qadamlar: <Link href="/blog/ozbek-klaviaturasi-o-va-g-yozish">oʻzbek klaviaturasida Oʻ va Gʻ
-              yozish</Link>. Kirill va lotin harflarining toʻliq roʻyxati —{" "}
+              Koʻp yozsangiz, oʻzbek klaviaturasini telefon yoki kompyuteringizga qoʻshib qoʻying. Qanday qilinishi shu yerda: <Link href="/blog/ozbek-klaviaturasi-o-va-g-yozish">oʻzbek klaviaturasida Oʻ va Gʻ
+              yozish</Link>. Hamma harflar{" "}
               <Link href="/lotin-alifbosi">alifbo jadvalida</Link>.
             </p>
           </>

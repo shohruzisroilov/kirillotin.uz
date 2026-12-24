@@ -29,20 +29,20 @@ export const metadata: Metadata = buildPageMetadata({
 
 const FAQS: ToolFaq[] = [
   {
-    q: "Oʻ va Gʻ ni qaysi apostrof bilan yozsam boʻladi?",
-    a: "Istalganini: ' ʻ ’ ‘ ` va ʼ belgilarining hammasi taniladi. o'qituvchi, oʻqituvchi va o`qituvchi — uchalasi ham ўқитувчи boʻladi.",
+    q: "Oʻ va Gʻ ning belgisini qanday yozay?",
+    a: "Qanday yozsangiz ham boʻladi. o'qituvchi, oʻqituvchi, o`qituvchi — hammasi ўқитувчи boʻlib chiqadi.",
   },
   {
     q: "Nega E baʼzan Э, baʼzan Е boʻladi?",
-    a: "Soʻz boshida va unlidan keyin E — Э (ekin → экин), boshqa joyda — Е (kecha → кеча). Ye harf birikmasi Е boʻladi (yer → ер).",
+    a: "Soʻz boshida va unli harfdan keyin E harfi Э boʻladi: ekin → экин. Boshqa joyda Е boʻladi: kecha → кеча. Ye esa har doim Е: yer → ер.",
   },
   {
     q: "Ts qachon Ц boʻladi?",
-    a: "Faqat -tsiya qoʻshimchasida va soʻz boshida (militsiya → милиция, tsement → цемент). Ketsa, aytsam kabi soʻzlarda ts — т va с.",
+    a: "Soʻz boshida va -tsiya bilan tugagan soʻzlarda: tsement → цемент, militsiya → милиция. Ketsa, aytsam kabi soʻzlarda ts alohida т va с boʻladi.",
   },
   {
     q: "Ruscha soʻzlar toʻgʻri chiqadimi?",
-    a: "Oʻzbek lotin yozuvidagi ruscha oʻzlashma soʻzlar qoidaga koʻra oʻgiriladi. Lekin lotincha yozilganda yoʻqolgan harflar (masalan ь) qaytib tiklanmaydi, shuning uchun bunday soʻzlarni bir koʻzdan kechiring.",
+    a: "Koʻpi toʻgʻri chiqadi. Lekin ь harfi lotinda yozilmaydi, shuning uchun u oʻzi qaytib chiqmaydi. Bunday soʻzlarni bir marta oʻqib chiqing.",
   },
 ];
 
@@ -59,43 +59,34 @@ export default function LotindanKirilgaPage() {
         })}
       />
       <ToolPageLayout
-        slug="lotindan-kirilga"
         wide
         breadcrumb="Lotindan kirilga"
         title="Lotindan kirilga oʻgirish"
-        lead="Lotincha matnni yozing yoki qoʻying, kirillchasi darhol chiqadi."
         tool={<ConverterTool from="latin-old" to="cyrillic" />}
         faqs={FAQS}
         article={
           <>
-            <h2>Lotindan kirillga oʻgirishning nozik joylari</h2>
+            <h2>Qiyin soʻzlar ham toʻgʻri chiqadi</h2>
             <p>
-              Lotin yozuvida bir tovush ikki harf bilan yoziladi (sh, ch, oʻ, gʻ), shuning uchun oddiy «harfni harfga
-              almashtirish» xato beradi. Konvertor soʻzni butunligicha koʻrib chiqadi:
+              Lotinda baʼzi tovushlar ikki harf bilan yoziladi: sh, ch, oʻ, gʻ. Sayt har bir soʻzga butunligicha qaraydi:
             </p>
             <ul>
               <li>
-                <strong>s + ʼ + h</strong> — ikki alohida tovush: Isʼhoq → Исҳоқ («Ишоқ» emas).
+                <strong>s va h yonma-yon</strong> kelib, orasida ʼ boʻlsa, ular qoʻshilmaydi: Isʼhoq → Исҳоқ («Ишоқ» emas).
               </li>
               <li>
-                <strong>yoʻ</strong> — й + ў: yoʻl → йўл, «ёъл» emas.
+                <strong>yoʻ</strong> harflari йў boʻladi: yoʻl → йўл, «ёъл» emas.
               </li>
               <li>
-                <strong>tutuq belgisi</strong> — harflar orasidagi apostrof ъ boʻladi: maʼno → маъно. Qoʻshtirnoq
-                oʻrnida ishlatilgan apostrof esa oʻzgarmaydi.
+                <strong>harflar orasidagi ʼ belgisi</strong> ъ boʻladi: maʼno → маъно.
               </li>
               <li>
-                <strong>katta harflar</strong> — SHAHAR → ШАҲАР, Shahar → Шаҳар.
+                <strong>katta harflar</strong> katta boʻlib qoladi: SHAHAR → ШАҲАР, Shahar → Шаҳар.
               </li>
             </ul>
-            <h2>Kimlarga kerak boʻladi</h2>
             <p>
-              Kirill yozuvida oʻqishga oʻrgangan yaqinlaringizga xabar yuborishda, eski hujjat yoki kitob uslubida matn
-              tayyorlashda va kirill yozuvini talab qiladigan idoralar bilan ishlashda.
-            </p>
-            <p>
-              Teskari yoʻnalish uchun <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasi, butun hujjat
-              uchun <Link href="/word-kiril-lotin">Word faylni oʻgirish</Link> sahifasi bor.
+              Kirillni lotinga oʻgirish uchun <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasini,
+              fayl uchun <Link href="/word-kiril-lotin">Word faylni oʻgirish</Link> sahifasini oching.
             </p>
           </>
         }

@@ -150,7 +150,7 @@ export function TutuqBelgisiSozlar() {
       </p>
       <p>
         {lat("Oʻ")} ва {lat("Gʻ")} ичидаги белги ҳақида{" "}
-        <Link href="/blog/apostrof-qachon-ishlatiladi">апостроф қоидаси</Link>{" "}
+        <Link href="/blog/uzbek-alifbosi-qoidalari">лотин алифбоси қоидалари</Link>{" "}
         мақоласида ўқинг.
       </p>
 

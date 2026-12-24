@@ -3,134 +3,65 @@ export type Locale = "uz-cyr" | "uz-lat" | "ru" | "en";
 export interface TranslationDict {
   metaTitle: string;
   metaDesc: string;
-  logoSub: string;
-  navAbout: string;
-  navFeatures: string;
-  navHowItWorks: string;
-  navFaq: string;
   navBlog: string;
+  navFaq: string;
   navTools: string;
-  navContact: string;
   navDonate: string;
-  contactTooltip: string;
   themeToggleDark: string;
   themeToggleLight: string;
   
   // Hero
-  heroBadge: string;
   heroTitlePre: string;
-  heroTitleHighlight: string;
-  heroTitlePost: string;
-  heroSubtitle: string;
 
   // Uploader
-  uploaderTitle: string;
-  uploaderDropzone: string;
-  uploaderProcessing: string;
-  uploaderConverting: string;
-  uploaderReady: string;
-  uploaderDownload: string;
-  uploaderRemove: string;
   uploaderErrFormat: string;
   uploaderErrSize: string;
   uploaderErrEmpty: string;
-  uploaderErrUnknown: string;
   uploaderErrRead: string;
-  uploaderBadge: string;
 
   // Converter Panels
   panelInputHeader: string;
-  panelInputClear: string;
   panelInputPlaceholder: string;
   panelOutputHeader: string;
   panelOutputCopy: string;
   panelOutputCopied: string;
-  shareTelegram: string;
-  shareText: string;
   panelOutputDownload: string;
   panelOutputPlaceholder: string;
-  panelCharCount: string;
-  panelWordCount: string;
   panelPasteShortcut: string;
   panelPasteAction: string;
-  panelAutoNotice: string;
-  panelDownloadTxt: string;
-  panelDownloadDocx: string;
   panelQuickClear: string;
 
   // Scripts
   scriptCyrillic: string;
   scriptLatinOld: string;
   scriptLatinNew: string;
-  scriptAuto: string;
-  scriptSwap: string;
-  scriptOldBadge: string;
-  scriptNewBadge: string;
   scriptFromLabel: string;
   scriptToLabel: string;
+  directionTitle: string;
+  directionSwap: string;
 
   // How It Works
-  howItWorksEyebrow: string;
-  howItWorksTitle: string;
-  howItWorksSubtitle: string;
-  step1Title: string;
-  step1Desc: string;
-  step2Title: string;
-  step2Desc: string;
-  step3Title: string;
-  step3Desc: string;
 
   // Features
-  featuresEyebrow: string;
-  featuresTitle: string;
-  featuresSubtitle: string;
-  feat1Title: string;
-  feat1Desc: string;
-  feat2Title: string;
-  feat2Desc: string;
-  feat3Title: string;
-  feat3Desc: string;
-  feat4Title: string;
-  feat4Desc: string;
-  feat5Title: string;
-  feat5Desc: string;
-  feat6Title: string;
-  feat6Desc: string;
 
   // About & Legacy
-  aboutEyebrow: string;
-  aboutTitle: string;
-  aboutDesc1: string;
-  aboutDesc2: string;
-  featuresPrivacyEyebrow: string;
-  featuresPrivacyTitle: string;
-  featuresPrivacyDesc: string;
-  featuresWordEyebrow: string;
-  featuresWordTitle: string;
-  featuresWordDesc: string;
-  featuresFootnote: string;
 
   // Blog Section on Home & Pages
-  blogEyebrow: string;
   blogTitle: string;
   blogSubtitle: string;
   blogViewAll: string;
   blogReadTime: string;
   blogUpdated: string;
-  blogReadMore: string;
-  blogBackToHome: string;
   blogAllPosts: string;
   blogSearchPlaceholder: string;
-  blogCtaTitle: string;
-  blogCtaSubtitle: string;
-  blogCtaButton: string;
   blogRelatedTitle: string;
   blogScriptToggle: string;
 
   // FAQ
-  faqEyebrow: string;
   faqTitle: string;
-  faqSubtitle: string;
+  faqAll: string;
+  faqQ0: string;
+  faqA0: string;
   faqQ1: string;
   faqA1: string;
   faqQ2: string;
@@ -145,21 +76,8 @@ export interface TranslationDict {
   faqA6: string;
   faqQ7: string;
   faqA7: string;
-  faqQ8: string;
-  faqA8: string;
 
   // SEO Content Table
-  seoAlphabetEyebrow: string;
-  seoAlphabetTitle: string;
-  seoAlphabetDesc: string;
-  seoThCyr: string;
-  seoThLat: string;
-  seoThExCyr: string;
-  seoThExLat: string;
-  seoRulesEyebrow: string;
-  seoRulesTitle: string;
-  seoHistoryEyebrow: string;
-  seoHistoryTitle: string;
 
   // Modals
   modalDonateTitle: string;
@@ -167,70 +85,65 @@ export interface TranslationDict {
   modalDonateCopy: string;
   modalDonateCopied: string;
   modalDonateCopiedToast: string;
-  modalDonateHolder: string;
   modalDonateButton: string;
   modalDonateCardLabel: string;
   modalDonateCardHolderLabel: string;
-  modalContactTitle: string;
-  modalContactDesc: string;
-  modalContactLink: string;
-  modalContactSuggest: string;
-  modalContactSuggestDesc: string;
   modalClose: string;
 
   // Footer
-  footerDesc: string;
-  footerNavTitle: string;
-  footerScriptsTitle: string;
-  footerToolsTitle: string;
-  footerContactTitle: string;
-  footerPrivacyNote: string;
-  footerAllRights: string;
+  footerAbout: string;
+  footerRights: string;
+  footerPrivacy: string;
 
   // Toasts & PWA
   toastNoTextToCopy: string;
   toastCopied: string;
   toastCopyError: string;
-  toastNoTextToDownload: string;
   toastCleared: string;
+  toastReplaced: string;
   toastUndo: string;
-  toastFileLoaded: string;
   toastFileLoadError: string;
   offlineToast: string;
   onlineToast: string;
   pwaInstallTitle: string;
-  pwaInstallDesc: string;
   pwaInstallBtn: string;
+  pwaInstalled: string;
   pwaInstallDismiss: string;
   pwaBadgeOffline: string;
 
   // Redesign
-  heroEyebrow: string;
-  trustLocal: string;
-  panelTrySample: string;
   panelUploadFile: string;
+  fileTitle: string;
+  fileSaved: string;
+  /** {script} is replaced with the script's name. */
+  fileConvert: string;
+  fileConverting: string;
+  fileReady: string;
+  fileOther: string;
+  fileRemove: string;
+  fileAgain: string;
+  donateNudge: string;
   panelDropHere: string;
+  fileDragHint: string;
+  fileTapHint: string;
   panelDropHint: string;
-  panelSpecialChars: string;
-  panelAutoTag: string;
-  shortcutCopy: string;
-  shortcutClear: string;
-  specimenCaption: string;
   navHome: string;
-  blogToc: string;
   blogShare: string;
+  shareTitle: string;
+  shareDesc: string;
+  shareTooLong: string;
+  shareLinkLabel: string;
+  shareCopyLink: string;
+  shareBroken: string;
   blogLinkCopied: string;
   blogNoResults: string;
   blogClearSearch: string;
-  blogPostsCount: string;
   blogLatest: string;
-  blogPublished: string;
   quickTitle: string;
   quickHint: string;
   quickPlaceholder: string;
   quickResult: string;
   quickOpenFull: string;
-  notFoundEyebrow: string;
   notFoundTitle: string;
   notFoundText: string;
   notFoundHome: string;
@@ -244,900 +157,545 @@ export const translations: Record<Locale, TranslationDict> = {
   "uz-lat": {
     metaTitle: "Kiril lotin — kirildan lotinga, lotindan kirilga",
     metaDesc: "Кирилдан лотинга ва лотиндан кирилга бепул ўгириш. Kiril lotin konvertor: matn, Word (.docx) va .txt fayllarni bir zumda, ro'yxatdan o'tmasdan o'giring.",
-    logoSub: "kirillotin.uz",
-    navAbout: "Sayt haqida",
-    navFeatures: "Imkoniyatlar",
-    navHowItWorks: "Qanday ishlaydi?",
-    navFaq: "Savollar",
-    navBlog: "Blog",
+    navBlog: "Maqolalar",
+    navFaq: "Savol-javoblar",
     navTools: "Imkoniyatlar",
-    navContact: "Bogʻlanish",
-    navDonate: "Donat",
-    contactTooltip: "Bogʻlanish",
-    themeToggleDark: "Tungi rejimga oʻtish",
-    themeToggleLight: "Kun rejimiga oʻtish",
+    navDonate: "Minnatdorchilik",
+    themeToggleDark: "Qorongʻi koʻrinish",
+    themeToggleLight: "Yorugʻ koʻrinish",
 
-    heroBadge: "100% Bepul, Tezkor va Maxfiy Konvertor",
     heroTitlePre: "Kirildan lotinga va lotindan kirilga",
-    heroTitleHighlight: "",
-    heroTitlePost: "",
-    heroSubtitle: "Matnni yozing yoki qoʻying, natija darhol chiqadi.",
 
-    uploaderTitle: "Hujjat yuklash",
-    uploaderDropzone: "Faylni tanlang yoki shu yerga tashlang (.txt, .docx · maks 5MB)",
-    uploaderProcessing: "Fayl yuklanmoqda...",
-    uploaderConverting: "Konvertatsiya qilinmoqda...",
-    uploaderReady: "Tayyor",
-    uploaderDownload: "Yuklab olish",
-    uploaderRemove: "Faylni tozalash",
-    uploaderErrFormat: "Faqat .txt yoki .docx fayllar qabul qilinadi",
-    uploaderErrSize: "Fayl hajmi 5MB dan oshmasligi kerak",
-    uploaderErrEmpty: "Fayl boʻsh yoki oʻqib boʻlmadi",
-    uploaderErrUnknown: "Nomaʼlum fayl turi",
-    uploaderErrRead: "Faylni oʻqishda xatolik yuz berdi",
-    uploaderBadge: "DOCX & TXT",
+    uploaderErrFormat: "Bu fayl toʻgʻri kelmaydi. Oxiri .docx yoki .txt boʻlgan faylni tanlang.",
+    uploaderErrSize: "Fayl juda katta. 10 MB dan kichik fayl tanlang.",
+    uploaderErrEmpty: "Bu faylda matn topilmadi. Boshqa faylni tanlang.",
+    uploaderErrRead: "Faylni ochib boʻlmadi. Uni Word dasturida ochib, qayta saqlang va yana yuklang.",
 
-    panelInputHeader: "Matn kiritish",
-    panelInputClear: "Tozalash",
-    panelInputPlaceholder: "Matnni shu yerga yozing yoki qoʻying",
-    panelOutputHeader: "Natija",
-    panelOutputCopy: "Nusxalash",
-    panelOutputCopied: "Nusxalandi!",
-    shareTelegram: "Telegramda ulashish",
-    shareText: "Kiril ↔ lotin: matn va Word fayllarni bepul oʻgiradigan sayt",
+    panelInputHeader: "Oʻgirish",
+    panelInputPlaceholder: "Matnni shu yerga yozing yoki nusxasini qoʻying",
+    panelOutputHeader: "Oʻgirilgan matn",
+    panelOutputCopy: "Nusxa olish",
+    panelOutputCopied: "Nusxa olindi",
     panelOutputDownload: "Yuklab olish",
-    panelOutputPlaceholder: "Natija shu yerda chiqadi",
-    panelCharCount: "belgi",
-    panelWordCount: "soʻz",
-    panelPasteShortcut: "Ctrl + V — matn qoʻyish",
-    panelPasteAction: "Qoʻyish",
-    panelAutoNotice: "Matn kiritishingiz bilan natija avtomatik hosil boʻladi.",
-    panelDownloadTxt: "Matn fayl (.txt)",
-    panelDownloadDocx: "Word hujjati (.docx)",
-    panelQuickClear: "Tozalash",
+    panelOutputPlaceholder: "Oʻgirilgan matn shu yerda chiqadi",
+    panelPasteShortcut: "Matnni qoʻyish uchun Ctrl va V tugmalarini birga bosing",
+    panelPasteAction: "Nusxani qoʻyish",
+    panelQuickClear: "Oʻchirish",
 
     scriptCyrillic: "Kirill",
     scriptLatinOld: "Lotin",
     scriptLatinNew: "Yangi lotin",
-    scriptAuto: "Avtomatik aniqlash",
-    scriptSwap: "Almashtirish",
-    scriptOldBadge: "Oʻ, Gʻ, Sh, Ch",
-    scriptNewBadge: "Ö, Ğ, Ş, Ç",
-    scriptFromLabel: "Qaysi yozuvdan:",
-    scriptToLabel: "Qaysi yozuvga:",
+    scriptFromLabel: "Hozir qaysi harflarda:",
+    scriptToLabel: "Qaysi harflarga oʻgirilsin:",
+    directionTitle: "Alifboni tanlang",
+    directionSwap: "Oʻrnini almashtirish",
 
-    howItWorksEyebrow: "Qoʻllanma",
-    howItWorksTitle: "Qanday ishlatiladi",
-    howItWorksSubtitle: "Matnlaringizni uchta oson va tushunarli qadamda kerakli yozuvga oʻgiring",
-    step1Title: "Matnni yozing yoki qoʻying",
-    step1Desc: "Word faylni ham yuklash mumkin.",
-    step2Title: "Natija darhol chiqadi",
-    step2Desc: "Matn kirillmi yoki lotinmi, sayt oʻzi aniqlaydi.",
-    step3Title: "Nusxalang yoki yuklab oling",
-    step3Desc: "Word fayl yana Word fayl boʻlib qaytadi.",
 
-    featuresEyebrow: "Afzalliklar",
-    featuresTitle: "Nimasi qulay",
-    featuresSubtitle: "Kirilllotin.uz qulay, zamonaviy va tezkor transliteratsiya uchun barcha qulayliklarni taklif etadi",
-    feat1Title: "Bepul",
-    feat1Desc: "Pul toʻlash va roʻyxatdan oʻtish shart emas. Reklama ham yoʻq.",
-    feat2Title: "Matn sizda qoladi",
-    feat2Desc: "Hech narsa internetga yuborilmaydi. Bir marta ochgandan keyin internetsiz ham ishlaydi.",
-    feat3Title: "Word fayl buzilmaydi",
-    feat3Desc: "Jadval, rasm va shriftlar oʻz joyida qoladi, faqat harflar oʻzgaradi.",
-    feat4Title: "Fayllarni oʻgirish",
-    feat4Desc: "MS Word (.docx) va matnli (.txt) fayllarni jadvallar, ranglar va matn formatlashini 100% toʻliq saqlagan holda oʻgiring.",
-    feat5Title: "Nusxalash va yuklab olish",
-    feat5Desc: "Natijani bir tugma bilan buferga nusxalang yoki toʻgʻridan-toʻgʻri .txt va .docx formatlarida yuklab oling.",
-    feat6Title: "Qulay va bepul foydalanish",
-    feat6Desc: "Hech qanday toʻlov yoki roʻyxatdan oʻtish talab etilmaydi. Barcha amallar faqat brauzeringizda xavfsiz bajariladi.",
-
-    aboutEyebrow: "Loyiha haqida",
-    aboutTitle: "Kirilllotin.uz — Milliy transliteratsiya platformasi",
-    aboutDesc1: "Oʻzbek tilidagi matnlarni Kirill, Eski lotin va Yangi lotin yozuvlari oʻrtasida bir zumda konvertatsiya qilish uchun yaratilgan zamonaviy onlayn platforma. Barcha hisob-kitoblar faqat brauzeringizda amalga oshiriladi va maʼlumotlar serverga yuborilmaydi.",
-    aboutDesc2: "Word (.docx) formatidagi rasmiy hujjatlar, jadvallar va turli matn formatlashlari toʻliq oʻz holicha saqlab qolinadi.",
-    featuresPrivacyEyebrow: "Maxfiylik",
-    featuresPrivacyTitle: "Matningiz serverga yuborilmaydi",
-    featuresPrivacyDesc: "Barcha konvertatsiya jarayoni sizning brauzeringizda amalga oshiriladi. Biz ham, boshqa hech kim ham yozganingizni koʻrmaydi. Bir marta ochilgandan keyin sayt internetsiz ham ishlayveradi.",
-    featuresWordEyebrow: "Hujjatlar",
-    featuresWordTitle: "Word (.docx) fayllarni formatlash bilan oʻgirish",
-    featuresWordDesc: "Maxsus MS Word (.docx) faylini yuklang. Konvertor ichidagi barcha ranglar, jadvallar va formatlash elementlarini saqlab qolgan holda matnni oʻgirib beradi.",
-    featuresFootnote: "Bepul. Roʻyxatdan oʻtish yoʻq. Reklama yoʻq.",
-
-    blogEyebrow: "Foydali maqolalar",
     blogTitle: "Maqolalar",
-    blogSubtitle: "Kirill va lotin yozuvi qoidalari, tarixiy bosqichlar va Word hujjatlari bilan ishlash boʻyicha maqolalar",
+    blogSubtitle: "Kirill va lotinda toʻgʻri yozish haqida sodda maqolalar.",
     blogViewAll: "Hamma maqolalar",
-    blogReadTime: "daqiqa oʻqish",
-    blogUpdated: "Yangilangan:",
-    blogReadMore: "Batafsil oʻqish",
-    blogBackToHome: "Bosh sahifaga",
-    blogAllPosts: "Barcha maqolalar",
-    blogSearchPlaceholder: "Maqolalarni qidirish...",
-    blogCtaTitle: "Matn yoki faylni hoziroq oʻgiring",
-    blogCtaSubtitle: "Bepul, tezkor va maxfiylikni saqlovchi onlayn konvertor.",
-    blogCtaButton: "Konvertorga oʻtish",
-    blogRelatedTitle: "Mavzuga doir boshqa maqolalar",
-    blogScriptToggle: "Yozuv turi:",
+    blogReadTime: "daqiqada oʻqiladi",
+    blogUpdated: "Yangilandi:",
+    blogAllPosts: "Hamma maqolalar",
+    blogSearchPlaceholder: "Maqola qidirish",
+    blogRelatedTitle: "Yana oʻqing",
+    blogScriptToggle: "Qaysi harflarda oʻqiysiz:",
 
-    faqEyebrow: "Savollar va javoblar",
-    faqTitle: "Savollar",
-    faqSubtitle: "Javob topmasangiz, Telegramda yozing.",
-    faqQ1: "Qanday foydalanaman?",
-    faqA1: "Matnni chap tomonga yozing yoki qoʻying. Oʻgirilgani oʻng tomonda darhol chiqadi. Telefonda natija pastda chiqadi.",
-    faqQ2: "Pullikmi?",
-    faqA2: "Yoʻq, bepul. Roʻyxatdan oʻtish ham shart emas.",
+    faqTitle: "Savol-javoblar",
+    faqAll: "Hamma savollar",
+    faqQ0: "Kirillotin.uz nima?",
+    faqA0: "Oʻzbekcha matn va Word fayllarni kirilldan lotinga, lotindan kirillga va yangi lotin alifbosiga (Ö, Ğ, Ş, Ç) oʻgiradigan bepul sayt. Uni Shohruz Isroilov yaratgan.",
+    faqQ1: "Bu saytdan qanday foydalaman?",
+    faqA1: "Matnni yozing yoki nusxa olib qoʻying. Kompyuterda oʻgirilgani oʻng tomonda, telefonda esa pastda chiqadi. Keyin «Nusxa olish» tugmasini bosing.",
+    faqQ2: "Pul toʻlash kerakmi?",
+    faqA2: "Yoʻq, hammasi bepul. Roʻyxatdan oʻtish ham kerak emas.",
     faqQ3: "Word faylni oʻgirsa boʻladimi?",
-    faqA3: "Ha. «Fayl yuklash» tugmasini bosib, .docx faylni tanlang. Jadval, rasm va shriftlar oʻz joyida qoladi, faqat harflar oʻzgaradi.",
-    faqQ4: "Matnim biror joyda saqlanadimi?",
-    faqA4: "Yoʻq. Oʻgirish telefoningiz yoki kompyuteringizning oʻzida bajariladi, matn internetga yuborilmaydi.",
-    faqQ5: "Lotin va yangi lotin farqi nima?",
-    faqA5: "Lotin — hozir maktab va hujjatlarda ishlatiladigan yozuv: Oʻ, Gʻ, Sh, Ch. Yangi lotin — 2027-yil 22-apreldan kuchga kiradigan alifbo, unda Ö, Ğ, Ş, Ç harflari bor. Ungacha rasmiy matnga oddiy lotin kerak.",
-    faqQ6: "Soʻz notoʻgʻri oʻgirilsa-chi?",
-    faqA6: "Telegramda @Shohruz_Isroilov ga yozing, tuzatib qoʻyaman.",
-    faqQ7: "Mobil qurilmalarda qulay ishlaydimi?",
-    faqA7: "Ha, saytimiz smartfonlar va planshetlar uchun toʻliq moslashtirilgan. Kichik ekranlarda converter vertikal qulay koʻrinishga oʻtadi va bir qoʻl bilan boshqarish imkonini beradi.",
-    faqQ8: "Biror soʻz notoʻgʻri oʻgirilsa nima qilish kerak?",
-    faqA8: "Bizga Telegram orqali bogʻlanishingiz mumkin (@Shohruz_Isroilov). Imlo xatolari va takliflar tezkor ravishda koʻrib chiqiladi va tuzatiladi.",
+    faqA3: "Ha. «Fayl alifbosini oʻgirish» yozilgan joyni bosib, faylni tanlang. Keyin «Oʻgirish» va «Yuklab olish» tugmalarini bosing. Jadval va rasmlar joyida qoladi, faqat harflar oʻzgaradi.",
+    faqQ4: "Matnimni boshqalar koʻradimi?",
+    faqA4: "Yoʻq. Matn va fayl hech qayerga yuborilmaydi, hammasi telefon yoki kompyuteringizning oʻzida oʻgiriladi. Sahifani yopib ochsangiz, yozganingiz turgan boʻladi. Kompyuter umumiy boʻlsa, uni X tugmasi bilan oʻchirib keting.",
+    faqQ5: "Lotin bilan yangi lotinning farqi nima?",
+    faqA5: "Lotin — hozir maktabda va hujjatlarda ishlatiladigan yozuv: Oʻ, Gʻ, Sh, Ch. Yangi lotinda ular Ö, Ğ, Ş, Ç deb yoziladi. Yangi lotin 2027-yil 22-apreldan boshlanadi. Unga qadar hujjatlarni oddiy lotinda yozing.",
+    faqQ6: "Kirill, kiril yoki krill: qaysi biri toʻgʻri?",
+    faqA6: "Toʻgʻrisi: kirill. Koʻpchilik «kiril» yoki «krill» deb ham yozadi, hammasi bitta yozuvni bildiradi.",
+    faqQ7: "Soʻz xato oʻgirilsa, nima qilaman?",
+    faqA7: "Telegramda @Shohruz_Isroilov ga yozing, tuzataman. Muhim matnni ishlatishdan oldin bir marta oʻqib chiqing.",
 
-    seoAlphabetEyebrow: "Alifbo",
-    seoAlphabetTitle: "Kirill va lotin harflari",
-    seoAlphabetDesc: "Har bir kirill harfi lotinda qanday yozilishi, misol bilan.",
-    seoThCyr: "Kirill (Cyrillic)",
-    seoThLat: "Lotin (Latin)",
-    seoThExCyr: "Misol (Kirill)",
-    seoThExLat: "Misol (Lotin)",
-    seoRulesEyebrow: "Qoidalar",
-    seoRulesTitle: "Kiril va lotin yozuvi imlo qoidalari",
-    seoHistoryEyebrow: "Tarix",
-    seoHistoryTitle: "Oʻzbek yozuvi va transliteratsiya tarixi",
 
-    modalDonateTitle: "Loyihani qoʻllab-quvvatlash",
-    modalDonateDesc: "Sayt bepul va reklamasiz. Server xarajatiga yordam bermoqchi boʻlsangiz, shu kartaga oʻtkazishingiz mumkin.",
+    modalDonateTitle: "Minnatdorchilik",
+    modalDonateDesc: "Sayt bepul va reklamasiz. Yoqqan boʻlsa, shu kartaga istagancha pul oʻtkazib, minnatdorchilik bildira olasiz.",
     modalDonateCopy: "Nusxa olish",
-    modalDonateCopied: "Nusxalandi!",
-    modalDonateCopiedToast: "Karta raqami nusxalandi",
-    modalDonateHolder: "Shohruz Isroilov",
-    modalDonateButton: "Karta raqamini nusxalash",
-    modalDonateCardLabel: "Humo karta raqami",
+    modalDonateCopied: "Nusxa olindi",
+    modalDonateCopiedToast: "Karta raqamidan nusxa olindi",
+    modalDonateButton: "Karta raqamidan nusxa olish",
+    modalDonateCardLabel: "Karta raqami",
     modalDonateCardHolderLabel: "Karta egasi",
-    modalContactTitle: "Bogʻlanish",
-    modalContactDesc: "Sayt boʻyicha taklif yoki muammo boʻlsa, Telegramda yozing.",
-    modalContactLink: "Telegram orqali yozish",
-    modalContactSuggest: "Muammo yoki taklif",
-    modalContactSuggestDesc: "Saytda xato topdingizmi yoki yaxshilash uchun taklifingiz bormi?",
     modalClose: "Yopish",
 
-    footerDesc: "Oʻzbekcha matn va Word fayllarni kirildan lotinga va lotindan kirilga oʻgiradigan bepul sayt.",
-    footerNavTitle: "Sahifalar",
-    footerScriptsTitle: "Yozuv tizimlari",
-    footerToolsTitle: "Fayllar & Xizmatlar",
-    footerContactTitle: "Bogʻlanish",
-    footerPrivacyNote: "Matningiz hech qayerga yuborilmaydi.",
-    footerAllRights: "Barcha huquqlar himoyalangan.",
+    footerAbout: "Loyiha haqida",
+    footerRights: "Barcha huquqlar himoyalangan.",
+    footerPrivacy: "Maxfiylik",
 
-    toastNoTextToCopy: "Nusxalash uchun matn mavjud emas",
-    toastCopied: "Nusxa buferga olindi",
-    toastCopyError: "Nusxalashda xatolik yuz berdi",
-    toastNoTextToDownload: "Yuklab olish uchun matn mavjud emas",
-    toastCleared: "Matn tozalandi",
-    toastUndo: "Bekor qilish",
-    toastFileLoaded: '"{name}" fayli muvaffaqiyatli yuklandi',
-    toastFileLoadError: "Faylni yuklashda xatolik yuz berdi",
-    offlineToast: "Internet uzildi. Konvertor oflayn rejimda ishlamoqda.",
-    onlineToast: "Internet aloqasi tiklandi.",
-    pwaInstallTitle: "Ilovani oʻrnatish",
-    pwaInstallDesc: "Kirill ↔ Lotin konvertorini tezkor ochish uchun ilova sifatida oʻrnating.",
+    toastNoTextToCopy: "Avval matn yozing",
+    toastCopied: "Nusxa olindi. Endi kerakli joyga qoʻying.",
+    toastCopyError: "Nusxa olinmadi. Matnni belgilab, oʻzingiz nusxa oling.",
+    toastCleared: "Matn oʻchirildi",
+    toastReplaced: "Eski matn oʻrniga yangisi qoʻyildi",
+    toastUndo: "Qaytarish",
+    toastFileLoadError: "Faylni oʻgirib boʻlmadi. Qayta urinib koʻring yoki boshqa fayl tanlang.",
+    offlineToast: "Internet uzildi, lekin sayt ishlayveradi.",
+    onlineToast: "Internet yana ulandi.",
+    pwaInstallTitle: "Saytni telefon yoki kompyuterga oʻrnating",
     pwaInstallBtn: "Oʻrnatish",
+    pwaInstalled: "Oʻrnatildi",
     pwaInstallDismiss: "Keyinroq",
-    pwaBadgeOffline: "Oflayn rejim",
-    heroEyebrow: "Bepul · Roʻyxatdan oʻtishsiz · Reklamasiz",
-    trustLocal: "Matningiz hech qayerga yuborilmaydi",
-    panelTrySample: "Namuna bilan sinab koʻrish",
-    panelUploadFile: "Fayl yuklash",
-    panelDropHere: "Faylni shu yerga qoʻyib yuboring",
-    panelDropHint: ".docx yoki .txt · 5 MB gacha",
-    panelSpecialChars: "Maxsus harflar",
-    panelAutoTag: "avto",
-    shortcutCopy: "nusxalash",
-    shortcutClear: "tozalash",
-    specimenCaption: "Bir soʻz, ikki yozuv",
+    pwaBadgeOffline: "Internet yoʻq",
+    panelUploadFile: "Fayl tanlash",
+    fileTitle: "Fayl alifbosini oʻgirish",
+    fileSaved: "Fayl yuklab olindi",
+    fileConvert: "Oʻgirish",
+    fileConverting: "Oʻgirilmoqda...",
+    fileReady: "Fayl tayyor",
+    fileOther: "Boshqa fayl tanlash",
+    fileRemove: "Faylni olib tashlash",
+    fileAgain: "Qayta yuklab olish",
+    donateNudge: "Sayt sizga yordam berdimi?",
+    panelDropHere: "Faylni shu yerga tashlang",
+    fileDragHint: "Faylni shu yerga torting yoki bosib tanlang",
+    fileTapHint: "Fayl tanlash uchun shu yerni bosing",
+    panelDropHint: "Fayl hajmi 10 MB gacha boʻlishi kerak",
     navHome: "Bosh sahifa",
-    blogToc: "Mundarija",
-    blogShare: "Ulashish",
-    blogLinkCopied: "Havola nusxalandi",
-    blogNoResults: "Bu soʻrov boʻyicha maqola topilmadi.",
-    blogClearSearch: "Qidiruvni tozalash",
-    blogPostsCount: "{n} ta maqola",
-    blogLatest: "Yangi maqola",
-    blogPublished: "Chop etilgan",
-    quickTitle: "Tezkor oʻgiruvchi",
-    quickHint: "Kirill yoki lotin matn yozing — yozuv avtomatik aniqlanadi.",
-    quickPlaceholder: "Matnni shu yerga yozing yoki qoʻying…",
-    quickResult: "Natija",
-    quickOpenFull: "Toʻliq konvertor",
-    notFoundEyebrow: "404 · Xato",
-    notFoundTitle: "Sahifa topilmadi",
-    notFoundText: "Havola eskirgan yoki manzil notoʻgʻri yozilgan boʻlishi mumkin. Konvertorga qayting yoki quyidagi maqolalardan birini oching.",
-    notFoundHome: "Konvertorga qaytish",
+    blogShare: "Yuborish",
+    shareTitle: "Matnni yuborish",
+    shareDesc: "Havoladan nusxa oling va kerakli odamga yuboring. Havolani ochgan odam shu matnni koʻradi.",
+    shareTooLong: "Matn uzun, havolaga sigʻmaydi. Matnning oʻzidan nusxa olib yuboring.",
+    shareLinkLabel: "Havola",
+    shareCopyLink: "Havoladan nusxa olish",
+    shareBroken: "Havola toʻliq emas. Uni qaytadan yuborishlarini soʻrang.",
+    blogLinkCopied: "Havoladan nusxa olindi",
+    blogNoResults: "Bunday maqola topilmadi. Boshqa soʻz bilan qidiring.",
+    blogClearSearch: "Hammasini koʻrsatish",
+    blogLatest: "Eng yangisi",
+    quickTitle: "Shu yerda oʻgirib koʻring",
+    quickHint: "Kirill yoki lotinda yozing, sayt oʻzi oʻgiradi.",
+    quickPlaceholder: "Matnni shu yerga yozing yoki nusxasini qoʻying",
+    quickResult: "Oʻgirilgan matn shu yerda chiqadi",
+    quickOpenFull: "Katta oynada ochish",
+    notFoundTitle: "Bunday sahifa yoʻq",
+    notFoundText: "Manzil xato yozilgan yoki sahifa olib tashlangan.",
+    notFoundHome: "Bosh sahifaga oʻtish",
     notFoundPopular: "Koʻp oʻqiladigan maqolalar",
-    errorTitle: "Nimadir notoʻgʻri ketdi",
-    errorText: "Sahifani qayta yuklab koʻring. Kiritgan matningiz brauzeringizda saqlanib qoladi.",
-    errorRetry: "Qayta urinish",
+    errorTitle: "Sahifa ochilmadi",
+    errorText: "Quyidagi tugmani bosing. Yozgan matningiz yoʻqolmaydi.",
+    errorRetry: "Qayta ochish",
   },
 
   "uz-cyr": {
     metaTitle: "Кирил лотин — кирилдан лотинга, лотиндан кирилга",
     metaDesc: "Kirildan lotinga va lotindan kirilga bepul o'girish. Кирил лотин конвертор: матн, Word (.docx) ва .txt файлларни бир зумда, рўйхатдан ўтмасдан ўгиринг.",
-    logoSub: "kirillotin.uz",
-    navAbout: "Сайт ҳақида",
-    navFeatures: "Имкониятлар",
-    navHowItWorks: "Қандай ишлайди?",
-    navFaq: "Саволлар",
-    navBlog: "Блог",
+    navBlog: "Мақолалар",
+    navFaq: "Савол-жавоблар",
     navTools: "Имкониятлар",
-    navContact: "Боғланиш",
-    navDonate: "Донат",
-    contactTooltip: "Боғланиш",
-    themeToggleDark: "Тунги режимга ўтиш",
-    themeToggleLight: "Кун режимига ўтиш",
+    navDonate: "Миннатдорчилик",
+    themeToggleDark: "Қоронғи кўриниш",
+    themeToggleLight: "Ёруғ кўриниш",
 
-    heroBadge: "100% Бепул, Тезкор ва Махфий Конвертор",
     heroTitlePre: "Кирилдан лотинга ва лотиндан кирилга",
-    heroTitleHighlight: "",
-    heroTitlePost: "",
-    heroSubtitle: "Матнни ёзинг ёки қўйинг, натижа дарҳол чиқади.",
 
-    uploaderTitle: "Ҳужжат юклаш",
-    uploaderDropzone: "Файлни танланг ёки шу ерга ташланг (.txt, .docx · макс 5MB)",
-    uploaderProcessing: "Файл юкланмоқда...",
-    uploaderConverting: "Конвертация қилинмоқда...",
-    uploaderReady: "Тайёр",
-    uploaderDownload: "Юклаб олиш",
-    uploaderRemove: "Файлни тозалаш",
-    uploaderErrFormat: "Фақат .txt ёки .docx файллар қабул қилинади",
-    uploaderErrSize: "Файл ҳажми 5MB дан ошмаслиги керак",
-    uploaderErrEmpty: "Файл бўш ёки ўқиб бўлмади",
-    uploaderErrUnknown: "Номаълум файл тури",
-    uploaderErrRead: "Файлни ўқишда хатолик юз берди",
-    uploaderBadge: "DOCX & TXT",
+    uploaderErrFormat: "Бу файл тўғри келмайди. Охири .docx ёки .txt бўлган файлни танланг.",
+    uploaderErrSize: "Файл жуда катта. 10 MB дан кичик файл танланг.",
+    uploaderErrEmpty: "Бу файлда матн топилмади. Бошқа файлни танланг.",
+    uploaderErrRead: "Файлни очиб бўлмади. Уни Word дастурида очиб, қайта сақланг ва яна юкланг.",
 
-    panelInputHeader: "Матн киритиш",
-    panelInputClear: "Тозалаш",
-    panelInputPlaceholder: "Матнни шу ерга ёзинг ёки қўйинг",
-    panelOutputHeader: "Натижа",
-    panelOutputCopy: "Нусхалаш",
-    panelOutputCopied: "Нусхаланди!",
-    shareTelegram: "Телеграмда улашиш",
-    shareText: "Кирил ↔ лотин: матн ва Word файлларни бепул ўгирадиган сайт",
+    panelInputHeader: "Ўгириш",
+    panelInputPlaceholder: "Матнни шу ерга ёзинг ёки нусхасини қўйинг",
+    panelOutputHeader: "Ўгирилган матн",
+    panelOutputCopy: "Нусха олиш",
+    panelOutputCopied: "Нусха олинди",
     panelOutputDownload: "Юклаб олиш",
-    panelOutputPlaceholder: "Натижа шу ерда чиқади",
-    panelCharCount: "белги",
-    panelWordCount: "сўз",
-    panelPasteShortcut: "Ctrl + V — матн қўйиш",
-    panelPasteAction: "Қўйиш",
-    panelAutoNotice: "Матн киритишингиз билан натижа автоматик ҳосил бўлади.",
-    panelDownloadTxt: "Матн файл (.txt)",
-    panelDownloadDocx: "Word ҳужжати (.docx)",
-    panelQuickClear: "Тозалаш",
+    panelOutputPlaceholder: "Ўгирилган матн шу ерда чиқади",
+    panelPasteShortcut: "Матнни қўйиш учун Ctrl ва V тугмаларини бирга босинг",
+    panelPasteAction: "Нусхани қўйиш",
+    panelQuickClear: "Ўчириш",
 
     scriptCyrillic: "Кирилл",
     scriptLatinOld: "Лотин",
     scriptLatinNew: "Янги лотин",
-    scriptAuto: "Автоматик аниқлаш",
-    scriptSwap: "Алмаштириш",
-    scriptOldBadge: "Oʻ, Gʻ, Sh, Ch",
-    scriptNewBadge: "Ö, Ğ, Ş, Ç",
-    scriptFromLabel: "Қайси ёзувдан:",
-    scriptToLabel: "Қайси ёзувга:",
+    scriptFromLabel: "Ҳозир қайси ҳарфларда:",
+    scriptToLabel: "Қайси ҳарфларга ўгирилсин:",
+    directionTitle: "Алифбони танланг",
+    directionSwap: "Ўрнини алмаштириш",
 
-    howItWorksEyebrow: "Қўлланма",
-    howItWorksTitle: "Қандай ишлатилади",
-    howItWorksSubtitle: "Матнларингизни учта осон ва тушунарли қадамда керакли ёзувга ўгиринг",
-    step1Title: "Матнни ёзинг ёки қўйинг",
-    step1Desc: "Word файлни ҳам юклаш мумкин.",
-    step2Title: "Натижа дарҳол чиқади",
-    step2Desc: "Матн кириллми ёки лотинми, сайт ўзи аниқлайди.",
-    step3Title: "Нусхаланг ёки юклаб олинг",
-    step3Desc: "Word файл яна Word файл бўлиб қайтади.",
 
-    featuresEyebrow: "Афзалликлар",
-    featuresTitle: "Нимаси қулай",
-    featuresSubtitle: "Kirilllotin.uz қулай, замонавий ва тезкор транслитерация учун барча қулайликларни таклиф этади",
-    feat1Title: "Бепул",
-    feat1Desc: "Пул тўлаш ва рўйхатдан ўтиш шарт эмас. Реклама ҳам йўқ.",
-    feat2Title: "Матн сизда қолади",
-    feat2Desc: "Ҳеч нарса интернетга юборилмайди. Бир марта очгандан кейин интернетсиз ҳам ишлайди.",
-    feat3Title: "Word файл бузилмайди",
-    feat3Desc: "Жадвал, расм ва шрифтлар ўз жойида қолади, фақат ҳарфлар ўзгаради.",
-    feat4Title: "Файлларни ўгириш",
-    feat4Desc: "MS Word (.docx) ва матнли (.txt) файлларни жадваллар, ранглар ва матн форматлашини 100% тўлиқ сақлаган ҳолда ўгиринг.",
-    feat5Title: "Нусхалаш ва юклаб олиш",
-    feat5Desc: "Натижани бир тугма билан буферга нусхаланг ёки тўғридан-тўғри .txt ва .docx форматларида юклаб олинг.",
-    feat6Title: "Қулай ва бепул фойдаланиш",
-    feat6Desc: "Ҳеч қандай тўлов ёки рўйхатдан ўтиш талаб этилмайди. Барча амаллар фақат браузерингизда хавфсиз бажарилади.",
-
-    aboutEyebrow: "Лойиҳа ҳақида",
-    aboutTitle: "Kirilllotin.uz — Миллий транслитерация платформаси",
-    aboutDesc1: "Ўзбек тилидаги матнларни Кирилл, Эски лотин ва Янги лотин ёзувлари ўртасида бир зумда конвертация қилиш учун яратилган замонавий онлайн платформа. Барча ҳисоб-китоблар фақат браузерингизда амалга оширилади ва маълумотлар серверга юборилмайди.",
-    aboutDesc2: "Word (.docx) форматидаги расмий ҳужжатлар, жадваллар ва турли матн форматлашлари тўлиқ ўз ҳолича сақлаб қолинади.",
-    featuresPrivacyEyebrow: "Махфийлик",
-    featuresPrivacyTitle: "Матнингиз серверга юборилмайди",
-    featuresPrivacyDesc: "Барча конвертация жараёни сизнинг браузерингизда амалга оширилади. Биз ҳам, бошқа ҳеч ким ҳам ёзганингизни кўрмайди. Бир марта очилгандан кейин сайт интернетсиз ҳам ишлайверади.",
-    featuresWordEyebrow: "Ҳужжатлар",
-    featuresWordTitle: "Word (.docx) файлларни форматлаш билан ўгириш",
-    featuresWordDesc: "Махсус MS Word (.docx) файлини юкланг. Конвертор ичидаги барча ранглар, жадваллар ва форматлаш элементларини сақлаб қолган ҳолда матнни ўгириб беради.",
-    featuresFootnote: "Бепул. Рўйхатдан ўтиш йўқ. Реклама йўқ.",
-
-    blogEyebrow: "Фойдали мақолалар",
     blogTitle: "Мақолалар",
-    blogSubtitle: "Кирилл ва лотин ёзуви қоидалари, тарихий босқичлар ва Word ҳужжатлари билан ишлаш бўйича мақолалар",
+    blogSubtitle: "Кирилл ва лотинда тўғри ёзиш ҳақида содда мақолалар.",
     blogViewAll: "Ҳамма мақолалар",
-    blogReadTime: "дақиқа ўқиш",
-    blogUpdated: "Янгиланган:",
-    blogReadMore: "Батафсил ўқиш",
-    blogBackToHome: "Бош саҳифага",
-    blogAllPosts: "Барча мақолалар",
-    blogSearchPlaceholder: "Мақолаларни қидириш...",
-    blogCtaTitle: "Матн ёки файлни ҳозироқ ўгиринг",
-    blogCtaSubtitle: "Бепул, тезкор ва махфийликни сақловчи онлайн конвертор.",
-    blogCtaButton: "Конверторга ўтиш",
-    blogRelatedTitle: "Мавзуга доир бошқа мақолалар",
-    blogScriptToggle: "Ёзув тури:",
+    blogReadTime: "дақиқада ўқилади",
+    blogUpdated: "Янгиланди:",
+    blogAllPosts: "Ҳамма мақолалар",
+    blogSearchPlaceholder: "Мақола қидириш",
+    blogRelatedTitle: "Яна ўқинг",
+    blogScriptToggle: "Қайси ҳарфларда ўқийсиз:",
 
-    faqEyebrow: "Саволлар ва жавоблар",
-    faqTitle: "Саволлар",
-    faqSubtitle: "Жавоб топмасангиз, Телеграмда ёзинг.",
-    faqQ1: "Қандай фойдаланаман?",
-    faqA1: "Матнни чап томонга ёзинг ёки қўйинг. Ўгирилгани ўнг томонда дарҳол чиқади. Телефонда натижа пастда чиқади.",
-    faqQ2: "Пулликми?",
-    faqA2: "Йўқ, бепул. Рўйхатдан ўтиш ҳам шарт эмас.",
+    faqTitle: "Савол-жавоблар",
+    faqAll: "Ҳамма саволлар",
+    faqQ0: "Kirillotin.uz нима?",
+    faqA0: "Ўзбекча матн ва Word файлларни кириллдан лотинга, лотиндан кириллга ва янги лотин алифбосига (Ö, Ğ, Ş, Ç) ўгирадиган бепул сайт. Уни Шоҳруз Исроилов яратган.",
+    faqQ1: "Бу сайтдан қандай фойдаламан?",
+    faqA1: "Матнни ёзинг ёки нусха олиб қўйинг. Компьютерда ўгирилгани ўнг томонда, телефонда эса пастда чиқади. Кейин «Нусха олиш» тугмасини босинг.",
+    faqQ2: "Пул тўлаш керакми?",
+    faqA2: "Йўқ, ҳаммаси бепул. Рўйхатдан ўтиш ҳам керак эмас.",
     faqQ3: "Word файлни ўгирса бўладими?",
-    faqA3: "Ҳа. «Файл юклаш» тугмасини босиб, .docx файлни танланг. Жадвал, расм ва шрифтлар ўз жойида қолади, фақат ҳарфлар ўзгаради.",
-    faqQ4: "Матним бирор жойда сақланадими?",
-    faqA4: "Йўқ. Ўгириш телефонингиз ёки компьютерингизнинг ўзида бажарилади, матн интернетга юборилмайди.",
-    faqQ5: "Лотин ва янги лотин фарқи нима?",
-    faqA5: "Лотин — ҳозир мактаб ва ҳужжатларда ишлатиладиган ёзув: Oʻ, Gʻ, Sh, Ch. Янги лотин — 2027 йил 22 апрелдан кучга кирадиган алифбо, унда Ö, Ğ, Ş, Ç ҳарфлари бор. Унгача расмий матнга оддий лотин керак.",
-    faqQ6: "Сўз нотўғри ўгирилса-чи?",
-    faqA6: "Телеграмда @Shohruz_Isroilov га ёзинг, тузатиб қўяман.",
-    faqQ7: "Мобил қурилмаларда қулай ишлайдими?",
-    faqA7: "Ҳа, сайтимиз смартфонлар ва планшетлар учун тўлиқ мослаштирилган. Кичик экранларда converter вертикал қулай кўринишга ўтади ва бир қўл билан бошқариш имконини беради.",
-    faqQ8: "Бирор сўз нотўғри ўгирилса нима қилиш керак?",
-    faqA8: "Бизга Telegram орқали боғланишингиз мумкин (@Shohruz_Isroilov). Имло хатолари ва таклифлар тезкор равишда кўриб чиқилади ва тузатилади.",
+    faqA3: "Ҳа. «Файл алифбосини ўгириш» ёзилган жойни босиб, файлни танланг. Кейин «Ўгириш» ва «Юклаб олиш» тугмаларини босинг. Жадвал ва расмлар жойида қолади, фақат ҳарфлар ўзгаради.",
+    faqQ4: "Матнимни бошқалар кўрадими?",
+    faqA4: "Йўқ. Матн ва файл ҳеч қаерга юборилмайди, ҳаммаси телефон ёки компьютерингизнинг ўзида ўгирилади. Саҳифани ёпиб очсангиз, ёзганингиз турган бўлади. Компьютер умумий бўлса, уни X тугмаси билан ўчириб кетинг.",
+    faqQ5: "Лотин билан янги лотиннинг фарқи нима?",
+    faqA5: "Лотин — ҳозир мактабда ва ҳужжатларда ишлатиладиган ёзув: Oʻ, Gʻ, Sh, Ch. Янги лотинда улар Ö, Ğ, Ş, Ç деб ёзилади. Янги лотин 2027 йил 22 апрелдан бошланади. Унга қадар ҳужжатларни оддий лотинда ёзинг.",
+    faqQ6: "Кирилл, кирил ёки крилл: қайси бири тўғри?",
+    faqA6: "Тўғриси: кирилл. Кўпчилик «кирил» ёки «крилл» деб ҳам ёзади, ҳаммаси битта ёзувни билдиради.",
+    faqQ7: "Сўз хато ўгирилса, нима қиламан?",
+    faqA7: "Телеграмда @Shohruz_Isroilov га ёзинг, тузатаман. Муҳим матнни ишлатишдан олдин бир марта ўқиб чиқинг.",
 
-    seoAlphabetEyebrow: "Алифбо",
-    seoAlphabetTitle: "Кирилл ва лотин ҳарфлари",
-    seoAlphabetDesc: "Ҳар бир кирилл ҳарфи лотинда қандай ёзилиши, мисол билан.",
-    seoThCyr: "Кирилл",
-    seoThLat: "Лотин",
-    seoThExCyr: "Мисол (Кирилл)",
-    seoThExLat: "Мисол (Лотин)",
-    seoRulesEyebrow: "Қоидалар",
-    seoRulesTitle: "Кирил ва лотин ёзуви имло қоидалари",
-    seoHistoryEyebrow: "Тарих",
-    seoHistoryTitle: "Ўзбек ёзуви ва транслитерация тарихи",
 
-    modalDonateTitle: "Лойиҳани қўллаб-қувватлаш",
-    modalDonateDesc: "Сайт бепул ва рекламасиз. Сервер харажатига ёрдам бермоқчи бўлсангиз, шу картага ўтказишингиз мумкин.",
+    modalDonateTitle: "Миннатдорчилик",
+    modalDonateDesc: "Сайт бепул ва рекламасиз. Ёққан бўлса, шу картага истаганча пул ўтказиб, миннатдорчилик билдира оласиз.",
     modalDonateCopy: "Нусха олиш",
-    modalDonateCopied: "Нусхаланди!",
-    modalDonateCopiedToast: "Карта рақами нусхаланди",
-    modalDonateHolder: "Шоҳруз Исроилов",
-    modalDonateButton: "Карта рақамини нусхалаш",
-    modalDonateCardLabel: "Humo карта рақами",
+    modalDonateCopied: "Нусха олинди",
+    modalDonateCopiedToast: "Карта рақамидан нусха олинди",
+    modalDonateButton: "Карта рақамидан нусха олиш",
+    modalDonateCardLabel: "Карта рақами",
     modalDonateCardHolderLabel: "Карта эгаси",
-    modalContactTitle: "Боғланиш",
-    modalContactDesc: "Сайт бўйича таклиф ёки муаммо бўлса, Телеграмда ёзинг.",
-    modalContactLink: "Телеграм орқали ёзиш",
-    modalContactSuggest: "Муаммо ёки таклиф",
-    modalContactSuggestDesc: "Сайтда хато топдингизми ёки яхшилаш учун таклифингиз борми?",
     modalClose: "Ёпиш",
 
-    footerDesc: "Ўзбекча матн ва Word файлларни кирилдан лотинга ва лотиндан кирилга ўгирадиган бепул сайт.",
-    footerNavTitle: "Саҳифалар",
-    footerScriptsTitle: "Ёзув тизимлари",
-    footerToolsTitle: "Файллар & Хизматлар",
-    footerContactTitle: "Боғланиш",
-    footerPrivacyNote: "Матнингиз ҳеч қаерга юборилмайди.",
-    footerAllRights: "Барча ҳуқуқлар ҳимояланган.",
+    footerAbout: "Лойиҳа ҳақида",
+    footerRights: "Барча ҳуқуқлар ҳимояланган.",
+    footerPrivacy: "Махфийлик",
 
-    toastNoTextToCopy: "Нусхалаш учун матн мавжуд эмас",
-    toastCopied: "Нусха буферга олинди",
-    toastCopyError: "Нусхалашда хатолик юз берди",
-    toastNoTextToDownload: "Юклаб олиш учун матн мавжуд эмас",
-    toastCleared: "Матн тозаланди",
-    toastUndo: "Бекор қилиш",
-    toastFileLoaded: '"{name}" файли муваффақиятли юкланди',
-    toastFileLoadError: "Файлни юклашда хатолик юз берди",
-    offlineToast: "Интернет узилди. Конвертор офлайн режимда ишламоқда.",
-    onlineToast: "Интернет алоқаси тикланди.",
-    pwaInstallTitle: "Иловани ўрнатиш",
-    pwaInstallDesc: "Кирилл ↔ Лотин конверторини тезкор очиш учун илова сифатида ўрнатинг.",
+    toastNoTextToCopy: "Аввал матн ёзинг",
+    toastCopied: "Нусха олинди. Энди керакли жойга қўйинг.",
+    toastCopyError: "Нусха олинмади. Матнни белгилаб, ўзингиз нусха олинг.",
+    toastCleared: "Матн ўчирилди",
+    toastReplaced: "Эски матн ўрнига янгиси қўйилди",
+    toastUndo: "Қайтариш",
+    toastFileLoadError: "Файлни ўгириб бўлмади. Қайта уриниб кўринг ёки бошқа файл танланг.",
+    offlineToast: "Интернет узилди, лекин сайт ишлайверади.",
+    onlineToast: "Интернет яна уланди.",
+    pwaInstallTitle: "Сайтни телефон ёки компьютерга ўрнатинг",
     pwaInstallBtn: "Ўрнатиш",
+    pwaInstalled: "Ўрнатилди",
     pwaInstallDismiss: "Кейинроқ",
-    pwaBadgeOffline: "Офлайн режим",
-    heroEyebrow: "Бепул · Рўйхатдан ўтишсиз · Рекламасиз",
-    trustLocal: "Матнингиз ҳеч қаерга юборилмайди",
-    panelTrySample: "Намуна билан синаб кўриш",
-    panelUploadFile: "Файл юклаш",
-    panelDropHere: "Файлни шу ерга қўйиб юборинг",
-    panelDropHint: ".docx ёки .txt · 5 МБ гача",
-    panelSpecialChars: "Махсус ҳарфлар",
-    panelAutoTag: "авто",
-    shortcutCopy: "нусхалаш",
-    shortcutClear: "тозалаш",
-    specimenCaption: "Бир сўз, икки ёзув",
+    pwaBadgeOffline: "Интернет йўқ",
+    panelUploadFile: "Файл танлаш",
+    fileTitle: "Файл алифбосини ўгириш",
+    fileSaved: "Файл юклаб олинди",
+    fileConvert: "Ўгириш",
+    fileConverting: "Ўгирилмоқда...",
+    fileReady: "Файл тайёр",
+    fileOther: "Бошқа файл танлаш",
+    fileRemove: "Файлни олиб ташлаш",
+    fileAgain: "Қайта юклаб олиш",
+    donateNudge: "Сайт сизга ёрдам бердими?",
+    panelDropHere: "Файлни шу ерга ташланг",
+    fileDragHint: "Файлни шу ерга тортинг ёки босиб танланг",
+    fileTapHint: "Файл танлаш учун шу ерни босинг",
+    panelDropHint: "Файл ҳажми 10 MB гача бўлиши керак",
     navHome: "Бош саҳифа",
-    blogToc: "Мундарижа",
-    blogShare: "Улашиш",
-    blogLinkCopied: "Ҳавола нусхаланди",
-    blogNoResults: "Бу сўров бўйича мақола топилмади.",
-    blogClearSearch: "Қидирувни тозалаш",
-    blogPostsCount: "{n} та мақола",
-    blogLatest: "Янги мақола",
-    blogPublished: "Чоп этилган",
-    quickTitle: "Тезкор ўгирувчи",
-    quickHint: "Кирилл ёки лотин матн ёзинг — ёзув автоматик аниқланади.",
-    quickPlaceholder: "Матнни шу ерга ёзинг ёки қўйинг…",
-    quickResult: "Натижа",
-    quickOpenFull: "Тўлиқ конвертор",
-    notFoundEyebrow: "404 · Хато",
-    notFoundTitle: "Саҳифа топилмади",
-    notFoundText: "Ҳавола эскирган ёки манзил нотўғри ёзилган бўлиши мумкин. Конверторга қайтинг ёки қуйидаги мақолалардан бирини очинг.",
-    notFoundHome: "Конверторга қайтиш",
+    blogShare: "Юбориш",
+    shareTitle: "Матнни юбориш",
+    shareDesc: "Ҳаволадан нусха олинг ва керакли одамга юборинг. Ҳаволани очган одам шу матнни кўради.",
+    shareTooLong: "Матн узун, ҳаволага сиғмайди. Матннинг ўзидан нусха олиб юборинг.",
+    shareLinkLabel: "Ҳавола",
+    shareCopyLink: "Ҳаволадан нусха олиш",
+    shareBroken: "Ҳавола тўлиқ эмас. Уни қайтадан юборишларини сўранг.",
+    blogLinkCopied: "Ҳаволадан нусха олинди",
+    blogNoResults: "Бундай мақола топилмади. Бошқа сўз билан қидиринг.",
+    blogClearSearch: "Ҳаммасини кўрсатиш",
+    blogLatest: "Энг янгиси",
+    quickTitle: "Шу ерда ўгириб кўринг",
+    quickHint: "Кирилл ёки лотинда ёзинг, сайт ўзи ўгиради.",
+    quickPlaceholder: "Матнни шу ерга ёзинг ёки нусхасини қўйинг",
+    quickResult: "Ўгирилган матн шу ерда чиқади",
+    quickOpenFull: "Катта ойнада очиш",
+    notFoundTitle: "Бундай саҳифа йўқ",
+    notFoundText: "Манзил хато ёзилган ёки саҳифа олиб ташланган.",
+    notFoundHome: "Бош саҳифага ўтиш",
     notFoundPopular: "Кўп ўқиладиган мақолалар",
-    errorTitle: "Нимадир нотўғри кетди",
-    errorText: "Саҳифани қайта юклаб кўринг. Киритган матнингиз браузерингизда сақланиб қолади.",
-    errorRetry: "Қайта уриниш",
+    errorTitle: "Саҳифа очилмади",
+    errorText: "Қуйидаги тугмани босинг. Ёзган матнингиз йўқолмайди.",
+    errorRetry: "Қайта очиш",
   },
 
   "ru": {
     metaTitle: "Перевод с кириллицы на латиницу узбекский — онлайн",
     metaDesc: "Бесплатный переводчик узбекского текста с кириллицы на латиницу и обратно. Мгновенно, без регистрации; Word (.docx) и .txt с сохранением форматирования.",
-    logoSub: "kirillotin.uz",
-    navAbout: "О сервисе",
-    navFeatures: "Возможности",
-    navHowItWorks: "Как это работает?",
+    navBlog: "Статьи",
     navFaq: "Вопросы",
-    navBlog: "Блог",
     navTools: "Возможности",
-    navContact: "Контакты",
-    navDonate: "Донат",
-    contactTooltip: "Связаться",
-    themeToggleDark: "Перейти на тёмную тему",
-    themeToggleLight: "Перейти на светлую тему",
+    navDonate: "Сказать спасибо",
+    themeToggleDark: "Тёмный вид",
+    themeToggleLight: "Светлый вид",
 
-    heroBadge: "100% Бесплатно, Быстро и Конфиденциально",
     heroTitlePre: "Узбекская кириллица в латиницу и обратно",
-    heroTitleHighlight: "",
-    heroTitlePost: "",
-    heroSubtitle: "Введите или вставьте текст, результат появится сразу.",
 
-    uploaderTitle: "Загрузка документов",
-    uploaderDropzone: "Выберите файл или перетащите его сюда (.txt, .docx · макс 5МБ)",
-    uploaderProcessing: "Загрузка файла...",
-    uploaderConverting: "Идет конвертация...",
-    uploaderReady: "Готово",
-    uploaderDownload: "Скачать результат",
-    uploaderRemove: "Удалить файл",
-    uploaderErrFormat: "Поддерживаются только файлы .txt или .docx",
-    uploaderErrSize: "Размер файла не должен превышать 5МБ",
-    uploaderErrEmpty: "Файл пуст или поврежден",
-    uploaderErrUnknown: "Неизвестный формат файла",
-    uploaderErrRead: "Ошибка при чтении файла",
-    uploaderBadge: "DOCX & TXT",
+    uploaderErrFormat: "Этот файл не подходит. Выберите файл, который заканчивается на .docx или .txt.",
+    uploaderErrSize: "Файл слишком большой. Выберите файл меньше 10 МБ.",
+    uploaderErrEmpty: "В этом файле нет текста. Выберите другой файл.",
+    uploaderErrRead: "Файл не открылся. Откройте его в Word, сохраните заново и загрузите ещё раз.",
 
-    panelInputHeader: "Ввод текста",
-    panelInputClear: "Очистить",
-    panelInputPlaceholder: "Введите или вставьте текст",
-    panelOutputHeader: "Результат",
+    panelInputHeader: "Перевод букв",
+    panelInputPlaceholder: "Напишите или вставьте текст сюда",
+    panelOutputHeader: "Готовый текст",
     panelOutputCopy: "Копировать",
-    panelOutputCopied: "Скопировано!",
-    shareTelegram: "Поделиться в Telegram",
-    shareText: "Бесплатный перевод узбекского текста и Word-файлов с кириллицы на латиницу",
+    panelOutputCopied: "Скопировано",
     panelOutputDownload: "Скачать",
-    panelOutputPlaceholder: "Здесь появится результат",
-    panelCharCount: "знаков",
-    panelWordCount: "слов",
-    panelPasteShortcut: "Ctrl + V — вставить текст",
+    panelOutputPlaceholder: "Готовый текст появится здесь",
+    panelPasteShortcut: "Чтобы вставить текст, нажмите вместе Ctrl и V",
     panelPasteAction: "Вставить",
-    panelAutoNotice: "Результат генерируется автоматически при вводе текста.",
-    panelDownloadTxt: "Текстовый файл (.txt)",
-    panelDownloadDocx: "Документ Word (.docx)",
-    panelQuickClear: "Очистить",
+    panelQuickClear: "Удалить",
 
     scriptCyrillic: "Кириллица",
     scriptLatinOld: "Латиница",
     scriptLatinNew: "Новая латиница",
-    scriptAuto: "Автоопределение",
-    scriptSwap: "Поменять",
-    scriptOldBadge: "Oʻ, Gʻ, Sh, Ch",
-    scriptNewBadge: "Ö, Ğ, Ş, Ç",
-    scriptFromLabel: "Исходная:",
-    scriptToLabel: "Целевая:",
+    scriptFromLabel: "Какими буквами написано:",
+    scriptToLabel: "Какими буквами нужно:",
+    directionTitle: "Выберите алфавит",
+    directionSwap: "Поменять местами",
 
-    howItWorksEyebrow: "Инструкция",
-    howItWorksTitle: "Как пользоваться",
-    howItWorksSubtitle: "Переводите узбекские тексты за три простых и понятных шага",
-    step1Title: "Введите или вставьте текст",
-    step1Desc: "Можно загрузить и файл Word.",
-    step2Title: "Результат появится сразу",
-    step2Desc: "Сайт сам поймёт, кириллица это или латиница.",
-    step3Title: "Скопируйте или скачайте",
-    step3Desc: "Файл Word вернётся файлом Word.",
 
-    featuresEyebrow: "Преимущества",
-    featuresTitle: "Чем удобно",
-    featuresSubtitle: "Kirilllotin.uz предлагает современные и удобные инструменты для работы с текстом",
-    feat1Title: "Бесплатно",
-    feat1Desc: "Без оплаты, регистрации и рекламы.",
-    feat2Title: "Текст остаётся у вас",
-    feat2Desc: "Ничего не отправляется в интернет. После первого открытия работает и без сети.",
-    feat3Title: "Word не ломается",
-    feat3Desc: "Таблицы, картинки и шрифты остаются на месте, меняются только буквы.",
-    feat4Title: "Конвертация файлов Word",
-    feat4Desc: "Перевод документов MS Word (.docx) и .txt с полным сохранением структуры, таблиц и стилей оформления.",
-    feat5Title: "Копирование и выгрузка",
-    feat5Desc: "Быстрое копирование в буфер обмена или экспорт текста в форматы .txt и .docx.",
-    feat6Title: "100% Приватно и бесплатно",
-    feat6Desc: "Все вычисления производятся исключительно в вашем браузере. Данные не передаются на сервер.",
-
-    aboutEyebrow: "О проекте",
-    aboutTitle: "Kirilllotin.uz — Платформа транслитерации",
-    aboutDesc1: "Современный онлайн-инструмент для мгновенного перевода узбекских текстов между Кириллицей, старой и новой Латиницей. Все операции выполняются строго в браузере клиента.",
-    aboutDesc2: "Полностью сохраняется форматирование, таблицы и структура файлов Microsoft Word (.docx).",
-    featuresPrivacyEyebrow: "Приватность",
-    featuresPrivacyTitle: "Текст не отправляется на сервер",
-    featuresPrivacyDesc: "Конвертация выполняется на стороне клиента. Никакие данные не сохраняются.",
-    featuresWordEyebrow: "Документы",
-    featuresWordTitle: "Перевод файлов Word (.docx) со стилями",
-    featuresWordDesc: "Загрузите файл MS Word (.docx), и конвертер сохранит все таблицы, цвета и стили текста.",
-    featuresFootnote: "Бесплатно. Без регистрации. Без рекламы.",
-
-    blogEyebrow: "Полезные статьи",
     blogTitle: "Статьи",
-    blogSubtitle: "Правила правописания, различия алфавитов и руководства по работе с документами",
+    blogSubtitle: "Простые статьи о том, как правильно писать кириллицей и латиницей.",
     blogViewAll: "Все статьи",
     blogReadTime: "мин. чтения",
     blogUpdated: "Обновлено:",
-    blogReadMore: "Читать далее",
-    blogBackToHome: "На главную",
     blogAllPosts: "Все статьи",
-    blogSearchPlaceholder: "Поиск статей...",
-    blogCtaTitle: "Конвертируйте текст прямо сейчас",
-    blogCtaSubtitle: "Бесплатный, быстрый и безопасный онлайн-конвертер.",
-    blogCtaButton: "Перейти к конвертеру",
-    blogRelatedTitle: "Похожие статьи",
-    blogScriptToggle: "Письменность:",
+    blogSearchPlaceholder: "Найти статью",
+    blogRelatedTitle: "Читайте ещё",
+    blogScriptToggle: "Какими буквами читать:",
 
-    faqEyebrow: "Вопросы и ответы",
-    faqTitle: "Вопросы",
-    faqSubtitle: "Не нашли ответ? Напишите в Telegram.",
-    faqQ1: "Как пользоваться?",
-    faqA1: "Введите или вставьте текст слева. Перевод появится справа сразу. На телефоне результат появится ниже.",
-    faqQ2: "Это платно?",
-    faqA2: "Нет, бесплатно. Регистрация не нужна.",
+    faqTitle: "Вопросы и ответы",
+    faqAll: "Все вопросы",
+    faqQ0: "Что такое Kirillotin.uz?",
+    faqA0: "Бесплатный сайт, который переводит узбекский текст и файлы Word с кириллицы на латиницу, с латиницы на кириллицу и на новый алфавит (Ö, Ğ, Ş, Ç). Его создал Шохруз Исроилов.",
+    faqQ1: "Как пользоваться сайтом?",
+    faqA1: "Напишите текст или вставьте скопированный. На компьютере готовый текст появится справа, на телефоне — ниже. Потом нажмите «Копировать».",
+    faqQ2: "Нужно платить?",
+    faqA2: "Нет, всё бесплатно. Регистрироваться тоже не нужно.",
     faqQ3: "Можно перевести файл Word?",
-    faqA3: "Да. Нажмите «Загрузить файл» и выберите файл .docx. Таблицы, картинки и шрифты останутся на месте, поменяются только буквы.",
-    faqQ4: "Где-то сохраняется мой текст?",
-    faqA4: "Нет. Перевод выполняется на вашем телефоне или компьютере, текст не отправляется в интернет.",
+    faqA3: "Да. Нажмите на блок «Сменить алфавит в файле» и выберите файл. Затем нажмите «Перевести» и «Скачать». Таблицы и картинки останутся на месте, поменяются только буквы.",
+    faqQ4: "Мой текст увидят другие люди?",
+    faqA4: "Нет. Текст и файлы никуда не отправляются, всё происходит на вашем телефоне или компьютере. Если закрыть страницу и открыть снова, текст останется. Если компьютер общий, удалите текст кнопкой с крестиком.",
     faqQ5: "Чем латиница отличается от новой латиницы?",
-    faqA5: "Латиница — алфавит, который сейчас используют в школе и документах: Oʻ, Gʻ, Sh, Ch. Новая латиница — алфавит с буквами Ö, Ğ, Ş, Ç, который вступает в силу 22 апреля 2027 года. До этого для официальных текстов нужна обычная латиница.",
-    faqQ6: "А если слово переведено неправильно?",
-    faqA6: "Напишите в Telegram @Shohruz_Isroilov, я исправлю.",
-    faqQ7: "Удобно ли пользоваться на телефоне?",
-    faqA7: "Да, интерфейс оптимизирован для смартфонов и планшетов: на малых экранах панели конвертера перестраиваются вертикально.",
-    faqQ8: "Что делать, если обнаружена ошибка в слове?",
-    faqA8: "Напишите разработчику в Telegram (@Shohruz_Isroilov), и мы оперативно внесем исправления.",
+    faqA5: "Латиница — это буквы, которыми сейчас пишут в школе и в документах: Oʻ, Gʻ, Sh, Ch. В новой латинице они пишутся так: Ö, Ğ, Ş, Ç. Новая латиница начнёт действовать 22 апреля 2027 года. До этого документы пишите обычной латиницей.",
+    faqQ6: "Как правильно по-узбекски: kirill, kiril или krill?",
+    faqA6: "Правильно: kirill. Многие пишут kiril или krill, но это одно и то же — кириллица.",
+    faqQ7: "Что делать, если слово переведено с ошибкой?",
+    faqA7: "Напишите в Telegram @Shohruz_Isroilov, я исправлю. Важный текст прочитайте один раз перед тем, как использовать.",
 
-    seoAlphabetEyebrow: "Алфавит",
-    seoAlphabetTitle: "Кириллица и латиница",
-    seoAlphabetDesc: "Как каждая кириллическая буква пишется латиницей, с примером.",
-    seoThCyr: "Кириллица",
-    seoThLat: "Латиница",
-    seoThExCyr: "Пример (Кир.)",
-    seoThExLat: "Пример (Лат.)",
-    seoRulesEyebrow: "Правила",
-    seoRulesTitle: "Правила узбекской письменности и транслитерации",
-    seoHistoryEyebrow: "История",
-    seoHistoryTitle: "История узбекского алфавита и реформ",
 
-    modalDonateTitle: "Поддержка проекта",
-    modalDonateDesc: "Сайт бесплатный и без рекламы. Если хотите помочь с оплатой сервера, можно перевести на эту карту.",
+    modalDonateTitle: "Сказать спасибо",
+    modalDonateDesc: "Сайт бесплатный и без рекламы. Если он вам понравился, можете перевести любую сумму на эту карту.",
     modalDonateCopy: "Скопировать",
-    modalDonateCopied: "Скопировано!",
+    modalDonateCopied: "Скопировано",
     modalDonateCopiedToast: "Номер карты скопирован",
-    modalDonateHolder: "Шохруз Исроилов",
     modalDonateButton: "Скопировать номер карты",
-    modalDonateCardLabel: "Карта Humo",
+    modalDonateCardLabel: "Номер карты",
     modalDonateCardHolderLabel: "Владелец карты",
-    modalContactTitle: "Контакты",
-    modalContactDesc: "Если есть предложение или проблема с сайтом, напишите в Telegram.",
-    modalContactLink: "Написать в Telegram",
-    modalContactSuggest: "Проблема или предложение",
-    modalContactSuggestDesc: "Нашли ошибку на сайте или есть идея, как его улучшить?",
     modalClose: "Закрыть",
 
-    footerDesc: "Бесплатный сайт для перевода узбекского текста и файлов Word с кириллицы на латиницу и обратно.",
-    footerNavTitle: "Разделы",
-    footerScriptsTitle: "Письменности",
-    footerToolsTitle: "Файлы и сервисы",
-    footerContactTitle: "Контакты",
-    footerPrivacyNote: "Ваш текст никуда не отправляется.",
-    footerAllRights: "Все права защищены.",
+    footerAbout: "О проекте",
+    footerRights: "Все права защищены.",
+    footerPrivacy: "Конфиденциальность",
 
-    toastNoTextToCopy: "Нет текста для копирования",
-    toastCopied: "Текст скопирован в буфер",
-    toastCopyError: "Ошибка при копировании",
-    toastNoTextToDownload: "Нет текста для скачивания",
-    toastCleared: "Текст очищен",
-    toastUndo: "Отменить",
-    toastFileLoaded: 'Файл "{name}" успешно загружен',
-    toastFileLoadError: "Ошибка при загрузке файла",
-    offlineToast: "Связь потеряна. Конвертер работает в офлайн-режиме.",
-    onlineToast: "Интернет-соединение восстановлено.",
-    pwaInstallTitle: "Установить приложение",
-    pwaInstallDesc: "Установите конвертер на рабочий стол для быстрого доступа.",
+    toastNoTextToCopy: "Сначала напишите текст",
+    toastCopied: "Скопировано. Теперь вставьте, куда нужно.",
+    toastCopyError: "Не удалось скопировать. Выделите текст и скопируйте сами.",
+    toastCleared: "Текст удалён",
+    toastReplaced: "Новый текст вставлен вместо старого",
+    toastUndo: "Вернуть",
+    toastFileLoadError: "Не получилось перевести файл. Попробуйте ещё раз или выберите другой.",
+    offlineToast: "Интернет пропал, но сайт работает.",
+    onlineToast: "Интернет снова есть.",
+    pwaInstallTitle: "Установите сайт на телефон или компьютер",
     pwaInstallBtn: "Установить",
+    pwaInstalled: "Установлено",
     pwaInstallDismiss: "Позже",
-    pwaBadgeOffline: "Офлайн-режим",
-    heroEyebrow: "Бесплатно · Без регистрации · Без рекламы",
-    trustLocal: "Ваш текст никуда не отправляется",
-    panelTrySample: "Попробовать на примере",
-    panelUploadFile: "Загрузить файл",
+    pwaBadgeOffline: "Нет интернета",
+    panelUploadFile: "Выбрать файл",
+    fileTitle: "Сменить алфавит в файле",
+    fileSaved: "Файл скачан",
+    fileConvert: "Перевести",
+    fileConverting: "Переводим...",
+    fileReady: "Файл готов",
+    fileOther: "Выбрать другой файл",
+    fileRemove: "Убрать файл",
+    fileAgain: "Скачать ещё раз",
+    donateNudge: "Сайт вам помог?",
     panelDropHere: "Отпустите файл здесь",
-    panelDropHint: ".docx или .txt · до 5 МБ",
-    panelSpecialChars: "Особые буквы",
-    panelAutoTag: "авто",
-    shortcutCopy: "копировать",
-    shortcutClear: "очистить",
-    specimenCaption: "Одно слово, два алфавита",
+    fileDragHint: "Перетащите файл сюда или нажмите и выберите",
+    fileTapHint: "Нажмите сюда, чтобы выбрать файл",
+    panelDropHint: "Размер файла должен быть до 10 МБ",
     navHome: "Главная",
-    blogToc: "Содержание",
-    blogShare: "Поделиться",
+    blogShare: "Отправить",
+    shareTitle: "Отправить текст",
+    shareDesc: "Скопируйте ссылку и отправьте её. Кто откроет ссылку, увидит этот текст.",
+    shareTooLong: "Текст слишком длинный для ссылки. Скопируйте и отправьте сам текст.",
+    shareLinkLabel: "Ссылка",
+    shareCopyLink: "Скопировать ссылку",
+    shareBroken: "Ссылка неполная. Попросите отправить её ещё раз.",
     blogLinkCopied: "Ссылка скопирована",
-    blogNoResults: "По этому запросу статей не найдено.",
-    blogClearSearch: "Сбросить поиск",
-    blogPostsCount: "Статей: {n}",
-    blogLatest: "Новая статья",
-    blogPublished: "Опубликовано",
-    quickTitle: "Быстрый конвертер",
-    quickHint: "Введите текст кириллицей или латиницей — алфавит определится сам.",
-    quickPlaceholder: "Введите или вставьте текст…",
-    quickResult: "Результат",
-    quickOpenFull: "Полный конвертер",
-    notFoundEyebrow: "404 · Ошибка",
-    notFoundTitle: "Страница не найдена",
-    notFoundText: "Ссылка устарела или адрес набран с ошибкой. Вернитесь к конвертеру или откройте одну из статей ниже.",
-    notFoundHome: "Вернуться к конвертеру",
-    notFoundPopular: "Популярные статьи",
-    errorTitle: "Что-то пошло не так",
-    errorText: "Попробуйте перезагрузить страницу. Введённый текст сохранён в вашем браузере.",
-    errorRetry: "Повторить",
+    blogNoResults: "Такой статьи нет. Попробуйте другое слово.",
+    blogClearSearch: "Показать все",
+    blogLatest: "Самая новая",
+    quickTitle: "Попробуйте прямо здесь",
+    quickHint: "Пишите кириллицей или латиницей, сайт всё поймёт сам.",
+    quickPlaceholder: "Напишите или вставьте текст сюда",
+    quickResult: "Готовый текст появится здесь",
+    quickOpenFull: "Открыть в большом окне",
+    notFoundTitle: "Такой страницы нет",
+    notFoundText: "Адрес написан с ошибкой или страницу убрали.",
+    notFoundHome: "На главную",
+    notFoundPopular: "Что читают чаще всего",
+    errorTitle: "Страница не открылась",
+    errorText: "Нажмите кнопку ниже. Ваш текст не пропадёт.",
+    errorRetry: "Открыть снова",
   },
 
   "en": {
     metaTitle: "Uzbek Cyrillic to Latin Converter Online | Kirillotin.uz",
     metaDesc: "Free Uzbek Cyrillic to Latin transliteration tool. Convert text, .txt, and .docx files between Cyrillic and Latin scripts.",
-    logoSub: "kirillotin.uz",
-    navAbout: "About",
-    navFeatures: "Features",
-    navHowItWorks: "How It Works",
-    navFaq: "FAQ",
-    navBlog: "Blog",
-    navTools: "Features",
-    navContact: "Contact",
-    navDonate: "Donate",
-    contactTooltip: "Contact",
-    themeToggleDark: "Switch to dark mode",
-    themeToggleLight: "Switch to light mode",
+    navBlog: "Articles",
+    navFaq: "Questions",
+    navTools: "Tools",
+    navDonate: "Say thanks",
+    themeToggleDark: "Dark view",
+    themeToggleLight: "Light view",
 
-    heroBadge: "100% Free, Instant & Private Transliteration",
     heroTitlePre: "Uzbek Cyrillic to Latin and back",
-    heroTitleHighlight: "",
-    heroTitlePost: "",
-    heroSubtitle: "Type or paste text and the result appears right away.",
 
-    uploaderTitle: "Upload document",
-    uploaderDropzone: "Select or drag & drop a file here (.txt, .docx · max 5MB)",
-    uploaderProcessing: "Uploading file...",
-    uploaderConverting: "Converting file...",
-    uploaderReady: "Ready",
-    uploaderDownload: "Download result",
-    uploaderRemove: "Remove file",
-    uploaderErrFormat: "Only .txt and .docx files are supported",
-    uploaderErrSize: "File size must not exceed 5MB",
-    uploaderErrEmpty: "File is empty or unreadable",
-    uploaderErrUnknown: "Unknown file type",
-    uploaderErrRead: "An error occurred while reading the file",
-    uploaderBadge: "DOCX & TXT",
+    uploaderErrFormat: "This file will not work here. Choose a file that ends in .docx or .txt.",
+    uploaderErrSize: "The file is too big. Choose one smaller than 10 MB.",
+    uploaderErrEmpty: "There is no text in this file. Choose another one.",
+    uploaderErrRead: "The file did not open. Open it in Word, save it again and try once more.",
 
-    panelInputHeader: "Input text",
-    panelInputClear: "Clear",
+    panelInputHeader: "Convert text",
     panelInputPlaceholder: "Type or paste your text here",
-    panelOutputHeader: "Result",
+    panelOutputHeader: "Converted text",
     panelOutputCopy: "Copy",
-    panelOutputCopied: "Copied!",
-    shareTelegram: "Share on Telegram",
-    shareText: "Free Uzbek Cyrillic ↔ Latin converter for text and Word files",
+    panelOutputCopied: "Copied",
     panelOutputDownload: "Download",
-    panelOutputPlaceholder: "The result appears here",
-    panelCharCount: "chars",
-    panelWordCount: "words",
-    panelPasteShortcut: "Ctrl + V — paste text",
+    panelOutputPlaceholder: "The converted text appears here",
+    panelPasteShortcut: "To paste your text, press Ctrl and V together",
     panelPasteAction: "Paste",
-    panelAutoNotice: "Result is generated in real-time as you type.",
-    panelDownloadTxt: "Text file (.txt)",
-    panelDownloadDocx: "Word document (.docx)",
-    panelQuickClear: "Clear",
+    panelQuickClear: "Delete",
 
     scriptCyrillic: "Cyrillic",
     scriptLatinOld: "Latin",
     scriptLatinNew: "New Latin",
-    scriptAuto: "Auto detect",
-    scriptSwap: "Swap",
-    scriptOldBadge: "Oʻ, Gʻ, Sh, Ch",
-    scriptNewBadge: "Ö, Ğ, Ş, Ç",
-    scriptFromLabel: "Source script:",
-    scriptToLabel: "Target script:",
+    scriptFromLabel: "It is written in:",
+    scriptToLabel: "Change it to:",
+    directionTitle: "Choose the alphabet",
+    directionSwap: "Swap",
 
-    howItWorksEyebrow: "Guide",
-    howItWorksTitle: "How to use it",
-    howItWorksSubtitle: "Transliterate your documents in three simple and intuitive steps",
-    step1Title: "Type or paste your text",
-    step1Desc: "You can upload a Word file too.",
-    step2Title: "The result appears right away",
-    step2Desc: "The site works out on its own whether the text is Cyrillic or Latin.",
-    step3Title: "Copy or download",
-    step3Desc: "A Word file comes back as a Word file.",
 
-    featuresEyebrow: "Capabilities",
-    featuresTitle: "Why it is handy",
-    featuresSubtitle: "Built for speed, accuracy, and convenience across all Uzbek writing standards",
-    feat1Title: "Free",
-    feat1Desc: "No payment, no sign-up, no ads.",
-    feat2Title: "Your text stays with you",
-    feat2Desc: "Nothing is sent to the internet. After the first visit it works offline too.",
-    feat3Title: "Word files stay intact",
-    feat3Desc: "Tables, pictures and fonts stay where they were. Only the letters change.",
-    feat4Title: "Document Conversion",
-    feat4Desc: "Convert MS Word (.docx) and .txt files while keeping all tables, styles, and formatting intact.",
-    feat5Title: "Copy & Export",
-    feat5Desc: "One-click clipboard copy and seamless download options for both text and Word documents.",
-    feat6Title: "100% Private & Free",
-    feat6Desc: "No signup, no tracking, and no ads. All operations run strictly inside your web browser.",
-
-    aboutEyebrow: "About",
-    aboutTitle: "Kirilllotin.uz — Uzbek Transliteration Platform",
-    aboutDesc1: "A modern, high-performance platform created to convert Uzbek text across Cyrillic, Traditional Latin, and New Latin scripts.",
-    aboutDesc2: "All conversions run client-side in your browser, maintaining full privacy and preserving Word (.docx) formatting.",
-    featuresPrivacyEyebrow: "Privacy",
-    featuresPrivacyTitle: "Your text never leaves your device",
-    featuresPrivacyDesc: "All conversions run strictly in your web browser. Neither we nor third parties have access to your data.",
-    featuresWordEyebrow: "Documents",
-    featuresWordTitle: "Word (.docx) conversion with formatting",
-    featuresWordDesc: "Upload your Word documents. The tool converts text while preserving fonts, tables, and colors.",
-    featuresFootnote: "Free. No signup. No ads.",
-
-    blogEyebrow: "Articles",
     blogTitle: "Articles",
-    blogSubtitle: "Guides on alphabet reforms, spelling rules, and document workflows",
+    blogSubtitle: "Simple articles about writing Uzbek correctly in Cyrillic and Latin.",
     blogViewAll: "All articles",
     blogReadTime: "min read",
     blogUpdated: "Updated:",
-    blogReadMore: "Read more",
-    blogBackToHome: "Back to home",
     blogAllPosts: "All articles",
-    blogSearchPlaceholder: "Search articles...",
-    blogCtaTitle: "Convert text or document now",
-    blogCtaSubtitle: "Free, fast, and privacy-preserving online transliteration platform.",
-    blogCtaButton: "Go to converter",
-    blogRelatedTitle: "Related articles",
-    blogScriptToggle: "Writing system:",
+    blogSearchPlaceholder: "Find an article",
+    blogRelatedTitle: "Read next",
+    blogScriptToggle: "Read it in:",
 
-    faqEyebrow: "FAQ",
-    faqTitle: "Questions",
-    faqSubtitle: "Can't find an answer? Write on Telegram.",
-    faqQ1: "How do I use it?",
-    faqA1: "Type or paste text on the left. The converted text appears on the right straight away. On a phone it appears below.",
-    faqQ2: "Is it free?",
-    faqA2: "Yes. No sign-up needed either.",
-    faqQ3: "Can it convert a Word file?",
-    faqA3: "Yes. Press “Upload file” and choose a .docx file. Tables, pictures and fonts stay where they were. Only the letters change.",
-    faqQ4: "Is my text stored anywhere?",
-    faqA4: "No. The conversion runs on your own phone or computer and the text is not sent to the internet.",
+    faqTitle: "Questions and answers",
+    faqAll: "All questions",
+    faqQ0: "What is Kirillotin.uz?",
+    faqA0: "A free site that converts Uzbek text and Word files from Cyrillic to Latin, from Latin to Cyrillic, and to the new Latin alphabet (Ö, Ğ, Ş, Ç). It was made by Shohruz Isroilov.",
+    faqQ1: "How do I use this site?",
+    faqA1: "Type your text or paste it. On a computer the converted text appears on the right, on a phone it appears below. Then press “Copy”.",
+    faqQ2: "Do I have to pay?",
+    faqA2: "No, everything is free. You do not need to sign up either.",
+    faqQ3: "Can I convert a Word file?",
+    faqA3: "Yes. Press the “Change the alphabet of a file” box and pick your file. Then press “Convert” and “Download”. Tables and pictures stay in place, only the letters change.",
+    faqQ4: "Can other people see my text?",
+    faqA4: "No. Your text and files are not sent anywhere. Everything happens on your own phone or computer. If you close the page and open it again, your text is still there. On a shared computer, delete it with the X button.",
     faqQ5: "What is the difference between Latin and New Latin?",
-    faqA5: "Latin is the alphabet used in schools and documents today: Oʻ, Gʻ, Sh, Ch. New Latin, with Ö, Ğ, Ş, Ç, takes effect on 22 April 2027. Until then, official texts need plain Latin.",
-    faqQ6: "What if a word comes out wrong?",
-    faqA6: "Write to @Shohruz_Isroilov on Telegram and I will fix it.",
-    faqQ7: "Does it work well on mobile devices?",
-    faqA7: "Yes, the interface is fully responsive, shifting into an ergonomic vertical layout for single-handed mobile use.",
-    faqQ8: "What if I find a conversion mistake?",
-    faqA8: "Reach out to the developer via Telegram (@Shohruz_Isroilov) and we will gladly review and update the rules.",
+    faqA5: "Latin is what schools and documents use today: Oʻ, Gʻ, Sh, Ch. In New Latin these are written Ö, Ğ, Ş, Ç. New Latin starts on 22 April 2027. Until then, write documents in plain Latin.",
+    faqQ6: "Which is correct in Uzbek: kirill, kiril or krill?",
+    faqA6: "The correct word is kirill. Many people write kiril or krill, and they all mean Cyrillic.",
+    faqQ7: "What if a word comes out wrong?",
+    faqA7: "Write to @Shohruz_Isroilov on Telegram and I will fix it. Read important text through once before you use it.",
 
-    seoAlphabetEyebrow: "Alphabet",
-    seoAlphabetTitle: "Cyrillic and Latin letters",
-    seoAlphabetDesc: "How each Cyrillic letter is written in Latin, with an example.",
-    seoThCyr: "Cyrillic",
-    seoThLat: "Latin",
-    seoThExCyr: "Example (Cyr.)",
-    seoThExLat: "Example (Lat.)",
-    seoRulesEyebrow: "Rules",
-    seoRulesTitle: "Uzbek Latin and Cyrillic Spelling Rules",
-    seoHistoryEyebrow: "History",
-    seoHistoryTitle: "History of Uzbek Cyrillic to Latin Transition",
 
-    modalDonateTitle: "Support the Project",
-    modalDonateDesc: "The site is free and has no ads. If you would like to help with server costs, you can send money to this card.",
+    modalDonateTitle: "Say thanks",
+    modalDonateDesc: "The site is free and has no ads. If you like it, you can send any amount to this card.",
     modalDonateCopy: "Copy",
-    modalDonateCopied: "Copied!",
+    modalDonateCopied: "Copied",
     modalDonateCopiedToast: "Card number copied",
-    modalDonateHolder: "Shohruz Isroilov",
     modalDonateButton: "Copy card number",
-    modalDonateCardLabel: "Humo card number",
+    modalDonateCardLabel: "Card number",
     modalDonateCardHolderLabel: "Cardholder",
-    modalContactTitle: "Contact",
-    modalContactDesc: "If you have a suggestion or a problem with the site, write on Telegram.",
-    modalContactLink: "Message on Telegram",
-    modalContactSuggest: "Problem or suggestion",
-    modalContactSuggestDesc: "Found a mistake on the site or have an idea to make it better?",
     modalClose: "Close",
 
-    footerDesc: "A free site that converts Uzbek text and Word files from Cyrillic to Latin and back.",
-    footerNavTitle: "Navigation",
-    footerScriptsTitle: "Writing Systems",
-    footerToolsTitle: "Files & Tools",
-    footerContactTitle: "Connect",
-    footerPrivacyNote: "Your text is never sent anywhere.",
-    footerAllRights: "All rights reserved.",
+    footerAbout: "About",
+    footerRights: "All rights reserved.",
+    footerPrivacy: "Privacy",
 
-    toastNoTextToCopy: "No text to copy",
-    toastCopied: "Copied to clipboard",
-    toastCopyError: "Failed to copy text",
-    toastNoTextToDownload: "No text to download",
-    toastCleared: "Text cleared",
-    toastUndo: "Undo",
-    toastFileLoaded: '"{name}" loaded successfully',
-    toastFileLoadError: "Error loading file",
-    offlineToast: "Internet connection lost. Converter running in offline mode.",
-    onlineToast: "Internet connection restored.",
-    pwaInstallTitle: "Install Application",
-    pwaInstallDesc: "Install Cyrillic ↔ Latin Converter for fast offline use.",
-    pwaInstallBtn: "Install App",
+    toastNoTextToCopy: "Type some text first",
+    toastCopied: "Copied. Now paste it where you need it.",
+    toastCopyError: "Could not copy. Select the text and copy it yourself.",
+    toastCleared: "Text deleted",
+    toastReplaced: "The new text replaced the old one",
+    toastUndo: "Bring back",
+    toastFileLoadError: "The file could not be converted. Try again or choose another one.",
+    offlineToast: "The internet is off, but the site still works.",
+    onlineToast: "The internet is back.",
+    pwaInstallTitle: "Put the site on your phone or computer",
+    pwaInstallBtn: "Install",
+    pwaInstalled: "Installed",
     pwaInstallDismiss: "Later",
-    pwaBadgeOffline: "Offline mode",
-    heroEyebrow: "Free · No sign-up · No ads",
-    trustLocal: "Your text is never sent anywhere",
-    panelTrySample: "Try an example",
-    panelUploadFile: "Upload file",
+    pwaBadgeOffline: "No internet",
+    panelUploadFile: "Choose a file",
+    fileTitle: "Change the alphabet of a file",
+    fileSaved: "The file is downloaded",
+    fileConvert: "Convert",
+    fileConverting: "Converting...",
+    fileReady: "Your file is ready",
+    fileOther: "Choose another file",
+    fileRemove: "Remove the file",
+    fileAgain: "Download again",
+    donateNudge: "Did the site help you?",
     panelDropHere: "Drop the file here",
-    panelDropHint: ".docx or .txt · up to 5 MB",
-    panelSpecialChars: "Special letters",
-    panelAutoTag: "auto",
-    shortcutCopy: "copy",
-    shortcutClear: "clear",
-    specimenCaption: "One word, two alphabets",
+    fileDragHint: "Drag a file here or click to choose one",
+    fileTapHint: "Tap here to choose a file",
+    panelDropHint: "The file must be 10 MB or smaller",
     navHome: "Home",
-    blogToc: "Contents",
     blogShare: "Share",
+    shareTitle: "Share the text",
+    shareDesc: "Copy the link and send it. Anyone who opens it will see this text.",
+    shareTooLong: "The text is too long for a link. Copy the text itself and send it.",
+    shareLinkLabel: "Link",
+    shareCopyLink: "Copy the link",
+    shareBroken: "The link is incomplete. Ask for it to be sent again.",
     blogLinkCopied: "Link copied",
-    blogNoResults: "No articles match this search.",
-    blogClearSearch: "Clear search",
-    blogPostsCount: "{n} articles",
-    blogLatest: "Latest",
-    blogPublished: "Published",
-    quickTitle: "Quick converter",
-    quickHint: "Type Cyrillic or Latin text — the script is detected automatically.",
-    quickPlaceholder: "Type or paste text…",
-    quickResult: "Result",
-    quickOpenFull: "Full converter",
-    notFoundEyebrow: "404 · Error",
-    notFoundTitle: "Page not found",
-    notFoundText: "The link may be outdated or the address mistyped. Go back to the converter or open one of the articles below.",
-    notFoundHome: "Back to the converter",
+    blogNoResults: "No such article. Try another word.",
+    blogClearSearch: "Show all",
+    blogLatest: "Newest",
+    quickTitle: "Try it right here",
+    quickHint: "Write in Cyrillic or Latin, the site works it out.",
+    quickPlaceholder: "Type or paste your text here",
+    quickResult: "The converted text appears here",
+    quickOpenFull: "Open the big version",
+    notFoundTitle: "There is no such page",
+    notFoundText: "The address has a mistake in it, or the page was removed.",
+    notFoundHome: "Go to the home page",
     notFoundPopular: "Popular articles",
-    errorTitle: "Something went wrong",
-    errorText: "Try reloading the page. Your text is kept in your browser.",
-    errorRetry: "Try again",
+    errorTitle: "The page did not open",
+    errorText: "Press the button below. Your text will not be lost.",
+    errorRetry: "Open again",
   },
 };
+
+/** Questions on the home page, shown to visitors and sent as FAQPage data. */
+export function homeFaqs(t: TranslationDict): { q: string; a: string }[] {
+  return ([0, 1, 2, 3, 4, 5, 6, 7] as const).map((n) => ({ q: t[`faqQ${n}`], a: t[`faqA${n}`] }));
+}

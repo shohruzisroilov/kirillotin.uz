@@ -22,10 +22,9 @@ dist/
 .DS_Store
 *.pem
 
-# Env files (keep .env.example tracked)
+# Env files
 .env
 .env.*
-!.env.example
 
 # Logs
 npm-debug.log*

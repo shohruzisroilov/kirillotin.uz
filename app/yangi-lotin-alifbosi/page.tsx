@@ -29,16 +29,12 @@ export const metadata: Metadata = buildPageMetadata({
 
 const FAQS: ToolFaq[] = [
   {
-    q: "Yangi lotin alifbosi rasman qabul qilinganmi?",
-    a: "Ha. Qonun 2026-yil 21-oktabrda imzolangan va 2027-yil 22-apreldan kuchga kiradi. Ungacha rasmiy matnni 1995-yilgi lotin alifbosida — Oʻ, Gʻ, Sh, Ch bilan yozing.",
+    q: "Yangi alifbo qachon boshlanadi?",
+    a: "2027-yil 22-apreldan. Qonun 2026-yil 21-oktabrda imzolangan. Unga qadar hujjatlarni hozirgi lotinda yozing: Oʻ, Gʻ, Sh, Ch.",
   },
   {
-    q: "Qaysi harflar oʻzgaradi?",
-    a: "Toʻrttasi: Oʻ → Ö, Gʻ → Ğ, Sh → Ş, Ch → Ç. Qolgan harflar, jumladan Ng va tutuq belgisi, avvalgidek yoziladi.",
-  },
-  {
-    q: "Yangi lotindagi matnni oddiy lotinga qaytarsa boʻladimi?",
-    a: "Ha. Konvertorda chap tomonda «Yangi lotin», oʻng tomonda «Lotin» yoki «Kirill»ni tanlang — oʻgirish ikki tomonga ishlaydi.",
+    q: "Yangi lotinni oddiy lotinga qaytarsa boʻladimi?",
+    a: "Ha. Chap tomonda «Yangi lotin» tugmasini, oʻng tomonda «Lotin» yoki «Kirill» tugmasini bosing.",
   },
 ];
 
@@ -55,21 +51,19 @@ export default function YangiLotinPage() {
         })}
       />
       <ToolPageLayout
-        slug="yangi-lotin-alifbosi"
         wide
         breadcrumb="Yangi lotin alifbosi"
         title="Yangi lotin alifbosiga oʻgirish"
-        lead="Matnni yangi alifbo harflariga oʻgiring: Ö, Ğ, Ş, Ç. U 2027-yil 22-apreldan kuchga kiradi."
         tool={<ConverterTool from="latin-old" to="latin-new" />}
         faqs={FAQS}
         article={
           <>
-            <h2>Amaldagi va yangi lotin yozuvi</h2>
+            <h2>Qaysi harflar oʻzgaradi</h2>
             <table>
               <thead>
                 <tr>
                   <th>Kirill</th>
-                  <th>Amaldagi lotin</th>
+                  <th>Hozirgi lotin</th>
                   <th>Yangi lotin</th>
                   <th>Misol</th>
                 </tr>
@@ -82,9 +76,8 @@ export default function YangiLotinPage() {
               </tbody>
             </table>
             <p>
-              Nima oʻzgardi va qachondan kuchga kiradi:{" "}
-              <Link href="/blog/yangi-lotin-alifbosi-islohoti">yangi oʻzbek alifbosi haqida maqola</Link>. Barcha harflar
-              yonma-yon: <Link href="/lotin-alifbosi">oʻzbek alifbosi jadvali</Link>.
+              Koʻproq bilmoqchimisiz?{" "}
+              <Link href="/blog/yangi-lotin-alifbosi-islohoti">Yangi oʻzbek alifbosi haqida maqola</Link>ni oʻqing. Hamma harflar: <Link href="/lotin-alifbosi">oʻzbek alifbosi jadvali</Link>.
             </p>
           </>
         }

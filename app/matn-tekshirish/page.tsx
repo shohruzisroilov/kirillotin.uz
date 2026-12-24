@@ -30,15 +30,15 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "«Aralash harf» nima?",
-    a: "Kirill «о» va lotin «o» koʻzga bir xil, lekin kompyuter uchun har xil belgi. Agar soʻz ichida ikkalasi aralashsa, qidiruv u soʻzni topmaydi, Word esa xato deb belgilaydi. Bunday harflar odatda klaviatura tartibini almashtirishni unutganda paydo boʻladi.",
+    a: "Kirill «о» va lotin «o» bir xil koʻrinadi, lekin kompyuter uchun ular boshqa-boshqa harf. Klaviaturani almashtirishni unutsangiz, ular bitta soʻzda aralashib qoladi. Keyin Word bu soʻzni xato deb koʻrsatadi, qidirsangiz ham topilmaydi.",
   },
   {
-    q: "Bu toʻliq imlo tekshiruvchimi?",
-    a: "Yoʻq. Vosita soʻzning toʻgʻri yozilganini lugʻat bilan solishtirmaydi. U faqat koʻzga koʻrinmaydigan texnik xatolarni topadi: aralash alifbo, notoʻgʻri apostrof va ortiqcha boʻsh joy.",
+    q: "Hamma imlo xatolarini topadimi?",
+    a: "Yoʻq. Soʻz toʻgʻri yozilganmi, buni bilmaydi. Faqat koʻzga koʻrinmaydigan xatolarni topadi: aralash harflar, notoʻgʻri belgi va ortiqcha boʻsh joy.",
   },
   {
     q: "Matnim saqlanadimi?",
-    a: "Yoʻq. Tekshiruv brauzeringizda bajariladi, matn hech qayerga yuborilmaydi.",
+    a: "Yoʻq. Matn hech qayerga yuborilmaydi va saqlanmaydi.",
   },
 ];
 
@@ -55,24 +55,16 @@ export default function MatnTekshirishPage() {
         })}
       />
       <ToolPageLayout
-        slug="matn-tekshirish"
         breadcrumb="Matnni tekshirish"
         title="Matnni tekshirish: aralash harflar va apostroflar"
-        lead="Matnni qoʻying. Aralashib ketgan kirill va lotin harflarini va notoʻgʻri apostroflarni topib, tuzatib beradi."
+        lead="Matnni qoʻying, adashib yozilgan harf va belgilarni topib, tuzatib beradi."
         tool={<TextCheckTool />}
         faqs={FAQS}
         article={
           <>
-            <h2>Bu xatolar qayerdan chiqadi</h2>
             <p>
-              Koʻpchilik bir klaviaturada ham kirill, ham lotin tartibini ishlatadi. Tartibni almashtirish
-              unutilsa, «Тoшкент» kabi soʻz paydo boʻladi: unda bitta lotin «o» bor. Matn chiroyli koʻrinadi, lekin
-              saytda qidirilganda topilmaydi, Google ham uni boshqa soʻz deb biladi.
-            </p>
-            <p>
-              Apostrof bilan ham shunday: Oʻ va Gʻ uchun ʻ, harflarni ajratish uchun ʼ (tutuq belgisi) yoziladi.
-              Batafsil: <Link href="/blog/apostrof-qachon-ishlatiladi">apostrof qoidasi</Link> va{" "}
-              <Link href="/blog/lotin-kiril-imlo-xatolari-royxati">koʻp uchraydigan imlo xatolari</Link>.
+              Oʻ va Gʻ da ʻ belgisi, maʼno kabi soʻzlarda ʼ belgisi yoziladi. Koʻproq oʻqish:{" "}
+              <Link href="/blog/uzbek-alifbosi-qoidalari">lotin alifbosi qoidalari</Link>.
             </p>
           </>
         }

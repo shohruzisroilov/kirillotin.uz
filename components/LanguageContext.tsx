@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { HTML_LANG } from "@/lib/routes";
 import { Locale, TranslationDict, translations } from "@/lib/translations";
 
 interface LanguageContextType {
@@ -43,6 +44,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     } else {
       setLocaleState("uz-lat");
     }
+  }, [routeLocale]);
+
+  useEffect(() => {
+    document.documentElement.lang = routeLocale ? HTML_LANG[routeLocale] : "uz";
   }, [routeLocale]);
 
   const setLocale = (newLocale: Locale) => {

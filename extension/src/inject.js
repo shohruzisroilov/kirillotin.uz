@@ -30,14 +30,14 @@
       <div class="box" role="dialog" aria-label="Kiril ↔ Lotin">
         <div class="head"><span>Kiril ↔ Lotin</span><a href="https://www.kirillotin.uz" target="_blank" rel="noopener">kirillotin.uz</a></div>
         <div class="text"></div>
-        <div class="foot"><button class="close" type="button">Yopish</button><button class="primary copy" type="button">Nusxalash</button></div>
+        <div class="foot"><button class="close" type="button">Yopish</button><button class="primary copy" type="button">Nusxa olish</button></div>
       </div>`;
     shadow.querySelector(".text").textContent = text;
     shadow.querySelector(".close").addEventListener("click", () => host.remove());
     shadow.querySelector(".copy").addEventListener("click", async (e) => {
       try {
         await navigator.clipboard.writeText(text);
-        e.target.textContent = "Nusxalandi";
+        e.target.textContent = "Nusxa olindi";
         setTimeout(() => host.remove(), 900);
       } catch {
         e.target.textContent = "Ctrl+C bosing";

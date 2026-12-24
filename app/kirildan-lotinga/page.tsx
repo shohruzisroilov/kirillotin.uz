@@ -30,19 +30,19 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Kirildan lotinga oʻgirish bepulmi?",
-    a: "Ha. Roʻyxatdan oʻtish shart emas, cheklov ham yoʻq. Matn va fayllar brauzeringizda oʻgiriladi, serverga yuborilmaydi.",
+    a: "Ha, bepul. Roʻyxatdan oʻtish ham kerak emas. Matn va fayllar hech qayerga yuborilmaydi.",
   },
   {
     q: "Ў va Ғ harflari qanday yoziladi?",
-    a: "Ў — Oʻ, Ғ — Gʻ boʻladi. Ulardagi belgi oddiy apostrof emas, balki ʻ (teskari vergul) — rasmiy qoidada shunday. Natijani nusxalaganingizda shu belgi saqlanadi.",
+    a: "Ў harfi Oʻ, Ғ harfi Gʻ boʻladi. Tepasidagi ʻ belgisini sayt oʻzi toʻgʻri qoʻyadi.",
   },
   {
     q: "Е harfi qachon Ye boʻladi?",
-    a: "Soʻz boshida, unli harfdan keyin hamda ъ va ь dan keyin Е — Ye boʻladi, boshqa joyda — E: ер → yer, лекин → lekin. Konvertor buni avtomatik hisobga oladi.",
+    a: "Soʻz boshida, unli harfdan keyin hamda ъ va ь dan keyin Ye boʻladi: ер → yer. Boshqa joyda E boʻladi: лекин → lekin. Sayt buni oʻzi biladi.",
   },
   {
-    q: "Word hujjatini ham oʻgirsa boʻladimi?",
-    a: "Ha. .docx faylni yuklang, oʻgirilgan nusxani yuklab oling: shrift, rang, jadval va sahifa tuzilishi oʻzgarmaydi.",
+    q: "Word faylni ham oʻgirsa boʻladimi?",
+    a: "Ha. «Fayl alifbosini oʻgirish» yozilgan joyni bosib, faylni tanlang. Keyin «Oʻgirish» va «Yuklab olish» tugmalarini bosing. Jadval va rasmlar joyida qoladi.",
   },
 ];
 
@@ -59,19 +59,16 @@ export default function KirildanLotingaPage() {
         })}
       />
       <ToolPageLayout
-        slug="kirildan-lotinga"
         wide
         breadcrumb="Kirildan lotinga"
         title="Kirildan lotinga oʻgirish"
-        lead="Kirillcha matnni yozing yoki qoʻying, lotinchasi darhol chiqadi. Word faylni ham yuklash mumkin."
         tool={<ConverterTool from="cyrillic" to="latin-old" />}
         faqs={FAQS}
         article={
           <>
             <h2>Qaysi harflar qanday oʻgiriladi</h2>
             <p>
-              Koʻp harflar bir-biriga mos keladi (А — A, Б — B). Quyidagilar esa qoidaga qarab oʻzgaradi, shuning
-              uchun ularni qoʻlda almashtirish koʻpincha xato beradi:
+              Koʻp harflarning oʻz jufti bor: А — A, Б — B. Mana bu harflarga esa eʼtibor bering:
             </p>
             <table>
               <thead>
@@ -95,17 +92,15 @@ export default function KirildanLotingaPage() {
                 <tr><td>Ъ ъ</td><td>ʼ (tutuq belgisi)</td><td>маъно → maʼno</td></tr>
               </tbody>
             </table>
-            <h2>Katta harflar va qisqartmalar</h2>
+            <h2>Katta harflar</h2>
             <p>
-              Soʻz toʻliq katta harf bilan yozilgan boʻlsa, natija ham shunday boʻladi: ШАҲАР → SHAHAR. Faqat birinchi
-              harfi katta soʻzda esa Шаҳар → Shahar. Bu sarlavha va jadvallarda muhim.
+              Katta harf katta boʻlib qoladi: ШАҲАР → SHAHAR, Шаҳар → Shahar.
             </p>
-            <h2>Teskari yoʻnalish va boshqa yozuvlar</h2>
+            <h2>Boshqa sahifalar</h2>
             <p>
-              Lotin matnni kirillga oʻgirish uchun <Link href="/lotindan-kirilga">lotindan kirilga</Link> sahifasidan,
-              yangi alifbo harflari (Ö, Ğ, Ş, Ç) uchun{" "}
-              <Link href="/yangi-lotin-alifbosi">yangi lotin alifbosi</Link> sahifasidan foydalaning. Harflarning
-              toʻliq roʻyxati <Link href="/lotin-alifbosi">alifbo jadvalida</Link>.
+              Lotinni kirillga oʻgirish kerakmi? <Link href="/lotindan-kirilga">Lotindan kirilga</Link> sahifasini oching.
+              Ö, Ğ, Ş, Ç harflari uchun <Link href="/yangi-lotin-alifbosi">yangi lotin alifbosi</Link> sahifasi bor.
+              Hamma harflar <Link href="/lotin-alifbosi">alifbo jadvalida</Link>.
             </p>
           </>
         }

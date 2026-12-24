@@ -29,15 +29,15 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Ўринбоев lotinda qanday yoziladi?",
-    a: "Oʻrinboyev. Ў — Oʻ boʻladi, unlidan keyingi Е esa Ye: -боев → -boyev. Konvertor bu qoidani avtomatik qoʻllaydi.",
+    a: "Oʻrinboyev. Ў harfi Oʻ boʻladi, -боев esa -boyev deb yoziladi.",
   },
   {
-    q: "Pasportdagi yozilish ham shunday boʻladimi?",
-    a: "Shart emas. Pasport va xalqaro hujjatlarda ism koʻpincha belgilarsiz yoki boshqa qoida bilan yoziladi va uni hujjatni bergan idora belgilaydi. Hujjatdagi yozilishni oʻzgartirmang — bu vosita yangi matn yozish uchun.",
+    q: "Pasportda ham shunday yoziladimi?",
+    a: "Har doim emas. Pasportda ism boshqacha yozilgan boʻlishi mumkin. Hujjat toʻldirayotganda ismingizni pasportdagidek yozing.",
   },
   {
-    q: "«Belgisiz» shakl nima uchun kerak?",
-    a: "Email manzil, login va baʼzi onlayn anketalar ʻ va ʼ belgisini qabul qilmaydi. Shunday joylar uchun Oʻ — O, Gʻ — G qilib yozilgan variant beriladi.",
+    q: "«Belgisiz» yozuv nimaga kerak?",
+    a: "Email ochganda va baʼzi saytlarda ʻ va ʼ belgilarini yozib boʻlmaydi. Shunda belgisiz yozuvni ishlating: Oʻ oʻrniga O, Gʻ oʻrniga G.",
   },
 ];
 
@@ -54,31 +54,29 @@ export default function IsmFamiliyaPage() {
         })}
       />
       <ToolPageLayout
-        slug="ism-familiya-lotincha"
         breadcrumb="Ism-familiya lotincha"
         title="Ism-familiyani lotincha yozish"
-        lead="Ismni kirill yoki lotinda yozing. Lotincha, katta harfda va kirillcha shakllari birdaniga chiqadi."
+        lead="Ismingizni yozing, lotincha va kirillchasi chiqadi."
         tool={<NameTool />}
         faqs={FAQS}
         article={
           <>
-            <h2>Ismlarda koʻp uchraydigan xatolar</h2>
+            <h2>Ismlarda koʻp qilinadigan xatolar</h2>
             <ul>
               <li>
-                <strong>-ев / -ева</strong> qoʻshimchasi unlidan keyin <strong>-yev / -yeva</strong> (Алиев →
-                Aliyev), undoshdan keyin <strong>-ev / -eva</strong> boʻladi (Тошева → Tosheva).
+                <strong>Алиев</strong> lotinda <strong>Aliyev</strong> boʻladi, <strong>Тошева</strong> esa <strong>Tosheva</strong>.
+                Unli harfdan keyin -yev, undosh harfdan keyin -ev yoziladi.
               </li>
               <li>
-                <strong>Ғ va Ў</strong> belgisiz yozilmaydi: Ғайрат → Gʻayrat, «Gayrat» — faqat email uchun.
+                <strong>Ғ va Ў</strong> belgi bilan yoziladi: Ғайрат → Gʻayrat. «Gayrat» deb faqat emailda yozing.
               </li>
               <li>
-                <strong>Х va Ҳ</strong> farqlanadi: Хуршид → Xurshid, Ҳасан → Hasan. Batafsil:{" "}
-                <Link href="/blog/x-va-h-farqi">X va H farqi</Link>.
+                <strong>Х va Ҳ</strong> boshqa-boshqa harflar: Хуршид → Xurshid, Ҳасан → Hasan. Koʻproq oʻqish:{" "}
+                <Link href="/blog/uzbek-alifbosi-qoidalari">lotin alifbosi qoidalari</Link>.
               </li>
             </ul>
             <p>
-              Butun matnni oʻgirish uchun <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasidan
-              foydalaning.
+              Uzunroq matn uchun <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasini oching.
             </p>
           </>
         }

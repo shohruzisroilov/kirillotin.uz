@@ -23,7 +23,7 @@ export function OzbekKlaviaturasi() {
       )}
       <p>
         Фарқини{" "}
-        <Link href="/blog/apostrof-qachon-ishlatiladi">апостроф қоидаси</Link>{" "}
+        <Link href="/blog/uzbek-alifbosi-qoidalari">лотин алифбоси қоидалари</Link>{" "}
         мақоласида тушунтирганмиз.
       </p>
 
@@ -31,7 +31,7 @@ export function OzbekKlaviaturasi() {
       <p>
         <Link href="/ozbek-klaviaturasi">Ўзбек клавиатураси</Link> саҳифасини
         очинг, {lat("Oʻ")}, {lat("Gʻ")}, {lat("Sh")}, {lat("Ch")} ва тутуқ белгиси
-        тайёр тугма бўлиб туради. Ёзасиз, нусхалайсиз, ҳеч нарса ўрнатмайсиз.
+        тайёр тугма бўлиб туради. Ёзасиз, нусха оласиз, ҳеч нарса ўрнатмайсиз.
       </p>
 
       <h2>Телефонда</h2>
@@ -61,8 +61,8 @@ export function OzbekKlaviaturasi() {
           <code>02BC</code>.
         </li>
         <li>
-          <strong>Бошқа дастурда:</strong> белгини онлайн клавиатурадан
-          нусхалаб оласиз.
+          <strong>Бошқа дастурда:</strong> белгидан онлайн клавиатурада
+          нусха оласиз.
         </li>
         <li>
           <strong>Ҳар куни ёзсангиз:</strong> алоҳида ўзбек клавиатурасини

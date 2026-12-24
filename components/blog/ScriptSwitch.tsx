@@ -37,7 +37,7 @@ export function ScriptSwitch({
     <div
       role="radiogroup"
       aria-label={t("blogScriptToggle").replace(/:$/, "")}
-      className={`inline-flex items-center p-0.5 rounded-full bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 ${className}`}
+      className={`inline-flex items-center gap-1 p-1 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 ${className}`}
     >
       {ORDER.map((s, i) => {
         const active = s === value;
@@ -53,9 +53,9 @@ export function ScriptSwitch({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(s)}
             onKeyDown={(e) => onKey(e, i)}
-            className={`h-10 px-3.5 sm:px-4 rounded-full text-[13px] font-semibold whitespace-nowrap smooth-transition ${
+            className={`h-10 sm:h-9 px-3 rounded-xl text-[15px] font-medium whitespace-nowrap smooth-transition ${
               active
-                ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 shadow-subtle"
+                ? "bg-primary-600 text-white"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
             }`}
           >

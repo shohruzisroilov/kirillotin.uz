@@ -10,7 +10,7 @@ const CSP_DIRECTIVES = [
   "img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com",
   "font-src 'self' data:",
   "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com",
-  "frame-src https://www.googletagmanager.com",
+  "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -28,8 +28,23 @@ const nextConfig: NextConfig = {
   },
   // OG images read these at request time (lib/og.tsx).
   outputFileTracingIncludes: {
-    "/opengraph-image": ["./assets/fonts/*.ttf", "./public/logo-kl.png"],
-    "/blog/[slug]/opengraph-image": ["./assets/fonts/*.ttf", "./public/logo-kl.png"],
+    "/opengraph-image": ["./assets/fonts/*.ttf", "./assets/logo-white.png"],
+    "/blog/[slug]/opengraph-image": ["./assets/fonts/*.ttf", "./assets/logo-white.png"],
+  },
+  // Articles nobody opened from Google; each address leads to the closest page.
+  async redirects() {
+    return Object.entries({
+      "word-kiril-lotin-otkazish": "/word-kiril-lotin",
+      "docx-faylni-konvertatsiya-qilish": "/word-kiril-lotin",
+      "kiril-lotin-tarix-farqi": "/blog/kiril-lotin-nima-farqi",
+      "apostrof-qachon-ishlatiladi": "/blog/uzbek-alifbosi-qoidalari",
+      "x-va-h-farqi": "/blog/uzbek-alifbosi-qoidalari",
+      "lotin-kiril-imlo-xatolari-royxati": "/matn-tekshirish",
+      "kirildan-lotinga-va-lotindan-kirilga-togri-ogirish": "/kirildan-lotinga",
+      "seo-google-kiril-yoki-lotin": "/blog",
+      "suniy-intellekt-va-ozbek-tili": "/blog",
+      "transliteratsiya-nima": "/blog",
+    }).map(([slug, destination]) => ({ source: `/blog/${slug}`, destination, permanent: true }));
   },
   async headers() {
     return [

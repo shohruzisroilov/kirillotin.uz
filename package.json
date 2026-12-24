@@ -3,15 +3,15 @@
   "version": "1.0.0",
   "description": "O'zbek matnini Kiril va Lotin yozuvlari o'rtasida konvertatsiya qiluvchi bepul veb-ilova",
   "private": true,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "Shohruz Isroilov <shokhruzisroilov@gmail.com> (https://github.com/shohruzisroilov)",
   "homepage": "https://kirillotin.uz",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shohruzisroilov/uzbek-kiril-lotin-converter.git"
+    "url": "git+https://github.com/shohruzisroilov/kirillotin.uz.git"
   },
   "bugs": {
-    "url": "https://github.com/shohruzisroilov/uzbek-kiril-lotin-converter/issues"
+    "url": "https://github.com/shohruzisroilov/kirillotin.uz/issues"
   },
   "keywords": [
     "uzbek",

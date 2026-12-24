@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kirillotin-v1.1.0';
+const CACHE_NAME = 'kirillotin-v1.2.0';
 
 // Essential static resources to pre-cache on install
 const PRECACHE_ASSETS = [
@@ -11,14 +11,26 @@ const PRECACHE_ASSETS = [
   '/icon.png'
 ];
 
+// The home page's scripts, styles and fonts have a new name after every build,
+// so their names are read from the page itself. One visit is then enough offline.
+async function cacheHomeFiles(cache) {
+  const page = await cache.match('/');
+  if (!page) return;
+  const files = new Set((await page.text()).match(/\/_next\/static\/[\w./%()[\]-]+\.(?:js|css|woff2)/g));
+  await Promise.all([...files].map((file) => cache.add(file).catch(() => {})));
+}
+
 // Install Event: Pre-cache core shell
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_ASSETS).catch((err) => {
+    caches.open(CACHE_NAME).then(async (cache) => {
+      try {
+        await cache.addAll(PRECACHE_ASSETS);
+        await cacheHomeFiles(cache);
+      } catch (err) {
         console.warn('Pre-cache error (non-fatal):', err);
-      });
+      }
     })
   );
 });
@@ -70,7 +82,7 @@ self.addEventListener('fetch', (event) => {
           if (rootCached) return rootCached;
 
           return new Response(
-            '<html><body><h2>Oflayn rejim</h2><p>Internet aloqasi yoʻq, ammo Kiril ↔ Lotin konvertori saqlangan versiya orqali ishlashi mumkin.</p><button onclick="location.reload()">Qayta urinish</button></body></html>',
+            '<html><body><h2>Internet yoʻq</h2><p>Internetga ulaning va qayta urinib koʻring.</p><button onclick="location.reload()">Qayta urinish</button></body></html>',
             { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
           );
         })
@@ -78,7 +90,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Static Assets (JS, CSS, Images, Fonts): Stale-While-Revalidate / Cache First
+  // 2. Page data for moving between pages: always fresh, so an old version never shows after an update.
+  if (url.searchParams.has('_rsc')) return;
+
+  // 3. Static Assets (JS, CSS, Images, Fonts): Stale-While-Revalidate / Cache First
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       const fetchPromise = fetch(request)

@@ -25,7 +25,7 @@ export function ToastContainer() {
   }, [toasts]);
 
   return (
-    <div className="toast-stack fixed inset-x-4 bottom-4 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-full sm:max-w-sm z-50 flex flex-col gap-2 pointer-events-none">
+    <div aria-live="polite" className="toast-stack fixed inset-x-4 top-[4.75rem] sm:top-auto sm:bottom-5 sm:inset-x-auto sm:right-5 sm:w-full sm:max-w-sm min-[1180px]:max-w-[19.5rem] z-50 flex flex-col gap-2 pointer-events-none">
       {visible.map((toast) => (
         <ToastItem
           key={toast.id}
@@ -70,7 +70,7 @@ function ToastItem({
       onTransitionEnd={(e) => {
         if (state === "closed" && e.propertyName === "opacity") onClosed();
       }}
-      className={`toast pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl shadow-elevated text-sm font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 border border-slate-200 dark:border-slate-700 border-l-[3px] ${stripe}`}
+      className={`toast pointer-events-auto flex items-start gap-3 px-4 py-3.5 rounded-2xl text-base font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 border border-slate-200 dark:border-slate-700 border-l-[5px] ${stripe}`}
     >
       <span className="flex-1 leading-snug">{toast.message}</span>
       {toast.action && (
@@ -79,17 +79,17 @@ function ToastItem({
             toast.action?.onClick();
             setState("closed");
           }}
-          className="flex-shrink-0 text-xs font-semibold text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 underline-offset-2 hover:underline px-1 py-0.5 rounded focus:outline-none focus:ring-2 focus:ring-primary-500"
+          className="flex-shrink-0 text-base font-medium text-primary-700 dark:text-primary-400 underline-offset-2 hover:underline px-1 py-0.5 rounded focus:outline-none focus:ring-2 focus:ring-primary-500"
         >
           {toast.action.label}
         </button>
       )}
       <button
         onClick={() => setState("closed")}
-        className="flex-shrink-0 opacity-50 hover:opacity-100 active:scale-90 mt-0.5 transition-[opacity,transform] duration-150"
+        className="flex-shrink-0 -my-2.5 -mr-2.5 w-11 h-11 flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 active:scale-90 transition-transform duration-150"
         aria-label="Yopish"
       >
-        <X size={14} />
+        <X size={18} />
       </button>
     </div>
   );

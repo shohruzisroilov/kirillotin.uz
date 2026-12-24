@@ -12,10 +12,13 @@ export type ToolSlug =
   | "lotin-alifbosi"
   | "ism-familiya-lotincha"
   | "ozbek-klaviaturasi"
-  | "matn-tekshirish";
+  | "matn-tekshirish"
+  | "soz-sanash";
 
 export interface ToolInfo {
   slug: ToolSlug;
+  /** What the card shows instead of an icon. */
+  sign: string;
   /** Short name for links and cards. */
   name: { uz: string; ru: string; en: string };
   /** One line under the name in tool lists. */
@@ -25,80 +28,92 @@ export interface ToolInfo {
 export const TOOLS: ToolInfo[] = [
   {
     slug: "kirildan-lotinga",
-    name: { uz: "Kirildan lotinga", ru: "Кириллица → латиница", en: "Cyrillic to Latin" },
+    sign: "Qq",
+    name: { uz: "Kirildan lotinga", ru: "Кириллица в латиницу", en: "Cyrillic to Latin" },
     blurb: {
-      uz: "Kirill matnni lotin yozuviga oʻgirish",
-      ru: "Узбекский текст с кириллицы на латиницу",
-      en: "Uzbek Cyrillic text to Latin script",
+      uz: "Kirill harfli matnni lotinga oʻgiradi",
+      ru: "Меняет кириллицу на латиницу",
+      en: "Changes Cyrillic text to Latin",
     },
   },
   {
     slug: "lotindan-kirilga",
-    name: { uz: "Lotindan kirilga", ru: "Латиница → кириллица", en: "Latin to Cyrillic" },
+    sign: "Ққ",
+    name: { uz: "Lotindan kirilga", ru: "Латиница в кириллицу", en: "Latin to Cyrillic" },
     blurb: {
-      uz: "Lotin matnni kirill yozuviga oʻgirish",
-      ru: "Узбекский текст с латиницы на кириллицу",
-      en: "Uzbek Latin text to Cyrillic script",
+      uz: "Lotin harfli matnni kirillga oʻgiradi",
+      ru: "Меняет латиницу на кириллицу",
+      en: "Changes Latin text to Cyrillic",
     },
   },
   {
     slug: "word-kiril-lotin",
-    name: { uz: "Word fayl (.docx)", ru: "Файл Word (.docx)", en: "Word file (.docx)" },
+    sign: "W",
+    name: { uz: "Word faylni oʻgirish", ru: "Перевод файла Word", en: "Convert a Word file" },
     blurb: {
-      uz: "Hujjatni formatini buzmasdan oʻgirish",
-      ru: "Документ без потери форматирования",
-      en: "Convert a document, formatting kept",
+      uz: "Word faylni jadval va rasmlari bilan oʻgiradi",
+      ru: "Переводит файл вместе с таблицами и картинками",
+      en: "Converts the file with its tables and pictures",
     },
   },
   {
     slug: "yangi-lotin-alifbosi",
+    sign: "Öö",
     name: { uz: "Yangi lotin alifbosi", ru: "Новая латиница", en: "New Latin alphabet" },
     blurb: {
-      uz: "Oʻ, Gʻ, Sh, Ch → Ö, Ğ, Ş, Ç",
-      ru: "Oʻ, Gʻ, Sh, Ch → Ö, Ğ, Ş, Ç",
-      en: "Oʻ, Gʻ, Sh, Ch → Ö, Ğ, Ş, Ç",
+      uz: "Matnni yangi Ö, Ğ, Ş, Ç harflariga oʻgiradi",
+      ru: "Меняет текст на новые буквы Ö, Ğ, Ş, Ç",
+      en: "Changes text to the new letters Ö, Ğ, Ş, Ç",
     },
   },
   {
     slug: "lotin-alifbosi",
-    name: { uz: "Lotin alifbosi jadvali", ru: "Таблица алфавита", en: "Alphabet table" },
+    sign: "Aa",
+    name: { uz: "Lotin alifbosi jadvali", ru: "Таблица букв", en: "Letter table" },
     blurb: {
-      uz: "Kirill, lotin va yangi lotin harflari yonma-yon",
-      ru: "Кириллица, латиница и новая латиница рядом",
-      en: "Cyrillic, Latin and new Latin side by side",
+      uz: "Hamma harflar bitta jadvalda, misollari bilan",
+      ru: "Все буквы в одной таблице, с примерами",
+      en: "All letters in one table, with examples",
     },
   },
   {
     slug: "ism-familiya-lotincha",
+    sign: "Ism",
     name: { uz: "Ism-familiya lotincha", ru: "Имя и фамилия латиницей", en: "Names in Latin" },
     blurb: {
-      uz: "Ism, familiya va otasining ismini yozish",
-      ru: "Как написать ФИО на узбекской латинице",
-      en: "Write Uzbek names in Latin script",
+      uz: "Ism va familiyangiz lotinda qanday yozilishini koʻrsatadi",
+      ru: "Показывает, как писать имя и фамилию латиницей",
+      en: "Shows how to write your name in Latin",
     },
   },
   {
     slug: "ozbek-klaviaturasi",
+    sign: "Oʻ",
     name: { uz: "Oʻzbek klaviaturasi", ru: "Узбекская клавиатура", en: "Uzbek keyboard" },
     blurb: {
-      uz: "Oʻ, Gʻ, Ў, Қ, Ғ, Ҳ harflarini bosib yozing",
-      ru: "Печатайте Oʻ, Gʻ, Ў, Қ, Ғ, Ҳ мышкой",
-      en: "Type Oʻ, Gʻ, Ў, Қ, Ғ, Ҳ by clicking",
+      uz: "Klaviaturangizda yoʻq harflarni bosib yozasiz",
+      ru: "Нажимайте буквы, которых нет на клавиатуре",
+      en: "Click the letters your keyboard does not have",
     },
   },
   {
     slug: "matn-tekshirish",
+    sign: "✓",
     name: { uz: "Matnni tekshirish", ru: "Проверка текста", en: "Text check" },
     blurb: {
-      uz: "Aralash harf va notoʻgʻri apostrofni topish",
-      ru: "Смешанные буквы и неверные апострофы",
-      en: "Find mixed letters and wrong apostrophes",
+      uz: "Matndagi adashib yozilgan harflarni topib tuzatadi",
+      ru: "Находит и исправляет перепутанные буквы",
+      en: "Finds and fixes mixed-up letters",
+    },
+  },
+  {
+    slug: "soz-sanash",
+    sign: "123",
+    name: { uz: "Soʻz va belgi sanash", ru: "Подсчёт слов", en: "Word counter" },
+    blurb: {
+      uz: "Matnda nechta soʻz va harf borligini sanaydi",
+      ru: "Считает, сколько в тексте слов и букв",
+      en: "Counts the words and letters in your text",
     },
   },
 ];
-
-export function getTool(slug: ToolSlug): ToolInfo {
-  const tool = TOOLS.find((t) => t.slug === slug);
-  if (!tool) throw new Error(`Unknown tool "${slug}"`);
-  return tool;
-}

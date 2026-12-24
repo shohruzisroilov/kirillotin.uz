@@ -1,19 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
-import { SectionHeading } from "@/components/home/Sections";
 import { convertText } from "@/lib/converter";
 import type { Locale } from "@/lib/translations";
-import { TOOLS, type ToolInfo, type ToolSlug } from "@/lib/tools";
-
-const HEADINGS: Record<Locale, string> = {
-  "uz-lat": "Boshqa imkoniyatlar",
-  "uz-cyr": "Бошқа имкониятлар",
-  ru: "Другие возможности",
-  en: "More features",
-};
+import { TOOLS, type ToolInfo } from "@/lib/tools";
 
 export function toolText(tool: ToolInfo, field: "name" | "blurb", locale: Locale): string {
   if (locale === "ru") return tool[field].ru;
@@ -22,36 +13,31 @@ export function toolText(tool: ToolInfo, field: "name" | "blurb", locale: Locale
   return tool[field].uz;
 }
 
-/** Cross-links between tool pages, so every one of them is a click away. */
-export function ToolLinks({ exclude, headingLevel = "h2" }: { exclude?: ToolSlug; headingLevel?: "h2" | "none" }) {
+/** Every tool with one line about it: the /vositalar page. */
+export function ToolLinks() {
   const { locale } = useLanguage();
-  const heading = HEADINGS[locale];
-  const tools = TOOLS.filter((t) => t.slug !== exclude);
 
   return (
-    <section aria-labelledby={headingLevel === "h2" ? "tools-heading" : undefined}>
-      {headingLevel === "h2" && <SectionHeading id="tools-heading" title={heading} />}
-      <ul className={`${headingLevel === "h2" ? "mt-8" : ""} grid gap-3 sm:grid-cols-2 lg:grid-cols-4`}>
-        {tools.map((tool) => (
-          <li key={tool.slug}>
-            <Link
-              href={`/${tool.slug}`}
-              className="group flex h-full flex-col justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-primary-300 dark:hover:border-primary-800 smooth-transition"
+    <ul className="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {TOOLS.map((tool) => (
+        <li key={tool.slug}>
+          <Link
+            href={`/${tool.slug}`}
+            className="panel group flex h-full items-start gap-4 p-4 sm:p-5 hover:border-primary-400 dark:hover:border-primary-500 smooth-transition"
+          >
+            <span
+              aria-hidden
+              className="flex-shrink-0 w-11 h-11 rounded-xl bg-primary-100 dark:bg-primary-950 text-primary-700 dark:text-primary-200 group-hover:bg-primary-600 group-hover:text-white flex items-center justify-center text-xl font-bold tracking-[-0.03em] smooth-transition"
             >
-              <span>
-                <span className="block text-lg font-semibold text-slate-900 dark:text-slate-50">{toolText(tool, "name", locale)}</span>
-                <span className="mt-1 block text-base leading-relaxed text-slate-600 dark:text-slate-400">
-                  {toolText(tool, "blurb", locale)}
-                </span>
-              </span>
-              <ArrowRight
-                size={16}
-                className="text-slate-400 group-hover:text-primary-600 dark:group-hover:text-primary-400 smooth-transition"
-              />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+              {tool.sign}
+            </span>
+            <span className="min-w-0">
+              <span className="block text-lg font-semibold leading-snug text-slate-900 dark:text-slate-50">{toolText(tool, "name", locale)}</span>
+              <span className="mt-1 block text-base leading-snug text-slate-600 dark:text-slate-400">{toolText(tool, "blurb", locale)}</span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

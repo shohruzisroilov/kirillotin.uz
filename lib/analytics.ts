@@ -3,7 +3,7 @@
  * into an event: only what they did (copy, download, share) and which
  * alphabets were involved.
  *
- * Mark copy_result, download_result and share_telegram as key events in
+ * Mark copy_result and download_result as key events in
  * GA4 (Admin → Events) to see which pages actually get conversions done.
  */
 type Params = Record<string, string | number | boolean | undefined>;

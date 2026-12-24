@@ -21,4 +21,7 @@ export const HOME_PATH_BY_LOCALE = {
   ru: "/ru",
 } as const;
 
+/** Value of the `lang` attribute for each interface language. */
+export const HTML_LANG = { "uz-lat": "uz", "uz-cyr": "uz-Cyrl", ru: "ru", en: "en" } as const;
+
 export const HOME_PATHS = new Set<string>(Object.values(HOME_PATH_BY_LOCALE));

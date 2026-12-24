@@ -96,7 +96,7 @@ export function LotinAlifbosiIslohoti() {
       <h3>Эски китоб ва файллар нима бўлади?</h3>
       <p>
         Уларни ўзгартириш мажбурияти йўқ. Керак бўлганини{" "}
-        <Link href="/yangi-lotin-alifbosi">янги алифбо конверторида</Link> кирилдан
+        <Link href="/yangi-lotin-alifbosi">янги лотин саҳифасида</Link> кирилдан
         ёки ҳозирги лотиндан ўгириб олиш мумкин, <code>.docx</code> файлни ҳам.
       </p>
 

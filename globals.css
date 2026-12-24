@@ -6,7 +6,6 @@
   :root {
     color-scheme: light;
     --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
   }
 
   :root.dark {
@@ -49,6 +48,9 @@
   .dark :focus-visible {
     outline-color: theme("colors.primary.400");
   }
+  .on-blue :focus-visible {
+    outline-color: #fff;
+  }
 }
 
 @layer components {
@@ -62,19 +64,17 @@
       opacity 160ms var(--ease-out-strong);
   }
 
-  /* Section eyebrow label (UPPERCASE, tracked) */
-  .eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400;
-  }
-
-  /* Editorial headings */
+  /* Headings: calm weight, slightly tight */
   .h-display {
-    @apply font-display font-semibold tracking-[-0.02em] text-slate-900 dark:text-slate-50;
-    font-variation-settings: "opsz" 60;
+    @apply font-bold tracking-[-0.025em] text-slate-900 dark:text-slate-50;
   }
   .h-section {
-    @apply font-display font-semibold tracking-[-0.015em] text-slate-900 dark:text-slate-50 text-[1.75rem] leading-[1.15] sm:text-4xl;
-    font-variation-settings: "opsz" 60;
+    @apply font-bold tracking-[-0.025em] text-slate-900 dark:text-slate-50 text-[1.75rem] leading-[1.15] sm:text-4xl;
+  }
+
+  /* White work surface: converter, tools, dialogs */
+  .panel {
+    @apply rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800;
   }
 
   .input-base {
@@ -88,7 +88,7 @@
 
   /* Buttons */
   .btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-xl font-semibold select-none smooth-transition
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl font-medium select-none smooth-transition
       disabled:opacity-50 disabled:pointer-events-none;
   }
   .btn:active:not(:disabled) {
@@ -96,36 +96,25 @@
     transition-duration: 90ms;
   }
   .btn-primary {
-    @apply btn bg-primary-600 text-white hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-600 dark:text-white;
+    @apply btn bg-primary-600 text-white hover:bg-primary-700;
   }
   .btn-secondary {
-    @apply btn bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-100
-      dark:bg-slate-900 dark:text-slate-200 dark:border-slate-800 dark:hover:bg-slate-800 dark:hover:border-slate-700;
+    @apply btn bg-primary-100 text-primary-700 hover:bg-primary-200
+      dark:bg-slate-800 dark:text-primary-200 dark:hover:bg-slate-700;
+  }
+  /* On the blue header and footer */
+  .btn-on-blue {
+    @apply btn text-white hover:bg-white/15;
   }
   .btn-ghost {
     @apply btn text-slate-600 hover:text-slate-900 hover:bg-slate-100
       dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800;
   }
 
-  /* Legacy names kept for components that still use them */
-  .button-base {
-    @apply btn px-4 py-2.5;
-  }
-
-  .card {
-    @apply bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 smooth-transition;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .card-hover:hover {
-      @apply shadow-card-hover border-slate-300 dark:border-slate-700;
-    }
-  }
-
   /* Keyboard key */
   .kbd {
     @apply inline-flex items-center justify-center min-w-[1.4rem] h-[1.35rem] px-1 rounded-md border border-slate-200 dark:border-slate-700
-      bg-white dark:bg-slate-900 text-[10px] font-semibold text-slate-600 dark:text-slate-300 font-sans;
+      bg-white dark:bg-slate-900 text-[10px] font-medium text-slate-600 dark:text-slate-300 font-sans;
     box-shadow: inset 0 -1px 0 0 theme("colors.slate.200");
   }
   .dark .kbd {
@@ -279,5 +268,8 @@ html.theme-fade *::after {
 @media (max-width: 767px) {
   body[data-copybar] .toast-stack {
     bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+  body[data-copybar] .install-banner {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }

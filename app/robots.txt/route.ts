@@ -15,13 +15,9 @@ export function GET() {
   ];
 
   const lines = [
-    "# Content Signals (AI Search & Agent Readiness)",
-    "Content-Signal: search=yes, ai-input=yes, ai-train=yes",
-    "",
     "User-agent: *",
+    "Content-Signal: search=yes, ai-input=yes, ai-train=yes",
     "Allow: /",
-    "Disallow: /api/",
-    "Disallow: /_next/",
     "",
     "User-agent: Googlebot",
     "Allow: /",

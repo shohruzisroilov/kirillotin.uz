@@ -70,9 +70,6 @@ export interface ConverterSchemaInput {
   name: string;
   description: string;
   inLanguage: string;
-  howToName: string;
-  steps: { name: string; text: string }[];
-  faqs: { q: string; a: string }[];
 }
 
 export function getConverterPageJsonLd({
@@ -80,9 +77,6 @@ export function getConverterPageJsonLd({
   name,
   description,
   inLanguage,
-  howToName,
-  steps,
-  faqs,
 }: ConverterSchemaInput) {
   return {
     "@context": "https://schema.org",
@@ -117,31 +111,6 @@ export function getConverterPageJsonLd({
         },
         author: AUTHOR_PERSON_LD,
         image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
-      },
-      {
-        "@type": "HowTo",
-        "@id": `${url}#howto`,
-        name: howToName,
-        description,
-        totalTime: "PT10S",
-        step: steps.map((s, idx) => ({
-          "@type": "HowToStep",
-          position: idx + 1,
-          name: s.name,
-          text: s.text,
-        })),
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${url}#faq`,
-        mainEntity: faqs.map((item) => ({
-          "@type": "Question",
-          name: item.q,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.a,
-          },
-        })),
       },
     ],
   };

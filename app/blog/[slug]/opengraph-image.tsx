@@ -26,30 +26,15 @@ export default async function BlogPostOG({ params }: { params: Promise<{ slug: s
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: OG.paper,
-          color: OG.ink,
+          background: OG.blue,
+          color: "#fff",
           fontFamily: "Onest",
-          borderLeft: `16px solid ${OG.lapis}`,
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <OgBrand logo={logo} />
-          <div style={{ fontSize: 22, color: OG.muted, letterSpacing: 2 }}>BLOG</div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          {post && (
-            <div style={{ fontFamily: "Source Serif", fontStyle: "italic", fontWeight: 500, fontSize: 30, color: OG.muted, marginBottom: 22 }}>
-              {post.title.length > 60 ? `${post.title.slice(0, 58)}…` : post.title}
-            </div>
-          )}
-          <div style={{ fontFamily: "Source Serif", fontWeight: 600, fontSize, lineHeight: 1.08, letterSpacing: -1.5, maxWidth: 1000 }}>
-            {title}
-          </div>
-        </div>
-
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: OG.muted, borderTop: `2px solid ${OG.rule}`, paddingTop: 22 }}>
-          <span>{post ? `${formatPostDate(post.date, "uz-lat")} · ${post.readingMinutes} daqiqa oʻqish` : "kirillotin.uz/blog"}</span>
+        <OgBrand logo={logo} />
+        <div style={{ display: "flex", fontSize, lineHeight: 1.12, letterSpacing: -1.5, maxWidth: 1040 }}>{title}</div>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: OG.soft }}>
+          <span>{post ? formatPostDate(post.date, "uz-lat") : "kirillotin.uz/blog"}</span>
           <span>Shohruz Isroilov</span>
         </div>
       </div>

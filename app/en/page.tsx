@@ -32,19 +32,6 @@ export default function EnglishHomePage() {
     name: "Uzbek Cyrillic to Latin Converter — Kirillotin.uz",
     description: t.metaDesc,
     inLanguage: "en",
-    howToName: t.howItWorksTitle,
-    steps: [
-      { name: t.step1Title, text: t.step1Desc },
-      { name: t.step2Title, text: t.step2Desc },
-      { name: t.step3Title, text: t.step3Desc },
-    ],
-    faqs: [
-      { q: t.faqQ1, a: t.faqA1 },
-      { q: t.faqQ2, a: t.faqA2 },
-      { q: t.faqQ3, a: t.faqA3 },
-      { q: t.faqQ4, a: t.faqA4 },
-      { q: t.faqQ5, a: t.faqA5 },
-      { q: t.faqQ6, a: t.faqA6 },    ],
   });
 
   return (

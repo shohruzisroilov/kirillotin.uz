@@ -1,82 +1,47 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import { useLanguage } from "@/components/LanguageContext";
-import { toolText } from "@/components/tools/ToolLinks";
-import { TOOLS } from "@/lib/tools";
+import { AUTHOR_TELEGRAM } from "@/lib/site";
+
+const linkCls =
+  "inline-block py-2 text-white/90 hover:text-white underline-offset-4 hover:underline smooth-transition";
 
 export function SiteFooter({ onDonate }: { onDonate: () => void }) {
-  const { t, locale } = useLanguage();
-  const year = new Date().getFullYear();
-  const linkCls =
-    "inline-block py-1.5 md:py-0.5 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-50 underline-offset-4 hover:underline smooth-transition";
+  const { t } = useLanguage();
 
   return (
-    <footer className="mt-24 border-t border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 text-sm">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div className="space-y-4 max-w-sm">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <Image src="/logo-kl.png" alt="" width={28} height={28} className="w-7 h-7 object-contain" />
-              <span className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
-                kirillotin<span className="text-slate-500 dark:text-slate-400">.uz</span>
-              </span>
-            </Link>
-            <p className="leading-relaxed text-slate-600 dark:text-slate-400">{t("footerDesc")}</p>
-          </div>
-
-          <FooterCol title={t("blogTitle")}>
-            <li><Link href="/blog/uzbek-alifbosi-qoidalari" className={linkCls}>Oʻzbek lotin alifbosi</Link></li>
-            <li><Link href="/blog/word-kiril-lotin-otkazish" className={linkCls}>Word (.docx) konvertor</Link></li>
-            <li><Link href="/blog/apostrof-qachon-ishlatiladi" className={linkCls}>Apostrof qoidalari</Link></li>
-            <li><Link href="/blog/x-va-h-farqi" className={linkCls}>X va H farqi</Link></li>
-            <li><Link href="/blog" className={linkCls}>{t("blogViewAll")}</Link></li>
-          </FooterCol>
-
-          <FooterCol title={t("navTools")}>
-            {TOOLS.map((tool) => (
-              <li key={tool.slug}>
-                <Link href={`/${tool.slug}`} className={linkCls}>
-                  {toolText(tool, "name", locale)}
-                </Link>
-              </li>
-            ))}
-          </FooterCol>
-
-          <FooterCol title={t("footerContactTitle")}>
-            <li><a href="https://t.me/Shohruz_Isroilov" target="_blank" rel="noopener noreferrer" className={linkCls}>Telegram</a></li>
-            <li><a href="https://www.linkedin.com/in/shohruzisroilov/" target="_blank" rel="noopener noreferrer" className={linkCls}>LinkedIn</a></li>
+    <footer className="on-blue mt-20 sm:mt-28 bg-primary-600 text-white text-base">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <Link href="/" aria-label="KirilLotin.uz" className="self-start lg:self-auto rounded-lg">
+            <Logo />
+          </Link>
+          <ul className="grid grid-cols-2 gap-x-6 sm:flex sm:flex-wrap sm:gap-x-7">
+            <li><Link href="/blog" className={linkCls}>{t("navBlog")}</Link></li>
+            <li><Link href="/loyiha-haqida" className={linkCls}>{t("footerAbout")}</Link></li>
+            <li><Link href="/savol-javoblar" className={linkCls}>{t("navFaq")}</Link></li>
+            {/* The only link to the tool pages from most of the site: keep it for search engines too. */}
+            <li><Link href="/vositalar" className={linkCls}>{t("navTools")}</Link></li>
+            <li><Link href="/maxfiylik" className={linkCls}>{t("footerPrivacy")}</Link></li>
+            <li><a href={AUTHOR_TELEGRAM} target="_blank" rel="noopener noreferrer" className={linkCls}>Telegram</a></li>
             <li><button type="button" onClick={onDonate} className={`${linkCls} text-left`}>{t("navDonate")}</button></li>
-            <li className="pt-2 flex flex-wrap gap-x-4">
-              <Link href="/" className={linkCls}>Oʻzbekcha</Link>
-              <Link href="/uz-cyrl" className={linkCls}>Ўзбекча</Link>
-              <Link href="/ru" className={linkCls}>Русский</Link>
-              <Link href="/en" className={linkCls}>English</Link>
-            </li>
-          </FooterCol>
+          </ul>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <p>
-            © {year} kirillotin.uz. {t("footerAllRights")}
+        <div className="mt-6 pt-4 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-x-6 text-[15px]">
+          <p className="py-2 text-white/90">
+            © {new Date().getFullYear()} KirilLotin.uz. {t("footerRights")}
           </p>
-          <p>
-            <a href="https://www.linkedin.com/in/shohruzisroilov/" target="_blank" rel="noopener noreferrer" className={linkCls}>
-              Shohruz Isroilov
-            </a>
+          <p className="flex flex-wrap gap-x-4">
+            <Link href="/" className={linkCls}>Oʻzbekcha</Link>
+            <Link href="/uz-cyrl" className={linkCls}>Ўзбекча</Link>
+            <Link href="/ru" className={linkCls}>Русский</Link>
+            <Link href="/en" className={linkCls}>English</Link>
           </p>
         </div>
       </div>
     </footer>
-  );
-}
-
-function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-slate-50">{title}</h2>
-      <ul className="space-y-1 md:space-y-2">{children}</ul>
-    </div>
   );
 }

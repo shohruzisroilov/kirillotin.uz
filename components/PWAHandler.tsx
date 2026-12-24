@@ -1,13 +1,34 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { WifiOff, Download, X, Smartphone } from "lucide-react";
+import { WifiOff, X } from "lucide-react";
+import { LogoMark } from "./Logo";
 import { useLanguage } from "./LanguageContext";
 import { useToast } from "./ToastContext";
+import { DONE_EVENT } from "./home/useDonatePrompt";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
+}
+
+/** Clears what an earlier visit left behind on the local site. */
+async function removeServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  const registration = await navigator.serviceWorker.getRegistration();
+  if (registration?.active?.scriptURL.endsWith("/sw.js")) await registration.unregister();
+  for (const name of await caches.keys()) if (name.startsWith("kirillotin-")) await caches.delete(name);
+}
+
+/**
+ * The code that opens Word files loads only when a file is chosen. Loading it
+ * once in the background lets the worker keep it for when there is no internet.
+ */
+async function keepWordFilesOffline() {
+  if (!navigator.serviceWorker.controller) {
+    await new Promise((resolve) => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }));
+  }
+  await import("jszip");
 }
 
 export function PWAHandler() {
@@ -24,12 +45,13 @@ export function PWAHandler() {
     }
 
     // 2. Service Worker registration
-    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+    if (process.env.NODE_ENV !== "production") {
+      // File names never change in development, so the cache would keep showing old code.
+      void removeServiceWorker();
+    } else if (typeof window !== "undefined" && "serviceWorker" in navigator) {
       navigator.serviceWorker
         .register("/sw.js")
-        .then((registration) => {
-          console.log("ServiceWorker registered successfully with scope:", registration.scope);
-        })
+        .then(keepWordFilesOffline)
         .catch((error) => {
           console.warn("ServiceWorker registration failed:", error);
         });
@@ -52,20 +74,20 @@ export function PWAHandler() {
     // 4. PWA Installation Prompt Listener
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
-      const promptEvent = e as BeforeInstallPromptEvent;
-      setDeferredPrompt(promptEvent);
-
-      const isDismissed = sessionStorage.getItem("pwa-install-dismissed");
-      if (!isDismissed) {
-        setShowInstallBanner(true);
-      }
+      setDeferredPrompt(e as BeforeInstallPromptEvent);
     };
+    // Suggested only after the visitor has got a result, never on arrival.
+    const handleDone = () => {
+      if (!sessionStorage.getItem("pwa-install-dismissed")) setShowInstallBanner(true);
+    };
+    window.addEventListener(DONE_EVENT, handleDone);
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
 
     return () => {
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
+      window.removeEventListener(DONE_EVENT, handleDone);
       window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     };
   }, [addToast, t]);
@@ -78,7 +100,7 @@ export function PWAHandler() {
     const { outcome } = await deferredPrompt.userChoice;
 
     if (outcome === "accepted") {
-      addToast(t("pwaInstallTitle") + " — OK!", "success");
+      addToast(t("pwaInstalled"), "success");
     }
     setDeferredPrompt(null);
   };
@@ -92,7 +114,7 @@ export function PWAHandler() {
     <>
       {/* Offline Status Badge */}
       {isOffline && (
-        <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 px-3.5 py-2 bg-amber-500 text-white rounded-full shadow-lg text-xs font-semibold animate-pulse transition-all">
+        <div className="fixed bottom-4 left-4 z-30 flex items-center gap-2 px-4 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full text-sm font-medium">
           <WifiOff className="w-4 h-4" />
           <span>{t("pwaBadgeOffline")}</span>
         </div>
@@ -100,35 +122,22 @@ export function PWAHandler() {
 
       {/* PWA Installation Banner */}
       {showInstallBanner && deferredPrompt && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md p-4 bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 flex items-center justify-between gap-4 transition-all duration-300">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400 flex items-center justify-center shrink-0">
-              <Smartphone className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold leading-snug">{t("pwaInstallTitle")}</h4>
-              <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">
-                {t("pwaInstallDesc")}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={handleInstallClick}
-              className="px-3 py-1.5 bg-primary-600 hover:bg-primary-700 active:bg-primary-800 text-white text-xs font-medium rounded-lg flex items-center gap-1.5 transition-colors shadow-sm"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>{t("pwaInstallBtn")}</span>
-            </button>
-            <button
-              onClick={handleDismissBanner}
-              className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-              aria-label={t("pwaInstallDismiss")}
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
+        <div className="install-banner fixed inset-x-3 bottom-3 sm:right-auto sm:left-5 sm:bottom-5 sm:w-[26rem] z-30 flex items-center gap-3 p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <span aria-hidden className="w-10 h-10 rounded-xl bg-primary-600 text-white hidden min-[360px]:flex items-center justify-center flex-shrink-0">
+            <LogoMark className="w-9 h-9" />
+          </span>
+          <p className="min-w-0 flex-1 text-[15px] font-medium leading-snug text-slate-900 dark:text-slate-50">{t("pwaInstallTitle")}</p>
+          <button type="button" onClick={handleInstallClick} className="btn-primary h-10 px-4 text-[15px] flex-shrink-0">
+            {t("pwaInstallBtn")}
+          </button>
+          <button
+            type="button"
+            onClick={handleDismissBanner}
+            className="btn-ghost w-10 h-10 sm:w-9 sm:h-9 -ml-1 -mr-1 flex-shrink-0"
+            aria-label={t("pwaInstallDismiss")}
+          >
+            <X size={17} />
+          </button>
         </div>
       )}
     </>

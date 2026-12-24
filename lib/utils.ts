@@ -1,4 +1,4 @@
-import { RUN_BREAK } from "./converter.ts";
+import { RUN_BREAK } from "./letters.ts";
 
 export function saveToLocalStorage(key: string, value: string): void {
   if (typeof window !== "undefined") {
@@ -22,6 +22,14 @@ export function getFromLocalStorage(key: string): string | null {
   return null;
 }
 
+export function removeFromLocalStorage(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // Storage is blocked: there is nothing to remove.
+  }
+}
+
 export async function copyToClipboard(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard) {
@@ -42,19 +50,6 @@ export async function copyToClipboard(text: string): Promise<boolean> {
   }
 }
 
-export function downloadAsTextFile(content: string, filename: string): void {
-  const element = document.createElement("a");
-  element.setAttribute(
-    "href",
-    "data:text/plain;charset=utf-8," + encodeURIComponent(content),
-  );
-  element.setAttribute("download", filename);
-  element.style.display = "none";
-  document.body.appendChild(element);
-  element.click();
-  document.body.removeChild(element);
-}
-
 function decodeXml(s: string): string {
   return s
     .replace(/&lt;/g, "<")
@@ -62,6 +57,40 @@ function decodeXml(s: string): string {
     .replace(/&quot;/g, "\"")
     .replace(/&apos;/g, "'")
     .replace(/&amp;/g, "&");
+}
+
+let lastPause = 0;
+
+/**
+ * Lets the page react (scroll, spin, repaint) during long work. Not a timer:
+ * browsers slow timers down in background tabs.
+ */
+async function breathe(): Promise<void> {
+  if (performance.now() - lastPause < 40) return;
+  await new Promise<void>((resolve) => {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = () => {
+      port1.close();
+      resolve();
+    };
+    port2.postMessage(null);
+  });
+  lastPause = performance.now();
+}
+
+const CHUNK = 20_000;
+
+/** Transform a long text piece by piece, cutting only at line ends. */
+export async function transformLongText(text: string, transform: (text: string) => string): Promise<string> {
+  const out: string[] = [];
+  for (let start = 0; start < text.length; ) {
+    const lineEnd = text.indexOf("\n", start + CHUNK);
+    const end = lineEnd === -1 ? text.length : lineEnd + 1;
+    out.push(transform(text.slice(start, end)));
+    start = end;
+    await breathe();
+  }
+  return out.join("");
 }
 
 const WORD_TEXT = /(<w:t(?:\s[^>]*)?>)([\s\S]*?)(<\/w:t>)/g;
@@ -72,10 +101,10 @@ const WORD_TEXT = /(<w:t(?:\s[^>]*)?>)([\s\S]*?)(<\/w:t>)/g;
  * middle of a word — so the runs of each paragraph are converted together
  * (joined by RUN_BREAK) and the result is written back run by run.
  */
-export function transformWordXml(
+export async function transformWordXml(
   xml: string,
   transform: (text: string) => string,
-): string {
+): Promise<string> {
   const groups: string[][] = [[]];
   const token = /(<w:t(?:\s[^>]*)?>)([\s\S]*?)<\/w:t>|<w:p[\s>/]|<\/w:p>/g;
   for (const m of xml.matchAll(token)) {
@@ -91,6 +120,7 @@ export function transformWordXml(
     if (!runs.length) continue;
     const parts = transform(runs.join(RUN_BREAK)).split(RUN_BREAK);
     converted.push(...(parts.length === runs.length ? parts : runs.map(transform)));
+    await breathe();
   }
 
   let k = 0;
@@ -108,7 +138,7 @@ function escapeXml(s: string): string {
     .replace(/>/g, "&gt;");
 }
 
-function downloadBlob(blob: Blob, filename: string): void {
+export function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -120,14 +150,13 @@ function downloadBlob(blob: Blob, filename: string): void {
 }
 
 /**
- * Transform every run of text in a .docx via `transform` and download the
- * result — preserving styling and layout.
+ * Transform every run of text in a .docx via `transform` and return the new
+ * file — preserving styling and layout.
  */
-export async function downloadConvertedDocx(
+export async function convertDocx(
   file: File,
   transform: (text: string) => string,
-  filename: string,
-): Promise<void> {
+): Promise<Blob> {
   const { default: JSZip } = await import("jszip");
   const zip = await JSZip.loadAsync(await file.arrayBuffer());
 
@@ -143,15 +172,16 @@ export async function downloadConvertedDocx(
     const entry = zip.file(path);
     if (!entry) continue;
     const xml = await entry.async("string");
-    zip.file(path, transformWordXml(xml, transform));
+    zip.file(path, await transformWordXml(xml, transform));
   }
 
-  const blob = await zip.generateAsync({
+  return zip.generateAsync({
     type: "blob",
+    // JSZip stores uncompressed by default; pictures already compressed are copied as they are.
+    compression: "DEFLATE",
     mimeType:
       "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   });
-  downloadBlob(blob, filename);
 }
 
 /**
@@ -201,6 +231,9 @@ export function isValidFileType(file: File): boolean {
   );
 }
 
-export function isValidFileSize(file: File, maxSizeMB: number = 5): boolean {
-  return file.size <= maxSizeMB * 1024 * 1024;
+/** Files are converted in the browser, so the limit is the visitor's device. Also stated in the texts. */
+const MAX_FILE_MB = 10;
+
+export function isValidFileSize(file: File): boolean {
+  return file.size <= MAX_FILE_MB * 1024 * 1024;
 }

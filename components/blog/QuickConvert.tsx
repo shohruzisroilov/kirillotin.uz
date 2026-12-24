@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ArrowRightLeft, Check, Copy } from "lucide-react";
+import { ArrowRight, Check, Copy } from "lucide-react";
 import { convertText, detectScript, type Script } from "@/lib/converter";
 import { copyToClipboard, saveToLocalStorage } from "@/lib/utils";
 import { useLanguage } from "@/components/LanguageContext";
@@ -47,7 +47,6 @@ export function QuickConvert() {
       saveToLocalStorage("converter-input", input);
       saveToLocalStorage("converter-from-script", from);
       saveToLocalStorage("converter-to-script-v2", to);
-      saveToLocalStorage("converter-auto-detect", "true");
     }
     router.push(`${homeHref}#converter`);
   };
@@ -55,18 +54,18 @@ export function QuickConvert() {
   return (
     <section
       aria-labelledby="quick-convert-title"
-      className="rounded-[20px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-card overflow-hidden"
+      className="panel overflow-hidden"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 pt-5">
         <div>
-          <h2 id="quick-convert-title" className="font-display text-xl font-semibold text-slate-900 dark:text-slate-50">
+          <h2 id="quick-convert-title" className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-50">
             {t("quickTitle")}
           </h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{t("quickHint")}</p>
+          <p className="mt-1 text-base text-slate-600 dark:text-slate-400">{t("quickHint")}</p>
         </div>
-        <p className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400" aria-live="polite">
+        <p className="inline-flex items-center gap-2 text-base font-medium text-slate-600 dark:text-slate-400" aria-live="polite">
           <span>{scriptName[from]}</span>
-          <ArrowRightLeft size={13} aria-hidden />
+          <ArrowRight size={16} aria-hidden />
           <span className="text-primary-700 dark:text-primary-300">{scriptName[to]}</span>
         </p>
       </div>
@@ -80,14 +79,14 @@ export function QuickConvert() {
             placeholder={t("quickPlaceholder")}
             rows={4}
             spellCheck={false}
-            className="block w-full h-full min-h-[8rem] resize-y bg-transparent px-5 sm:px-6 py-4 text-[16px] leading-relaxed text-slate-900 dark:text-slate-50 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus-visible:bg-slate-50 dark:focus-visible:bg-slate-950/40"
+            className="block w-full h-full min-h-[8rem] resize-y bg-transparent px-5 sm:px-6 py-4 text-lg leading-relaxed text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus-visible:bg-slate-50 dark:focus-visible:bg-slate-950/40"
           />
         </label>
         <div className="relative border-t md:border-t-0 md:border-l border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/30">
           <p className="sr-only">{t("quickResult")}</p>
           <output
             aria-live="polite"
-            className="block min-h-[8rem] px-5 sm:px-6 py-4 pb-14 text-[16px] leading-relaxed whitespace-pre-wrap break-words text-slate-900 dark:text-slate-50"
+            className="block min-h-[8rem] px-5 sm:px-6 py-4 pb-14 text-lg leading-relaxed whitespace-pre-wrap break-words text-slate-900 dark:text-slate-50"
           >
             {output || <span className="text-slate-500 dark:text-slate-400">{t("quickResult")}</span>}
           </output>
@@ -96,7 +95,7 @@ export function QuickConvert() {
               type="button"
               onClick={copy}
               disabled={!output}
-              className="btn-secondary h-10 px-3 text-sm disabled:opacity-50 disabled:pointer-events-none"
+              className="btn-secondary h-10 sm:h-9 px-3.5 text-[15px] disabled:opacity-50 disabled:pointer-events-none"
             >
               {copied ? <Check size={15} /> : <Copy size={15} />}
               <span>{copied ? t("panelOutputCopied") : t("panelOutputCopy")}</span>
@@ -106,8 +105,8 @@ export function QuickConvert() {
       </div>
 
       <div className="flex flex-wrap items-center justify-end gap-3 px-5 sm:px-6 py-4 border-t border-slate-200 dark:border-slate-800">
-        <button type="button" onClick={openFull} className="btn-primary h-11 px-4 text-sm">
-          {t("quickOpenFull")} <ArrowRight size={15} />
+        <button type="button" onClick={openFull} className="btn-primary h-10 px-4 text-[15px]">
+          {t("quickOpenFull")}
         </button>
       </div>
     </section>

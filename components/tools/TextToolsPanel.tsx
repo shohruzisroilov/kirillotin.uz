@@ -1,0 +1,144 @@
+"use client";
+
+import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { Check, Copy, Undo2, X } from "lucide-react";
+import { useToast } from "@/components/ToastContext";
+import { track } from "@/lib/analytics";
+import {
+  removeDuplicateLines,
+  removeEmptyLines,
+  removeExtraSpaces,
+  textStats,
+  toLower,
+  toUpper,
+} from "@/lib/textTools";
+import { copyToClipboard } from "@/lib/utils";
+
+const ACTIONS: { id: string; label: string; run: (text: string) => string }[] = [
+  { id: "spaces", label: "Ortiqcha boʻsh joyni oʻchirish", run: removeExtraSpaces },
+  { id: "empty_lines", label: "Boʻsh qatorlarni oʻchirish", run: removeEmptyLines },
+  { id: "duplicate_lines", label: "Bir xil qatorlarni oʻchirish", run: removeDuplicateLines },
+  { id: "upper", label: "KATTA HARFLAR", run: toUpper },
+  { id: "lower", label: "kichik harflar", run: toLower },
+];
+
+const number = new Intl.NumberFormat("ru-RU");
+
+/** Counts words and characters as you type, and cleans the text in place. */
+export function TextToolsPanel() {
+  const { addToast } = useToast();
+  const [text, setText] = useState("");
+  const [previous, setPrevious] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const deferredText = useDeferredValue(text);
+  const stats = useMemo(() => textStats(deferredText), [deferredText]);
+
+  const replaceText = (next: string) => {
+    setPrevious(text);
+    setText(next);
+  };
+
+  const apply = (id: string, run: (text: string) => string) => {
+    const next = run(text);
+    if (next === text) {
+      addToast("Oʻzgartiradigan narsa yoʻq", "info", 1800);
+      return;
+    }
+    replaceText(next);
+    track("tool_used", { tool: "soz-sanash", action: id });
+  };
+
+  const undo = () => {
+    if (previous === null) return;
+    setText(previous);
+    setPrevious(null);
+    inputRef.current?.focus();
+  };
+
+  const copy = async () => {
+    if (await copyToClipboard(text)) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+      addToast("Nusxa olindi", "success", 1500);
+      track("tool_copy", { tool: "soz-sanash" });
+    } else {
+      addToast("Nusxa olinmadi. Qayta bosing.", "error");
+    }
+  };
+
+  const counters = [
+    { label: "Soʻz", value: stats.words },
+    { label: "Hamma belgilar", value: stats.characters },
+    { label: "Boʻsh joysiz", value: stats.charactersNoSpaces },
+    { label: "Qator", value: stats.lines },
+  ];
+
+  return (
+    <div className="panel overflow-hidden">
+      <dl className="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-200 dark:border-slate-800">
+        {counters.map((c) => (
+          <div key={c.label} className="flex flex-col-reverse px-4 sm:px-5 py-3">
+            <dt className="text-base text-slate-600 dark:text-slate-400">{c.label}</dt>
+            <dd className="text-3xl font-bold tabular text-slate-900 dark:text-slate-50">{number.format(c.value)}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <label htmlFor="count-text" className="sr-only">
+        Matningiz
+      </label>
+      <textarea
+        id="count-text"
+        ref={inputRef}
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          setPrevious(null);
+        }}
+        rows={9}
+        spellCheck={false}
+        placeholder="Matnni shu yerga yozing yoki qoʻying"
+        className="block w-full px-4 sm:px-5 py-4 bg-transparent text-lg leading-relaxed text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400 resize-y outline-none min-h-[220px]"
+      />
+
+      <div className="flex flex-wrap items-center gap-2 px-4 sm:px-5 py-3 border-t border-slate-200 dark:border-slate-800">
+        {ACTIONS.map((a) => (
+          <button
+            key={a.id}
+            type="button"
+            disabled={!text}
+            onClick={() => apply(a.id, a.run)}
+            className="btn-secondary min-h-10 sm:min-h-9 py-2 px-4 text-[15px] disabled:opacity-50"
+          >
+            {a.label}
+          </button>
+        ))}
+        <div className="flex items-center gap-2 sm:ml-auto">
+          {previous !== null && (
+            <button type="button" onClick={undo} className="btn-ghost h-10 sm:h-9 px-3 text-[15px]">
+              <Undo2 size={15} /> Qaytarish
+            </button>
+          )}
+          {text && (
+            <button
+              type="button"
+              onClick={() => {
+                replaceText("");
+                inputRef.current?.focus();
+              }}
+              aria-label="Oʻchirish"
+              title="Oʻchirish"
+              className="btn-ghost w-10 h-10 sm:w-9 sm:h-9"
+            >
+              <X size={17} />
+            </button>
+          )}
+          <button type="button" onClick={copy} disabled={!text} className="btn-primary h-10 px-4 text-[15px] disabled:opacity-50">
+            {copied ? <Check size={15} /> : <Copy size={15} />} {copied ? "Nusxa olindi" : "Nusxa olish"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

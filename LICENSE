@@ -1,21 +1,24 @@
-MIT License
+Copyright (c) 2026 Shohruz Isroilov. Barcha huquqlar himoyalangan.
 
-Copyright (c) 2026 Shohruz Isroilov
+Ushbu repozitoriydagi kod, matn, dizayn va logotip muallifga tegishli. Ularni
+muallifning yozma ruxsatisiz nusxalash, o'zgartirish, tarqatish, sotish yoki
+boshqa sayt va dasturlarda ishlatish mumkin emas.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Kodni GitHub'da ko'rish va loyihaga hissa qo'shish uchun fork qilish mumkin.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Uchinchi tomon kutubxonalari va shriftlari o'z litsenziyalari ostida qoladi
+(masalan, assets/fonts/OFL-onest.txt).
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+---
+
+Copyright (c) 2026 Shohruz Isroilov. All rights reserved.
+
+The code, text, design and logo in this repository belong to the author. They
+may not be copied, modified, distributed, sold or used in other websites or
+software without the author's written permission.
+
+You may view the code on GitHub and fork it in order to contribute to this
+project.
+
+Third-party libraries and fonts remain under their own licenses (for example,
+assets/fonts/OFL-onest.txt).

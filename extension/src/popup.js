@@ -26,6 +26,6 @@ dir.addEventListener("change", () => {
 copy.addEventListener("click", async () => {
   if (!output.value) return;
   await navigator.clipboard.writeText(output.value);
-  copy.textContent = "Nusxalandi";
-  setTimeout(() => (copy.textContent = "Nusxalash"), 1200);
+  copy.textContent = "Nusxa olindi";
+  setTimeout(() => (copy.textContent = "Nusxa olish"), 1200);
 });

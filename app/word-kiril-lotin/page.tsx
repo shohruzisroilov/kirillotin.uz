@@ -29,20 +29,16 @@ export const metadata: Metadata = buildPageMetadata({
 
 const FAQS: ToolFaq[] = [
   {
-    q: "Hujjatning formati buziladimi?",
-    a: "Yoʻq. Faqat matn harflari almashtiriladi: shrift, oʻlcham, rang, qalin va kursiv yozuv, jadvallar, rasmlar va sahifa tuzilishi oʻz holicha qoladi.",
+    q: "Faylimni boshqalar koʻradimi?",
+    a: "Yoʻq. Fayl hech qayerga yuborilmaydi. U telefon yoki kompyuteringizning oʻzida oʻgiriladi.",
   },
   {
-    q: "Faylim internetga yuklanadimi?",
-    a: "Yoʻq. Fayl brauzeringizning oʻzida ochiladi va oʻgiriladi. Hech qanday serverga yuborilmaydi, shuning uchun maxfiy hujjatlar bilan ham ishlash mumkin.",
-  },
-  {
-    q: "Qanday fayllar qoʻllab-quvvatlanadi?",
-    a: ".docx (Word 2007 va undan keyingi) va .txt fayllar, 5 MB gacha. Eski .doc faylni Word'da «Saqlash» → .docx qilib saqlab, keyin yuklang.",
+    q: "Qanday fayllar toʻgʻri keladi?",
+    a: "Oxiri .docx yoki .txt boʻlgan, 10 MB gacha fayllar. Eski .doc faylni avval Word dasturida oching va «Boshqa nom bilan saqlash» orqali .docx qilib saqlang.",
   },
   {
     q: "PDF yoki Excel faylni oʻgirsa boʻladimi?",
-    a: "Toʻgʻridan-toʻgʻri emas. PDF'ni Word'da ochib .docx qilib saqlang, Excel jadvalidagi matnni esa nusxalab konvertorga qoʻying.",
+    a: "Yoʻq, lekin boshqa yoʻli bor. PDF faylni Word dasturida ochib, .docx qilib saqlang. Excel jadvalidan esa nusxa olib, matn oynasiga qoʻying.",
   },
 ];
 
@@ -59,32 +55,20 @@ export default function WordKirilLotinPage() {
         })}
       />
       <ToolPageLayout
-        slug="word-kiril-lotin"
         wide
         breadcrumb="Word fayl (.docx)"
         title="Word faylni kirildan lotinga oʻgirish"
-        lead="Word faylni yuklang va oʻgirilganini yuklab oling. Jadval, rasm va shriftlar oʻz joyida qoladi."
-        tool={<ConverterTool from="cyrillic" to="latin-old" />}
+        tool={<ConverterTool from="cyrillic" to="latin-old" fileFirst />}
         faqs={FAQS}
         article={
           <>
-            <h2>Uch qadamda</h2>
-            <ol>
-              <li>.docx faylni yuklang — yozuvi avtomatik aniqlanadi (kirill yoki lotin).</li>
-              <li>Kerak boʻlsa, oʻng tomondagi yozuvni tanlang: lotin, kirill yoki yangi lotin.</li>
-              <li>«Yuklab olish» tugmasini bosing — tayyor hujjat kompyuteringizga saqlanadi.</li>
-            </ol>
-            <h2>Nega «Word ichida» almashtirish ishlamaydi</h2>
+            <h2>Nega Word dasturining oʻzida almashtirib boʻlmaydi</h2>
             <p>
-              Word'ning «Topish va almashtirish» funksiyasi harfni harfga almashtiradi. Oʻzbek yozuvida esa bitta
-              harf vaziyatga qarab har xil yoziladi: Е — goh E, goh Ye; Ц — goh S, goh Ts. Bundan tashqari, Word
-              bitta soʻzni bir nechta qismga boʻlib saqlashi mumkin. Konvertor ana shu qismlarni birga koʻrib, soʻzni
-              butunligicha oʻgiradi.
+              Word bitta harfni boshqa bitta harfga almashtira oladi, xolos. Oʻzbekchada esa bitta harf har xil yoziladi:
+              Е baʼzan E, baʼzan Ye boʻladi. Bu sayt soʻzga butunligicha qaraydi va toʻgʻri harfni qoʻyadi.
             </p>
             <p>
-              Batafsil qoʻllanma: <Link href="/blog/word-kiril-lotin-otkazish">Word'da kirill matnni lotinga
-              oʻtkazish</Link>. Matnning oʻzi kerak boʻlsa, <Link href="/kirildan-lotinga">kirildan lotinga</Link>{" "}
-              sahifasidan foydalaning.
+              Faqat matn boʻlsa, <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasini oching.
             </p>
           </>
         }

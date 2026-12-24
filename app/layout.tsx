@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Onest, Source_Serif_4 } from "next/font/google";
+import { Inter, Onest } from "next/font/google";
 import Script from "next/script";
 import { ToastProvider } from "@/components/ToastContext";
 import { ToastContainer } from "@/components/ToastContainer";
@@ -7,10 +7,12 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/components/LanguageContext";
 import { PWAHandler } from "@/components/PWAHandler";
 import { getSitewideJsonLd } from "@/lib/schema";
+import { TAKE_SHARED_TEXT_SCRIPT } from "@/lib/shareLink";
 import {
   AUTHOR_HANDLE,
   AUTHOR_URL,
   DEFAULT_OG_IMAGE,
+  GA_MEASUREMENT_ID,
   SITE_BRAND,
   SITE_NAME,
   SITE_TWITTER_HANDLE,
@@ -18,30 +20,23 @@ import {
 } from "@/lib/site";
 import "../globals.css";
 
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "";
-
-// UI and body text: Onest, a sans drawn Cyrillic-first (Ў, Қ, Ғ, Ҳ, ʻ render natively).
-const sans = Onest({
-  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+// Inter draws every Uzbek letter evenly (Ў, Қ, Ғ, Ҳ, Ğ, Ş, ʻ) and is easy to read.
+const sans = Inter({
+  subsets: ["latin", "cyrillic", "cyrillic-ext"], // preloaded; latin-ext (ğ, ş) loads when a page uses it
   display: "swap",
   variable: "--font-sans",
 });
 
-// Headlines and type specimens: Source Serif 4, a book face with optical
-// sizes that, unlike Literata, also draws Ҳ ҳ (checked for every Uzbek letter).
-const display = Source_Serif_4({
-  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+// Only for the name in the logo.
+const wordmark = Onest({
+  subsets: ["latin"],
+  weight: "800",
   display: "swap",
-  variable: "--font-display",
-  axes: ["opsz"],
+  variable: "--font-wordmark",
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#131311" },
-  ],
+  themeColor: "#0c49f2",
   width: "device-width",
   initialScale: 1,
 };
@@ -137,9 +132,9 @@ export default function RootLayout({
   const sitewideJsonLd = getSitewideJsonLd();
 
   return (
-    <html lang="uz" className={`${sans.variable} ${display.variable} overflow-x-clip`} suppressHydrationWarning>
+    <html lang="uz" className={`${sans.variable} ${wordmark.variable} overflow-x-clip`} suppressHydrationWarning>
       <head>
-        <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+        <script dangerouslySetInnerHTML={{ __html: TAKE_SHARED_TEXT_SCRIPT }} />
         <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -151,24 +146,13 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(sitewideJsonLd) }}
         />
-        {GTM_ID && (
-          <Script id="google-tag-manager" strategy="afterInteractive">
-            {`
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','${GTM_ID}');
-            `}
-          </Script>
-        )}
         {GA_MEASUREMENT_ID && (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
-            <Script id="google-analytics" strategy="afterInteractive">
+            <Script id="google-analytics" strategy="lazyOnload">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
@@ -180,22 +164,11 @@ export default function RootLayout({
         )}
       </head>
       <body className="font-sans bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased min-h-screen w-full max-w-full overflow-x-clip">
-        {GTM_ID && (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-              height="0"
-              width="0"
-              className="hidden"
-              title="Google Tag Manager"
-            />
-          </noscript>
-        )}
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary-600 focus:text-white focus:rounded-lg focus:shadow-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-primary-700 focus:rounded-lg focus:shadow-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
         >
-          Asosiy mazmunga oʻtish
+          Asosiy qismga oʻtish
         </a>
         <ThemeProvider>
           <LanguageProvider>

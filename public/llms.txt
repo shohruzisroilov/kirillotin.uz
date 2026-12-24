@@ -8,6 +8,8 @@
 - [Russian Converter](https://www.kirillotin.uz/ru): Конвертер узбекской кириллицы в латиницу на русском языке.
 - [Uzbek Cyrillic Converter](https://www.kirillotin.uz/uz-cyrl): Кирилдан лотинга ва лотиндан кирилга — the converter with an Uzbek Cyrillic interface.
 - [Blog & Guides](https://www.kirillotin.uz/blog): 24 guides on Uzbek orthography, the new alphabet, apostrophe rules, X vs H, keyboards, and file conversion.
+- [About the project](https://www.kirillotin.uz/loyiha-haqida): What Kirillotin.uz is, what it can do, how it treats user text, and who made it (opened in 2026).
+- [Questions and answers](https://www.kirillotin.uz/savol-javoblar): How to use the converter, Word files, privacy, price, and how the new Latin alphabet differs.
 - [Author — Shohruz Isroilov (LinkedIn)](https://www.linkedin.com/in/shohruzisroilov/): Creator and technical reviewer of all guides.
 
 ## Tools
@@ -20,8 +22,9 @@
 - [Names in Latin](https://www.kirillotin.uz/ism-familiya-lotincha): Write a full name in Latin, UPPERCASE, apostrophe-free and Cyrillic forms.
 - [Uzbek on-screen keyboard](https://www.kirillotin.uz/ozbek-klaviaturasi): Type Oʻ, Gʻ, ʼ and Ў, Қ, Ғ, Ҳ without changing the system layout.
 - [Text checker](https://www.kirillotin.uz/matn-tekshirish): Find mixed Cyrillic/Latin look-alike letters and wrong apostrophes, and fix them.
+- [Word counter](https://www.kirillotin.uz/soz-sanash): Count words and characters, remove extra spaces, empty lines and duplicate lines.
 
-## Supported Writing Systems (6 Directions)
+## Supported Writing Systems
 - **Uzbek Cyrillic** (`Кирилл`: А–Я, Ў, Қ, Ғ, Ҳ)
 - **Traditional Uzbek Latin (1995 standard)** (`Eski lotin`: Oʻ, Gʻ, Sh, Ch, Ng)
 - **New Uzbek Latin (2026 law, in force from 22 April 2027)** (`Yangi lotin`: Ö, Ğ, Ş, Ç)
@@ -34,14 +37,7 @@
 
 ## Guides & Reference Articles
 - [Uzbek Latin Alphabet Rules](https://www.kirillotin.uz/blog/uzbek-alifbosi-qoidalari)
-- [Apostrophe Rules in Uzbek Latin](https://www.kirillotin.uz/blog/apostrof-qachon-ishlatiladi)
-- [Difference Between X and H](https://www.kirillotin.uz/blog/x-va-h-farqi)
-- [Converting Microsoft Word (.docx) Files](https://www.kirillotin.uz/blog/word-kiril-lotin-otkazish)
-- [Preserving DOCX Formatting](https://www.kirillotin.uz/blog/docx-faylni-konvertatsiya-qilish)
 - [New Uzbek Alphabet: signed law, in force from 22 April 2027](https://www.kirillotin.uz/blog/yangi-lotin-alifbosi-islohoti)
-- [Cyrillic vs Latin History & Differences](https://www.kirillotin.uz/blog/kiril-lotin-tarix-farqi)
-- [Cyrillic to Latin Conversion Guide](https://www.kirillotin.uz/blog/kirildan-lotinga-va-lotindan-kirilga-togri-ogirish)
-- [Common Uzbek Spelling Mistakes Table](https://www.kirillotin.uz/blog/lotin-kiril-imlo-xatolari-royxati)
 - [Typing Oʻ and Gʻ on Uzbek Keyboards](https://www.kirillotin.uz/blog/ozbek-klaviaturasi-o-va-g-yozish)
 - [Converting PDF, Excel, and Word Files](https://www.kirillotin.uz/blog/pdf-va-excel-kiril-lotin-ogirish)
 - [New Alphabet: Do Passports and ID Cards Need Replacing?](https://www.kirillotin.uz/blog/yangi-alifbo-hujjatlar-almashtiriladimi)

@@ -1,29 +1,7 @@
-# Xavfsizlik siyosati
+# Xavfsizlik
 
-## Qo'llab-quvvatlanadigan versiya
+Zaiflikni ochiq issue sifatida joylamang. [GitHub Security Advisory](https://github.com/shohruzisroilov/kirillotin.uz/security/advisories/new) yoki [Telegram](https://t.me/Shohruz_Isroilov) orqali yozing: zaiflik turi, takrorlash qadamlari va ta'siri. 72 soat ichida javob beriladi.
 
-Faqat [kirillotin.uz](https://kirillotin.uz) da ishlab turgan oxirgi versiya qo'llab-quvvatlanadi.
+Faqat [kirillotin.uz](https://www.kirillotin.uz) dagi oxirgi versiya qo'llab-quvvatlanadi.
 
-## Zaiflik haqida xabar berish
-
-Xavfsizlik zaifligini **ochiq issue sifatida joylashtirmang**.
-
-Buning o'rniga:
-
-- 📨 Telegram: [@Shohruz_Isroilov](https://t.me/Shohruz_Isroilov)
-- 🔒 Yoki GitHub'ning [Security Advisory](https://github.com/shohruzisroilov/uzbek-kiril-lotin-converter/security/advisories/new) formasi orqali
-
-Xabaringizda quyidagilarni yozing: zaiflik turi, takrorlash qadamlari va mumkin bo'lgan ta'sir.
-
-**Javob muddati:** 72 soat ichida javob beriladi.
-
-## Loyhaning xavfsizlik modeli
-
-Bu to'liq **client-side** ilova:
-
-- Foydalanuvchi kiritgan matn va yuklangan fayllar **serverga yuborilmaydi**
-- Konvertatsiya brauzerda, JavaScript orqali bajariladi
-- Backend, ma'lumotlar bazasi yoki foydalanuvchi hisoblari yo'q
-- Yagona tashqi so'rov — analytics (`.env` orqali sozlanadi, ixtiyoriy)
-
-Shu sababli eng jiddiy hisoblanadigan zaifliklar: XSS, `.docx` faylini qayta ishlashda zararli arxiv (zip bomb, path traversal) va bog'liqliklardagi ma'lum CVE lar.
+Matn va fayllar brauzerda qayta ishlanadi, serverga yuborilmaydi. Backend va foydalanuvchi hisoblari yo'q. Tashqi xizmatlardan faqat Google Analytics va Google Tag Manager ishlatiladi. Ayniqsa XSS va zararli `.docx` fayllar bilan bog'liq zaifliklar muhim.

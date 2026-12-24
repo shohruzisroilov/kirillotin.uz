@@ -1,4 +1,16 @@
+import {
+  APOSTROPHES,
+  CYR_VOWELS,
+  RUN_BREAK,
+  isCyrLetter,
+  isLetter,
+  isUpper,
+  joinAccents,
+  matchCase,
+  neighbour,
+} from "./letters.ts";
 import { LOANWORDS } from "./loanwords.ts";
+import { convertOutsideProtected } from "./protect.ts";
 
 // ─── Cyrillic → Latin map ────────────────────────────────────────────────────
 const cyrillicToLatinMap: Record<string, string> = {
@@ -21,10 +33,6 @@ const cyrillicToLatinMap: Record<string, string> = {
 };
 
 // ─── Latin → Cyrillic map ────────────────────────────────────────────────────
-// Every apostrophe people type for oʻ / gʻ / tutuq belgisi:
-// ' (U+0027), ʻ (U+02BB), ’ (U+2019), ‘ (U+2018), ` (U+0060), ʼ (U+02BC).
-const APOSTROPHES = "'ʻ’‘`ʼ";
-
 // Ordered longest-first so multi-char sequences match before single chars.
 // "ts" is deliberately absent: in Latin text it is almost always т + с
 // (ketsa, aytsam); ц is handled separately in latinToCyrillic.
@@ -48,38 +56,17 @@ const latinToCyrillicPairs: [string, string][] = [
   ["w", "в"], ["x", "х"], ["y", "й"], ["z", "з"],
 ];
 
+/** The same pairs by first letter, so each position checks only a few. */
+const pairsByFirstLetter = new Map<string, [string, string][]>();
+for (const pair of latinToCyrillicPairs) {
+  const first = pair[0][0];
+  pairsByFirstLetter.set(first, [...(pairsByFirstLetter.get(first) ?? []), pair]);
+}
+
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 export function isCyrillic(text: string): boolean {
   return /[Ѐ-ӿ]/.test(text);
-}
-
-function isLetter(ch: string | undefined): boolean {
-  return !!ch && /[a-zA-Zа-яА-ЯёЁўЎқҚғҒҳҲ]/.test(ch);
-}
-
-function isCyrLetter(ch: string | undefined): boolean {
-  return !!ch && /[а-яА-ЯёЁўЎқҚғҒҳҲ]/.test(ch);
-}
-
-function isUpper(ch: string | undefined): boolean {
-  return !!ch && ch !== ch.toLowerCase() && ch === ch.toUpperCase();
-}
-
-const CYR_VOWELS = "аеёиоуэюяўАЕЁИОУЭЮЯЎ";
-
-/**
- * Invisible separator for text split into pieces that must be converted as
- * one (the runs of a Word paragraph). It passes through every converter
- * unchanged and is skipped when looking at a letter's neighbours, so a word
- * split across runs keeps its spelling rules.
- */
-export const RUN_BREAK = "\uE000";
-
-function neighbour(text: string, i: number, step: 1 | -1): string | undefined {
-  let j = i + step;
-  while (text[j] === RUN_BREAK) j += step;
-  return text[j];
 }
 
 /** Up to `max` letters right before (step -1) or after (step 1) position i, lower-cased. */
@@ -156,19 +143,7 @@ function latinLetterAt(text: string, i: number): string {
 export function cyrillicToLatin(text: string): string {
   let result = "";
   for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    let lat = latinLetterAt(text, i);
-
-    if (isUpper(ch) && lat.length > 0) {
-      const prev = neighbour(text, i, -1);
-      const next = neighbour(text, i, 1);
-      // Whole-word capitals (ШАҲАР → SHAHAR) vs. title case (Шаҳар → Shahar).
-      lat =
-        lat.length > 1 && (isUpper(next) || isUpper(prev))
-          ? lat.toUpperCase()
-          : lat.charAt(0).toUpperCase() + lat.slice(1);
-    }
-    result += lat;
+    result += matchCase(latinLetterAt(text, i), text, i);
   }
   return result;
 }
@@ -181,6 +156,8 @@ interface Loanword {
   letters: [cyr: string, lat: string][];
   wholeWord: boolean;
 }
+
+const TRAILING_MARKS = new RegExp(`[${APOSTROPHES}]+$`);
 
 const LOANWORD_KEY = 3;
 let loanwordIndex: Map<string, Loanword[]> | undefined;
@@ -218,7 +195,7 @@ function loanwordAt(text: string, i: number): Loanword | undefined {
   const index = getLoanwordIndex();
   const entries = index.get(lettersFrom(text, i - 1, 1, LOANWORD_KEY));
   if (!entries) return undefined;
-  const word = lettersFrom(text, i - 1, 1, longestLoanword + 1).replace(/['ʻ’‘`ʼ]+$/, "");
+  const word = lettersFrom(text, i - 1, 1, longestLoanword + 1).replace(TRAILING_MARKS, "");
   return entries.find((w) =>
     w.wholeWord ? word === w.latin : word.startsWith(w.latin)
   );
@@ -281,7 +258,7 @@ export function latinToCyrillic(text: string): string {
     }
 
     // yoʻl / yoʻq: й + ў, not ё + ъ.
-    if (lower[i] === "y" && lower[i + 1] === "o" && APOSTROPHES.includes(text[i + 2] ?? "")) {
+    if (lower[i] === "y" && lower[i + 1] === "o" && text[i + 2] && APOSTROPHES.includes(text[i + 2])) {
       result += withCase("й", text[i]);
       i++;
       continue;
@@ -327,7 +304,7 @@ export function latinToCyrillic(text: string): string {
 
     const start = i;
     let matched = false;
-    for (const [lat, cyr] of latinToCyrillicPairs) {
+    for (const [lat, cyr] of pairsByFirstLetter.get(lower[i]) ?? []) {
       if (lower.startsWith(lat, i)) {
         const src = text.slice(i, i + lat.length);
         // For uppercase detection, only count alphabetic chars (skip apostrophes).
@@ -374,104 +351,95 @@ export function latinToCyrillic(text: string): string {
   return result;
 }
 
-// ─── Three Scripts Support ───────────────────────────────────────────────────
+// ─── Scripts ─────────────────────────────────────────────────────────────────
 
 export type Script = "cyrillic" | "latin-old" | "latin-new";
 
+/** Below this share of Cyrillic letters a text is Latin with a few foreign letters. */
+const MIN_CYRILLIC_SHARE = 0.2;
+
+/**
+ * A guess, not language identification: Russian is reported as "cyrillic"
+ * because short Uzbek and Russian texts can use exactly the same letters.
+ */
 export function detectScript(text: string): Script {
-  if (isCyrillic(text)) {
-    return "cyrillic";
+  let cyrillic = 0;
+  let letters = 0;
+  for (const ch of text) {
+    if (isCyrLetter(ch)) cyrillic++;
+    if (isLetter(ch)) letters++;
   }
-  // Check for characters specific to new Latin (Ö, ö, Ğ, ğ, Ş, ş, Ç, ç)
-  if (/[öÖğĞşŞçÇ]/.test(text)) {
-    return "latin-new";
-  }
-  return "latin-old";
+  if (cyrillic > 0 && cyrillic >= letters * MIN_CYRILLIC_SHARE) return "cyrillic";
+  return /[öÖğĞşŞçÇ]/.test(joinAccents(text)) ? "latin-new" : "latin-old";
 }
 
 // ─── Latin Old ↔ Latin New ───────────────────────────────────────────────────
 
+const G_MARK = new RegExp(`g[${APOSTROPHES}]`, "gi");
+const O_MARK = new RegExp(`o[${APOSTROPHES}]`, "gi");
+
 export function latinOldToLatinNew(text: string): string {
-  // 1. G' and O' variants with all types of apostrophes/modifiers:
-  // ' (U+0027), ʻ (U+02BB), ’ (U+2019), ‘ (U+2018), ` (U+0060), ʼ (U+02BC)
-  let result = text
-    .replace(/G['ʻ’‘`ʼ]/g, "Ğ")
-    .replace(/g['ʻ’‘`ʼ]/g, "ğ")
-    .replace(/O['ʻ’‘`ʼ]/g, "Ö")
-    .replace(/o['ʻ’‘`ʼ]/g, "ö");
-
-  // 2. SH / Sh / sh
-  result = result
-    .replace(/SH/g, "Ş")
-    .replace(/Sh/g, "Ş")
-    .replace(/sh/g, "ş");
-
-  // 3. CH / Ch / ch
-  result = result
-    .replace(/CH/g, "Ç")
-    .replace(/Ch/g, "Ç")
-    .replace(/ch/g, "ç");
-
-  return result;
+  const pick = (upper: string, lower: string) => (pair: string) => (isUpper(pair[0]) ? upper : lower);
+  return text
+    .replace(G_MARK, pick("Ğ", "ğ"))
+    .replace(O_MARK, pick("Ö", "ö"))
+    .replace(/sh/gi, pick("Ş", "ş"))
+    .replace(/ch/gi, pick("Ç", "ç"));
 }
+
+const NEW_TO_OLD: Record<string, string> = { ğ: "gʻ", ö: "oʻ", ş: "sh", ç: "ch" };
 
 export function latinNewToLatinOld(text: string): string {
   let result = "";
   for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (ch === "Ğ") {
-      result += "Gʻ";
-    } else if (ch === "ğ") {
-      result += "gʻ";
-    } else if (ch === "Ö") {
-      result += "Oʻ";
-    } else if (ch === "ö") {
-      result += "oʻ";
-    } else if (ch === "Ş") {
-      const next = text[i + 1];
-      const prev = text[i - 1];
-      const isNextUpper = next && /[A-Z]/.test(next);
-      const isPrevUpper = prev && /[A-Z]/.test(prev);
-      result += isNextUpper || isPrevUpper ? "SH" : "Sh";
-    } else if (ch === "ş") {
-      result += "sh";
-    } else if (ch === "Ç") {
-      const next = text[i + 1];
-      const prev = text[i - 1];
-      const isNextUpper = next && /[A-Z]/.test(next);
-      const isPrevUpper = prev && /[A-Z]/.test(prev);
-      result += isNextUpper || isPrevUpper ? "CH" : "Ch";
-    } else if (ch === "ç") {
-      result += "ch";
-    } else {
-      result += ch;
-    }
+    const old = NEW_TO_OLD[text[i].toLowerCase()];
+    result += old ? matchCase(old, text, i) : text[i];
   }
   return result;
 }
 
-// ─── Universal Converter (Any Script to Any Script) ──────────────────────────
+// ─── Any script to any script ────────────────────────────────────────────────
+
+/** Converts to Uzbek Cyrillic or current Latin first, then to the target. */
+/**
+ * The source script to use after the text changed. The current one stays when
+ * the text gives no reason to leave it: no letters yet, or plain Latin letters
+ * that both Latin alphabets share.
+ */
+export function sourceScriptFor(text: string, current: Script): Script {
+  if (!/\p{L}/u.test(text)) return current;
+  const detected = detectScript(text);
+  const isOldLatin = /sh|ch|[og]['ʻ’‘`ʼ´′]/i.test(text);
+  return current === "latin-new" && detected === "latin-old" && !isOldLatin ? current : detected;
+}
+
+/** The natural target for a source script: Cyrillic ↔ official Latin. */
+export function counterpartScript(s: Script): Script {
+  return s === "cyrillic" ? "latin-old" : "cyrillic";
+}
+
+/**
+ * The direction for a text. The chosen target stays as long as it makes sense;
+ * when the text turns out to be in the other alphabet, the target flips.
+ */
+export function detectDirection(text: string, from: Script, to: Script): { from: Script; to: Script } {
+  const detected = sourceScriptFor(text, from);
+  const familyChanged = (detected === "cyrillic") !== (from === "cyrillic");
+  return { from: detected, to: familyChanged || to === detected ? counterpartScript(detected) : to };
+}
+
+function convertWords(text: string, from: Script, to: Script): string {
+  if (from === "cyrillic") {
+    const latin = cyrillicToLatin(text);
+    return to === "latin-new" ? latinOldToLatinNew(latin) : latin;
+  }
+  if (to === "latin-new") return latinOldToLatinNew(text);
+  const latin = from === "latin-new" ? latinNewToLatinOld(text) : text;
+  return to === "latin-old" ? latin : latinToCyrillic(latin);
+}
 
 export function convertText(text: string, from: Script, to: Script): string {
   if (!text || from === to) return text;
-
-  // 1. From Cyrillic
-  if (from === "cyrillic") {
-    const oldLat = cyrillicToLatin(text);
-    return to === "latin-old" ? oldLat : latinOldToLatinNew(oldLat);
-  }
-
-  // 2. From Latin Old
-  if (from === "latin-old") {
-    if (to === "cyrillic") return latinToCyrillic(text);
-    if (to === "latin-new") return latinOldToLatinNew(text);
-  }
-
-  // 3. From Latin New
-  if (from === "latin-new") {
-    const oldLat = latinNewToLatinOld(text);
-    return to === "latin-old" ? oldLat : latinToCyrillic(oldLat);
-  }
-
-  return text;
+  const source = from === "cyrillic" ? "cyrillic" : "latin";
+  return convertOutsideProtected(joinAccents(text), source, (part) => convertWords(part, from, to));
 }

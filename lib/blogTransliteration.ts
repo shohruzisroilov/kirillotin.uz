@@ -1,7 +1,6 @@
 import React, { cloneElement, isValidElement, ReactNode } from "react";
 import { convertText, Script } from "@/lib/converter";
 import { Locale } from "@/lib/translations";
-import { Post } from "@/lib/posts";
 
 /**
  * Determines which script to use based on the user's active site locale.
@@ -99,19 +98,4 @@ export function transliterateReactNodes(
   }
 
   return node;
-}
-
-/**
- * Returns a transliterated copy of a post's title, description, and keywords.
- */
-export function getTransliteratedPost(post: Post, targetScript: Script) {
-  if (targetScript === "cyrillic") {
-    return post;
-  }
-
-  return {
-    ...post,
-    title: convertText(post.title, "cyrillic", targetScript),
-    description: convertText(post.description, "cyrillic", targetScript),
-  };
 }

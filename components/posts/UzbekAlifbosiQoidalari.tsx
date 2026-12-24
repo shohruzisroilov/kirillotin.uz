@@ -84,9 +84,6 @@ export function UzbekAlifbosiQoidalari() {
         {cyr("бахт")} → {lat("baxt")}, {cyr("маҳалла")} → {lat("mahalla")}.
         Русчадаги каби {cyr("х")} ни {lat("h")} ёки {lat("kh")} деб ёзиш хато.
       </p>
-      <p>
-        <Link href="/blog/x-va-h-farqi">Х ва Ҳ ни қандай ажратиш мумкин</Link>
-      </p>
 
       <h2>{lat("E")} ва {lat("Ye")}</h2>
       <p>
@@ -118,11 +115,6 @@ export function UzbekAlifbosiQoidalari() {
         белгиси эса алоҳида: {cyr("маъно")} → {lat("maʼno")}, {cyr("таълим")} →{" "}
         {lat("taʼlim")}.
       </p>
-      <p>
-        <Link href="/blog/apostrof-qachon-ishlatiladi">
-          Апостроф қачон ишлатилади
-        </Link>
-      </p>
 
       <h2>{lat("Sh, Ch")} ва {lat("Ng")}</h2>
       <p>
@@ -138,7 +130,7 @@ export function UzbekAlifbosiQoidalari() {
 
       <h2>Тайёр матнни ўгириш</h2>
       <p>
-        Матн узун бўлса, <Link href="/kirildan-lotinga">конверторга</Link> қўйинг:
+        Матн узун бўлса, <Link href="/kirildan-lotinga">сайтга</Link> қўйинг:
         жадвалдаги қоидаларни ўзи қўллайди. Кейин исмлар ва чет эл номларини
         кўздан кечиринг, уларда қоидадан ташқари ёзилиш кўп.
       </p>

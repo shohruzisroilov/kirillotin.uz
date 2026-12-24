@@ -22,6 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const hubPages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/vositalar`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${SITE_URL}/loyiha-haqida`, lastModified: new Date("2026-12-25"), changeFrequency: "yearly", priority: 0.5 },
+    { url: `${SITE_URL}/savol-javoblar`, lastModified: new Date("2026-12-25"), changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/maxfiylik`, lastModified: new Date("2026-12-24"), changeFrequency: "yearly", priority: 0.2 },
   ];
 
   const toolPages: MetadataRoute.Sitemap = TOOLS.map((tool) => ({
