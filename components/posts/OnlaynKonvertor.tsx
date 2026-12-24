@@ -57,7 +57,7 @@ export function OnlaynKonvertor() {
 
       <h2>Kirillotin.uz нима қила олади?</h2>
       <ul>
-        <li>матн, <code>.txt</code> ва <code>.docx</code> файлни ўгиради, 10 МБ гача;</li>
+        <li>матн, Word, Excel, PowerPoint ва <code>.txt</code> файлни ўгиради, 10 МБ гача;</li>
         <li>кирил, ҳозирги лотин ва янги лотин орасида ҳар йўналишда ишлайди;</li>
         <li>ёзувни ўзи аниқлайди, хоҳласангиз қўлда танлайсиз;</li>
         <li>матн ва файлни ҳеч қаерга юбормайди;</li>
@@ -65,10 +65,9 @@ export function OnlaynKonvertor() {
         <li>рўйхатдан ўтиш ва тўлов йўқ.</li>
       </ul>
       <p>
-        Қила олмайдиганлари ҳам бор: PDF ва <code>.xlsx</code> файлни
-        тўғридан-тўғри қабул қилмайди, расмдаги матнни ўқимайди. PDF ва Excel
-        учун <Link href="/blog/pdf-va-excel-kiril-lotin-ogirish">айланма йўл</Link>{" "}
-        бор.
+        Қила олмайдиганлари ҳам бор: PDF файлни тўғридан-тўғри қабул
+        қилмайди, расмдаги матнни ўқимайди. PDF учун{" "}
+        <Link href="/blog/pdf-va-excel-kiril-lotin-ogirish">айланма йўл</Link> бор.
       </p>
 
       <h2>Дастур ўрнатиш керакми?</h2>

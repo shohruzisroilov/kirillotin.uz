@@ -55,7 +55,7 @@ export function getSitewideJsonLd() {
         name: SITE_BRAND,
         alternateName: ["Kirillotin.uz", "Кирил Лотин Конвертор"],
         description:
-          "O'zbek tilidagi matn va .docx/.txt fayllarni Kiril va Lotin yozuvlari o'rtasida bepul onlayn konvertatsiya qilish platformasi.",
+          "O'zbek tilidagi matn, Word, Excel, PowerPoint va .txt fayllarni Kiril va Lotin yozuvlari o'rtasida bepul onlayn konvertatsiya qilish platformasi.",
         inLanguage: ["uz", "en", "ru"],
         publisher: {
           "@id": `${SITE_URL}/#org`,
@@ -103,7 +103,7 @@ export function getConverterPageJsonLd({
           "Uzbek Cyrillic to New Latin (2026 law) conversion",
           "Uzbek Latin to Cyrillic conversion",
           "Automatic script detection",
-          "Client-side .txt and .docx file conversion with formatting preserved",
+          "Client-side Word, Excel, PowerPoint and .txt file conversion with formatting and formulas preserved",
           "100% browser-only offline PWA processing",
         ],
         publisher: {

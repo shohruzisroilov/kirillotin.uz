@@ -8,7 +8,7 @@ import { AUTHOR_LINKEDIN, AUTHOR_NAME, AUTHOR_TELEGRAM, SITE_URL } from "@/lib/s
 
 const PATH = "/loyiha-haqida";
 const DESCRIPTION =
-  "Kirillotin.uz — oʻzbekcha matn va Word fayllarni kirill, lotin va yangi lotin alifbosiga oʻgiradigan bepul sayt. Uni kim yaratgani va qanday ishlashi.";
+  "Kirillotin.uz — oʻzbekcha matn, Word va Excel fayllarni kirill, lotin va yangi lotin alifbosiga oʻgiradigan bepul sayt. Uni kim yaratgani va qanday ishlashi.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Loyiha haqida",
@@ -60,7 +60,7 @@ export default function LoyihaHaqidaPage() {
             <ul>
               <li>Matnni yozishingiz bilan oʻgiradi, qaysi harflarda yozilganini oʻzi topadi.</li>
               <li>
-                <Link href="/word-kiril-lotin">Word faylni</Link> oʻgiradi, jadval va rasmlar joyida qoladi. Oddiy matn
+                <Link href="/word-kiril-lotin">Word</Link>, <Link href="/excel-kiril-lotin">Excel</Link> va PowerPoint faylni oʻgiradi, jadval va rasmlar joyida qoladi. Oddiy matn
                 (TXT) faylini ham oʻgiradi.
               </li>
               <li>

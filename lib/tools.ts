@@ -1,6 +1,6 @@
 /**
  * Every standalone tool page. Each one answers a search people already make
- * (see Search Console): a fixed conversion direction, Word files, the new
+ * (see Search Console): a fixed conversion direction, Word and Excel files, the new
  * Latin alphabet, the alphabet table, names, a keyboard and a text check.
  * Titles are written in Uzbek Latin; Cyrillic is derived with the converter.
  */
@@ -8,6 +8,7 @@ export type ToolSlug =
   | "kirildan-lotinga"
   | "lotindan-kirilga"
   | "word-kiril-lotin"
+  | "excel-kiril-lotin"
   | "yangi-lotin-alifbosi"
   | "lotin-alifbosi"
   | "ism-familiya-lotincha"
@@ -54,6 +55,16 @@ export const TOOLS: ToolInfo[] = [
       uz: "Word faylni jadval va rasmlari bilan oʻgiradi",
       ru: "Переводит файл вместе с таблицами и картинками",
       en: "Converts the file with its tables and pictures",
+    },
+  },
+  {
+    slug: "excel-kiril-lotin",
+    sign: "X",
+    name: { uz: "Excel faylni oʻgirish", ru: "Перевод файла Excel", en: "Convert an Excel file" },
+    blurb: {
+      uz: "Jadvalni formula va raqamlari bilan oʻgiradi",
+      ru: "Переводит таблицу, формулы и числа остаются",
+      en: "Converts the table and keeps formulas and numbers",
     },
   },
   {

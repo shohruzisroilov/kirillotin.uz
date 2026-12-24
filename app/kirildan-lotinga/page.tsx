@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo";
 const PATH = "/kirildan-lotinga";
 const TITLE = "Kirildan lotinga oʻgirish onlayn — Кирилдан лотинга";
 const DESCRIPTION =
-  "Kirill yozuvidagi oʻzbekcha matnni lotinga bepul oʻgiring: matn, .txt va Word fayllar. Oʻ, Gʻ, Sh, Ch, Ye va tutuq belgisi qoidaga koʻra yoziladi.";
+  "Kirildan (krilldan) lotinga bepul oʻgiring: matn, Word va Excel fayllar. Oʻ, Gʻ, Sh, Ch, Ye va tutuq belgisi qoidaga koʻra yoziladi. Кирилдан лотинга.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -41,8 +41,8 @@ const FAQS: ToolFaq[] = [
     a: "Soʻz boshida, unli harfdan keyin hamda ъ va ь dan keyin Ye boʻladi: ер → yer. Boshqa joyda E boʻladi: лекин → lekin. Sayt buni oʻzi biladi.",
   },
   {
-    q: "Word faylni ham oʻgirsa boʻladimi?",
-    a: "Ha. «Fayl alifbosini oʻgirish» yozilgan joyni bosib, faylni tanlang. Keyin «Oʻgirish» va «Yuklab olish» tugmalarini bosing. Jadval va rasmlar joyida qoladi.",
+    q: "Word va Excel faylni ham oʻgirsa boʻladimi?",
+    a: "Ha. «Fayl alifbosini oʻgirish» yozilgan joyni bosib, faylni tanlang. Keyin «Oʻgirish» va «Yuklab olish» tugmalarini bosing. Jadval, formula va rasmlar joyida qoladi.",
   },
 ];
 

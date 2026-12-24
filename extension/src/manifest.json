@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Kiril ↔ Lotin — kirillotin.uz",
+  "name": "Kiril lotin: kirillotin.uz",
   "short_name": "Kiril Lotin",
   "version": "1.0.0",
   "description": "Belgilangan oʻzbekcha matnni kirildan lotinga va lotindan kirilga oʻgiradi. Matn hech qayerga yuborilmaydi.",
@@ -8,7 +8,7 @@
   "permissions": ["contextMenus", "scripting", "activeTab"],
   "background": { "service_worker": "background.js" },
   "action": {
-    "default_title": "Kiril ↔ Lotin",
+    "default_title": "Kiril lotin",
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png" }
   },

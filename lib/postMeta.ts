@@ -145,13 +145,12 @@ export const postMeta: PostMeta[] = [
     slug: "pdf-va-excel-kiril-lotin-ogirish",
     title: "PDF файлни кирилдан лотинга ўтказиш йўллари",
     description:
-      "Матнли ва сканерланган PDF, Excel ва PowerPoint матнини кирилдан лотинга ўтказиш тартиби, файл махфийлиги.",
+      "Матнли ва сканерланган PDF ни кирилдан лотинга ўтказиш тартиби, қадамлари ва файл махфийлиги.",
     date: "2026-12-01",
-    updated: "2026-12-21",
+    updated: "2026-12-25",
     readingMinutes: 2,
     keywords: [
       "pdf kiril lotin",
-      "excel kiril lotin",
       "docx kiril lotin",
       "hujjat o'girish onlayn",
       "файлларни кирил лотин ўгириш",
@@ -199,21 +198,6 @@ export const postMeta: PostMeta[] = [
       "ng harfi imlosi",
       "ng harfi bor so'zlar",
       "нг ҳарфи янги алифбода",
-    ],
-  },
-  {
-    slug: "excel-kiril-lotin",
-    title: "Excel жадвални кирилдан лотинга ўтказиш",
-    description:
-      "Excel устунини кирилдан лотинга ўгириш: формула, бошидаги ноллар ва узун рақамларни бузмаслик тартиби.",
-    date: "2026-12-21",
-    readingMinutes: 2,
-    keywords: [
-      "excel kiril lotin",
-      "kiril lotin excel",
-      "excel кирил лотин",
-      "excel kirildan lotinga",
-      "xlsx kiril lotin",
     ],
   },
   {

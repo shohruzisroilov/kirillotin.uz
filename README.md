@@ -1,6 +1,6 @@
 # Kirillotin.uz
 
-O'zbek matni va Word fayllarini kirill, lotin va yangi lotin yozuvlari o'rtasida o'giradigan bepul sayt. Matn va fayllar serverga yuborilmaydi, hammasi brauzerda bajariladi.
+O'zbek matni, Word, Excel va PowerPoint fayllarini kirill, lotin va yangi lotin yozuvlari o'rtasida o'giradigan bepul sayt. Matn va fayllar serverga yuborilmaydi, hammasi brauzerda bajariladi.
 
 **Sayt:** [kirillotin.uz](https://www.kirillotin.uz)
 
@@ -9,7 +9,7 @@ O'zbek matni va Word fayllarini kirill, lotin va yangi lotin yozuvlari o'rtasida
 ## Imkoniyatlar
 
 - Uchala yozuv o'rtasida ikki tomonlama o'girish, yozuvni avtomatik aniqlash
-- `.docx` va `.txt` fayllar, Word formatlashi saqlanadi
+- `.docx`, `.xlsx`, `.pptx` va `.txt` fayllar; ko'rinish va formulalar saqlanadi
 - Ism-familiyani lotincha yozish, o'zbek klaviaturasi, matn tekshirish, so'z sanash
 - O'zbek (lotin va kirill), rus va ingliz tillaridagi interfeys
 - Oflayn ishlash (PWA)
@@ -41,7 +41,7 @@ Sayt http://localhost:3000 manzilida ochiladi. Env fayl kerak emas.
 |---|---|
 | `app/` | Sahifalar, metadata, sitemap |
 | `components/` | Interfeys, vositalar va blog postlari |
-| `lib/` | O'girish mantig'i (`converter.ts`, [qoidalar](docs/konvertatsiya.md)), Word fayllar (`utils.ts`), tarjimalar |
+| `lib/` | O'girish mantig'i (`converter.ts`, [qoidalar](docs/konvertatsiya.md)), fayllar (`files.ts`), tarjimalar |
 | `extension/` | Chrome kengaytmasi, yig'ish: `node extension/build.mjs` |
 | `tests/` | Testlar |
 

@@ -34,11 +34,11 @@ const FAQS: ToolFaq[] = [
   },
   {
     q: "Qanday fayllar toʻgʻri keladi?",
-    a: "Oxiri .docx yoki .txt boʻlgan, 10 MB gacha fayllar. Eski .doc faylni avval Word dasturida oching va «Boshqa nom bilan saqlash» orqali .docx qilib saqlang.",
+    a: "Word (.docx), Excel (.xlsx), PowerPoint (.pptx) va .txt fayllar, 10 MB gacha. Eski .doc faylni avval Word dasturida oching va «Boshqa nom bilan saqlash» orqali .docx qilib saqlang.",
   },
   {
-    q: "PDF yoki Excel faylni oʻgirsa boʻladimi?",
-    a: "Yoʻq, lekin boshqa yoʻli bor. PDF faylni Word dasturida ochib, .docx qilib saqlang. Excel jadvalidan esa nusxa olib, matn oynasiga qoʻying.",
+    q: "PDF faylni oʻgirsa boʻladimi?",
+    a: "Toʻgʻridan-toʻgʻri yoʻq, lekin yoʻli bor. PDF faylni Word dasturida oching, .docx qilib saqlang va shu yerga yuklang.",
   },
 ];
 
@@ -68,7 +68,7 @@ export default function WordKirilLotinPage() {
               Е baʼzan E, baʼzan Ye boʻladi. Bu sayt soʻzga butunligicha qaraydi va toʻgʻri harfni qoʻyadi.
             </p>
             <p>
-              Faqat matn boʻlsa, <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasini oching.
+              Jadval uchun <Link href="/excel-kiril-lotin">Excel faylni oʻgirish</Link> sahifasi bor. Faqat matn boʻlsa, <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasini oching.
             </p>
           </>
         }

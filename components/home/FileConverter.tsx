@@ -7,18 +7,12 @@ import { useToast } from "@/components/ToastContext";
 import { useScriptLabel } from "@/components/home/DirectionPicker";
 import { track } from "@/lib/analytics";
 import { type Script, convertText, detectDirection } from "@/lib/converter";
-import {
-  convertDocx,
-  downloadBlob,
-  extractTextFromDocx,
-  extractTextFromTxt,
-  isValidFileSize,
-  isValidFileType,
-  transformLongText,
-} from "@/lib/utils";
+import { FILE_KINDS, type FileKind, convertFile, fileKind, isValidFileSize, readFileText } from "@/lib/files";
+import { downloadBlob } from "@/lib/utils";
 
 interface ChosenFile {
   file: File;
+  kind: FileKind;
   /** Used to detect the script. Never shown. */
   text: string;
 }
@@ -26,6 +20,7 @@ interface ChosenFile {
 interface ReadyFile {
   blob: Blob;
   name: string;
+  kind: FileKind;
   from: Script;
   to: Script;
 }
@@ -40,8 +35,6 @@ interface FileConverterProps {
 
 /** Lets the browser draw the spinner before a big file keeps it busy. */
 const nextPaint = () => new Promise<void>((resolve) => setTimeout(resolve, 50));
-
-const isDocxFile = (file: File) => file.name.toLowerCase().endsWith(".docx");
 
 const fileSize = (bytes: number) =>
   bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
@@ -86,19 +79,20 @@ export function FileConverter({ onSuccess, direction, dropped }: FileConverterPr
 
   const load = useCallback(
     (file: File) => {
-      if (!isValidFileType(file)) return addToast(t("uploaderErrFormat"), "error");
+      const kind = fileKind(file);
+      if (!kind) return addToast(t("uploaderErrFormat"), "error");
       if (!isValidFileSize(file)) return addToast(t("uploaderErrSize"), "error");
       void run(async () => {
         let text: string;
         try {
-          text = isDocxFile(file) ? await extractTextFromDocx(file) : await extractTextFromTxt(file);
+          text = await readFileText(file, kind);
         } catch {
           return addToast(t("uploaderErrRead"), "error");
         }
         if (!text.trim()) return addToast(t("uploaderErrEmpty"), "error");
-        track("file_upload", { format: isDocxFile(file) ? "docx" : "txt" });
+        track("file_upload", { format: kind });
         setConverted(null);
-        setChosen({ file, text });
+        setChosen({ file, kind, text });
       });
     },
     [addToast, t, run]
@@ -119,14 +113,10 @@ export function FileConverter({ onSuccess, direction, dropped }: FileConverterPr
   const convert = () =>
     chosen &&
     void run(async () => {
-      const { file, text } = chosen;
-      const transform = (s: string) => convertText(s, from, to);
-      const docx = isDocxFile(file);
-      const blob = docx
-        ? await convertDocx(file, transform)
-        : new Blob([await transformLongText(text, transform)], { type: "text/plain;charset=utf-8" });
-      const name = `${file.name.replace(/\.[^/.]+$/, "")}_converted.${docx ? "docx" : "txt"}`;
-      setConverted({ blob, name, from, to });
+      const { file, kind } = chosen;
+      const blob = await convertFile(file, kind, (s) => convertText(s, from, to));
+      const name = `${file.name.replace(/\.[^/.]+$/, "")}_converted.${kind}`;
+      setConverted({ blob, name, kind, from, to });
     });
 
   /** Saves the file and goes back to the start. The message can save it once more. */
@@ -134,7 +124,7 @@ export function FileConverter({ onSuccess, direction, dropped }: FileConverterPr
     if (!ready) return;
     const save = () => downloadBlob(ready.blob, ready.name);
     save();
-    track("download_result", { format: ready.name.endsWith(".docx") ? "docx" : "txt", from, to });
+    track("download_result", { format: ready.kind, from, to });
     addToast(t("fileSaved"), "success", { duration: 6000, action: { label: t("fileAgain"), onClick: save } });
     reset();
     onSuccess?.();
@@ -144,7 +134,7 @@ export function FileConverter({ onSuccess, direction, dropped }: FileConverterPr
     <input
       ref={pickerRef}
       type="file"
-      accept=".txt,.docx"
+      accept={FILE_KINDS.map((kind) => `.${kind}`).join(",")}
       className="hidden"
       onChange={(e) => {
         const file = e.target.files?.[0];

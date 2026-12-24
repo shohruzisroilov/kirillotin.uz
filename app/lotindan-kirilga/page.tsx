@@ -86,7 +86,7 @@ export default function LotindanKirilgaPage() {
             </ul>
             <p>
               Kirillni lotinga oʻgirish uchun <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasini,
-              fayl uchun <Link href="/word-kiril-lotin">Word faylni oʻgirish</Link> sahifasini oching.
+              fayl uchun <Link href="/word-kiril-lotin">Word</Link> yoki <Link href="/excel-kiril-lotin">Excel</Link> sahifasini oching.
             </p>
           </>
         }

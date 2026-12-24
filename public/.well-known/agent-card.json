@@ -15,8 +15,8 @@
     {
       "id": "uzbek-cyrillic-latin-transliteration",
       "name": "Uzbek Cyrillic ↔ Latin Transliteration",
-      "description": "Bidirectional conversion across Uzbek Cyrillic, Traditional Latin (1995), and New Latin (2026 law) for text, .txt, and .docx documents.",
-      "tags": ["uzbek", "cyrillic", "latin", "transliteration", "docx"]
+      "description": "Bidirectional conversion across Uzbek Cyrillic, Traditional Latin (1995), and New Latin (2026 law) for text, .txt, .docx, .xlsx, and .pptx files.",
+      "tags": ["uzbek", "cyrillic", "latin", "transliteration", "docx", "xlsx", "pptx"]
     }
   ]
 }

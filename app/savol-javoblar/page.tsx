@@ -10,7 +10,7 @@ const PATH = "/savol-javoblar";
 export const metadata: Metadata = buildPageMetadata({
   title: "Savol-javoblar",
   description:
-    "Kirillotin.uz haqida savollar: saytdan qanday foydalaniladi, Word fayl qanday oʻgiriladi, matningizni kim koʻradi, lotin bilan yangi lotinning farqi nima.",
+    "Kirillotin.uz haqida savollar: saytdan qanday foydalaniladi, Word va Excel fayl qanday oʻgiriladi, matningizni kim koʻradi, lotin bilan yangi lotinning farqi nima.",
   path: PATH,
   alternateLocales: [],
 });

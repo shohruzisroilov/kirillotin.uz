@@ -19,16 +19,16 @@
     shadow.innerHTML = `
       <style>
         .box{width:min(420px,calc(100vw - 32px));font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-          background:#fbfaf7;color:#1c1b19;border:1px solid #d9d6cc;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18);overflow:hidden}
-        .head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #e7e4dc;font-weight:600;font-size:13px}
+          background:#fff;color:#101a33;border:1px solid #b9c6e6;border-radius:14px;overflow:hidden}
+        .head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #d8e0f0;font-weight:600;font-size:13px}
         .text{max-height:240px;overflow:auto;padding:12px 14px;white-space:pre-wrap;word-break:break-word}
-        .foot{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px;border-top:1px solid #e7e4dc}
-        button{font:inherit;font-size:14px;font-weight:600;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid #d9d6cc;background:#fff;color:#1c1b19}
-        .primary{background:#1450e6;border-color:#1450e6;color:#fff}
-        a{color:#1450e6;font-size:12px;text-decoration:none}
+        .foot{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px;border-top:1px solid #d8e0f0}
+        button{font:inherit;font-size:14px;font-weight:600;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid #d8e0f0;background:#fff;color:#101a33}
+        .primary{background:#0c49f2;border-color:#0c49f2;color:#fff}
+        a{color:#0c49f2;font-size:12px;text-decoration:none}
       </style>
-      <div class="box" role="dialog" aria-label="Kiril ↔ Lotin">
-        <div class="head"><span>Kiril ↔ Lotin</span><a href="https://www.kirillotin.uz" target="_blank" rel="noopener">kirillotin.uz</a></div>
+      <div class="box" role="dialog" aria-label="Kiril lotin">
+        <div class="head"><span>Kiril lotin</span><a href="https://www.kirillotin.uz" target="_blank" rel="noopener">kirillotin.uz</a></div>
         <div class="text"></div>
         <div class="foot"><button class="close" type="button">Yopish</button><button class="primary copy" type="button">Nusxa olish</button></div>
       </div>`;

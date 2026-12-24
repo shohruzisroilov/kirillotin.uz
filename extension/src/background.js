@@ -9,7 +9,7 @@ const MENU = [
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({ id: "root", title: "Kiril ↔ Lotin", contexts: ["selection", "editable"] });
+    chrome.contextMenus.create({ id: "root", title: "Kiril lotin", contexts: ["selection", "editable"] });
     for (const item of MENU) {
       chrome.contextMenus.create({ id: item.id, parentId: "root", title: item.title, contexts: ["selection", "editable"] });
     }

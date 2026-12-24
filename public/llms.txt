@@ -1,13 +1,13 @@
 # Kirillotin.uz — Uzbek Cyrillic ↔ Latin Transliteration Converter
 
-> Free, instant, 100% browser-based Uzbek Cyrillic and Latin transliteration tool supporting plain text, `.txt`, and formatted Microsoft Word (`.docx`) documents without server uploads.
+> Free, instant, 100% browser-based Uzbek Cyrillic and Latin transliteration tool supporting plain text, `.txt`, Word (`.docx`), Excel (`.xlsx`) and PowerPoint (`.pptx`) files without server uploads.
 
 ## Core Pages
-- [Uzbek Home (Kiril ↔ Lotin)](https://www.kirillotin.uz/): Primary online converter for Uzbek text, `.txt`, and `.docx` files.
+- [Uzbek Home (Kiril ↔ Lotin)](https://www.kirillotin.uz/): Primary online converter for Uzbek text, `.txt`, `.docx`, `.xlsx`, and `.pptx` files.
 - [English Converter](https://www.kirillotin.uz/en): Uzbek Cyrillic to Latin and Latin to Cyrillic converter in English.
 - [Russian Converter](https://www.kirillotin.uz/ru): Конвертер узбекской кириллицы в латиницу на русском языке.
 - [Uzbek Cyrillic Converter](https://www.kirillotin.uz/uz-cyrl): Кирилдан лотинга ва лотиндан кирилга — the converter with an Uzbek Cyrillic interface.
-- [Blog & Guides](https://www.kirillotin.uz/blog): 24 guides on Uzbek orthography, the new alphabet, apostrophe rules, X vs H, keyboards, and file conversion.
+- [Blog & Guides](https://www.kirillotin.uz/blog): 13 guides on Uzbek orthography, the new alphabet, apostrophe rules, X vs H, keyboards, and file conversion.
 - [About the project](https://www.kirillotin.uz/loyiha-haqida): What Kirillotin.uz is, what it can do, how it treats user text, and who made it (opened in 2026).
 - [Questions and answers](https://www.kirillotin.uz/savol-javoblar): How to use the converter, Word files, privacy, price, and how the new Latin alphabet differs.
 - [Author — Shohruz Isroilov (LinkedIn)](https://www.linkedin.com/in/shohruzisroilov/): Creator and technical reviewer of all guides.
@@ -17,6 +17,7 @@
 - [Cyrillic to Latin](https://www.kirillotin.uz/kirildan-lotinga): Converter preset to Cyrillic → Latin, with letter-by-letter rules.
 - [Latin to Cyrillic](https://www.kirillotin.uz/lotindan-kirilga): Converter preset to Latin → Cyrillic; any apostrophe variant in Oʻ/Gʻ is accepted.
 - [Word (.docx) Cyrillic ↔ Latin](https://www.kirillotin.uz/word-kiril-lotin): Convert a Word document while keeping its formatting.
+- [Excel (.xlsx) Cyrillic ↔ Latin](https://www.kirillotin.uz/excel-kiril-lotin): Convert a whole workbook; formulas, number formats, leading zeros, filters and charts keep working.
 - [New Latin alphabet (in force from 22 April 2027)](https://www.kirillotin.uz/yangi-lotin-alifbosi): Convert to Ö, Ğ, Ş, Ç and see which letters change.
 - [Uzbek Latin alphabet table](https://www.kirillotin.uz/lotin-alifbosi): All 35 Cyrillic letters with current Latin and new Latin equivalents and examples.
 - [Names in Latin](https://www.kirillotin.uz/ism-familiya-lotincha): Write a full name in Latin, UPPERCASE, apostrophe-free and Cyrillic forms.
@@ -30,8 +31,9 @@
 - **New Uzbek Latin (2026 law, in force from 22 April 2027)** (`Yangi lotin`: Ö, Ğ, Ş, Ç)
 
 ## Key Capabilities
-- **100% Client-Side Privacy:** All text and `.docx`/`.txt` processing runs locally in JavaScript; no text or files are uploaded to any server.
+- **100% Client-Side Privacy:** All text and file processing runs locally in JavaScript; no text or files are uploaded to any server.
 - **Formatting-Preserving DOCX:** Uses JSZip to transliterate `.docx` XML text nodes while keeping fonts, colors, tables, and layout intact.
+- **Working Excel Files:** Cell text and the words inside formulas change together, so lookups, COUNTIF and tables still count correctly. Sheet names stay as they are.
 - **Auto Script Detection:** Automatically identifies Cyrillic vs Latin input and selects the target script.
 - **Offline PWA:** Installable progressive web app with offline conversion support.
 
@@ -39,11 +41,10 @@
 - [Uzbek Latin Alphabet Rules](https://www.kirillotin.uz/blog/uzbek-alifbosi-qoidalari)
 - [New Uzbek Alphabet: signed law, in force from 22 April 2027](https://www.kirillotin.uz/blog/yangi-lotin-alifbosi-islohoti)
 - [Typing Oʻ and Gʻ on Uzbek Keyboards](https://www.kirillotin.uz/blog/ozbek-klaviaturasi-o-va-g-yozish)
-- [Converting PDF, Excel, and Word Files](https://www.kirillotin.uz/blog/pdf-va-excel-kiril-lotin-ogirish)
+- [Converting PDF Files](https://www.kirillotin.uz/blog/pdf-va-excel-kiril-lotin-ogirish)
 - [New Alphabet: Do Passports and ID Cards Need Replacing?](https://www.kirillotin.uz/blog/yangi-alifbo-hujjatlar-almashtiriladimi)
 - [Typing Ö, Ğ, Ş, Ç on Phone and Computer](https://www.kirillotin.uz/blog/yangi-alifbo-klaviatura-telefon-kompyuter)
 - [How Ng Is Written in the New Alphabet](https://www.kirillotin.uz/blog/ng-harfi-yangi-alifboda)
-- [Converting Excel Columns Without Breaking Formulas](https://www.kirillotin.uz/blog/excel-kiril-lotin)
 - [Words and Names With the Tutuq Belgisi](https://www.kirillotin.uz/blog/tutuq-belgisi-bor-sozlar)
 - [Do You Need to Download a Converter Program?](https://www.kirillotin.uz/blog/kiril-lotin-dasturi-yuklab-olish)
 - [Full Reference](https://www.kirillotin.uz/llms-full.txt)

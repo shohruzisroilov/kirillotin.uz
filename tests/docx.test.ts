@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { convertText } from "../lib/converter.ts";
-import { transformLongText, transformWordXml } from "../lib/utils.ts";
+import { transformLongText, transformWordXml } from "../lib/files.ts";
 
 const c2l = (t: string) => convertText(t, "cyrillic", "latin-old");
 const l2c = (t: string) => convertText(t, "latin-old", "cyrillic");

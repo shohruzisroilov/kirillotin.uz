@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
     return Object.entries({
       "word-kiril-lotin-otkazish": "/word-kiril-lotin",
       "docx-faylni-konvertatsiya-qilish": "/word-kiril-lotin",
+      "excel-kiril-lotin": "/excel-kiril-lotin",
       "kiril-lotin-tarix-farqi": "/blog/kiril-lotin-nima-farqi",
       "apostrof-qachon-ishlatiladi": "/blog/uzbek-alifbosi-qoidalari",
       "x-va-h-farqi": "/blog/uzbek-alifbosi-qoidalari",
