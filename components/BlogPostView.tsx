@@ -30,8 +30,6 @@ interface BlogPostViewProps {
 }
 
 const ARTICLE_ID = "article-body";
-const EDITORIAL_NOTE_CYR =
-  "Мақола AI ёрдамида тайёрланган. Имло қоидалари ва амалий маълумотларни Шоҳруз Исроилов текширган.";
 
 export function BlogPostView(props: BlogPostViewProps) {
   return (
@@ -74,13 +72,6 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
       addToast(t("toastCopyError"), "error");
     }
   };
-
-  const note =
-    locale === "en"
-      ? "Editorial note: this guide was prepared with AI assistance and reviewed by Shohruz Isroilov for Uzbek orthography and practical accuracy."
-      : locale === "ru"
-      ? "Примечание редакции: материал подготовлен с помощью ИИ и проверен автором, Шохрузом Исроиловым, на соответствие правилам узбекской орфографии."
-      : inScript(EDITORIAL_NOTE_CYR, script);
 
   return (
     <>
@@ -166,11 +157,6 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
             >
               {bodies[script]}
             </article>
-
-            {/* How the article was made; the author is named at the top. */}
-            <footer className="max-w-prose mt-14 pt-8 border-t border-slate-200 dark:border-slate-800">
-              <p className="text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">{note}</p>
-            </footer>
           </div>
         </div>
 
