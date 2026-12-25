@@ -38,7 +38,7 @@ const FAQS: ToolFaq[] = [
   },
   {
     q: "Matnim saqlanadimi?",
-    a: "Yoʻq, hech qayerga yuborilmaydi ham.",
+    a: "Yoʻq. Matn saqlanmaydi va hech qayerga yuborilmaydi.",
   },
 ];
 

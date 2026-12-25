@@ -14,6 +14,7 @@ import { AUTHOR_LINKEDIN, AUTHOR_NAME } from "@/lib/site";
 import { CONTAINER, PageBand, WITH_ASIDE } from "@/components/home/PageBand";
 import { SiteShell } from "@/components/home/SiteShell";
 import { useHomeAnchors } from "@/components/home/useHomeAnchors";
+import { PostCard, PostTopic } from "@/components/blog/PostCard";
 import { ScriptSwitch } from "@/components/blog/ScriptSwitch";
 import { QuickConvert } from "@/components/blog/QuickConvert";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
@@ -82,7 +83,8 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
           title={title}
           lead={description}
           top={
-        <nav aria-label="Breadcrumb" className="mb-5">
+            <>
+        <nav aria-label={t("navPath")} className="mb-5">
           <ol className="flex items-center gap-1.5 text-base text-white/90 min-w-0">
             <li>
               <Link href={homeHref} className="underline-offset-4 hover:underline">
@@ -99,29 +101,31 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
             </li>
           </ol>
         </nav>
+              <div className="mb-3">
+                <PostTopic post={post} onBlue />
+              </div>
+            </>
           }
         />
         <div className={CONTAINER}>
 
-          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-base text-slate-600 dark:text-slate-400 tabular">
-            <time dateTime={post.date}>{date}</time>
-            {post.updated && (
-              <>
-                <span>
-                  {t("blogUpdated")}{" "}
-                  <time dateTime={post.updated}>{formatPostDate(post.updated, locale, script)}</time>
-                </span>
-              </>
-            )}
-          </p>
-
         {/* Byline + reading controls */}
-        <div className="mt-4 pb-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-6 pb-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
           <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener noreferrer author" className="group flex items-center gap-3 min-w-0">
             <span aria-hidden className="w-10 h-10 rounded-full bg-primary-600 text-white font-semibold text-sm flex items-center justify-center flex-shrink-0">
               SI
             </span>
-            <span className="min-w-0 text-base font-medium text-slate-900 dark:text-slate-50 group-hover:underline underline-offset-4">{AUTHOR_NAME}</span>
+            <span className="min-w-0 text-[15px] leading-snug text-slate-600 dark:text-slate-400">
+              <span className="block text-base font-medium text-slate-900 dark:text-slate-50 group-hover:underline underline-offset-4">{AUTHOR_NAME}</span>
+              <span className="flex flex-wrap gap-x-4">
+                <time dateTime={post.date}>{date}</time>
+                {post.updated && (
+                  <span>
+                    {t("blogUpdated")} <time dateTime={post.updated}>{formatPostDate(post.updated, locale, script)}</time>
+                  </span>
+                )}
+              </span>
+            </span>
           </a>
           <div className="flex items-center gap-2 max-w-full">
             <ScriptSwitch value={script} onChange={setManualScript} className="max-w-full overflow-x-auto scrollbar-none" />
@@ -178,13 +182,7 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
             </div>
             <div className="mt-5 sm:mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {related.slice(0, 3).map((rel) => (
-                <article key={rel.slug} className="card group relative p-5 sm:p-6 hover:border-primary-400 dark:hover:border-primary-500 smooth-transition">
-                  <h3 className="text-xl leading-snug font-semibold text-slate-900 dark:text-slate-50">
-                    <Link href={`/blog/${rel.slug}`} className="after:absolute after:inset-0 after:rounded-2xl group-hover:text-primary-700 dark:group-hover:text-primary-300 smooth-transition">
-                      {inScript(rel.title, script)}
-                    </Link>
-                  </h3>
-                </article>
+                <PostCard key={rel.slug} post={rel} script={script} />
               ))}
             </div>
           </section>

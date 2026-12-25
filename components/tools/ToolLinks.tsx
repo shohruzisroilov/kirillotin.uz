@@ -10,7 +10,12 @@ import { TOOLS, type ToolGroup, type ToolInfo, type ToolSlug } from "@/lib/tools
 export function toolText(tool: ToolInfo, field: "name" | "blurb", locale: Locale): string {
   if (locale === "ru") return tool[field].ru;
   if (locale === "en") return tool[field].en;
-  if (locale === "uz-cyr") return convertText(tool[field].uz, "latin-old", "cyrillic");
+  // Program names stay in Latin, as in every other Cyrillic text of the site.
+  if (locale === "uz-cyr")
+    return tool[field].uz
+      .split(/(Word|Excel)/)
+      .map((part) => (/^(Word|Excel)$/.test(part) ? part : convertText(part, "latin-old", "cyrillic")))
+      .join("");
   return tool[field].uz;
 }
 
@@ -51,7 +56,7 @@ export function ToolCard({ slug }: { slug: ToolSlug }) {
 const GROUPS: { id: ToolGroup; title: Record<Locale, string> }[] = [
   { id: "text", title: { "uz-lat": "Matn uchun", "uz-cyr": "Матн учун", ru: "Для текста", en: "For text" } },
   { id: "file", title: { "uz-lat": "Fayl uchun", "uz-cyr": "Файл учун", ru: "Для файлов", en: "For files" } },
-  { id: "write", title: { "uz-lat": "Yozishga yordam", "uz-cyr": "Ёзишга ёрдам", ru: "Помощь в письме", en: "Help with writing" } },
+  { id: "write", title: { "uz-lat": "Yozishga yordam", "uz-cyr": "Ёзишга ёрдам", ru: "Помощь с текстом", en: "Writing help" } },
 ];
 
 /** Every tool, by the job it is for: the /vositalar page. */

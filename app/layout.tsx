@@ -6,6 +6,7 @@ import { ToastContainer } from "@/components/ToastContainer";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/components/LanguageContext";
 import { PWAHandler } from "@/components/PWAHandler";
+import { SkipLink } from "@/components/SkipLink";
 import { getSitewideJsonLd } from "@/lib/schema";
 import { TAKE_SHARED_TEXT_SCRIPT } from "@/lib/shareLink";
 import {
@@ -43,7 +44,7 @@ export const viewport: Viewport = {
 
 const DEFAULT_TITLE = "Kiril Lotin Konvertor — Lotin Kiril Onlayn | Kirillotin.uz";
 const DEFAULT_DESCRIPTION =
-  "Kiril lotin konvertor: kirildan lotinga va lotindan kirilga bepul o'girish. Matn, .txt va .docx fayllarni tez aylantiring.";
+  "Oʻzbekcha matn, Word, Excel va PowerPoint fayllarni kirildan lotinga va lotindan kirilga bepul oʻgiring. Roʻyxatdan oʻtish shart emas.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -165,14 +166,9 @@ export default function RootLayout({
         )}
       </head>
       <body className="font-sans bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased min-h-screen w-full max-w-full overflow-x-clip">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-primary-700 focus:rounded-lg focus:shadow-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
-        >
-          Asosiy qismga oʻtish
-        </a>
         <ThemeProvider>
           <LanguageProvider>
+            <SkipLink />
             <ToastProvider>
               {children}
               <PWAHandler />

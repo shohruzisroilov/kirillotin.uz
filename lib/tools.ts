@@ -35,22 +35,22 @@ export const TOOLS: ToolInfo[] = [
     slug: "kirildan-lotinga",
     group: "text",
     sign: "Qq",
-    name: { uz: "Kirildan lotinga", ru: "Кириллица в латиницу", en: "Cyrillic to Latin" },
+    name: { uz: "Kirilldan lotinga", ru: "С кириллицы на латиницу", en: "Cyrillic to Latin" },
     blurb: {
       uz: "Kirill harfli matnni lotinga oʻgiradi",
-      ru: "Меняет кириллицу на латиницу",
-      en: "Changes Cyrillic text to Latin",
+      ru: "Переводит текст с кириллицы на латиницу",
+      en: "Converts Cyrillic text to Latin",
     },
   },
   {
     slug: "lotindan-kirilga",
     group: "text",
     sign: "Ққ",
-    name: { uz: "Lotindan kirilga", ru: "Латиница в кириллицу", en: "Latin to Cyrillic" },
+    name: { uz: "Lotindan kirillga", ru: "С латиницы на кириллицу", en: "Latin to Cyrillic" },
     blurb: {
       uz: "Lotin harfli matnni kirillga oʻgiradi",
-      ru: "Меняет латиницу на кириллицу",
-      en: "Changes Latin text to Cyrillic",
+      ru: "Переводит текст с латиницы на кириллицу",
+      en: "Converts Latin text to Cyrillic",
     },
   },
   {
@@ -60,7 +60,7 @@ export const TOOLS: ToolInfo[] = [
     name: { uz: "Word faylni oʻgirish", ru: "Перевод файла Word", en: "Convert a Word file" },
     blurb: {
       uz: "Word faylni jadval va rasmlari bilan oʻgiradi",
-      ru: "Переводит файл вместе с таблицами и картинками",
+      ru: "Переводит файл вместе с таблицами и изображениями",
       en: "Converts the file with its tables and pictures",
     },
   },
@@ -71,7 +71,7 @@ export const TOOLS: ToolInfo[] = [
     name: { uz: "Excel faylni oʻgirish", ru: "Перевод файла Excel", en: "Convert an Excel file" },
     blurb: {
       uz: "Jadvalni formula va raqamlari bilan oʻgiradi",
-      ru: "Переводит таблицу, формулы и числа остаются",
+      ru: "Переводит таблицу, сохраняя формулы и числа",
       en: "Converts the table and keeps formulas and numbers",
     },
   },
@@ -82,15 +82,15 @@ export const TOOLS: ToolInfo[] = [
     name: { uz: "Yangi lotin alifbosi", ru: "Новая латиница", en: "New Latin alphabet" },
     blurb: {
       uz: "Matnni yangi Ö, Ğ, Ş, Ç harflariga oʻgiradi",
-      ru: "Меняет текст на новые буквы Ö, Ğ, Ş, Ç",
-      en: "Changes text to the new letters Ö, Ğ, Ş, Ç",
+      ru: "Переводит текст на новый алфавит с буквами Ö, Ğ, Ş, Ç",
+      en: "Converts text to the new letters Ö, Ğ, Ş, Ç",
     },
   },
   {
     slug: "lotin-alifbosi",
     group: "write",
     sign: "Aa",
-    name: { uz: "Lotin alifbosi jadvali", ru: "Таблица букв", en: "Letter table" },
+    name: { uz: "Lotin alifbosi jadvali", ru: "Таблица латинского алфавита", en: "Latin alphabet table" },
     blurb: {
       uz: "Hamma harflar bitta jadvalda, misollari bilan",
       ru: "Все буквы в одной таблице, с примерами",
@@ -115,8 +115,8 @@ export const TOOLS: ToolInfo[] = [
     name: { uz: "Oʻzbek klaviaturasi", ru: "Узбекская клавиатура", en: "Uzbek keyboard" },
     blurb: {
       uz: "Klaviaturangizda yoʻq harflarni bosib yozasiz",
-      ru: "Нажимайте буквы, которых нет на клавиатуре",
-      en: "Click the letters your keyboard does not have",
+      ru: "Для букв, которых нет на вашей клавиатуре",
+      en: "For letters your keyboard does not have",
     },
   },
   {
@@ -126,19 +126,19 @@ export const TOOLS: ToolInfo[] = [
     name: { uz: "Matnni tekshirish", ru: "Проверка текста", en: "Text check" },
     blurb: {
       uz: "Matndagi aralash harf va notoʻgʻri belgilarni tuzatadi",
-      ru: "Находит и исправляет перепутанные буквы",
-      en: "Finds and fixes mixed-up letters",
+      ru: "Исправляет буквы из другого алфавита и неверные апострофы",
+      en: "Fixes letters from the wrong alphabet and wrong apostrophes",
     },
   },
   {
     slug: "soz-sanash",
     group: "write",
     sign: "123",
-    name: { uz: "Soʻz va belgi sanash", ru: "Подсчёт слов", en: "Word counter" },
+    name: { uz: "Soʻz va belgi sanash", ru: "Подсчёт слов и символов", en: "Word and character counter" },
     blurb: {
-      uz: "Matnda nechta soʻz va harf borligini sanaydi",
-      ru: "Считает, сколько в тексте слов и букв",
-      en: "Counts the words and letters in your text",
+      uz: "Matnda nechta soʻz va belgi borligini sanaydi",
+      ru: "Считает, сколько в тексте слов и символов",
+      en: "Counts the words and characters in your text",
     },
   },
 ];

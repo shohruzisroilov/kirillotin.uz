@@ -82,7 +82,7 @@ export function OzbekKlaviaturasi() {
       <h2>Матн аллақачон аралаш ёзилган бўлса</h2>
       <p>
         Қайта ёзиш шарт эмас. Матнни{" "}
-        <Link href="/matn-tekshirish">матн текшируви</Link> саҳифасига қўйинг. У{" "}
+        <Link href="/matn-tekshirish">матнни текшириш</Link> саҳифасига қўйинг. У{" "}
         <code>o`</code>, <code>o&apos;</code> каби ёзувларни топади ва{" "}
         {lat("oʻ")} га алмаштириб беради.
       </p>

@@ -5,7 +5,8 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { postMeta as posts } from "@/lib/postMeta";
-import { convertText } from "@/lib/converter";
+import { targetScriptFromLocale } from "@/lib/blogTransliteration";
+import { PostCard } from "@/components/blog/PostCard";
 import { homeFaqs, translations } from "@/lib/translations";
 
 /* ── Section heading ──────────────────────────────────────────────── */
@@ -88,28 +89,16 @@ const FEATURED = ["uzbek-alifbosi-qoidalari", "yangi-lotin-alifbosi-islohoti", "
 
 export function BlogTeaser() {
   const { t, locale } = useLanguage();
-  const latin = locale === "uz-lat" || locale === "en";
-  const inScript = (text: string) => (latin ? convertText(text, "cyrillic", "latin-old") : text);
+  const script = targetScriptFromLocale(locale);
 
   return (
     <section aria-labelledby="blog-heading">
       <SectionHeader id="blog-heading" title={t("blogTitle")} href="/blog" more={t("blogViewAll")} />
-      <div className="mt-5 sm:mt-6 grid md:grid-cols-3 gap-4 sm:gap-5">
+      <div className="mt-5 sm:mt-6 grid lg:grid-cols-3 gap-4 sm:gap-5">
         {FEATURED.map((slug) => {
           const post = posts.find((p) => p.slug === slug);
           if (!post) return null;
-          return (
-            <article key={slug} className="card group relative overflow-hidden hover:border-primary-400 dark:hover:border-primary-500 smooth-transition">
-              <div className="p-5 sm:p-6">
-                <h3 className="text-xl leading-snug font-semibold text-slate-900 dark:text-slate-50 group-hover:text-primary-700 dark:group-hover:text-primary-300 smooth-transition">
-                  <Link href={`/blog/${slug}`} className="after:absolute after:inset-0 after:rounded-2xl">
-                    {inScript(post.title)}
-                  </Link>
-                </h3>
-                <p className="mt-2.5 text-base leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-3">{inScript(post.description)}</p>
-              </div>
-            </article>
-          );
+          return <PostCard key={slug} post={post} script={script} />;
         })}
       </div>
     </section>

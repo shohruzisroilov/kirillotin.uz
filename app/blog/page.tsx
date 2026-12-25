@@ -4,9 +4,9 @@ import { BlogIndexView } from "@/components/BlogIndexView";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "O'zbek tili va Kiril Lotin qoidalari blogi | Kirillotin.uz",
+  title: "Kirill va lotinda toʻgʻri yozish: maqolalar | Kirillotin.uz",
   description:
-    "Kiril va lotin yozuvi qoidalari, apostrof, X va H farqi hamda Word (.docx) hujjatlarni o'girish bo'yicha qo'llanmalar.",
+    "Kirill va lotin yozuvi qoidalari, yangi alifbo, tutuq belgisi, oʻzbek klaviaturasi hamda Word va PDF fayllarni oʻgirish haqida maqolalar.",
   path: "/blog",
   useAbsoluteTitle: true,
   keywords: [

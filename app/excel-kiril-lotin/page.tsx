@@ -48,7 +48,7 @@ export default function ExcelKirilLotinPage() {
       <JsonLd
         data={getToolPageJsonLd({
           path: PATH,
-          name: "Excel faylni kiril-lotinga oʻgirish",
+          name: "Excel faylni kirilldan lotinga oʻgirish",
           description: DESCRIPTION,
           breadcrumb: "Excel fayl (.xlsx)",
           faqs: FAQS,
@@ -56,7 +56,7 @@ export default function ExcelKirilLotinPage() {
       />
       <ToolPageLayout
         breadcrumb="Excel fayl (.xlsx)"
-        title="Excel faylni kirildan lotinga oʻgirish"
+        title="Excel faylni kirilldan lotinga oʻgirish"
         tool={<ConverterTool from="cyrillic" to="latin-old" fileFirst="xlsx" />}
         faqs={FAQS}
         article={
@@ -67,7 +67,7 @@ export default function ExcelKirilLotinPage() {
             </p>
             <h2>Yuklab olgach, nimani tekshirish kerak</h2>
             <p>
-              Lotindan kirilga oʻgirganda «Samsung» va «kg» ham kirillcha boʻlib qoladi. Ismlarni ham tekshiring: Йўлдошев
+              Lotindan kirillga oʻgirganda «Samsung» va «kg» ham kirillcha boʻlib qoladi. Ismlarni ham tekshiring: Йўлдошев
               lotinda Yoʻldoshev boʻladi, pasportda esa Yuldashev deb yozilgan boʻlishi mumkin.
             </p>
             <p>

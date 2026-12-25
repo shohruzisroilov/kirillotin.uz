@@ -1,16 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import { Search, X } from "lucide-react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ChevronDown, Search, X } from "lucide-react";
 import type { Post } from "@/lib/posts";
 import { convertText, type Script } from "@/lib/converter";
 import { useEarlyText } from "@/components/useEarlyText";
 import { useLanguage } from "@/components/LanguageContext";
 import { postText as inScript, targetScriptFromLocale } from "@/lib/blogTransliteration";
-import { formatPostDate } from "@/lib/formatDate";
+import type { PostGroup } from "@/lib/postMeta";
 import { CONTAINER, PageBand } from "@/components/home/PageBand";
 import { SiteShell } from "@/components/home/SiteShell";
+import { POST_GROUPS, PostCard } from "@/components/blog/PostCard";
 import { ScriptSwitch } from "@/components/blog/ScriptSwitch";
 
 export type PostMetadata = Omit<Post, "content">;
@@ -19,34 +19,11 @@ interface BlogIndexViewProps {
   posts: PostMetadata[];
 }
 
-/** By what the reader came for. */
-const GROUPS = [
-  { id: "spelling", title: "blogGroupSpelling" },
-  { id: "new", title: "blogGroupNew" },
-  { id: "files", title: "blogGroupFiles" },
-] as const;
+/** How many cards are added at a time: whole rows with both two and three in a row. */
+const STEP = 6;
 
-type ShownPost = PostMetadata & { displayTitle: string; displayDescription: string; displayDate: string };
-
-function PostList({ posts, heading: Heading, className = "" }: { posts: ShownPost[]; heading: "h2" | "h3"; className?: string }) {
-  return (
-    <ul className={`divide-y divide-slate-200 dark:divide-slate-800 ${className}`}>
-      {posts.map((post) => (
-        <li key={post.slug} className="group relative py-5">
-          <Heading className="text-xl leading-snug font-semibold text-slate-900 dark:text-slate-50">
-            <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 group-hover:text-primary-700 dark:group-hover:text-primary-300 smooth-transition">
-              {post.displayTitle}
-            </Link>
-          </Heading>
-          <p className="mt-1.5 text-base leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-2">{post.displayDescription}</p>
-          <time dateTime={post.date} className="mt-2 block text-[15px] text-slate-500 dark:text-slate-400 tabular">
-            {post.displayDate}
-          </time>
-        </li>
-      ))}
-    </ul>
-  );
-}
+/** How many steps are open, kept in the address: `/blog?sahifa=2` shows the first twelve. */
+const stepsFromAddress = () => Math.max(1, Math.floor(Number(new URLSearchParams(window.location.search).get("sahifa"))) || 1);
 
 export function BlogIndexView({ posts }: BlogIndexViewProps) {
   return (
@@ -60,6 +37,7 @@ function BlogIndexContent({ posts }: BlogIndexViewProps) {
   const { locale, t } = useLanguage();
   const [manualScript, setManualScript] = useState<Script | null>(null);
   const [query, setQuery] = useState("");
+  const [group, setGroup] = useState<PostGroup | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   useEarlyText(searchRef, setQuery);
   const script: Script = manualScript ?? targetScriptFromLocale(locale);
@@ -76,31 +54,56 @@ function BlogIndexContent({ posts }: BlogIndexViewProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const shown = useMemo(
-    () =>
-      posts.map((p) => ({
-        ...p,
-        displayTitle: inScript(p.title, script),
-        displayDescription: inScript(p.description, script),
-        displayDate: formatPostDate(p.date, locale, script),
-      })),
-    [posts, script, locale]
-  );
-
   const q = query.toLowerCase().trim();
-  const filtered = useMemo(() => {
-    if (!q) return shown;
+  const shown = useMemo(() => {
+    const inGroup = group ? posts.filter((p) => p.group === group) : posts;
+    if (!q) return inGroup;
     // Match Latin queries against the Cyrillic source as well.
     const qCyr = convertText(q, "latin-old", "cyrillic").toLowerCase();
-    return shown.filter(
+    return inGroup.filter(
       (p) =>
-        p.displayTitle.toLowerCase().includes(q) ||
-        p.displayDescription.toLowerCase().includes(q) ||
-        p.title.toLowerCase().includes(qCyr) ||
-        p.description.toLowerCase().includes(qCyr) ||
+        [p.title, p.description].some((text) => inScript(text, script).toLowerCase().includes(q) || text.toLowerCase().includes(qCyr)) ||
         p.keywords.some((k) => k.toLowerCase().includes(q) || k.toLowerCase().includes(qCyr))
     );
-  }, [shown, q]);
+  }, [posts, group, q, script]);
+
+  /*
+   * Another search or subject starts from its first cards, and clearing it leads
+   * back to as many as were open before. Only the full list is kept in the address.
+   */
+  const list = `${group ?? ""}|${q}`;
+  const fullList = list === "|";
+  const [fullSteps, setFullSteps] = useState(1);
+  const [found, setFound] = useState({ list: "", steps: 1 });
+  const steps = fullList ? fullSteps : found.list === list ? found.steps : 1;
+  const visible = shown.slice(0, steps * STEP);
+  const listRef = useRef<HTMLDivElement>(null);
+  const firstNew = useRef<number | null>(null);
+
+  /* Read before the first paint, so coming back from an article finds the same cards in the same place. */
+  useLayoutEffect(() => setFullSteps(stepsFromAddress()), []);
+
+  const showMore = () => {
+    firstNew.current = visible.length;
+    if (fullList) {
+      setFullSteps(steps + 1);
+      window.history.replaceState(null, "", `/blog?sahifa=${steps + 1}`);
+    } else {
+      setFound({ list, steps: steps + 1 });
+    }
+  };
+
+  /* The keyboard goes on from the first new card: the button may be gone by now. */
+  useEffect(() => {
+    if (firstNew.current === null) return;
+    listRef.current?.children[firstNew.current]?.querySelector("a")?.focus({ preventScroll: true });
+    firstNew.current = null;
+  }, [visible.length]);
+
+  const showAll = () => {
+    setQuery("");
+    setGroup(null);
+  };
 
   return (
     <main id="main" className="flex-1 w-full min-w-0">
@@ -142,27 +145,42 @@ function BlogIndexContent({ posts }: BlogIndexViewProps) {
         </div>
       </div>
 
-      {q ? (
-        filtered.length > 0 ? (
-          <PostList posts={filtered} heading="h2" className="mt-4 max-w-4xl" />
-        ) : (
-          <div className="py-20 text-center">
-            <p className="text-2xl font-semibold text-slate-900 dark:text-slate-50">{t("blogNoResults")}</p>
-            <button type="button" onClick={() => setQuery("")} className="btn-secondary h-11 sm:h-10 px-4 text-[15px] mt-6">
-              {t("blogClearSearch")}
-            </button>
+      <div role="group" aria-label={t("blogTitle")} className="mt-6 sm:mt-8 flex flex-wrap gap-2">
+        {[{ id: null, title: "blogGroupAll" as const }, ...POST_GROUPS].map(({ id, title }) => (
+          <button
+            key={title}
+            type="button"
+            aria-pressed={group === id}
+            onClick={() => setGroup(id)}
+            className={`h-11 sm:h-10 px-4 text-[15px] ${group === id ? "btn-primary" : "btn-secondary"}`}
+          >
+            {t(title)}
+          </button>
+        ))}
+      </div>
+
+      {shown.length > 0 ? (
+        <>
+          <div ref={listRef} className="mt-5 sm:mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {visible.map((post) => (
+              <PostCard key={post.slug} post={post} script={script} heading="h2" />
+            ))}
           </div>
-        )
+          {visible.length < shown.length && (
+            <div className="mt-8 sm:mt-10 flex justify-center">
+              <button type="button" onClick={showMore} className="btn-primary h-12 px-6 text-base">
+                {t("blogMore")}
+                <ChevronDown size={18} aria-hidden />
+              </button>
+            </div>
+          )}
+        </>
       ) : (
-        <div className="mt-8 sm:mt-10 grid gap-x-12 gap-y-12 lg:grid-cols-3">
-          {GROUPS.map(({ id, title }) => (
-            <section key={id} aria-labelledby={`posts-${id}`} className="min-w-0">
-              <h2 id={`posts-${id}`} className="h-section border-b-2 border-primary-600 dark:border-primary-400 pb-3">
-                {t(title)}
-              </h2>
-              <PostList posts={shown.filter((post) => post.group === id)} heading="h3" />
-            </section>
-          ))}
+        <div className="py-20 text-center">
+          <p className="text-2xl font-semibold text-slate-900 dark:text-slate-50">{t("blogNoResults")}</p>
+          <button type="button" onClick={showAll} className="btn-secondary h-11 sm:h-10 px-4 text-[15px] mt-6">
+            {t("blogClearSearch")}
+          </button>
         </div>
       )}
       </div>

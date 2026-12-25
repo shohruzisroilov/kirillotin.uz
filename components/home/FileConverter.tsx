@@ -169,12 +169,12 @@ export function FileConverter({ onSuccess, direction, dropped, dragging, only }:
       <section
         aria-label={title}
         aria-busy={busy}
-        className={`relative rounded-2xl bg-white dark:bg-slate-900 ${only ? "border border-slate-200 dark:border-slate-800 p-3 sm:p-4" : "h-full"}`}
+        className={`relative rounded-2xl bg-white dark:bg-slate-900 ${only ? "border border-slate-200 dark:border-slate-800 p-3 sm:p-4" : ""}`}
       >
         {picker}
         <div
           className={`group relative flex flex-col items-center justify-center px-4 text-center rounded-xl border-2 border-dashed smooth-transition ${
-            only ? "py-12 sm:py-16" : "py-8 h-full"
+            only ? "py-12 sm:py-16" : "py-8 min-[1180px]:py-10"
           } ${
             dragging
               ? "border-primary-600 dark:border-primary-400 bg-primary-50 dark:bg-slate-800"

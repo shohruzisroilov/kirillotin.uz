@@ -8,7 +8,6 @@ import { Logo } from "@/components/Logo";
 import { useTheme } from "@/components/ThemeProvider";
 import { useLanguage } from "@/components/LanguageContext";
 import type { Locale } from "@/lib/translations";
-import { CONTAINER } from "@/components/home/PageBand";
 import { useHomeAnchors } from "@/components/home/useHomeAnchors";
 import { HOME_PATH_BY_LOCALE } from "@/lib/routes";
 
@@ -83,7 +82,7 @@ export function SiteHeader({ onDonate }: SiteHeaderProps) {
 
   return (
     <header ref={headerRef} className="on-blue sticky top-0 z-40 w-full bg-primary-600 text-white">
-      <div className={`${CONTAINER} h-16 sm:h-[4.75rem] flex items-center justify-between gap-3`}>
+      <div className="w-full px-4 sm:px-6 h-16 sm:h-[4.75rem] flex items-center justify-between gap-3">
         <Link
           href={homeHref}
           onClick={(e) => {
@@ -98,7 +97,7 @@ export function SiteHeader({ onDonate }: SiteHeaderProps) {
           <Logo />
         </Link>
 
-        <nav aria-label="Asosiy menyu" className="hidden lg:flex items-center gap-1 ml-auto text-base font-medium">
+        <nav aria-label={t("navMenu")} className="hidden lg:flex items-center gap-1 ml-auto text-base font-medium">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -127,7 +126,7 @@ export function SiteHeader({ onDonate }: SiteHeaderProps) {
               onClick={() => setLangOpen((o) => !o)}
               aria-haspopup="listbox"
               aria-expanded={langOpen}
-              aria-label={`Til / Language: ${mounted ? current.short : "Oʻz"}`}
+              aria-label={`${t("navLanguage")}: ${mounted ? current.short : "Oʻz"}`}
               className="btn-on-blue h-11 sm:h-9 px-2.5 text-[15px]"
             >
               <span>{mounted ? current.short : "Oʻz"}</span>
@@ -136,7 +135,7 @@ export function SiteHeader({ onDonate }: SiteHeaderProps) {
             {langOpen && (
               <ul
                 role="listbox"
-                aria-label="Til / Language"
+                aria-label={t("navLanguage")}
                 className="absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-1.5 z-50 animate-fade-in"
               >
                 {LANGUAGES.map((l) => (
@@ -181,7 +180,7 @@ export function SiteHeader({ onDonate }: SiteHeaderProps) {
             onClick={() => setMenuOpen((o) => !o)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            aria-label="Menyu"
+            aria-label={t("navMenu")}
             className="lg:hidden btn-on-blue w-11 h-11 sm:w-9 sm:h-9"
           >
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -190,7 +189,7 @@ export function SiteHeader({ onDonate }: SiteHeaderProps) {
       </div>
 
       {menuOpen && (
-        <nav id="mobile-menu" aria-label="Mobil menyu" className="lg:hidden max-h-[calc(100dvh_-_4.75rem)] overflow-y-auto border-t border-white/20 px-4 sm:px-6 py-2 animate-fade-in">
+        <nav id="mobile-menu" aria-label={t("navMenu")} className="lg:hidden max-h-[calc(100dvh_-_4.75rem)] overflow-y-auto border-t border-white/20 px-4 sm:px-6 py-2 animate-fade-in">
           <ul className="text-lg font-medium">
             {links.map((l) => (
               <li key={l.href}>

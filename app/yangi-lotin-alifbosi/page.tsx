@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo";
 const PATH = "/yangi-lotin-alifbosi";
 const TITLE = "Yangi lotin alifbosiga oʻgirish — Ö, Ğ, Ş, Ç | Kirillotin.uz";
 const DESCRIPTION =
-  "Matnni 2027-yil 22-apreldan kuchga kiradigan yangi oʻzbek alifbosiga oʻgiring: Oʻ → Ö, Gʻ → Ğ, Sh → Ş, Ch → Ç. Kirill va hozirgi lotindan ishlaydi.";
+  "Matnni 2027-yil 22-apreldan kuchga kiradigan yangi oʻzbek alifbosiga oʻgiring: Oʻ → Ö, Gʻ → Ğ, Sh → Ş, Ch → Ç. Kirill va hozirgi lotindagi matn uchun.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -29,11 +29,11 @@ export const metadata: Metadata = buildPageMetadata({
 
 const FAQS: ToolFaq[] = [
   {
-    q: "Yangi alifbo qachon boshlanadi?",
+    q: "Yangi alifbo qachon kuchga kiradi?",
     a: "2027-yil 22-apreldan. Qonun 2026-yil 21-oktabrda imzolangan. Ungacha hujjatlar hozirgi lotinda yoziladi: Oʻ, Gʻ, Sh, Ch.",
   },
   {
-    q: "Yangi lotinni oddiy lotinga qaytarsa boʻladimi?",
+    q: "Yangi lotinni hozirgi lotinga qaytarsa boʻladimi?",
     a: "Ha. Birinchi oynada «Yangi lotin», ikkinchisida «Lotin» yoki «Kirill» tugmasini tanlang.",
   },
 ];

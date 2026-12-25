@@ -72,7 +72,7 @@ export function TextCheckTool() {
           onChange={(e) => setText(e.target.value)}
           rows={10}
           spellCheck={false}
-          placeholder="Matnni shu yerga yozing yoki qoʻying"
+          placeholder={t("panelInputPlaceholder")}
           className="block w-full flex-1 px-4 sm:px-5 py-4 bg-transparent text-lg leading-relaxed text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400 resize-y outline-none min-h-[220px]"
         />
       </div>
@@ -86,7 +86,7 @@ export function TextCheckTool() {
               <Check size={18} className="text-primary-600 dark:text-primary-400" /> Xato topilmadi.
             </p>
             <button type="button" onClick={copyFixed} className="btn-primary h-11 sm:h-10 px-4 text-[15px]">
-              {copied ? <Check size={15} /> : <Copy size={15} />} Nusxa olish
+              {copied ? <Check size={15} /> : <Copy size={15} />} {t("panelOutputCopy")}
             </button>
           </div>
         ) : (

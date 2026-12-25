@@ -300,7 +300,7 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
 
   const textClass = "px-4 sm:px-6 py-4 text-lg sm:text-xl leading-relaxed";
   const textareaClass = `block w-full flex-1 min-h-[13rem] max-h-[80vh] [field-sizing:content] md:flex-none md:max-h-none md:[field-sizing:fixed] ${
-    compact ? "md:h-[17rem]" : "md:h-[clamp(18rem,calc(100svh_-_var(--around-text,12rem)),37rem)]"
+    compact ? "md:h-[17rem]" : "md:h-[max(18rem,calc(100svh_-_var(--around-text,12rem)))]"
   } ${textClass} bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-slate-600 dark:placeholder:text-slate-400 resize-none outline-none focus-visible:outline-none`;
 
   const swapButton = (Icon: typeof ArrowUpDown, className: string) => (

@@ -23,10 +23,13 @@ Shrift: **Inter**. Sarlavhalar 600–700, tugmalar 500 qalinlikda. Logodagi yozu
 
 ## Sahifa tuzilishi
 
-- Hamma sahifa bitta kenglikda turadi (`max-w-[90rem]`): tepa menyu, sarlavha va kontentning chap-o'ng chetlari bir chiziqda.
+- Hamma sahifa bitta kenglikda turadi (`max-w-[90rem]`): sarlavha, kontent va sahifa pastining chap-o'ng chetlari bir chiziqda.
+- Tepa menyu va konvertor bundan mustasno, ular ekranning to'liq enini egallaydi. Konvertor kompyuterda bo'yi bo'yicha ham to'liq, maqolalar undan pastda boshlanadi.
 - Bosh sahifada ikkita matn maydoni va o'ngda fayl bloki bor. Alifbo har maydonning ustidagi yorliqlardan tanlanadi.
 - Fayl blokida bitta «Fayl yuklash» tugmasi turadi, blokning qolgan joyini bosish ham shu oynani ochadi.
 - Pastda avval maqolalar, keyin savol-javoblar. Maqola kartasida rasm yo'q.
+- Maqola kartasi hamma joyda bitta: mavzu, o'qish vaqti, sarlavha, qisqa izoh, muallif, sana va «O'qish» tugmasi. Maqolaning o'zida ham shu ma'lumotlar tepada turadi.
+- «Maqolalar» sahifasida 6 tadan karta chiqadi, qolgani «Ko'proq ko'rish» tugmasi bilan shu ro'yxatga qo'shiladi.
 - Vosita sahifasida izoh va savol-javoblar keng ekranda yonma-yon.
 - Asosiy vosita burchagi 24px, havola kartalari 16px.
 - Matn maydoni atrofiga harf namunalari, belgilar soni yoki boshqa vositalar ro'yxati qo'yilmaydi.
@@ -52,3 +55,5 @@ Shrift: **Inter**. Sarlavhalar 600–700, tugmalar 500 qalinlikda. Logodagi yozu
 - Bolaga ham, buviga ham tushunarli so'z tanlanadi: "server", "brauzer", "format" o'rniga nima bo'lishi aytiladi.
 - Bitta amal hamma joyda bitta nom bilan ataladi: tugma "Nusxa olish" bo'lsa, xabar "Nusxa olindi" bo'ladi.
 - Xato xabari nima bo'lganini va endi nima qilish kerakligini aytadi.
+- Sahifada ko'rinadigan matnda faqat «kirill» yoziladi: «kirilldan lotinga», «lotindan kirillga». «Kiril» sayt nomida (Kiril Lotin Konvertor), manzillarda va faqat qidiruvda chiqadigan sarlavha, tavsif va kalit so'zlarda qoladi, chunki odamlar shunday qidiradi.
+- O'zbekcha lotin matnda Oʻ, Gʻ uchun ʻ, tutuq belgisi uchun ʼ yoziladi, oddiy ' emas.

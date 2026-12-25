@@ -74,7 +74,7 @@ export function Converter({ onSuccess, preset, fileFirst }: ConverterProps) {
     <div className="border-b border-slate-200 dark:border-slate-800">
       <div
         id="converter"
-        className="scroll-mt-16 sm:scroll-mt-[4.75rem] mx-auto max-w-[90rem] grid grid-cols-1 min-[1180px]:grid-cols-[minmax(0,1fr)_20rem] min-[1440px]:border-l border-slate-200 dark:border-slate-800"
+        className="scroll-mt-16 sm:scroll-mt-[4.75rem] grid grid-cols-1 min-[1180px]:grid-cols-[minmax(0,1fr)_20rem]"
         {...dropZone}
       >
         {text}

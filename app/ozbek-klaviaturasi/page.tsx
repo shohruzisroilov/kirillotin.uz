@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo";
 const PATH = "/ozbek-klaviaturasi";
 const TITLE = "Onlayn oʻzbek klaviaturasi — Oʻ, Gʻ, Ў, Қ, Ғ, Ҳ | Kirillotin.uz";
 const DESCRIPTION =
-  "Oʻzbek lotin va kirill harflarini ekrandagi klaviaturada yozing: Oʻ, Gʻ, tutuq belgisi, Ў, Қ, Ғ, Ҳ. Yozganingizni bir tugma bilan nusxalang.";
+  "Oʻzbek lotin va kirill harflarini ekrandagi klaviaturada yozing: Oʻ, Gʻ, tutuq belgisi, Ў, Қ, Ғ, Ҳ. Yozganingizdan bir tugma bilan nusxa oling.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -60,7 +60,7 @@ export default function KlaviaturaPage() {
           <>
             <h2>Oʻzbek klaviaturasini qoʻshish</h2>
             <p>
-              Telefon yoki kompyuteringizga oʻzbek klaviaturasini bir marta qoʻshib olsangiz, yetadi. Qanday qoʻshish{" "}
+              Telefon yoki kompyuteringizga oʻzbek klaviaturasini bir marta qoʻshib olsangiz, yetadi. Qanday qoʻshilishi{" "}
               <Link href="/blog/ozbek-klaviaturasi-o-va-g-yozish">oʻzbek klaviaturasi haqidagi maqolada</Link> yozilgan. Hamma
               harflar{" "}
               <Link href="/lotin-alifbosi">alifbo jadvalida</Link>.

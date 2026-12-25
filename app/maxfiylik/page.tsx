@@ -26,13 +26,13 @@ export default function MaxfiylikPage() {
           </p>
           <h2>Telefon yoki kompyuteringizda nima saqlanadi</h2>
           <p>
-            Yozgan matningiz, tanlagan til, alifbo va rang. Shuning uchun sahifani yopib ochsangiz ham matn joyida turadi. Uni X
+            Yozgan matningiz va siz tanlagan til, alifbo, rang saqlanadi. Shuning uchun sahifani yopib ochsangiz ham matn joyida turadi. Uni X
             tugmasi bilan oʻchirasiz. Kompyuterdan boshqalar ham foydalansa, ishingiz tugagach matnni oʻchirib qoʻying.
           </p>
           <h2>Google Analytics</h2>
           <p>
-            Saytga necha kishi kirgani Google Analytics orqali sanaladi. Unda qaysi sahifa ochilgani, qaysi tugma bosilgani, telefon
-            yoki kompyuterdan kirilgani va davlat koʻrinadi. Google buning uchun cookie fayllaridan foydalanadi. Matningizning oʻzi u
+            Saytga necha kishi kirgani Google Analytics orqali sanaladi. Unda qaysi sahifa ochilgani, qaysi tugma bosilgani, qaysi
+            davlatdan va telefondanmi yoki kompyuterdanmi kirilgani koʻrinadi. Google buning uchun cookie fayllaridan foydalanadi. Matningizning oʻzi u
             yerga yuborilmaydi, faqat qaysi alifbodan qaysisiga oʻgirilgani va nechta belgi borligi yuboriladi.
           </p>
           <h2>Savolingiz boʻlsa</h2>

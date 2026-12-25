@@ -4,7 +4,7 @@ import { CONTAINER, PageBand, WITH_ASIDE } from "@/components/home/PageBand";
 import { SiteShell } from "@/components/home/SiteShell";
 import { AUTHOR_PERSON_LD } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
-import { AUTHOR_LINKEDIN, AUTHOR_NAME, AUTHOR_TELEGRAM, SITE_URL } from "@/lib/site";
+import { AUTHOR_TELEGRAM, SITE_URL } from "@/lib/site";
 
 const PATH = "/loyiha-haqida";
 const DESCRIPTION =
@@ -76,18 +76,11 @@ export default function LoyihaHaqidaPage() {
             
           </div>
           <aside className="card p-5 sm:p-6">
-            <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-600 text-xl font-semibold text-white">
-              SI
-            </span>
-            <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-slate-50"><a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener noreferrer author" className="hover:underline">
-                {AUTHOR_NAME}
-              </a>
-            </h2>
-            <p className="mt-1 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
               Sayt boʻyicha kamchilik yoki takliflaringiz boʻlsa, Telegram orqali murojaat qiling.
             </p>
             <a href={AUTHOR_TELEGRAM} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 h-11 px-4 text-[15px]">
-              Telegramda yozish
+              Telegram orqali yozish
             </a>
           </aside>
           </div>

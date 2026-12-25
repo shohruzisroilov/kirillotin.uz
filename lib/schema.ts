@@ -55,7 +55,7 @@ export function getSitewideJsonLd() {
         name: SITE_BRAND,
         alternateName: ["Kirillotin.uz", "Кирил Лотин Конвертор"],
         description:
-          "O'zbek tilidagi matn, Word, Excel, PowerPoint va .txt fayllarni Kiril va Lotin yozuvlari o'rtasida bepul onlayn konvertatsiya qilish platformasi.",
+          "Oʻzbekcha matn, Word, Excel, PowerPoint va .txt fayllarni kirilldan lotinga va lotindan kirillga oʻgiradigan bepul sayt.",
         inLanguage: ["uz", "en", "ru"],
         publisher: {
           "@id": `${SITE_URL}/#org`,

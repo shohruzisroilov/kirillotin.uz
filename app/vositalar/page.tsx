@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
 
 const DESCRIPTION =
-  "Oʻzbek tili uchun bepul onlayn vositalar: kirildan lotinga va lotindan kirilga, Word fayl, yangi lotin alifbosi, alifbo jadvali, ism-familiya, klaviatura, matn tekshiruvi va soʻz sanash.";
+  "Oʻzbek tili uchun bepul onlayn vositalar: kirildan lotinga va lotindan kirilga, Word fayl, yangi lotin alifbosi, alifbo jadvali, ism-familiya, klaviatura, matnni tekshirish va soʻz sanash.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Oʻzbek tili uchun onlayn vositalar | Kirillotin.uz",

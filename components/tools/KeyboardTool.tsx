@@ -82,7 +82,7 @@ export function KeyboardTool() {
     if (await copyToClipboard(text)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
-      addToast("Nusxa olindi", "success", 1200);
+      addToast(t("panelOutputCopied"), "success", 1200);
       track("tool_copy", { tool: "klaviatura", layout });
     } else {
       addToast(t("toastCopyError"), "error");
@@ -112,11 +112,11 @@ export function KeyboardTool() {
           ))}
         </div>
         <div className="flex w-full sm:w-auto items-center gap-1">
-          <button type="button" onClick={clear} disabled={!text} className="btn-ghost h-11 sm:h-9 px-3 text-[15px] disabled:opacity-50" aria-label="Oʻchirish">
-            <X size={17} /> <span className="hidden sm:inline">Oʻchirish</span>
+          <button type="button" onClick={clear} disabled={!text} className="btn-ghost h-11 sm:h-9 px-3 text-[15px] disabled:opacity-50" aria-label={t("panelQuickClear")}>
+            <X size={17} /> <span className="hidden sm:inline">{t("panelQuickClear")}</span>
           </button>
           <button type="button" onClick={copy} disabled={!text} className="btn-primary flex-1 sm:flex-none h-11 sm:h-10 px-4 text-[15px] disabled:opacity-50">
-            {copied ? <Check size={15} /> : <Copy size={15} />} Nusxa olish
+            {copied ? <Check size={15} /> : <Copy size={15} />} {t("panelOutputCopy")}
           </button>
         </div>
       </div>

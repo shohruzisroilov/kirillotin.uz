@@ -76,7 +76,7 @@ export default function IsmFamiliyaPage() {
               </li>
             </ul>
             <p>
-              Matn uzunroq boʻlsa: <Link href="/kirildan-lotinga">kirildan lotinga oʻgirish</Link>.
+              Matn uzunroq boʻlsa: <Link href="/kirildan-lotinga">kirilldan lotinga oʻgirish</Link>.
             </p>
           </>
         }

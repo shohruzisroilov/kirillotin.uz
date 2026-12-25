@@ -27,7 +27,7 @@
 
 ## Supported Writing Systems
 - **Uzbek Cyrillic** (`Кирилл`: А–Я, Ў, Қ, Ғ, Ҳ)
-- **Traditional Uzbek Latin (1995 standard)** (`Eski lotin`: Oʻ, Gʻ, Sh, Ch, Ng)
+- **Traditional Uzbek Latin (1995 standard)** (`Lotin`: Oʻ, Gʻ, Sh, Ch, Ng)
 - **New Uzbek Latin (2026 law, in force from 22 April 2027)** (`Yangi lotin`: Ö, Ğ, Ş, Ç)
 
 ## Key Capabilities

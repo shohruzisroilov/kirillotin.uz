@@ -35,7 +35,7 @@ const LETTERS: { cyr: string; latin?: string; note?: string; example: string }[]
   { cyr: "В в", example: "вақт" },
   { cyr: "Г г", example: "гул" },
   { cyr: "Д д", example: "дарё" },
-  { cyr: "Е е", latin: "Ye ye / E e", note: "soʻz boshida va unli harfdan keyin Ye, boshqa joyda E", example: "ер, кетди" },
+  { cyr: "Е е", latin: "Ye ye / E e", note: "soʻz boshida, unli harf, ъ va ь dan keyin Ye, boshqa joyda E", example: "ер, кетди" },
   { cyr: "Ё ё", example: "ёз" },
   { cyr: "Ж ж", example: "жон" },
   { cyr: "З з", example: "зар" },
@@ -56,7 +56,7 @@ const LETTERS: { cyr: string; latin?: string; note?: string; example: string }[]
   { cyr: "Ц ц", latin: "S s / Ts ts", note: "unli harfdan keyin Ts, boshqa joyda S", example: "цирк, милиция" },
   { cyr: "Ч ч", example: "чой" },
   { cyr: "Ш ш", example: "шаҳар" },
-  { cyr: "Ъ ъ", latin: "ʼ", note: "tutuq belgisi ʼ; е, ё, ю, я oldidan yozilmaydi", example: "маъно" },
+  { cyr: "Ъ ъ", latin: "ʼ", note: "tutuq belgisi ʼ; obyekt kabi soʻzlarda yozilmaydi", example: "маъно" },
   { cyr: "Ь ь", latin: "", note: "lotinda yozilmaydi", example: "мебель" },
   { cyr: "Э э", example: "эрта" },
   { cyr: "Ю ю", example: "юлдуз" },
@@ -103,7 +103,7 @@ export default function LotinAlifbosiPage() {
       <ToolPageLayout
         breadcrumb="Lotin alifbosi jadvali"
         title="Oʻzbek lotin alifbosi jadvali"
-        lead="Har bir kirill harfi lotinda qanday yoziladi. Misollari bilan."
+        lead="Har bir kirill harfi lotinda qanday yozilishi, misollari bilan."
         tool={
           <div className="panel overflow-clip">
             <table className="w-full text-left text-base max-md:block">
@@ -145,14 +145,14 @@ export default function LotinAlifbosiPage() {
         faqs={FAQS}
         article={
           <>
-            <h2>Koʻk harflar nima</h2>
+            <h2>Koʻk harflar nimani bildiradi</h2>
             <p>
               Koʻk harflar 2027-yil 22-apreldan oʻzgaradi: Oʻ → Ö, Gʻ → Ğ, Sh → Ş, Ch → Ç. Qolgan harflar oʻzgarmaydi.
-              Е, Ц va Ъ oʻrniga qarab har xil yoziladi, jadvalda koʻrsatilgan.
+              Е, Ц va Ъ soʻzdagi oʻrniga qarab har xil yoziladi, buni jadvaldan koʻring.
             </p>
             <p>
-              Matnni oʻgirish: <Link href="/kirildan-lotinga">kirildan lotinga</Link>,{" "}
-              <Link href="/lotindan-kirilga">lotindan kirilga</Link>,{" "}
+              Matnni oʻgirish: <Link href="/kirildan-lotinga">kirilldan lotinga</Link>,{" "}
+              <Link href="/lotindan-kirilga">lotindan kirillga</Link>,{" "}
               <Link href="/yangi-lotin-alifbosi">yangi lotinga</Link>. Koʻproq oʻqish:{" "}
               <Link href="/blog/uzbek-alifbosi-qoidalari">oʻzbek alifbosi qoidalari</Link>.
             </p>

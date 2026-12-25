@@ -4,7 +4,7 @@ import { convertText } from "@/lib/converter";
 import { formatPostDate } from "@/lib/formatDate";
 import { OG, OG_SIZE, OgBrand, loadOgFonts, loadOgLogo } from "@/lib/og";
 
-export const alt = "Kirillotin.uz blog";
+export const alt = "Kirillotin.uz maqolalari";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 

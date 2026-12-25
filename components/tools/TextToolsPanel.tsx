@@ -67,7 +67,7 @@ export function TextToolsPanel() {
     if (await copyToClipboard(text)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
-      addToast("Nusxa olindi", "success", 1500);
+      addToast(t("panelOutputCopied"), "success", 1500);
       track("tool_copy", { tool: "soz-sanash" });
     } else {
       addToast(t("toastCopyError"), "error");
@@ -105,7 +105,7 @@ export function TextToolsPanel() {
         }}
         rows={9}
         spellCheck={false}
-        placeholder="Matnni shu yerga yozing yoki qoʻying"
+        placeholder={t("panelInputPlaceholder")}
         className="block w-full px-4 sm:px-5 py-4 bg-transparent text-lg leading-relaxed text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400 resize-y outline-none min-h-[220px]"
       />
 
@@ -134,7 +134,7 @@ export function TextToolsPanel() {
         <div className="flex items-center gap-2 sm:ml-auto">
           {previous !== null && (
             <button type="button" onClick={undo} className="btn-ghost h-11 sm:h-9 px-3 text-[15px]">
-              <Undo2 size={15} /> Qaytarish
+              <Undo2 size={15} /> {t("toastUndo")}
             </button>
           )}
           {text && (
@@ -144,15 +144,15 @@ export function TextToolsPanel() {
                 replaceText("");
                 inputRef.current?.focus();
               }}
-              aria-label="Oʻchirish"
-              title="Oʻchirish"
+              aria-label={t("panelQuickClear")}
+              title={t("panelQuickClear")}
               className="btn-ghost w-11 h-11 sm:w-9 sm:h-9"
             >
               <X size={17} />
             </button>
           )}
           <button type="button" onClick={copy} disabled={!text} className="btn-primary h-11 sm:h-10 px-4 text-[15px] disabled:opacity-50">
-            {copied ? <Check size={15} /> : <Copy size={15} />} {copied ? "Nusxa olindi" : "Nusxa olish"}
+            {copied ? <Check size={15} /> : <Copy size={15} />} {copied ? t("panelOutputCopied") : t("panelOutputCopy")}
           </button>
         </div>
       </div>

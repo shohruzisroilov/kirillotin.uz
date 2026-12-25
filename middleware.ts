@@ -42,12 +42,12 @@ function buildHomeMarkdown(lang: "uz" | "en" | "ru"): string {
       "",
       `Canonical URL: ${SITE_URL}/ru`,
       "",
-      "Бесплатный онлайн-инструмент транслитерации узбекского языка между кириллицей, старой латиницей (1995) и новой латиницей (закон 2026 года, действует с 22 апреля 2027).",
+      "Бесплатный сайт переводит узбекский текст между кириллицей, нынешней латиницей (1995) и новой латиницей (закон 2026 года, вступает в силу 22 апреля 2027 года).",
       "",
       "## Возможности",
       "- Мгновенное преобразование во всех 6 направлениях и автоопределение алфавита",
       "- Конвертация `.docx`, `.xlsx`, `.pptx` и `.txt` с сохранением таблиц, формул и стилей",
-      "- 100% конфиденциально: вся обработка выполняется локально в браузере",
+      "- Текст и файлы никуда не отправляются: всё переводится на устройстве пользователя",
       "",
     ].join("\n");
   }
@@ -57,15 +57,15 @@ function buildHomeMarkdown(lang: "uz" | "en" | "ru"): string {
     "",
     `Canonical URL: ${SITE_URL}`,
     "",
-    "O'zbek tilidagi matn, Word, Excel, PowerPoint va `.txt` fayllarni Kiril, Eski Lotin (1995) va Yangi Lotin (2027-yil 22-apreldan) yozuvlari o'rtasida bepul va 100% brauzerda o'giruvchi onlayn konvertor.",
+    "Oʻzbekcha matn, Word, Excel, PowerPoint va `.txt` fayllarni kirill, hozirgi lotin (1995) va yangi lotin (2027-yil 22-apreldan) yozuvlariga bepul oʻgiradigan sayt.",
     "",
     "## Asosiy imkoniyatlar",
-    "- Kirildan lotinga va lotindan kirilga (6 yo'nalishda) real vaqtda transliteratsiya",
-    "- `.docx`, `.xlsx`, `.pptx` va `.txt` fayllarni shrift, jadval va formulalarni buzmay o'girish",
-    "- Yozuv turini avtomatik aniqlash va oflayn PWA rejimi",
-    "- 100% maxfiy: matn va hujjatlar serverga yuborilmaydi",
+    "- Kirilldan lotinga va lotindan kirillga, jami 6 yoʻnalish; matn yozilishi bilan oʻgiriladi",
+    "- `.docx`, `.xlsx`, `.pptx` va `.txt` fayllarni shrift, jadval va formulalarni buzmay oʻgirish",
+    "- Kirill yoki lotinligini sayt oʻzi aniqlaydi, internetsiz ham ishlaydi",
+    "- Matn va hujjatlar hech qayerga yuborilmaydi",
     "",
-    "## Qo'llanmalar",
+    "## Maqolalar",
     ...posts.map(
       (p) => `- [${convertText(p.title, "cyrillic", "latin-old")}](${SITE_URL}/blog/${p.slug})`
     ),
@@ -76,7 +76,7 @@ function buildHomeMarkdown(lang: "uz" | "en" | "ru"): string {
 function buildBlogMarkdown(slug?: string): string | null {
   if (!slug) {
     return [
-      "# Kirillotin.uz Blog — O'zbek tili va Kiril Lotin qoidalari",
+      "# Kirillotin.uz maqolalari: kirill va lotinda toʻgʻri yozish",
       "",
       `Canonical URL: ${SITE_URL}/blog`,
       "",

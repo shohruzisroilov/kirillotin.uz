@@ -36,7 +36,7 @@ export function NameTool() {
     if (await copyToClipboard(text)) {
       setCopied(id);
       setTimeout(() => setCopied(null), 1500);
-      addToast("Nusxa olindi", "success", 1200);
+      addToast(t("panelOutputCopied"), "success", 1200);
       track("tool_copy", { tool: "ism-familiya" });
     } else {
       addToast(t("toastCopyError"), "error");
@@ -62,7 +62,7 @@ export function NameTool() {
         />
         {names.length > MAX_NAMES && (
           <p className="mt-2 text-base text-slate-600 dark:text-slate-400">
-            Birinchi {MAX_NAMES} ta ism chiqdi. Qolganini alohida qoʻying.
+            Birinchi {MAX_NAMES} ta ism koʻrsatildi. Qolganlarini alohida qoʻying.
           </p>
         )}
       </div>
@@ -71,7 +71,7 @@ export function NameTool() {
         {rows.map((row, r) => (
           <div key={r} className="panel divide-y divide-slate-100 dark:divide-slate-800">
             {names.length === 0 && (
-              <p className="px-4 py-3 text-base text-slate-600 dark:text-slate-400">Misol. Ism yozsangiz, oʻrniga sizniki chiqadi.</p>
+              <p className="px-4 py-3 text-base text-slate-600 dark:text-slate-400">Bu misol. Ismingizni yozsangiz, oʻrniga sizniki chiqadi.</p>
             )}
             {FORMS.map((f) => {
               const id = `${r}-${f.key}`;

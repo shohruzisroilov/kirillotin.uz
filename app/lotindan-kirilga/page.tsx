@@ -29,8 +29,8 @@ export const metadata: Metadata = buildPageMetadata({
 
 const FAQS: ToolFaq[] = [
   {
-    q: "Oʻ va Gʻ ning belgisini qanday yozay?",
-    a: "Farqi yoʻq. o'qituvchi, oʻqituvchi va o`qituvchi, uchalasi ham ўқитувчи boʻladi.",
+    q: "Oʻ va Gʻ ning belgisini qanday yozish kerak?",
+    a: "Farqi yoʻq: «o'qituvchi», «oʻqituvchi» va «o`qituvchi» soʻzlarining uchalasi ham «ўқитувчи» boʻladi.",
   },
   {
     q: "Nega E baʼzan Э, baʼzan Е boʻladi?",
@@ -52,16 +52,16 @@ export default function LotindanKirilgaPage() {
       <JsonLd
         data={getToolPageJsonLd({
           path: PATH,
-          name: "Lotindan kirilga oʻgirish",
+          name: "Lotindan kirillga oʻgirish",
           description: DESCRIPTION,
-          breadcrumb: "Lotindan kirilga",
+          breadcrumb: "Lotindan kirillga",
           faqs: FAQS,
         })}
       />
       <ToolPageLayout
         wide
-        breadcrumb="Lotindan kirilga"
-        title="Lotindan kirilga oʻgirish"
+        breadcrumb="Lotindan kirillga"
+        title="Lotindan kirillga oʻgirish"
         tool={<ConverterTool from="latin-old" to="cyrillic" />}
         faqs={FAQS}
         article={
@@ -86,7 +86,7 @@ export default function LotindanKirilgaPage() {
               </li>
             </ul>
             <p>
-              Boshqa sahifalar: <Link href="/kirildan-lotinga">kirildan lotinga</Link>, <Link href="/word-kiril-lotin">Word</Link> va{" "}
+              Boshqa sahifalar: <Link href="/kirildan-lotinga">kirilldan lotinga</Link>, <Link href="/word-kiril-lotin">Word</Link> va{" "}
               <Link href="/excel-kiril-lotin">Excel</Link> fayllar.
             </p>
           </>

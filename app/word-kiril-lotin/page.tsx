@@ -48,7 +48,7 @@ export default function WordKirilLotinPage() {
       <JsonLd
         data={getToolPageJsonLd({
           path: PATH,
-          name: "Word faylni kiril-lotinga oʻgirish",
+          name: "Word faylni kirilldan lotinga oʻgirish",
           description: DESCRIPTION,
           breadcrumb: "Word fayl (.docx)",
           faqs: FAQS,
@@ -56,7 +56,7 @@ export default function WordKirilLotinPage() {
       />
       <ToolPageLayout
         breadcrumb="Word fayl (.docx)"
-        title="Word faylni kirildan lotinga oʻgirish"
+        title="Word faylni kirilldan lotinga oʻgirish"
         tool={<ConverterTool from="cyrillic" to="latin-old" fileFirst="docx" />}
         faqs={FAQS}
         article={
@@ -68,7 +68,7 @@ export default function WordKirilLotinPage() {
             </p>
             <p>
               Boshqa sahifalar: <Link href="/excel-kiril-lotin">Excel faylni oʻgirish</Link>,{" "}
-              <Link href="/kirildan-lotinga">matnni kirildan lotinga oʻgirish</Link>.
+              <Link href="/kirildan-lotinga">matnni kirilldan lotinga oʻgirish</Link>.
             </p>
           </>
         }

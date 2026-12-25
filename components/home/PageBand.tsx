@@ -1,4 +1,4 @@
-/** One frame for the whole site: header, converter, pages and footer share its edges. */
+/** One frame for the pages and the footer. The header and the converter span the whole screen. */
 export const CONTAINER = "mx-auto w-full max-w-[90rem] px-4 sm:px-6";
 
 /** Main column and the side column that holds the next useful thing on every page. */
@@ -30,10 +30,10 @@ export function PageBand({
     return (
       <>
         <div className="on-blue bg-primary-600 text-white">
-          <h1 className={hideTitle ? "sr-only" : `${CONTAINER} pt-1 pb-4 text-[1.5rem] sm:text-[1.75rem] font-bold leading-[1.15] tracking-[-0.025em]`}>{title}</h1>
+          <h1 className={hideTitle ? "sr-only" : "px-4 sm:px-6 pt-1 pb-4 text-[1.5rem] sm:text-[1.75rem] font-bold leading-[1.15] tracking-[-0.025em]"}>{title}</h1>
         </div>
         {/* What stands above and below the text on a computer: header, title, alphabets and the row of buttons. */}
-        <div style={{ "--around-text": hideTitle ? "12rem" : "15.5rem" } as React.CSSProperties}>{children}</div>
+        <div style={{ "--around-text": hideTitle ? "12rem" : "15.25rem" } as React.CSSProperties}>{children}</div>
       </>
     );
   }

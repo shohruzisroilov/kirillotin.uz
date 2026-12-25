@@ -74,18 +74,21 @@ function ToastItem({
       }}
       className={`toast pointer-events-auto flex items-start gap-3 px-4 py-3.5 rounded-2xl text-base font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 border border-slate-200 dark:border-slate-700 border-l-[5px] ${stripe}`}
     >
-      <span className="flex-1 leading-snug">{toast.message}</span>
-      {toast.action && (
-        <button
-          onClick={() => {
-            toast.action?.onClick();
-            setState("closed");
-          }}
-          className="flex-shrink-0 text-base font-medium text-primary-700 dark:text-primary-400 underline-offset-2 hover:underline px-1 py-0.5 rounded focus:outline-none focus:ring-2 focus:ring-primary-500"
-        >
-          {toast.action.label}
-        </button>
-      )}
+      {/* The button goes under the message when the two do not fit side by side. */}
+      <div className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
+        <span className="min-w-0 leading-snug">{toast.message}</span>
+        {toast.action && (
+          <button
+            onClick={() => {
+              toast.action?.onClick();
+              setState("closed");
+            }}
+            className="-mx-1 px-1 py-0.5 text-left text-base font-medium text-primary-700 dark:text-primary-400 underline-offset-2 hover:underline rounded focus:outline-none focus:ring-2 focus:ring-primary-500"
+          >
+            {toast.action.label}
+          </button>
+        )}
+      </div>
       <button
         onClick={() => setState("closed")}
         className="flex-shrink-0 -my-2.5 -mr-2.5 w-11 h-11 flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 active:scale-90 transition-transform duration-150"

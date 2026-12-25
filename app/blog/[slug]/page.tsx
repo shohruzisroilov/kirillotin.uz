@@ -20,8 +20,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost(slug);
   if (!post) return {};
 
-  const latinTitle = convertText(post.title, "cyrillic", "latin-old");
-  const latinDesc = convertText(post.description, "cyrillic", "latin-old");
+  // The page says "kirill"; people search for "kiril", so the search result keeps that spelling.
+  const forSearch = (text: string) => convertText(text.replace(/ирилл/g, "ирил"), "cyrillic", "latin-old");
+  const latinTitle = forSearch(post.title);
+  const latinDesc = forSearch(post.description);
   // Keep the brand suffix only while the whole title fits Google's ~60 chars;
   // otherwise show the article title alone (never the brand twice).
   const brandedTitle = `${latinTitle} | ${SITE_NAME}`;
@@ -127,7 +129,7 @@ export default async function BlogPostPage({ params }: Props) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Bosh sahifa", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+      { "@type": "ListItem", position: 2, name: "Maqolalar", item: `${SITE_URL}/blog` },
       { "@type": "ListItem", position: 3, name: latinTitle, item: url },
     ],
   };

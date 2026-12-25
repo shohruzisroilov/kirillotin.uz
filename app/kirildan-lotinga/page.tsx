@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo";
 const PATH = "/kirildan-lotinga";
 const TITLE = "Kirildan lotinga oʻgirish onlayn — Кирилдан лотинга";
 const DESCRIPTION =
-  "Kirildan (krilldan) lotinga bepul oʻgiring: matn, Word va Excel fayllar. Oʻ, Gʻ, Sh, Ch, Ye va tutuq belgisi qoidaga koʻra yoziladi. Кирилдан лотинга.";
+  "Matn, Word va Excel fayllarni kirildan lotinga bepul oʻgiring. Oʻ, Gʻ, Sh, Ch, Ye va tutuq belgisi qoidaga koʻra yoziladi.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -29,7 +29,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 const FAQS: ToolFaq[] = [
   {
-    q: "Kirildan lotinga oʻgirish bepulmi?",
+    q: "Kirilldan lotinga oʻgirish bepulmi?",
     a: "Ha. Roʻyxatdan oʻtish ham shart emas.",
   },
   {
@@ -52,23 +52,23 @@ export default function KirildanLotingaPage() {
       <JsonLd
         data={getToolPageJsonLd({
           path: PATH,
-          name: "Kirildan lotinga oʻgirish",
+          name: "Kirilldan lotinga oʻgirish",
           description: DESCRIPTION,
-          breadcrumb: "Kirildan lotinga",
+          breadcrumb: "Kirilldan lotinga",
           faqs: FAQS,
         })}
       />
       <ToolPageLayout
         wide
-        breadcrumb="Kirildan lotinga"
-        title="Kirildan lotinga oʻgirish"
+        breadcrumb="Kirilldan lotinga"
+        title="Kirilldan lotinga oʻgirish"
         tool={<ConverterTool from="cyrillic" to="latin-old" />}
         faqs={FAQS}
         article={
           <>
             <h2>Qaysi harflar qanday oʻgiriladi</h2>
             <p>
-              Koʻp harfning lotinchasi bitta: А → A, Б → B. Mana bular esa boshqacha yoziladi:
+              Koʻp harf birga-bir mos keladi: А → A, Б → B. Koʻproq adashtiriladiganlari mana bular:
             </p>
             <table>
               <thead>
@@ -88,7 +88,7 @@ export default function KirildanLotingaPage() {
                 <tr><td>Х х</td><td>X x</td><td>хат → xat</td></tr>
                 <tr><td>Е е</td><td>Ye / e</td><td>ер → yer, кетди → ketdi</td></tr>
                 <tr><td>Ё, Ю, Я</td><td>Yo, Yu, Ya</td><td>юлдуз → yulduz</td></tr>
-                <tr><td>Ц ц</td><td>S / ts</td><td>цирк → sirk, милиция → militsiya</td></tr>
+                <tr><td>Ц ц</td><td>S / Ts</td><td>цирк → sirk, милиция → militsiya</td></tr>
                 <tr><td>Ъ ъ</td><td>ʼ (tutuq belgisi)</td><td>маъно → maʼno</td></tr>
               </tbody>
             </table>
@@ -98,7 +98,7 @@ export default function KirildanLotingaPage() {
             </p>
             <h2>Boshqa sahifalar</h2>
             <p>
-              Lotinchani kirillga oʻgirish: <Link href="/lotindan-kirilga">lotindan kirilga</Link>. Ö, Ğ, Ş, Ç bilan yozish:{" "}
+              Lotinchani kirillga oʻgirish: <Link href="/lotindan-kirilga">lotindan kirillga</Link>. Ö, Ğ, Ş, Ç bilan yozish:{" "}
               <Link href="/yangi-lotin-alifbosi">yangi lotin alifbosi</Link>. Hamma harflar:{" "}
               <Link href="/lotin-alifbosi">alifbo jadvali</Link>.
             </p>
