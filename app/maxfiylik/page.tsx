@@ -29,6 +29,11 @@ export default function MaxfiylikPage() {
             Yozgan matningiz va siz tanlagan til, alifbo, rang saqlanadi. Shuning uchun sahifani yopib ochsangiz ham matn joyida turadi. Uni X
             tugmasi bilan oʻchirasiz. Kompyuterdan boshqalar ham foydalansa, ishingiz tugagach matnni oʻchirib qoʻying.
           </p>
+          <h2>Telegram bot</h2>
+          <p>
+            @kirillotinuz_bot ga yuborgan matn va fayllaringiz Telegram orqali saytga keladi va shu yerda oʻgiriladi. Sayt ularni saqlamaydi,
+            lekin ular Telegramdagi suhbatingizda qoladi. Maxfiy hujjatlarni botda emas, saytning oʻzida oʻgiring.
+          </p>
           <h2>Google Analytics</h2>
           <p>
             Saytga necha kishi kirgani Google Analytics orqali sanaladi. Unda qaysi sahifa ochilgani, qaysi tugma bosilgani, qaysi

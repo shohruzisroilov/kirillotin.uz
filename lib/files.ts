@@ -31,7 +31,7 @@ export function fileKind(file: { name: string }): FileKind | null {
 /** Files are converted in the browser, so the limit is the visitor's device. Also stated in the texts. */
 const MAX_FILE_MB = 10;
 
-export function isValidFileSize(file: File): boolean {
+export function isValidFileSize(file: { size: number }): boolean {
   return file.size <= MAX_FILE_MB * 1024 * 1024;
 }
 

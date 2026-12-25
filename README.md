@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-Sayt http://localhost:3000 manzilida ochiladi. Env fayl kerak emas.
+Sayt http://localhost:3000 manzilida ochiladi. Env fayl kerak emas, faqat Telegram bot uchun token kerak (pastda).
 
 | Buyruq | Vazifasi |
 |---|---|
@@ -46,6 +46,14 @@ Sayt http://localhost:3000 manzilida ochiladi. Env fayl kerak emas.
 | `tests/` | Testlar |
 
 Texnologiyalar: Next.js 15, React 19, TypeScript, Tailwind CSS, JSZip.
+
+## Telegram bot
+
+[@kirillotinuz_bot](https://t.me/kirillotinuz_bot) matn va fayllarni chatning o'zida o'giradi. Mantig'i [lib/telegramBot.ts](lib/telegramBot.ts) da, Telegram xabarlarni `/api/telegram` ga yuboradi. Baza yo'q, matn va fayllar saqlanmaydi.
+
+1. BotFather bergan tokenni Vercel'da `TELEGRAM_BOT_TOKEN` nomi bilan, faqat Production uchun qo'shing. Token kodga ham, repoga ham yozilmaydi.
+2. Saytni deploy qiling.
+3. https://www.kirillotin.uz/api/telegram/setup sahifasini bir marta oching. Token almashsa, 2 va 3-qadam takrorlanadi.
 
 ## Hissa qo'shish
 
