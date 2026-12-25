@@ -5,10 +5,11 @@ import { useLanguage } from "@/components/LanguageContext";
 import { FileConverter } from "@/components/home/FileConverter";
 import { TextConverter } from "@/components/home/TextConverter";
 import type { Script } from "@/lib/converter";
+import type { DoneKind } from "@/lib/donate";
 
 interface ConverterProps {
   /** Called after a successful copy or download (used for the gentle donate prompt). */
-  onSuccess?: () => void;
+  onSuccess?: (kind: DoneKind) => void;
   /** Fixed starting direction for a landing page (e.g. /lotindan-kirilga). */
   preset?: { from: Script; to: Script };
   /** The Word and Excel pages are about files: the file block is the page's main thing there. */

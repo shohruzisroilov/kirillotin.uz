@@ -19,7 +19,7 @@ const LANGUAGES: [Locale, string][] = [
 const linkCls =
   "inline-block py-2 text-white/90 hover:text-white underline-offset-4 hover:underline smooth-transition";
 
-export function SiteFooter({ onDonate }: { onDonate: () => void }) {
+export function SiteFooter() {
   const { t, setLocale } = useLanguage();
   const { homeHref } = useHomeAnchors();
 
@@ -38,7 +38,7 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
             <li><Link href="/vositalar" className={linkCls}>{t("navTools")}</Link></li>
             <li><Link href="/maxfiylik" className={linkCls}>{t("footerPrivacy")}</Link></li>
             <li><a href={AUTHOR_TELEGRAM} target="_blank" rel="noopener noreferrer" className={linkCls}>Telegram</a></li>
-            <li><button type="button" onClick={onDonate} className={`${linkCls} text-left`}>{t("navDonate")}</button></li>
+            <li><Link href="/minnatdorchilik" className={linkCls}>{t("navDonate")}</Link></li>
           </ul>
         </div>
 

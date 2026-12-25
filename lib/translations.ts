@@ -93,6 +93,10 @@ export interface TranslationDict {
   modalDonateCardLabel: string;
   modalDonateCardHolderLabel: string;
   modalClose: string;
+  donorsTitle: string;
+  donorsAll: string;
+  donorsInvite: string;
+  donorsInviteText: string;
 
   // Footer
   footerAbout: string;
@@ -251,7 +255,7 @@ export const translations: Record<Locale, TranslationDict> = {
 
 
     modalDonateTitle: "Minnatdorchilik",
-    modalDonateDesc: "Sayt bepul, reklama ham yoʻq. Qoʻllab-quvvatlamoqchi boʻlsangiz, shu kartaga istagancha pul oʻtkazishingiz mumkin. Rahmat!",
+    modalDonateDesc: "Sayt bepul, reklama ham yoʻq. Qoʻllab-quvvatlamoqchi boʻlsangiz, shu kartaga 5 000, 10 000 soʻm yoki istagancha pul oʻtkazishingiz mumkin. Rahmat!",
     modalDonateCopy: "Nusxa olish",
     modalDonateCopied: "Nusxa olindi",
     modalDonateCopiedToast: "Karta raqamidan nusxa olindi",
@@ -259,6 +263,10 @@ export const translations: Record<Locale, TranslationDict> = {
     modalDonateCardLabel: "Karta raqami",
     modalDonateCardHolderLabel: "Karta egasi",
     modalClose: "Yopish",
+    donorsTitle: "Qoʻllab-quvvatlaganlar",
+    donorsAll: "Hammasini koʻrish",
+    donorsInvite: "Ismingiz saytda chiqishini istaysizmi?",
+    donorsInviteText: "Pul oʻtkazgan boʻlsangiz, Telegram orqali ismingizni yozing. Ismingiz shu sahifada chiqadi, pul miqdori koʻrsatilmaydi.",
 
     footerAbout: "Loyiha haqida",
     footerRights: "Barcha huquqlar himoyalangan.",
@@ -287,7 +295,7 @@ export const translations: Record<Locale, TranslationDict> = {
     fileOther: "Boshqa fayl tanlash",
     fileRemove: "Faylni olib tashlash",
     fileAgain: "Qayta yuklab olish",
-    donateNudge: "Sayt sizga yordam berdimi?",
+    donateNudge: "Sayt foydali boʻlgan boʻlsa, 5 000 soʻm bilan qoʻllab-quvvatlashingiz mumkin.",
     panelDropHere: "Faylni shu yerga tashlang",
     fileDragHint: "yoki faylni shu yerga torting",
     panelDropHint: "Word, Excel, PowerPoint yoki TXT, 10 MB gacha",
@@ -409,7 +417,7 @@ export const translations: Record<Locale, TranslationDict> = {
 
 
     modalDonateTitle: "Миннатдорчилик",
-    modalDonateDesc: "Сайт бепул, реклама ҳам йўқ. Қўллаб-қувватламоқчи бўлсангиз, шу картага истаганча пул ўтказишингиз мумкин. Раҳмат!",
+    modalDonateDesc: "Сайт бепул, реклама ҳам йўқ. Қўллаб-қувватламоқчи бўлсангиз, шу картага 5 000, 10 000 сўм ёки истаганча пул ўтказишингиз мумкин. Раҳмат!",
     modalDonateCopy: "Нусха олиш",
     modalDonateCopied: "Нусха олинди",
     modalDonateCopiedToast: "Карта рақамидан нусха олинди",
@@ -417,6 +425,10 @@ export const translations: Record<Locale, TranslationDict> = {
     modalDonateCardLabel: "Карта рақами",
     modalDonateCardHolderLabel: "Карта эгаси",
     modalClose: "Ёпиш",
+    donorsTitle: "Қўллаб-қувватлаганлар",
+    donorsAll: "Ҳаммасини кўриш",
+    donorsInvite: "Исмингиз сайтда чиқишини истайсизми?",
+    donorsInviteText: "Пул ўтказган бўлсангиз, Telegram орқали исмингизни ёзинг. Исмингиз шу саҳифада чиқади, пул миқдори кўрсатилмайди.",
 
     footerAbout: "Лойиҳа ҳақида",
     footerRights: "Барча ҳуқуқлар ҳимояланган.",
@@ -445,7 +457,7 @@ export const translations: Record<Locale, TranslationDict> = {
     fileOther: "Бошқа файл танлаш",
     fileRemove: "Файлни олиб ташлаш",
     fileAgain: "Қайта юклаб олиш",
-    donateNudge: "Сайт сизга ёрдам бердими?",
+    donateNudge: "Сайт фойдали бўлган бўлса, 5 000 сўм билан қўллаб-қувватлашингиз мумкин.",
     panelDropHere: "Файлни шу ерга ташланг",
     fileDragHint: "ёки файлни шу ерга тортинг",
     panelDropHint: "Word, Excel, PowerPoint ёки TXT, 10 МБ гача",
@@ -567,7 +579,7 @@ export const translations: Record<Locale, TranslationDict> = {
 
 
     modalDonateTitle: "Сказать спасибо",
-    modalDonateDesc: "Сайт бесплатный, рекламы нет. Если хотите его поддержать, можно перевести любую сумму на эту карту. Спасибо!",
+    modalDonateDesc: "Сайт бесплатный, рекламы нет. Если хотите его поддержать, можно перевести на эту карту 5 000, 10 000 сумов или любую другую сумму. Спасибо!",
     modalDonateCopy: "Скопировать",
     modalDonateCopied: "Скопировано",
     modalDonateCopiedToast: "Номер карты скопирован",
@@ -575,6 +587,10 @@ export const translations: Record<Locale, TranslationDict> = {
     modalDonateCardLabel: "Номер карты",
     modalDonateCardHolderLabel: "Владелец карты",
     modalClose: "Закрыть",
+    donorsTitle: "Кто поддержал сайт",
+    donorsAll: "Показать всех",
+    donorsInvite: "Хотите, чтобы ваше имя было на сайте?",
+    donorsInviteText: "Если вы перевели деньги, напишите своё имя в Telegram. Оно появится на этой странице, сумма не указывается.",
 
     footerAbout: "О проекте",
     footerRights: "Все права защищены.",
@@ -603,7 +619,7 @@ export const translations: Record<Locale, TranslationDict> = {
     fileOther: "Выбрать другой файл",
     fileRemove: "Убрать файл",
     fileAgain: "Скачать ещё раз",
-    donateNudge: "Сайт вам помог?",
+    donateNudge: "Если сайт был полезен, его можно поддержать: например, на 5 000 сумов.",
     panelDropHere: "Отпустите файл здесь",
     fileDragHint: "или перетащите файл сюда",
     panelDropHint: "Word, Excel, PowerPoint или TXT, до 10 МБ",
@@ -725,7 +741,7 @@ export const translations: Record<Locale, TranslationDict> = {
 
 
     modalDonateTitle: "Say thanks",
-    modalDonateDesc: "The site is free and has no ads. If you would like to support it, you can send any amount to this card. Thank you!",
+    modalDonateDesc: "The site is free and has no ads. If you would like to support it, you can send 5,000 or 10,000 soʻm, or any other amount, to this card. Thank you!",
     modalDonateCopy: "Copy",
     modalDonateCopied: "Copied",
     modalDonateCopiedToast: "Card number copied",
@@ -733,6 +749,10 @@ export const translations: Record<Locale, TranslationDict> = {
     modalDonateCardLabel: "Card number",
     modalDonateCardHolderLabel: "Cardholder",
     modalClose: "Close",
+    donorsTitle: "People who supported the site",
+    donorsAll: "See everyone",
+    donorsInvite: "Would you like your name on the site?",
+    donorsInviteText: "If you have sent money, send your name on Telegram. It will appear on this page, without the amount.",
 
     footerAbout: "About",
     footerRights: "All rights reserved.",
@@ -761,7 +781,7 @@ export const translations: Record<Locale, TranslationDict> = {
     fileOther: "Choose another file",
     fileRemove: "Remove the file",
     fileAgain: "Download again",
-    donateNudge: "Did the site help you?",
+    donateNudge: "If the site was useful, you can support it with 5,000 soʻm.",
     panelDropHere: "Drop the file here",
     fileDragHint: "or drag a file here",
     panelDropHint: "Word, Excel, PowerPoint or TXT, up to 10 MB",

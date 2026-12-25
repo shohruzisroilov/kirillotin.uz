@@ -8,6 +8,7 @@ import { ScriptTabs } from "@/components/home/ScriptTabs";
 import { type Script, convertText, counterpartScript, detectDirection } from "@/lib/converter";
 import { ShareModal } from "@/components/home/Modals";
 import { track } from "@/lib/analytics";
+import type { DoneKind } from "@/lib/donate";
 import { HOME_PATH_BY_LOCALE } from "@/lib/routes";
 import { SHARED_TEXT_EVENT, makeShareLink, readSharedText } from "@/lib/shareLink";
 import {
@@ -27,8 +28,8 @@ function isScript(v: string | null): v is Script {
 const hasTouchKeyboard = () => window.matchMedia("(pointer: coarse)").matches;
 
 interface TextConverterProps {
-  /** Called after a successful copy (used for the gentle donate prompt). */
-  onSuccess?: () => void;
+  /** Called once for each copied text (used for the gentle donate prompt). */
+  onSuccess?: (kind: DoneKind) => void;
   /**
    * Fixed starting direction for a landing page (e.g. /lotindan-kirilga).
    * The visitor's saved direction is ignored there, so the page does what
@@ -67,6 +68,7 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
   }, [input, fromScript, toScript]);
 
   const [copied, setCopied] = useState(false);
+  const lastCopied = useRef("");
   const [share, setShare] = useState<{ link: string | null } | null>(null);
   const closeShare = useCallback(() => setShare(null), []);
 
@@ -214,7 +216,8 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
       addToast(t("toastCopied"), "success", 1500);
       setTimeout(() => setCopied(false), 2000);
       track("copy_result", { from: fromScript, to: toScript, chars: output.length });
-      onSuccess?.();
+      if (output !== lastCopied.current) onSuccess?.("copy");
+      lastCopied.current = output;
     } else {
       addToast(t("toastCopyError"), "error");
     }

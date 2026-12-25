@@ -31,6 +31,7 @@ Shrift: **Inter**. Sarlavhalar 600–700, tugmalar 500 qalinlikda. Logodagi yozu
 - Maqola kartasi hamma joyda bitta: mavzu, o'qish vaqti, sarlavha, qisqa izoh, muallif, sana va «O'qish» tugmasi. Maqolaning o'zida ham shu ma'lumotlar tepada turadi.
 - «Maqolalar» sahifasida 6 tadan karta chiqadi, qolgani «Ko'proq ko'rish» tugmasi bilan shu ro'yxatga qo'shiladi.
 - Vosita sahifasida izoh va savol-javoblar keng ekranda yonma-yon.
+- Donat qilganlar «Minnatdorchilik» sahifasida va donat oynasida (oxirgi 3 ta ism) chiqadi. Ismlar [lib/donors.ts](lib/donors.ts) faylida, faqat odamning o'zi so'rasa yoziladi, pul miqdori ko'rsatilmaydi.
 - Asosiy vosita burchagi 24px, havola kartalari 16px.
 - Matn maydoni atrofiga harf namunalari, belgilar soni yoki boshqa vositalar ro'yxati qo'yilmaydi.
 

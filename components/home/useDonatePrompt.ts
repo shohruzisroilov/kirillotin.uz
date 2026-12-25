@@ -1,35 +1,63 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { DONATE_KEY, useSiteShell } from "@/components/home/SiteShell";
 import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
-import { getFromLocalStorage, saveToLocalStorage } from "@/lib/utils";
+import { track } from "@/lib/analytics";
+import { type DoneKind, shouldAskForSupport } from "@/lib/donate";
+import { getFromLocalStorage, removeFromLocalStorage, saveToLocalStorage } from "@/lib/utils";
 
-const DONATE_COOLDOWN_MS = 5 * 24 * 60 * 60 * 1000;
+const COPIES_KEY = "converter-copies-since-prompt";
+const DELAY_MS = 2500;
 
 /** Heard by PWAHandler: the visitor got a result, so a suggestion no longer interrupts. */
 export const DONE_EVENT = "kl:done";
 
 /**
- * After a successful copy or download: at most once in five days a small note
- * asks for support, otherwise the install suggestion may show. Neither covers the tool.
+ * After a downloaded file or the third copied text, at most once in five days, a
+ * small note asks for support; otherwise the install suggestion may show.
+ * Someone who left to paste the text sees the note on return.
  */
 export function useDonatePrompt() {
   const { openDonate } = useSiteShell();
   const { addToast } = useToast();
   const { t } = useLanguage();
-  return useCallback(() => {
-    const last = Number(getFromLocalStorage(DONATE_KEY) || 0);
-    const now = Date.now();
-    if (now - last < DONATE_COOLDOWN_MS) {
-      window.dispatchEvent(new Event(DONE_EVENT));
-      return;
-    }
-    saveToLocalStorage(DONATE_KEY, String(now));
-    setTimeout(
-      () => addToast(t("donateNudge"), "info", { duration: 8000, action: { label: t("navDonate"), onClick: openDonate } }),
-      2500
-    );
-  }, [openDonate, addToast, t]);
+  const cancel = useRef<(() => void) | null>(null);
+  useEffect(() => () => cancel.current?.(), []);
+
+  return useCallback(
+    (kind: DoneKind) => {
+      if (cancel.current) return; // The note is already on its way.
+      const copies = Number(getFromLocalStorage(COPIES_KEY) || 0) + (kind === "copy" ? 1 : 0);
+      saveToLocalStorage(COPIES_KEY, String(copies));
+
+      if (!shouldAskForSupport(kind, copies, Number(getFromLocalStorage(DONATE_KEY) || 0), Date.now())) {
+        window.dispatchEvent(new Event(DONE_EVENT));
+        return;
+      }
+
+      const show = () => {
+        if (document.hidden) return;
+        cancel.current?.();
+        saveToLocalStorage(DONATE_KEY, String(Date.now()));
+        removeFromLocalStorage(COPIES_KEY);
+        track("donate_prompt_shown", { after: kind });
+        addToast(t("donateNudge"), "info", {
+          duration: 10000,
+          action: { label: t("navDonate"), onClick: () => openDonate("prompt") },
+        });
+      };
+      const timer = setTimeout(() => {
+        document.addEventListener("visibilitychange", show);
+        show();
+      }, DELAY_MS);
+      cancel.current = () => {
+        clearTimeout(timer);
+        document.removeEventListener("visibilitychange", show);
+        cancel.current = null;
+      };
+    },
+    [openDonate, addToast, t]
+  );
 }

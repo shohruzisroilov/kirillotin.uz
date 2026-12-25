@@ -6,13 +6,15 @@ import { SiteFooter } from "@/components/home/SiteFooter";
 import { DonateModal } from "@/components/home/Modals";
 import { useLanguage } from "@/components/LanguageContext";
 import { useHomeAnchors } from "@/components/home/useHomeAnchors";
+import { track } from "@/lib/analytics";
+import type { DonateSource } from "@/lib/donate";
 import { HTML_LANG } from "@/lib/routes";
 import { saveToLocalStorage } from "@/lib/utils";
 
 export const DONATE_KEY = "converter-donate-last-prompted";
 
 interface ShellActions {
-  openDonate: () => void;
+  openDonate: (source: DonateSource) => void;
 }
 
 const ShellContext = createContext<ShellActions | null>(null);
@@ -27,11 +29,14 @@ export function useSiteShell(): ShellActions {
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const { locale } = useLanguage();
   const { isHome } = useHomeAnchors();
-  const [donateOpen, setDonateOpen] = useState(false);
+  const [donateFrom, setDonateFrom] = useState<DonateSource | null>(null);
 
-  const openDonate = useCallback(() => setDonateOpen(true), []);
+  const openDonate = useCallback((source: DonateSource) => {
+    setDonateFrom(source);
+    track("donate_opened", { source });
+  }, []);
   const closeDonate = useCallback(() => {
-    setDonateOpen(false);
+    setDonateFrom(null);
     saveToLocalStorage(DONATE_KEY, String(Date.now()));
   }, []);
 
@@ -41,11 +46,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <ShellContext.Provider value={actions}>
       {/* The root layout is Uzbek; /ru, /en and /uz-cyrl say so in their own HTML. */}
       <div lang={isHome ? HTML_LANG[locale] : undefined} className="flex flex-col min-h-screen w-full max-w-full overflow-x-clip">
-        <SiteHeader onDonate={openDonate} />
+        <SiteHeader onDonate={() => openDonate("header")} />
         {children}
-        <SiteFooter onDonate={openDonate} />
+        <SiteFooter />
       </div>
-      <DonateModal open={donateOpen} onClose={closeDonate} />
+      <DonateModal source={donateFrom} onClose={closeDonate} />
     </ShellContext.Provider>
   );
 }

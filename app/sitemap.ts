@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/blog`, lastModified: newestPost, changeFrequency: "weekly", priority: 0.85 },
     { url: `${SITE_URL}/loyiha-haqida`, lastModified: pagesChanged, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/savol-javoblar`, lastModified: pagesChanged, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/minnatdorchilik`, lastModified: pagesChanged, changeFrequency: "monthly", priority: 0.2 },
     { url: `${SITE_URL}/maxfiylik`, lastModified: pagesChanged, changeFrequency: "yearly", priority: 0.2 },
   ];
 

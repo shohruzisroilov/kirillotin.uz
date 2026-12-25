@@ -7,6 +7,7 @@ import { useToast } from "@/components/ToastContext";
 import { SCRIPTS, useScriptLabel } from "@/components/home/ScriptTabs";
 import { track } from "@/lib/analytics";
 import { type Script, convertText, detectDirection } from "@/lib/converter";
+import type { DoneKind } from "@/lib/donate";
 import { EXPLAINED_FILES, FILE_KINDS, type FileKind, convertFile, fileKind, isValidFileSize, readFileText } from "@/lib/files";
 import { downloadBlob } from "@/lib/utils";
 
@@ -26,7 +27,7 @@ interface ReadyFile {
 }
 
 interface FileConverterProps {
-  onSuccess?: () => void;
+  onSuccess?: (kind: DoneKind) => void;
   /** What is chosen for the text. The file's own script is still found by itself. */
   direction: { from: Script; to: Script };
   /** A file dropped anywhere on the converter. */
@@ -144,7 +145,7 @@ export function FileConverter({ onSuccess, direction, dropped, dragging, only }:
     track("download_result", { format: ready.kind, from, to });
     addToast(t("fileSaved"), "success", { duration: 6000, action: { label: t("fileAgain"), onClick: save } });
     reset();
-    onSuccess?.();
+    onSuccess?.("download");
   };
 
   const picker = (

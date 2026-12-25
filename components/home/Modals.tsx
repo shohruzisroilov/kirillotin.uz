@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Check, Copy, Heart, X } from "lucide-react";
+import { DonateCard } from "@/components/home/DonateCard";
 import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
 import { track } from "@/lib/analytics";
+import type { DonateSource } from "@/lib/donate";
+import { donors } from "@/lib/donors";
 import { copyToClipboard } from "@/lib/utils";
-
-const CARD_NUMBER = "9860190110799466";
 
 function Dialog({
   open,
@@ -58,7 +60,7 @@ function Dialog({
         aria-modal="true"
         aria-labelledby={labelledBy}
         onClick={(e) => e.stopPropagation()}
-        className={`relative w-full sm:max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl dark:border dark:border-slate-700 animate-fade-in ${className}`}
+        className={`relative w-full sm:max-w-md max-h-full overflow-y-auto bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl dark:border dark:border-slate-700 animate-fade-in ${className}`}
       >
         {children}
       </div>
@@ -121,23 +123,12 @@ export function ShareModal({
   );
 }
 
-export function DonateModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+/** Open while it has a source: the button that opened it. */
+export function DonateModal({ source, onClose }: { source: DonateSource | null; onClose: () => void }) {
   const { t } = useLanguage();
-  const { addToast } = useToast();
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    if (await copyToClipboard(CARD_NUMBER)) {
-      setCopied(true);
-      addToast(t("modalDonateCopiedToast"), "success", 1800);
-      setTimeout(() => setCopied(false), 2200);
-    } else {
-      addToast(t("toastCopyError"), "error");
-    }
-  };
 
   return (
-    <Dialog open={open} onClose={onClose} labelledBy="donate-title" className="p-6 sm:p-7">
+    <Dialog open={!!source} onClose={onClose} labelledBy="donate-title" className="p-6 sm:p-7">
       <button type="button" onClick={onClose} aria-label={t("modalClose")} className="btn-ghost w-11 h-11 sm:w-9 sm:h-9 absolute top-3 right-3">
         <X size={18} />
       </button>
@@ -147,34 +138,18 @@ export function DonateModal({ open, onClose }: { open: boolean; onClose: () => v
       </h2>
       <p className="mt-2 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">{t("modalDonateDesc")}</p>
 
-      <button
-        type="button"
-        onClick={copy}
-        className="mt-5 w-full text-left rounded-2xl p-5 on-blue bg-primary-600 text-white smooth-transition active:scale-[0.99]"
-      >
-        <span className="flex items-center justify-between">
-          <span className="text-sm text-white/90">{t("modalDonateCardLabel")}</span>
-          <span className="text-sm font-bold tracking-[0.08em]">HUMO</span>
-        </span>
-        <span className="mt-3 flex items-center justify-between gap-3">
-          <span className="text-[clamp(1rem,5.7vw,1.35rem)] sm:text-2xl font-semibold tracking-[0.04em] tabular whitespace-nowrap">9860 1901 1079 9466</span>
-          <span className="hidden sm:inline flex-shrink-0">{copied ? <Check size={17} /> : <Copy size={17} />}</span>
-        </span>
-        <span className="mt-4 pt-3 border-t border-white/25 flex items-end justify-between">
-          <span>
-            <span className="block text-sm text-white/90">{t("modalDonateCardHolderLabel")}</span>
-            <span className="block text-base font-medium">Shohruz Isroilov</span>
-          </span>
-          <span className="text-sm text-white/90">
-            {copied ? t("modalDonateCopied") : t("modalDonateCopy")}
-          </span>
-        </span>
-      </button>
+      {source && <DonateCard source={source} />}
 
-      <button type="button" onClick={copy} className="btn-primary w-full h-11 mt-4 text-base">
-        {copied ? <Check size={17} /> : <Copy size={17} />}
-        {copied ? t("modalDonateCopied") : t("modalDonateButton")}
-      </button>
+      <p className="mt-4 text-base leading-snug text-slate-600 dark:text-slate-300 break-words">
+        {donors.length > 0 && (
+          <>
+            {t("donorsTitle")}: {donors.slice(0, 3).map((donor) => donor.name).join(", ")}.{" "}
+          </>
+        )}
+        <Link href="/minnatdorchilik" onClick={onClose} className="inline-block py-1 font-medium text-primary-700 dark:text-primary-300 underline-offset-4 hover:underline">
+          {t(donors.length > 0 ? "donorsAll" : "donorsInvite")}
+        </Link>
+      </p>
     </Dialog>
   );
 }
