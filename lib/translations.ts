@@ -93,10 +93,6 @@ export interface TranslationDict {
   modalDonateCardLabel: string;
   modalDonateCardHolderLabel: string;
   modalClose: string;
-  donorsTitle: string;
-  donorsAll: string;
-  donorsInvite: string;
-  donorsInviteText: string;
 
   // Footer
   footerAbout: string;
@@ -264,10 +260,6 @@ export const translations: Record<Locale, TranslationDict> = {
     modalDonateCardLabel: "Karta raqami",
     modalDonateCardHolderLabel: "Karta egasi",
     modalClose: "Yopish",
-    donorsTitle: "Qoʻllab-quvvatlaganlar",
-    donorsAll: "Hammasini koʻrish",
-    donorsInvite: "Ismingiz saytda chiqishini istaysizmi?",
-    donorsInviteText: "Pul oʻtkazgan boʻlsangiz, Telegram orqali ismingizni yozing. Ismingiz shu sahifada chiqadi, pul miqdori koʻrsatilmaydi.",
 
     footerAbout: "Loyiha haqida",
     footerRights: "Barcha huquqlar himoyalangan.",
@@ -427,10 +419,6 @@ export const translations: Record<Locale, TranslationDict> = {
     modalDonateCardLabel: "Карта рақами",
     modalDonateCardHolderLabel: "Карта эгаси",
     modalClose: "Ёпиш",
-    donorsTitle: "Қўллаб-қувватлаганлар",
-    donorsAll: "Ҳаммасини кўриш",
-    donorsInvite: "Исмингиз сайтда чиқишини истайсизми?",
-    donorsInviteText: "Пул ўтказган бўлсангиз, Telegram орқали исмингизни ёзинг. Исмингиз шу саҳифада чиқади, пул миқдори кўрсатилмайди.",
 
     footerAbout: "Лойиҳа ҳақида",
     footerRights: "Барча ҳуқуқлар ҳимояланган.",
@@ -590,10 +578,6 @@ export const translations: Record<Locale, TranslationDict> = {
     modalDonateCardLabel: "Номер карты",
     modalDonateCardHolderLabel: "Владелец карты",
     modalClose: "Закрыть",
-    donorsTitle: "Кто поддержал сайт",
-    donorsAll: "Показать всех",
-    donorsInvite: "Хотите, чтобы ваше имя было на сайте?",
-    donorsInviteText: "Если вы перевели деньги, напишите своё имя в Telegram. Оно появится на этой странице, сумма не указывается.",
 
     footerAbout: "О проекте",
     footerRights: "Все права защищены.",
@@ -753,10 +737,6 @@ export const translations: Record<Locale, TranslationDict> = {
     modalDonateCardLabel: "Card number",
     modalDonateCardHolderLabel: "Cardholder",
     modalClose: "Close",
-    donorsTitle: "People who supported the site",
-    donorsAll: "See everyone",
-    donorsInvite: "Would you like your name on the site?",
-    donorsInviteText: "If you have sent money, send your name on Telegram. It will appear on this page, without the amount.",
 
     footerAbout: "About",
     footerRights: "All rights reserved.",

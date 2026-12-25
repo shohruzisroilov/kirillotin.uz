@@ -20,14 +20,3 @@ export function formatPostDate(iso: string, locale: Locale, script?: Script): st
   const cyr = script ? script === "cyrillic" : locale === "uz-cyr";
   return cyr ? `${y} йил ${d} ${UZ_CYR[i]}` : `${y}-yil ${d}-${UZ_LAT[i]}`;
 }
-
-/** A year and month (YYYY-MM), without a day. */
-export function formatMonth(ym: string, locale: Locale): string {
-  const [y, m] = ym.split("-").map(Number);
-  if (!y || !m) return ym;
-  const i = m - 1;
-  if (locale === "en") return `${EN[i]} ${y}`;
-  // Russian month names on their own are the same as the Uzbek Cyrillic ones.
-  if (locale === "ru") return `${UZ_CYR[i]} ${y}`;
-  return locale === "uz-cyr" ? `${y} йил ${UZ_CYR[i]}` : `${y}-yil ${UZ_LAT[i]}`;
-}

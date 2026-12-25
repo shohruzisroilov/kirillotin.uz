@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { Check, Copy, Heart, X } from "lucide-react";
 import { DonateCard } from "@/components/home/DonateCard";
 import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
 import { track } from "@/lib/analytics";
 import type { DonateSource } from "@/lib/donate";
-import { donors } from "@/lib/donors";
 import { copyToClipboard } from "@/lib/utils";
 
 function Dialog({
@@ -139,17 +137,6 @@ export function DonateModal({ source, onClose }: { source: DonateSource | null; 
       <p className="mt-2 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300">{t("modalDonateDesc")}</p>
 
       {source && <DonateCard source={source} />}
-
-      <p className="mt-4 text-base leading-snug text-slate-600 dark:text-slate-300 break-words">
-        {donors.length > 0 && (
-          <>
-            {t("donorsTitle")}: {donors.slice(0, 3).map((donor) => donor.name).join(", ")}.{" "}
-          </>
-        )}
-        <Link href="/minnatdorchilik" onClick={onClose} className="inline-block py-1 font-medium text-primary-700 dark:text-primary-300 underline-offset-4 hover:underline">
-          {t(donors.length > 0 ? "donorsAll" : "donorsInvite")}
-        </Link>
-      </p>
     </Dialog>
   );
 }

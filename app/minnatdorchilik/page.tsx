@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DonorsView } from "@/components/DonorsView";
+import { DonateView } from "@/components/DonateView";
 import { SiteShell } from "@/components/home/SiteShell";
 import { buildPageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -8,7 +8,7 @@ const PATH = "/minnatdorchilik";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Minnatdorchilik",
-  description: "Kirillotin.uz saytini qanday qoʻllab-quvvatlash mumkin va uni kimlar qoʻllab-quvvatlagan.",
+  description: "Kirillotin.uz saytini qanday qoʻllab-quvvatlash mumkin.",
   path: PATH,
   alternateLocales: [],
 });
@@ -27,7 +27,7 @@ export default function MinnatdorchilikPage() {
   return (
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <DonorsView />
+      <DonateView />
     </SiteShell>
   );
 }
