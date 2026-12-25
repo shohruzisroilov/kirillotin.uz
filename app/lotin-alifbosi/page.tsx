@@ -79,11 +79,11 @@ const FAQS: ToolFaq[] = [
   },
   {
     q: "Kirill alifbosida nechta harf bor?",
-    a: "35 ta. Rus alifbosidan farqli ravishda Щ va Ы yoʻq, Ў, Қ, Ғ, Ҳ harflari bor.",
+    a: "35 ta. Ruschadagi Щ va Ы yoʻq, Ў, Қ, Ғ, Ҳ esa bor.",
   },
   {
     q: "Oʻ va Gʻ dagi belgi qanday yoziladi?",
-    a: "ʻ belgisi. Klaviaturada boʻlmasa, oddiy ' ham tushunarli boʻladi, lekin rasmiy hujjatlarda ʻ yozish tavsiya etiladi.",
+    a: "ʻ belgisi bilan. Klaviaturada boʻlmasa, oddiy ' qoʻysangiz ham tushunarli, lekin rasmiy hujjatda ʻ yozgan maʼqul.",
   },
 ];
 
@@ -148,7 +148,7 @@ export default function LotinAlifbosiPage() {
             <h2>Koʻk harflar nima</h2>
             <p>
               Koʻk harflar 2027-yil 22-apreldan oʻzgaradi: Oʻ → Ö, Gʻ → Ğ, Sh → Ş, Ch → Ç. Qolgan harflar oʻzgarmaydi.
-              Е, Ц va Ъ oʻrniga qarab turlicha yoziladi, qoidalari jadvalda koʻrsatilgan.
+              Е, Ц va Ъ oʻrniga qarab har xil yoziladi, jadvalda koʻrsatilgan.
             </p>
             <p>
               Matnni oʻgirish: <Link href="/kirildan-lotinga">kirildan lotinga</Link>,{" "}

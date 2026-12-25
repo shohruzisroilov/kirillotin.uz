@@ -30,11 +30,11 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Oʻ va Gʻ ning belgisini qanday yozay?",
-    a: "Istalgan koʻrinishda yozish mumkin: o'qituvchi, oʻqituvchi va o`qituvchi bir xil, ўқитувчи deb oʻgiriladi.",
+    a: "Farqi yoʻq. o'qituvchi, oʻqituvchi va o`qituvchi, uchalasi ham ўқитувчи boʻladi.",
   },
   {
     q: "Nega E baʼzan Э, baʼzan Е boʻladi?",
-    a: "Soʻz boshida va unli harfdan keyin Э yoziladi: ekin → экин. Boshqa holatlarda Е yoziladi: kecha → кеча. Ye esa har doim Е boʻladi: yer → ер.",
+    a: "Soʻz boshida va unli harfdan keyin Э boʻladi: ekin → экин. Boshqa joyda Е: kecha → кеча. Ye esa har doim Е: yer → ер.",
   },
   {
     q: "Ts qachon Ц boʻladi?",
@@ -42,7 +42,7 @@ const FAQS: ToolFaq[] = [
   },
   {
     q: "Ruscha soʻzlar toʻgʻri chiqadimi?",
-    a: "Koʻpchiligi toʻgʻri oʻgiriladi. Lotinda ь yozilmagani uchun uni avtomatik tiklab boʻlmaydi. Matnda ruscha soʻzlar koʻp boʻlsa, natijani tekshirib chiqing.",
+    a: "Koʻpi toʻgʻri chiqadi. Lekin lotinda ь yozilmaydi, shuning uchun sayt uni qaytarib qoʻya olmaydi. Ruscha soʻz koʻp boʻlsa, oʻqib chiqing.",
   },
 ];
 
@@ -68,8 +68,8 @@ export default function LotindanKirilgaPage() {
           <>
             <h2>Qiyin soʻzlar qanday oʻgiriladi</h2>
             <p>
-              Lotinda sh, ch, oʻ, gʻ ikkita belgi bilan yoziladi, shuning uchun harfma-harf almashtirish xatoga olib keladi. Sayt
-              har bir soʻzni butunligicha tahlil qiladi:
+              Lotinda sh, ch, oʻ, gʻ ikkita belgi bilan yoziladi. Harfma-harf almashtirilsa, xato chiqadi, shuning uchun sayt soʻzga
+              butunligicha qaraydi:
             </p>
             <ul>
               <li>
@@ -86,9 +86,8 @@ export default function LotindanKirilgaPage() {
               </li>
             </ul>
             <p>
-              Kirill yozuvidagi matn uchun <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasidan, fayllar uchun{" "}
-              <Link href="/word-kiril-lotin">Word</Link> yoki <Link href="/excel-kiril-lotin">Excel</Link> sahifasidan
-              foydalaning.
+              Boshqa sahifalar: <Link href="/kirildan-lotinga">kirildan lotinga</Link>, <Link href="/word-kiril-lotin">Word</Link> va{" "}
+              <Link href="/excel-kiril-lotin">Excel</Link> fayllar.
             </p>
           </>
         }

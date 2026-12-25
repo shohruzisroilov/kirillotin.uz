@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo";
 const PATH = "/ism-familiya-lotincha";
 const TITLE = "Ism-familiyani lotincha yozish — kirill va lotinda | Kirillotin.uz";
 const DESCRIPTION =
-  "Ism, familiya va otasining ismini lotin va kirill yozuvida toʻgʻri yozing: rasmiy shakl, katta harfda va email uchun belgisiz variant. Bepul, brauzerda.";
+  "Ism, familiya va otasining ismini lotin va kirill yozuvida toʻgʻri yozing: rasmiy shakl, katta harfda va email uchun belgisiz variant. Bepul.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -33,11 +33,11 @@ const FAQS: ToolFaq[] = [
   },
   {
     q: "Pasportda ham shunday yoziladimi?",
-    a: "Har doim emas. Pasportdagi yozilishi farq qilishi mumkin. Hujjat toʻldirganda ismni pasportdagidek yozing.",
+    a: "Har doim emas, pasportda boshqacha yozilgan boʻlishi mumkin. Hujjat toʻldirganda pasportdagidek yozing.",
   },
   {
     q: "«Belgisiz» yozuv nimaga kerak?",
-    a: "Email manzili va ʻ, ʼ belgilarini qabul qilmaydigan saytlar uchun. Bu koʻrinishda Oʻ oʻrniga O, Gʻ oʻrniga G yoziladi.",
+    a: "Email uchun va ʻ, ʼ belgilarini qabul qilmaydigan saytlar uchun. Oʻ oʻrniga O, Gʻ oʻrniga G yoziladi.",
   },
 ];
 
@@ -56,7 +56,7 @@ export default function IsmFamiliyaPage() {
       <ToolPageLayout
         breadcrumb="Ism-familiya lotincha"
         title="Ism-familiyani lotincha yozish"
-        lead="Ismingizni yozing, uning lotincha va kirillcha yozilishi koʻrsatiladi."
+        lead="Ismingiz lotinda va kirillda qanday yozilishini koʻring."
         tool={<NameTool />}
         faqs={FAQS}
         article={
@@ -76,7 +76,7 @@ export default function IsmFamiliyaPage() {
               </li>
             </ul>
             <p>
-              Uzunroq matn uchun <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasidan foydalaning.
+              Matn uzunroq boʻlsa: <Link href="/kirildan-lotinga">kirildan lotinga oʻgirish</Link>.
             </p>
           </>
         }

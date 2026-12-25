@@ -30,15 +30,15 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Kirildan lotinga oʻgirish bepulmi?",
-    a: "Ha, bepul. Roʻyxatdan oʻtish talab qilinmaydi. Matn va fayllaringiz hech qayerga yuborilmaydi.",
+    a: "Ha. Roʻyxatdan oʻtish ham shart emas.",
   },
   {
     q: "Ў va Ғ harflari qanday yoziladi?",
-    a: "Ў harfi Oʻ, Ғ harfi Gʻ deb yoziladi. ʻ belgisi avtomatik qoʻyiladi.",
+    a: "Ў oʻrniga Oʻ, Ғ oʻrniga Gʻ yoziladi. ʻ belgisini sayt oʻzi qoʻyadi.",
   },
   {
     q: "Е harfi qachon Ye boʻladi?",
-    a: "Soʻz boshida, unli harfdan keyin hamda ъ va ь dan keyin Ye yoziladi: ер → yer. Boshqa holatlarda E yoziladi: лекин → lekin. Sayt bu qoidani oʻzi qoʻllaydi.",
+    a: "Soʻz boshida, unli harfdan keyin, ъ va ь dan keyin Ye boʻladi: ер → yer. Boshqa joyda E: лекин → lekin.",
   },
   {
     q: "Word va Excel faylni ham oʻgirsa boʻladimi?",
@@ -68,7 +68,7 @@ export default function KirildanLotingaPage() {
           <>
             <h2>Qaysi harflar qanday oʻgiriladi</h2>
             <p>
-              Koʻpchilik harflar bir xil mos keladi: А — A, Б — B. Quyidagi harflarga esa alohida eʼtibor bering:
+              Koʻp harfning lotinchasi bitta: А → A, Б → B. Mana bular esa boshqacha yoziladi:
             </p>
             <table>
               <thead>
@@ -94,13 +94,13 @@ export default function KirildanLotingaPage() {
             </table>
             <h2>Katta harflar</h2>
             <p>
-              Bosh harflar saqlanib qoladi: ШАҲАР → SHAHAR, Шаҳар → Shahar.
+              Katta harf kattaligicha qoladi: ШАҲАР → SHAHAR, Шаҳар → Shahar.
             </p>
             <h2>Boshqa sahifalar</h2>
             <p>
-              Lotin yozuvidagi matn uchun <Link href="/lotindan-kirilga">lotindan kirilga</Link> sahifasidan, Ö, Ğ, Ş, Ç harflari
-              uchun <Link href="/yangi-lotin-alifbosi">yangi lotin alifbosi</Link> sahifasidan foydalaning. Barcha harflar{" "}
-              <Link href="/lotin-alifbosi">alifbo jadvalida</Link> keltirilgan.
+              Lotinchani kirillga oʻgirish: <Link href="/lotindan-kirilga">lotindan kirilga</Link>. Ö, Ğ, Ş, Ç bilan yozish:{" "}
+              <Link href="/yangi-lotin-alifbosi">yangi lotin alifbosi</Link>. Hamma harflar:{" "}
+              <Link href="/lotin-alifbosi">alifbo jadvali</Link>.
             </p>
           </>
         }

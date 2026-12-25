@@ -31,7 +31,7 @@ interface BlogPostViewProps {
 
 const ARTICLE_ID = "article-body";
 const EDITORIAL_NOTE_CYR =
-  "Таҳририят изоҳи: ушбу мақола AI ёрдамида тайёрланган ва муаллиф — Шоҳруз Исроилов томонидан ўзбек тили имло қоидалари ҳамда амалий аниқлик бўйича текширилган.";
+  "Мақола AI ёрдамида тайёрланган. Имло қоидалари ва амалий маълумотларни Шоҳруз Исроилов текширган.";
 
 export function BlogPostView(props: BlogPostViewProps) {
   return (

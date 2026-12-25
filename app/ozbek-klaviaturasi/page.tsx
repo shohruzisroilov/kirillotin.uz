@@ -30,11 +30,11 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Ў, Қ, Ғ, Ҳ ni kompyuterda qanday yozaman?",
-    a: "Bir necha soʻz uchun shu sahifadagi harflarni bosib, nusxa oling. Doimiy yozish uchun telefon yoki kompyuteringizga oʻzbek klaviaturasini qoʻshish qulayroq.",
+    a: "Bir-ikki soʻz boʻlsa, shu yerda yozib, nusxa oling. Koʻp yozsangiz, telefon yoki kompyuteringizga oʻzbek klaviaturasini qoʻshing.",
   },
   {
     q: "Oʻ ning belgisini qanday yozaman?",
-    a: "Oddiy klaviaturada bu belgi yoʻq. Shu sahifadagi «oʻ» yoki «gʻ» tugmasi bosilganda harf belgisi bilan birga yoziladi.",
+    a: "Oddiy klaviaturada bu belgi yoʻq. Shu yerdagi «oʻ» yoki «gʻ» tugmasini bossangiz, harf belgisi bilan yoziladi.",
   },
 ];
 
@@ -60,9 +60,9 @@ export default function KlaviaturaPage() {
           <>
             <h2>Oʻzbek klaviaturasini qoʻshish</h2>
             <p>
-              Doimiy yozish uchun telefon yoki kompyuteringizga oʻzbek klaviaturasini qoʻshing. Tartibi{" "}
-              <Link href="/blog/ozbek-klaviaturasi-o-va-g-yozish">oʻzbek klaviaturasi haqidagi maqolada</Link> koʻrsatilgan.
-              Barcha harflar{" "}
+              Telefon yoki kompyuteringizga oʻzbek klaviaturasini bir marta qoʻshib olsangiz, yetadi. Qanday qoʻshish{" "}
+              <Link href="/blog/ozbek-klaviaturasi-o-va-g-yozish">oʻzbek klaviaturasi haqidagi maqolada</Link> yozilgan. Hamma
+              harflar{" "}
               <Link href="/lotin-alifbosi">alifbo jadvalida</Link>.
             </p>
           </>

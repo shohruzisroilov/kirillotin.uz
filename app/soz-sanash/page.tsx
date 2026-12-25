@@ -23,7 +23,7 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Boʻsh joy belgi hisoblanadimi?",
-    a: "«Hamma belgilar» soniga boʻsh joylar kiradi, «Boʻsh joysiz» soniga kirmaydi.",
+    a: "«Hamma belgilar» ichida boʻsh joy ham sanaladi, «Boʻsh joysiz» ichida sanalmaydi.",
   },
   {
     q: "Oʻ va Gʻ nechta belgi?",
@@ -43,9 +43,8 @@ export default function SozSanashPage() {
         faqs={FAQS}
         article={
           <p>
-            Alohida turgan tire va nuqtalar soʻz deb hisoblanmaydi. Matnda kirill va lotin harflari aralashgan boʻlsa,{" "}
-            <Link href="/matn-tekshirish">matnni tekshirish</Link> sahifasidan, alifboni almashtirish uchun{" "}
-            <Link href="/">bosh sahifadan</Link> foydalaning.
+            Alohida turgan tire va nuqta soʻz deb sanalmaydi. Kirill va lotin harflari aralashib qolgan boʻlsa:{" "}
+            <Link href="/matn-tekshirish">matnni tekshirish</Link>. Alifboni almashtirish: <Link href="/">bosh sahifa</Link>.
           </p>
         }
       />

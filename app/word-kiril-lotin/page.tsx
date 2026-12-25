@@ -9,7 +9,7 @@ import { buildPageMetadata } from "@/lib/seo";
 const PATH = "/word-kiril-lotin";
 const TITLE = "Word faylni kirildan lotinga oʻgirish (.docx) — bepul";
 const DESCRIPTION =
-  "Word (.docx) hujjatni kirildan lotinga yoki lotindan kirilga oʻgiring: shrift, rang, jadval va sahifa tuzilishi saqlanadi. Fayl serverga yuklanmaydi.";
+  "Word (.docx) hujjatni kirildan lotinga yoki lotindan kirilga oʻgiring: shrift, rang, jadval va sahifa tuzilishi saqlanadi. Fayl hech qayerga yuborilmaydi.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -30,7 +30,7 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Faylimni boshqalar koʻradimi?",
-    a: "Yoʻq. Fayl telefon yoki kompyuteringizning oʻzida oʻgiriladi va hech qayerga yuborilmaydi.",
+    a: "Yoʻq. Fayl hech qayerga yuborilmaydi, telefon yoki kompyuteringizning oʻzida oʻgiriladi.",
   },
   {
     q: "Qanday fayllar toʻgʻri keladi?",
@@ -38,7 +38,7 @@ const FAQS: ToolFaq[] = [
   },
   {
     q: "PDF faylni oʻgirsa boʻladimi?",
-    a: "PDF toʻgʻridan-toʻgʻri qabul qilinmaydi. Uni Word dasturida oching, .docx qilib saqlang va shu sahifaga yuklang.",
+    a: "Toʻgʻridan-toʻgʻri emas. PDF ni avval Word dasturida ochib, .docx qilib saqlang, keyin shu yerga yuklang.",
   },
 ];
 
@@ -63,12 +63,12 @@ export default function WordKirilLotinPage() {
           <>
             <h2>Nega Word dasturining oʻzida almashtirib boʻlmaydi</h2>
             <p>
-              Word dasturi faqat bitta harfni boshqasiga almashtira oladi. Oʻzbek tilida esa Е harfi oʻrniga qarab E yoki Ye deb
-              yoziladi, shuning uchun xatolar yuzaga keladi. Sayt har bir soʻzni butunligicha tahlil qiladi.
+              Word bitta harfni faqat bitta harfga almashtiradi. Oʻzbekchada esa Е baʼzan E, baʼzan Ye boʻladi, shuning uchun xato
+              chiqadi. Sayt soʻzga butunligicha qaraydi.
             </p>
             <p>
-              Jadvallar uchun <Link href="/excel-kiril-lotin">Excel faylni oʻgirish</Link> sahifasidan, qisqa matn uchun{" "}
-              <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasidan foydalaning.
+              Boshqa sahifalar: <Link href="/excel-kiril-lotin">Excel faylni oʻgirish</Link>,{" "}
+              <Link href="/kirildan-lotinga">matnni kirildan lotinga oʻgirish</Link>.
             </p>
           </>
         }

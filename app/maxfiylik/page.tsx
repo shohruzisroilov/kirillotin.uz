@@ -7,7 +7,7 @@ import { AUTHOR_TELEGRAM } from "@/lib/site";
 export const metadata: Metadata = buildPageMetadata({
   title: "Maxfiylik",
   description:
-    "Kirillotin.uz matn va fayllaringiz bilan nima qiladi, brauzeringizda nimani saqlaydi va qanday statistika yigʻadi.",
+    "Kirillotin.uz matn va fayllaringiz bilan nima qiladi, telefon yoki kompyuteringizda nimani saqlaydi va qanday statistika yigʻadi.",
   path: "/maxfiylik",
   alternateLocales: [],
 });
@@ -20,29 +20,24 @@ export default function MaxfiylikPage() {
         <div className={`${CONTAINER} mt-10`}>
           <div className="prose prose-slate sm:prose-lg dark:prose-invert max-w-3xl prose-headings:font-semibold prose-a:text-primary-700 dark:prose-a:text-primary-300">
           <h2>Matn va fayllar</h2>
+          <p>Hammasi telefon yoki kompyuteringizning oʻzida oʻgiriladi. Yozganingizni sayt egasi ham koʻrmaydi.</p>
           <p>
-            Matn va fayllaringiz telefon yoki kompyuteringizning oʻzida oʻgiriladi va hech qayerga yuborilmaydi. Shu sababli ularni
-            men ham koʻra olmayman.
+            «Yuborish» tugmasini bossangiz, matn havolaning ichiga yoziladi. Havola kimda boʻlsa, matnni oʻsha oʻqiy oladi.
           </p>
+          <h2>Telefon yoki kompyuteringizda nima saqlanadi</h2>
           <p>
-            «Yuborish» tugmasi bosilganda matn havolaning ichiga joylanadi. U saytda saqlanmaydi, lekin havolani olgan har bir
-            kishi matnni oʻqiy oladi.
+            Yozgan matningiz, tanlagan til, alifbo va rang. Shuning uchun sahifani yopib ochsangiz ham matn joyida turadi. Uni X
+            tugmasi bilan oʻchirasiz. Kompyuterdan boshqalar ham foydalansa, ishingiz tugagach matnni oʻchirib qoʻying.
           </p>
-          <h2>Telefon yoki kompyuteringizda saqlanadigan maʼlumotlar</h2>
+          <h2>Google Analytics</h2>
           <p>
-            Yozgan matningiz faqat oʻz qurilmangizda saqlanadi va sahifani yopib ochganda ham yoʻqolmaydi. Uni X tugmasi bilan
-            oʻchirish mumkin. Tanlangan til, alifbo va rang ham eslab qolinadi. Umumiy kompyuterdan foydalansangiz, ish tugagach
-            matnni oʻchirishingizni soʻrayman.
+            Saytga necha kishi kirgani Google Analytics orqali sanaladi. Unda qaysi sahifa ochilgani, qaysi tugma bosilgani, telefon
+            yoki kompyuterdan kirilgani va davlat koʻrinadi. Google buning uchun cookie fayllaridan foydalanadi. Matningizning oʻzi u
+            yerga yuborilmaydi, faqat qaysi alifbodan qaysisiga oʻgirilgani va nechta belgi borligi yuboriladi.
           </p>
-          <h2>Tashriflar statistikasi</h2>
+          <h2>Savolingiz boʻlsa</h2>
           <p>
-            Saytga tashriflar soni Google Analytics orqali hisoblanadi. Unda ochilgan sahifa, bosilgan tugma, qurilma turi va
-            davlat koʻrinadi. Buning uchun Google cookie deb ataladigan kichik fayllardan foydalanadi. Matningizning oʻzi
-            statistikaga yuborilmaydi, faqat qaysi alifbodan qaysi alifboga oʻgirilgani va belgilar soni yuboriladi.
-          </p>
-          <h2>Murojaat uchun</h2>
-          <p>
-            Maxfiylik boʻyicha savollaringiz boʻlsa, Telegram orqali murojaat qiling: <a href={AUTHOR_TELEGRAM} target="_blank" rel="noopener noreferrer">@Shohruz_Isroilov</a>.
+            Telegram orqali murojaat qiling: <a href={AUTHOR_TELEGRAM} target="_blank" rel="noopener noreferrer">@Shohruz_Isroilov</a>.
           </p>
           <p>Oxirgi yangilanish: 2026-yil 25-dekabr.</p>
           </div>

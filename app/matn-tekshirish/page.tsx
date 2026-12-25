@@ -30,15 +30,15 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "«Aralash harf» nima?",
-    a: "Kirillcha «о» va lotincha «o» bir xil koʻrinadi, lekin kompyuter uchun ular boshqa-boshqa harf. Klaviatura almashtirilmay qolsa, ular bitta soʻzda aralashib ketadi. Bunday soʻzni Word xato deb belgilaydi, qidiruv esa topmaydi.",
+    a: "Kirillcha «о» bilan lotincha «o» bir xil koʻrinadi, lekin kompyuter uchun ular ikki xil harf. Klaviaturani almashtirish esdan chiqsa, bitta soʻzda aralashib qoladi. Bunday soʻzni Word xato deb belgilaydi, qidiruv esa topmaydi.",
   },
   {
     q: "Hamma imlo xatolarini topadimi?",
-    a: "Yoʻq, soʻzlarning imlosi tekshirilmaydi. Faqat koʻzga koʻrinmaydigan xatolar topiladi: aralash harf, notoʻgʻri belgi va ortiqcha boʻsh joy.",
+    a: "Yoʻq, soʻzlarning imlosini tekshirmaydi. Koʻzga koʻrinmaydigan xatolarni topadi: aralash harf, notoʻgʻri belgi va ortiqcha boʻsh joy.",
   },
   {
     q: "Matnim saqlanadimi?",
-    a: "Yoʻq. Matningiz hech qayerga yuborilmaydi va saqlanmaydi.",
+    a: "Yoʻq, hech qayerga yuborilmaydi ham.",
   },
 ];
 
@@ -57,7 +57,7 @@ export default function MatnTekshirishPage() {
       <ToolPageLayout
         breadcrumb="Matnni tekshirish"
         title="Matnni tekshirish: aralash harflar va apostroflar"
-        lead="Matnni qoʻying, undagi aralash harf va notoʻgʻri belgilar topilib, tuzatiladi."
+        lead="Matnni qoʻying, sayt aralash harf va notoʻgʻri belgilarni topib, tuzatadi."
         tool={<TextCheckTool />}
         faqs={FAQS}
         article={

@@ -30,15 +30,15 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Formulalar buzilmaydimi?",
-    a: "Yoʻq, formulalar ishlashda davom etadi. Formula ichidagi «Тошкент» kabi soʻzlar katakdagi matn bilan birga oʻgiriladi.",
+    a: "Yoʻq. Formula ichida «Тошкент» kabi soʻz boʻlsa, u ham katakdagi matn bilan birga oʻgiriladi va formula ishlayveradi.",
   },
   {
     q: "Eski .xls faylni oʻgirsa boʻladimi?",
-    a: "Faylni avval Excel dasturida ochib, «Boshqa nom bilan saqlash» orqali .xlsx qilib saqlang. Soʻng shu sahifaga yuklang.",
+    a: "Avval Excel dasturida ochib, .xlsx qilib saqlang («Boshqa nom bilan saqlash»). Keyin shu yerga yuklang.",
   },
   {
     q: "Faylimni boshqalar koʻradimi?",
-    a: "Yoʻq. Fayl telefon yoki kompyuteringizning oʻzida oʻgiriladi va hech qayerga yuborilmaydi.",
+    a: "Yoʻq. Fayl hech qayerga yuborilmaydi, telefon yoki kompyuteringizning oʻzida oʻgiriladi.",
   },
 ];
 
@@ -65,13 +65,13 @@ export default function ExcelKirilLotinPage() {
             <p>
               Kataklar, ustun nomlari, izohlar va diagrammadagi yozuvlar oʻgiriladi. Raqam, sana, rang va 00125 kabi kodlar oʻzgarmaydi. Varaq nomlari ham oʻzgarmaydi, chunki formulalar ularga bogʻlangan.
             </p>
-            <h2>Yuklab olgandan keyin nimalarni tekshirish kerak</h2>
+            <h2>Yuklab olgach, nimani tekshirish kerak</h2>
             <p>
-              Lotindan kirilga oʻgirilganda «Samsung» va «kg» kabi yozuvlar ham kirillga oʻtadi. Ismlarni ham tekshiring: Йўлдошев
+              Lotindan kirilga oʻgirganda «Samsung» va «kg» ham kirillcha boʻlib qoladi. Ismlarni ham tekshiring: Йўлдошев
               lotinda Yoʻldoshev boʻladi, pasportda esa Yuldashev deb yozilgan boʻlishi mumkin.
             </p>
             <p>
-              Word hujjatlar uchun <Link href="/word-kiril-lotin">Word faylni oʻgirish</Link> sahifasidan foydalaning.
+              Word hujjat boʻlsa: <Link href="/word-kiril-lotin">Word faylni oʻgirish</Link>.
             </p>
           </>
         }
