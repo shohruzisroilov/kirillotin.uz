@@ -21,6 +21,22 @@ Logo [lib/logo.ts](lib/logo.ts) faylida vektor ko'rinishida. U ko'k fonda oq, oq
 
 Shrift: **Inter**. Sarlavhalar 600–700, tugmalar 500 qalinlikda. Logodagi yozuv **Onest** 800 da qoladi. Boshqa shrift tanlansa, u Ў, Қ, Ғ, Ҳ, Oʻ, Gʻ va Ğ harflarini to'g'ri ko'rsatishi shart.
 
+## Sahifa tuzilishi
+
+- Hamma sahifa bitta kenglikda turadi (`max-w-[90rem]`): tepa menyu, sarlavha va kontentning chap-o'ng chetlari bir chiziqda.
+- Bosh sahifada ikkita matn maydoni va o'ngda fayl bloki bor. Alifbo har maydonning ustidagi yorliqlardan tanlanadi.
+- Fayl blokida bitta «Fayl yuklash» tugmasi turadi, blokning qolgan joyini bosish ham shu oynani ochadi.
+- Pastda avval maqolalar, keyin savol-javoblar. Maqola kartasida rasm yo'q.
+- Vosita sahifasida izoh va savol-javoblar keng ekranda yonma-yon.
+- Asosiy vosita burchagi 24px, havola kartalari 16px.
+- Matn maydoni atrofiga harf namunalari, belgilar soni yoki boshqa vositalar ro'yxati qo'yilmaydi.
+
+## Manzillar
+
+- Kichik lotin harflari va chiziqcha, qisqa va sahifa mazmuniga mos: `/blog/pdf-kirildan-lotinga`.
+- To'liq manzil doim `https://www.kirillotin.uz` bilan, oxirida `/` yo'q.
+- Chiqib bo'lgan manzil bekorga o'zgartirilmaydi. O'zgarsa, eskisi [next.config.ts](next.config.ts) dagi ro'yxatga qo'shiladi, [tests/urls.test.ts](tests/urls.test.ts) buni tekshiradi.
+
 ## Qoidalar
 
 - Asosiy matn kamida 16px, tugmalar kamida 44px.
@@ -32,6 +48,7 @@ Shrift: **Inter**. Sarlavhalar 600–700, tugmalar 500 qalinlikda. Logodagi yozu
 
 ## Matn
 
+- Matnlar Shohruz nomidan, birinchi shaxsda yoziladi («yozganman», «tuzataman»), o'quvchiga «siz» deyiladi. «Biz» ishlatilmaydi.
 - Bolaga ham, buviga ham tushunarli so'z tanlanadi: "server", "brauzer", "format" o'rniga nima bo'lishi aytiladi.
 - Bitta amal hamma joyda bitta nom bilan ataladi: tugma "Nusxa olish" bo'lsa, xabar "Nusxa olindi" bo'ladi.
 - Xato xabari nima bo'lganini va endi nima qilish kerakligini aytadi.

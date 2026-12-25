@@ -67,21 +67,23 @@ const LETTERS: { cyr: string; latin?: string; note?: string; example: string }[]
   { cyr: "Ҳ ҳ", example: "ҳаво" },
 ];
 
+const HEAD = "px-4 sm:px-6 py-3 font-medium bg-slate-100 dark:bg-slate-800";
+
 const lat = (s: string) => convertText(s, "cyrillic", "latin-old");
 const latNew = (s: string) => convertText(s, "cyrillic", "latin-new");
 
 const FAQS: ToolFaq[] = [
   {
     q: "Oʻzbek lotin alifbosida nechta harf bor?",
-    a: "26 ta harf bor. Yana uchta qoʻshma harf bor: Sh, Ch, Ng. Bitta belgi ham bor: ʼ (tutuq belgisi).",
+    a: "26 ta. Yana uchta qoʻshma harf bor: Sh, Ch, Ng. Ustiga bitta belgi ham bor: ʼ (tutuq belgisi).",
   },
   {
     q: "Kirill alifbosida nechta harf bor?",
-    a: "35 ta. Rus alifbosidan farqi: Щ va Ы yoʻq, Ў, Қ, Ғ, Ҳ esa qoʻshilgan.",
+    a: "35 ta. Rus alifbosidan farqi: Щ va Ы yoʻq, Ў, Қ, Ғ, Ҳ bor.",
   },
   {
     q: "Oʻ va Gʻ dagi belgi qanday yoziladi?",
-    a: "Toʻgʻrisi ʻ belgisi. Klaviaturangizda boʻlmasa, oddiy ' belgisini yozsangiz ham tushunishadi. Hujjatda esa ʻ yozgan yaxshi.",
+    a: "Toʻgʻrisi ʻ belgisi. Klaviaturangizda boʻlmasa, oddiy ' yozsangiz ham tushunishadi, lekin hujjatda ʻ yozgan yaxshi.",
   },
 ];
 
@@ -103,36 +105,36 @@ export default function LotinAlifbosiPage() {
         title="Oʻzbek lotin alifbosi jadvali"
         lead="Har bir kirill harfi lotinda qanday yoziladi. Misollari bilan."
         tool={
-          <div tabIndex={0} role="region" aria-label="Harflar jadvali" className="panel overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-base">
+          <div className="panel overflow-clip">
+            <table className="w-full text-left text-base max-md:block">
               <caption className="sr-only">Kirill, lotin va yangi lotin harflari</caption>
-              <thead className="text-base text-slate-600 dark:text-slate-400">
-                <tr className="border-b border-slate-200 dark:border-slate-800">
-                  <th scope="col" className="px-4 py-3 font-medium">Kirill</th>
-                  <th scope="col" className="px-4 py-3 font-medium">Lotin</th>
-                  <th scope="col" className="px-4 py-3 font-medium">Yangi lotin</th>
-                  <th scope="col" className="px-4 py-3 font-medium">Misol</th>
-                  <th scope="col" className="px-4 py-3 font-medium">Eslatma</th>
+              <thead className="text-base text-slate-600 dark:text-slate-400 max-md:block sticky top-16 sm:top-[4.75rem] z-10">
+                <tr className="max-md:grid max-md:grid-cols-[5rem_1fr_1fr]">
+                  <th scope="col" className={HEAD}>Kirill</th>
+                  <th scope="col" className={HEAD}>Lotin</th>
+                  <th scope="col" className={HEAD}>Yangi lotin</th>
+                  <th scope="col" className={`${HEAD} max-md:hidden`}>Misol</th>
+                  <th scope="col" className={`${HEAD} max-md:hidden`}>Eslatma</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="max-md:block">
                 {LETTERS.map((l) => {
                   const latin = l.latin ?? lat(l.cyr);
                   const latinNew = l.latin ?? latNew(l.cyr);
                   const changed = latin !== latinNew;
                   return (
-                    <tr key={l.cyr} className="border-b last:border-0 border-slate-100 dark:border-slate-800/70">
-                      <th scope="row" lang="uz-Cyrl" className="px-4 py-2.5 text-xl font-semibold text-slate-900 dark:text-slate-50">
+                    <tr key={l.cyr} className="border-b last:border-0 border-slate-100 dark:border-slate-800/70 max-md:grid max-md:grid-cols-[5rem_1fr_1fr] max-md:py-2">
+                      <th scope="row" lang="uz-Cyrl" className="px-4 sm:px-6 py-1 md:py-2.5 text-xl font-semibold whitespace-nowrap text-slate-900 dark:text-slate-50">
                         {l.cyr}
                       </th>
-                      <td className="px-4 py-2.5 text-xl text-slate-900 dark:text-slate-50">{latin || "—"}</td>
-                      <td className={`px-4 py-2.5 text-xl ${changed ? "text-primary-600 dark:text-primary-300 font-semibold" : "text-slate-500 dark:text-slate-400"}`}>
+                      <td className="px-4 max-md:pr-0 sm:px-6 py-1 md:py-2.5 text-xl md:whitespace-nowrap text-slate-900 dark:text-slate-50">{latin || "—"}</td>
+                      <td className={`px-4 max-md:pr-0 sm:px-6 py-1 md:py-2.5 text-xl md:whitespace-nowrap ${changed ? "text-primary-600 dark:text-primary-300 font-semibold" : "text-slate-500 dark:text-slate-400"}`}>
                         {latinNew || "—"}
                       </td>
-                      <td className="px-4 py-2.5 text-slate-700 dark:text-slate-300">
+                      <td className="px-4 sm:px-6 py-0.5 md:py-2.5 max-md:col-span-3 text-slate-700 dark:text-slate-300">
                         <span lang="uz-Cyrl">{l.example}</span> → {lat(l.example)}
                       </td>
-                      <td className="px-4 py-2.5 text-base text-slate-600 dark:text-slate-400">{l.note ?? ""}</td>
+                      <td className={`px-4 sm:px-6 py-0.5 md:py-2.5 max-md:col-span-3 text-base text-slate-600 dark:text-slate-400 ${l.note ? "" : "max-md:hidden"}`}>{l.note ?? ""}</td>
                     </tr>
                   );
                 })}
@@ -146,7 +148,7 @@ export default function LotinAlifbosiPage() {
             <h2>Koʻk harflar nima</h2>
             <p>
               Koʻk harflar 2027-yil 22-apreldan oʻzgaradi: Oʻ → Ö, Gʻ → Ğ, Sh → Ş, Ch → Ç. Qolgan harflar oʻzgarmaydi.
-              Е, Ц va Ъ har xil yoziladi, qachon qanday yozilishi oxirgi ustunda yozilgan.
+              Е, Ц va Ъ har joyda har xil yoziladi, qachon qanaqa boʻlishini jadvalga yozib qoʻyganman.
             </p>
             <p>
               Matnni oʻgirish: <Link href="/kirildan-lotinga">kirildan lotinga</Link>,{" "}

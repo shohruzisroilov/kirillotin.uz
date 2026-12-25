@@ -69,12 +69,17 @@
     @apply font-bold tracking-[-0.025em] text-slate-900 dark:text-slate-50;
   }
   .h-section {
-    @apply font-bold tracking-[-0.025em] text-slate-900 dark:text-slate-50 text-[1.75rem] leading-[1.15] sm:text-4xl;
+    @apply font-bold tracking-[-0.025em] text-slate-900 dark:text-slate-50 text-2xl leading-[1.2] sm:text-3xl;
   }
 
   /* White work surface: converter, tools, dialogs */
   .panel {
     @apply rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800;
+  }
+
+  /* A link to another page: quieter corners than the tool itself */
+  .card {
+    @apply rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800;
   }
 
   .input-base {

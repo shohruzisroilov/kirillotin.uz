@@ -10,7 +10,7 @@ export function OzbekKlaviaturasi() {
         умуман қўймай кетади.
       </p>
       <p>
-        Тўғри белгини ёзиш мумкин, қурилмага қараб йўли ҳар хил.
+        Тўғри белгини ёзса бўлади, фақат телефонда бошқача, компьютерда бошқача.
       </p>
 
       <h2>Қайси белги керак?</h2>
@@ -24,7 +24,7 @@ export function OzbekKlaviaturasi() {
       <p>
         Фарқини{" "}
         <Link href="/blog/uzbek-alifbosi-qoidalari">лотин алифбоси қоидалари</Link>{" "}
-        мақоласида тушунтирганмиз.
+        мақоласида тушунтирганман.
       </p>
 
       <h2>Энг тез йўл: онлайн клавиатура</h2>
@@ -67,7 +67,7 @@ export function OzbekKlaviaturasi() {
         <li>
           <strong>Ҳар куни ёзсангиз:</strong> алоҳида ўзбек клавиатурасини
           ўрнатиш қулай. Улар ҳақида{" "}
-          <Link href="/blog/yangi-alifbo-klaviatura-telefon-kompyuter">
+          <Link href="/blog/yangi-alifbo-klaviaturasi">
             шу мақолада
           </Link>{" "}
           ёзилган.

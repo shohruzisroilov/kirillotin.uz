@@ -16,8 +16,12 @@ export type ToolSlug =
   | "matn-tekshirish"
   | "soz-sanash";
 
+export type ToolGroup = "text" | "file" | "write";
+
 export interface ToolInfo {
   slug: ToolSlug;
+  /** The job it is for, on the /vositalar page. */
+  group: ToolGroup;
   /** What the card shows instead of an icon. */
   sign: string;
   /** Short name for links and cards. */
@@ -29,6 +33,7 @@ export interface ToolInfo {
 export const TOOLS: ToolInfo[] = [
   {
     slug: "kirildan-lotinga",
+    group: "text",
     sign: "Qq",
     name: { uz: "Kirildan lotinga", ru: "Кириллица в латиницу", en: "Cyrillic to Latin" },
     blurb: {
@@ -39,6 +44,7 @@ export const TOOLS: ToolInfo[] = [
   },
   {
     slug: "lotindan-kirilga",
+    group: "text",
     sign: "Ққ",
     name: { uz: "Lotindan kirilga", ru: "Латиница в кириллицу", en: "Latin to Cyrillic" },
     blurb: {
@@ -49,6 +55,7 @@ export const TOOLS: ToolInfo[] = [
   },
   {
     slug: "word-kiril-lotin",
+    group: "file",
     sign: "W",
     name: { uz: "Word faylni oʻgirish", ru: "Перевод файла Word", en: "Convert a Word file" },
     blurb: {
@@ -59,6 +66,7 @@ export const TOOLS: ToolInfo[] = [
   },
   {
     slug: "excel-kiril-lotin",
+    group: "file",
     sign: "X",
     name: { uz: "Excel faylni oʻgirish", ru: "Перевод файла Excel", en: "Convert an Excel file" },
     blurb: {
@@ -69,6 +77,7 @@ export const TOOLS: ToolInfo[] = [
   },
   {
     slug: "yangi-lotin-alifbosi",
+    group: "text",
     sign: "Öö",
     name: { uz: "Yangi lotin alifbosi", ru: "Новая латиница", en: "New Latin alphabet" },
     blurb: {
@@ -79,6 +88,7 @@ export const TOOLS: ToolInfo[] = [
   },
   {
     slug: "lotin-alifbosi",
+    group: "write",
     sign: "Aa",
     name: { uz: "Lotin alifbosi jadvali", ru: "Таблица букв", en: "Letter table" },
     blurb: {
@@ -89,6 +99,7 @@ export const TOOLS: ToolInfo[] = [
   },
   {
     slug: "ism-familiya-lotincha",
+    group: "write",
     sign: "Ism",
     name: { uz: "Ism-familiya lotincha", ru: "Имя и фамилия латиницей", en: "Names in Latin" },
     blurb: {
@@ -99,6 +110,7 @@ export const TOOLS: ToolInfo[] = [
   },
   {
     slug: "ozbek-klaviaturasi",
+    group: "write",
     sign: "Oʻ",
     name: { uz: "Oʻzbek klaviaturasi", ru: "Узбекская клавиатура", en: "Uzbek keyboard" },
     blurb: {
@@ -109,6 +121,7 @@ export const TOOLS: ToolInfo[] = [
   },
   {
     slug: "matn-tekshirish",
+    group: "write",
     sign: "✓",
     name: { uz: "Matnni tekshirish", ru: "Проверка текста", en: "Text check" },
     blurb: {
@@ -119,6 +132,7 @@ export const TOOLS: ToolInfo[] = [
   },
   {
     slug: "soz-sanash",
+    group: "write",
     sign: "123",
     name: { uz: "Soʻz va belgi sanash", ru: "Подсчёт слов", en: "Word counter" },
     blurb: {

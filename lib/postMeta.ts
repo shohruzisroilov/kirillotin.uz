@@ -1,10 +1,17 @@
+import type { ToolSlug } from "@/lib/tools";
+
 /**
  * Blog post metadata without the post bodies. Client components import this
  * module, so it must stay free of the post components: importing lib/posts
  * from the converter page shipped every article (~200 kB) to the home page.
  */
+export type PostGroup = "spelling" | "new" | "files";
+
 export type PostMeta = {
   slug: string;
+  group: PostGroup;
+  /** The tool that does what the article is about. */
+  tool: ToolSlug;
   title: string;
   description: string;
   date: string;
@@ -17,11 +24,13 @@ export type PostMeta = {
 export const postMeta: PostMeta[] = [
   {
     slug: "onlayn-kiril-lotin-konvertor",
+    group: "files",
+    tool: "kirildan-lotinga",
     title: "Онлайн кирил лотин конвертор танлаш",
     description:
-      "Кирил лотин конверторни бир дақиқада синаш: етти сўзлик текширув, файл махфийлиги ва Word форматини сақлаш.",
+      "Кирил лотин конвертор кўп, қайси бири яхши? Етти сўз билан бир дақиқада синаб кўринг. Файлингиз қаерга кетишига ҳам қаранг.",
     date: "2026-06-01",
-    updated: "2026-12-21",
+    updated: "2026-12-25",
     readingMinutes: 2,
     keywords: [
       "onlayn kiril lotin konvertor",
@@ -33,11 +42,13 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "uzbek-alifbosi-qoidalari",
+    group: "spelling",
+    tool: "lotin-alifbosi",
     title: "Ўзбек лотин алифбоси жадвали ва ёзилиш қоидалари",
     description:
-      "Ўзбек лотин алифбоси жадвали: 35 та кирил ҳарфининг лотинчаси, Ye ва E, Ts ва S, X ва H, Oʻ, Gʻ ҳарфларини ёзиш қоидалари.",
+      "Ўзбек лотин алифбоси жадвали: 35 та кирил ҳарфи лотинда қандай ёзилади. Ye ва E, Ts ва S, X ва H қаерда адаштиришини ҳам ёзганман.",
     date: "2026-06-03",
-    updated: "2026-12-21",
+    updated: "2026-12-25",
     readingMinutes: 2,
     keywords: [
       "лотин алифбоси жадвали",
@@ -52,10 +63,12 @@ export const postMeta: PostMeta[] = [
     ],
   },
   {
-    slug: "txt-faylni-kiril-lotinga-otkazish",
+    slug: "txt-kirildan-lotinga",
+    group: "files",
+    tool: "kirildan-lotinga",
     title: "TXT файлни кирилдан лотинга ўтказиш",
     description:
-      "TXT файлни кирилдан лотинга ўгириш, бузуқ чиққан ҳарфлар ва сўроқ белгиларини UTF-8 кодировка орқали тузатиш.",
+      "TXT файлни кирилдан лотинга қандай ўгирасиз. Ҳарфлар ўрнига тушунарсиз белги ёки сўроқ чиқса, нима қилишни ҳам ёзганман.",
     date: "2026-06-05",
     updated: "2026-12-25",
     readingMinutes: 2,
@@ -72,11 +85,13 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "kiril-lotin-nima-farqi",
+    group: "spelling",
+    tool: "kirildan-lotinga",
     title: "Кирил ёки лотин: қачон қайси бирида ёзиш керак",
     description:
-      "Ариза, эълон, сайт ва шахсий хабарда кирил ёки лотинни танлаш. Икки ёзув ҳарфларидаги асосий фарқлар мисоллар билан.",
+      "Ариза, эълон ёки хабарни кирилда ёзган яхшими, лотинда? Қачон қайси бири қулай ва ҳарфлари нимаси билан фарқ қилади.",
     date: "2026-06-07",
-    updated: "2026-12-21",
+    updated: "2026-12-25",
     readingMinutes: 2,
     keywords: [
       "kiril lotin farqi",
@@ -88,11 +103,13 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "yangi-lotin-alifbosi-islohoti",
+    group: "new",
+    tool: "yangi-lotin-alifbosi",
     title: "Янги ўзбек алифбоси: Ö, Ğ, Ş, Ç ҳарфлари ва муддати",
     description:
-      "Янги ўзбек алифбоси 2027 йил 22 апрелдан кучга киради. Қайси ҳарфлар ўзгарди, нима қолди, паспорт ва дарсликлар нима бўлади.",
+      "Янги ўзбек алифбоси 2027 йил 22 апрелдан бошланади. Тўртта ҳарф ўзгаради: Ö, Ğ, Ş, Ç. Паспорт ва дарсликлар нима бўлишини ҳам ёзганман.",
     date: "2026-11-10",
-    updated: "2026-12-21",
+    updated: "2026-12-25",
     readingMinutes: 2,
     keywords: [
       "лотин алифбосидаги ўзгаришлар",
@@ -110,12 +127,14 @@ export const postMeta: PostMeta[] = [
     ],
   },
   {
-    slug: "davlat-tilida-ish-yuritish-lotin-yozuvi",
+    slug: "rasmiy-xat-lotinda",
+    group: "spelling",
+    tool: "matn-tekshirish",
     title: "Расмий хатни лотинда ёзиш: беш хато ва текширув",
     description:
-      "Расмий ҳужжатни кирилдан лотинга ўтказишда кўп учрайдиган хатолар, атамалар жадвали ва юборишдан олдинги беш қадам.",
+      "Расмий хатни лотинга ўгирганда кўп учрайдиган бешта хато ва юборишдан олдин қаерга қараш кераклиги.",
     date: "2026-11-15",
-    updated: "2026-12-21",
+    updated: "2026-12-25",
     readingMinutes: 2,
     keywords: [
       "давлат тилида иш юритиш",
@@ -127,11 +146,13 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "ozbek-klaviaturasi-o-va-g-yozish",
+    group: "files",
+    tool: "ozbek-klaviaturasi",
     title: "Клавиатурада Oʻ ва Gʻ ёзиш: телефон ва компьютер",
     description:
-      "Android, iPhone, Windows, Word ва Mac'да Oʻ, Gʻ ва тутуқ белгисини тўғри ёзиш йўллари.",
+      "Клавиатурада Oʻ ва Gʻ йўқ бўлса, нима қиласиз? Android, iPhone, Windows, Word ва Mac учун йўлини ёзганман.",
     date: "2026-11-27",
-    updated: "2026-12-21",
+    updated: "2026-12-25",
     readingMinutes: 2,
     keywords: [
       "o'zbekcha klaviatura",
@@ -142,10 +163,12 @@ export const postMeta: PostMeta[] = [
     ],
   },
   {
-    slug: "pdf-va-excel-kiril-lotin-ogirish",
+    slug: "pdf-kirildan-lotinga",
+    group: "files",
+    tool: "word-kiril-lotin",
     title: "PDF файлни кирилдан лотинга ўтказиш йўллари",
     description:
-      "Матнли ва сканерланган PDF ни кирилдан лотинга ўтказиш тартиби, қадамлари ва файл махфийлиги.",
+      "PDF файлни тўғридан-тўғри ўгириб бўлмайди, лекин Word орқали йўли бор. Сканер қилинган PDF бўлса ҳам нима қилишни ёзганман.",
     date: "2026-12-01",
     updated: "2026-12-25",
     readingMinutes: 2,
@@ -158,10 +181,13 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "yangi-alifbo-hujjatlar-almashtiriladimi",
+    group: "new",
+    tool: "yangi-lotin-alifbosi",
     title: "Янги алифбо: паспорт ва ID картани алмаштириш керакми?",
     description:
-      "Янги алифбо кучга киргач паспорт, ID карта ва диплом алмаштириладими? Қонунда нима ёзилган, нима ҳали лойиҳа ва ҳозир нима қилиш керак.",
+      "Янги алифбо чиқди деб паспорт ёки ID картани алмаштириш керак эмас. Қонунда нима ёзилган ва нима ҳали лойиҳа, шуни тушунтирганман.",
     date: "2026-12-21",
+    updated: "2026-12-25",
     readingMinutes: 2,
     keywords: [
       "янги алифбо паспорт",
@@ -172,11 +198,14 @@ export const postMeta: PostMeta[] = [
     ],
   },
   {
-    slug: "yangi-alifbo-klaviatura-telefon-kompyuter",
+    slug: "yangi-alifbo-klaviaturasi",
+    group: "new",
+    tool: "yangi-lotin-alifbosi",
     title: "Янги алифбо клавиатураси: Ö, Ğ, Ş, Ç ни қандай ёзиш",
     description:
-      "Телефон ва компьютерда янги алифбо ҳарфларини ёзишнинг уч йўли, номаълум APK файл хавфи ва турк клавиатураси нега тўғри келмайди.",
+      "Янги алифбо ҳарфларини телефон ва компьютерда ёзишнинг уч йўли бор. Telegram'дан келган .apk файлни нега ўрнатмаслик кераклигини ҳам ёзганман.",
     date: "2026-12-21",
+    updated: "2026-12-25",
     readingMinutes: 2,
     keywords: [
       "yangi alifbo klaviatura",
@@ -188,10 +217,13 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "ng-harfi-yangi-alifboda",
+    group: "new",
+    tool: "yangi-lotin-alifbosi",
     title: "Ng ҳарфи янги алифбода қандай ёзилади?",
     description:
-      "Ng янги алифбодан чиқди, лекин singil ва dengiz ёзилиши ўзгармади. Сатрга кўчириш қоидаси ва адаштирадиган сўзлар.",
+      "Ng алифбодан чиқди, лекин singil ва dengiz аввалгидек ёзилади. Сатрга сиғмаса, қандай кўчиришни ҳам ёзганман.",
     date: "2026-12-21",
+    updated: "2026-12-25",
     readingMinutes: 2,
     keywords: [
       "ng harfi yangi alifbo",
@@ -202,10 +234,13 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "tutuq-belgisi-bor-sozlar",
+    group: "spelling",
+    tool: "matn-tekshirish",
     title: "Тутуқ белгиси бор сўзлар ва исмлар рўйхати",
     description:
-      "Тутуқ белгиси қўйиладиган сўзлар ва исмлар рўйхати, moʻjiza каби истиснолар ва белги қайси ҳарфдан кейин тушиши.",
+      "Тутуқ белгиси бор сўзлар ва исмларни битта рўйхатга йиғдим. Moʻjiza каби белги қўйилмайдиган сўзлар ҳам бор.",
     date: "2026-12-21",
+    updated: "2026-12-25",
     readingMinutes: 2,
     keywords: [
       "tutuq belgisi bor so'zlar",
@@ -217,10 +252,13 @@ export const postMeta: PostMeta[] = [
   },
   {
     slug: "kiril-lotin-dasturi-yuklab-olish",
+    group: "files",
+    tool: "word-kiril-lotin",
     title: "Кирил лотин дастури: юклаб олиш керакми?",
     description:
-      "Кирил лотин дастурини юклаб олмасдан Word ва матнни ўгириш, интернетсиз ишлатиш ва хавфли .exe, .apk файлдан сақланиш.",
+      "Кирил лотин дастурини юклаб олиш шарт эмас, матн ҳам, Word файл ҳам сайтда ўгирилади. Интернетсиз ҳам ишлайди.",
     date: "2026-12-21",
+    updated: "2026-12-25",
     readingMinutes: 2,
     keywords: [
       "kiril lotin dasturi",

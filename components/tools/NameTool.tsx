@@ -78,7 +78,7 @@ export function NameTool() {
               return (
                 <div key={f.key} className="flex items-center gap-3 px-4 py-3">
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                    <p className="text-[15px] text-slate-500 dark:text-slate-400">
                       <span className="font-medium text-slate-700 dark:text-slate-300">{f.label}</span>
                       {f.hint && <>, {f.hint}</>}
                     </p>
@@ -90,9 +90,10 @@ export function NameTool() {
                     type="button"
                     onClick={() => copy(row[f.key], id)}
                     aria-label={`${f.label}: nusxa olish`}
-                    className="btn-ghost h-10 w-10 sm:h-9 sm:w-9 flex-shrink-0"
+                    className="btn-secondary h-11 sm:h-10 px-3 sm:px-4 text-[15px] flex-shrink-0"
                   >
                     {copied === id ? <Check size={16} /> : <Copy size={16} />}
+                    {copied === id ? "Olindi" : "Nusxa"}
                   </button>
                 </div>
               );

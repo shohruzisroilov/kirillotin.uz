@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTAINER, PageBand } from "@/components/home/PageBand";
+import { CONTAINER, PageBand, WITH_ASIDE } from "@/components/home/PageBand";
 import { SiteShell } from "@/components/home/SiteShell";
 import { AUTHOR_PERSON_LD } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
@@ -49,42 +49,57 @@ export default function LoyihaHaqidaPage() {
       <main id="main" className="flex-1 w-full min-w-0">
         <PageBand title="Loyiha haqida" />
         <div className={`${CONTAINER} mt-10`}>
+          <div className={WITH_ASIDE}>
           <div className="prose prose-slate sm:prose-lg dark:prose-invert max-w-3xl prose-headings:font-semibold prose-a:text-primary-700 dark:prose-a:text-primary-300">
             <h2>Kirillotin.uz nima?</h2>
             <p>
-              Kirillotin.uz — oʻzbekcha matnni kirilldan lotinga va lotindan kirillga oʻgiradigan bepul sayt. Matnni{" "}
-              <Link href="/yangi-lotin-alifbosi">yangi lotin alifbosiga</Link> (Ö, Ğ, Ş, Ç) ham oʻgiradi. Sayt 2026-yilda
-              ochilgan.
+              Men{" "}
+              <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener noreferrer author">
+                {AUTHOR_NAME}
+              </a>
+              , bu saytni oʻzim yasaganman. Kirilldagi matnni lotinga, lotindagisini kirillga oʻgirib beradi.{" "}
+              <Link href="/yangi-lotin-alifbosi">Yangi lotinga</Link> (Ö, Ğ, Ş, Ç) ham oʻgiradi. Saytni 2026-yilda ochdim,
+              hammasi tekin.
             </p>
-            <h2>Nimalar qila oladi?</h2>
+            <h2>Nima qilsa boʻladi?</h2>
             <ul>
-              <li>Matnni yozishingiz bilan oʻgiradi, qaysi harflarda yozilganini oʻzi topadi.</li>
+              <li>Matnni yozsangiz, shu zahoti oʻgiriladi. Kirillmi yoki lotinmi, sayt oʻzi ajratadi.</li>
               <li>
-                <Link href="/word-kiril-lotin">Word</Link>, <Link href="/excel-kiril-lotin">Excel</Link> va PowerPoint faylni oʻgiradi, jadval va rasmlar joyida qoladi. Oddiy matn
-                (TXT) faylini ham oʻgiradi.
+                <Link href="/word-kiril-lotin">Word</Link>, <Link href="/excel-kiril-lotin">Excel</Link> va PowerPoint fayl tashlasangiz ham boʻladi. Jadval va rasmlar
+                joyida qoladi.
               </li>
               <li>
-                <Link href="/ism-familiya-lotincha">Ism-familiyani</Link> lotincha yozib beradi,{" "}
-                <Link href="/matn-tekshirish">matndagi</Link> adashib yozilgan harflarni topadi.
+                <Link href="/ism-familiya-lotincha">Ism-familiyangizni</Link> lotincha yozib beradi,{" "}
+                <Link href="/matn-tekshirish">matndagi</Link> adashib ketgan harflarni topadi.
               </li>
             </ul>
             <h2>Matningiz oʻzingizda qoladi</h2>
             <p>
-              Matn va fayllaringiz hech qayerga yuborilmaydi, hammasi telefon yoki kompyuteringizning oʻzida oʻgiriladi.
-              Batafsil: <Link href="/maxfiylik">Maxfiylik</Link>.
+              Yozganingizni men ham koʻrmayman. Matn va fayl hech qayerga yuborilmaydi, telefon yoki kompyuteringizning oʻzida
+              oʻgiriladi. Batafsil: <Link href="/maxfiylik">Maxfiylik</Link>.
             </p>
-            <h2>Saytni kim yaratgan?</h2>
+            <h2>Xato chiqsa, yozing</h2>
             <p>
-              Saytni{" "}
-              <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener noreferrer author">
-                {AUTHOR_NAME}
-              </a>{" "}
-              yaratgan va yuritadi. Xato topsangiz yoki taklifingiz boʻlsa, Telegramda yozing:{" "}
+              Sayt har bir soʻzni ham toʻgʻri oʻgiravermaydi. Xato koʻrsangiz yoki taklifingiz boʻlsa, Telegramda yozing,
+              tuzataman:{" "}
               <a href={AUTHOR_TELEGRAM} target="_blank" rel="noopener noreferrer">
                 @Shohruz_Isroilov
               </a>
               .
             </p>
+          </div>
+          <aside className="card p-5 sm:p-6">
+            <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-600 text-xl font-semibold text-white">
+              SI
+            </span>
+            <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-slate-50">{AUTHOR_NAME}</h2>
+            <p className="mt-1 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+              Saytni oʻzim yasaganman, oʻzim yuritaman. Savol boʻlsa, yozing.
+            </p>
+            <a href={AUTHOR_TELEGRAM} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 h-11 px-4 text-[15px]">
+              Telegramda yozish
+            </a>
+          </aside>
           </div>
         </div>
       </main>

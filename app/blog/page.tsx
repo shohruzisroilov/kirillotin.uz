@@ -23,6 +23,8 @@ export default function BlogIndexPage() {
   const sorted = [...posts].sort((a, b) => (a.date < b.date ? 1 : -1));
   const serializablePosts = sorted.map((p) => ({
     slug: p.slug,
+    group: p.group,
+    tool: p.tool,
     title: p.title,
     description: p.description,
     date: p.date,

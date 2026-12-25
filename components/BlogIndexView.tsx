@@ -7,7 +7,7 @@ import type { Post } from "@/lib/posts";
 import { convertText, type Script } from "@/lib/converter";
 import { useEarlyText } from "@/components/useEarlyText";
 import { useLanguage } from "@/components/LanguageContext";
-import { targetScriptFromLocale } from "@/lib/blogTransliteration";
+import { postText as inScript, targetScriptFromLocale } from "@/lib/blogTransliteration";
 import { formatPostDate } from "@/lib/formatDate";
 import { CONTAINER, PageBand } from "@/components/home/PageBand";
 import { SiteShell } from "@/components/home/SiteShell";
@@ -19,8 +19,34 @@ interface BlogIndexViewProps {
   posts: PostMetadata[];
 }
 
-const inScript = (text: string, script: Script) =>
-  script === "cyrillic" ? text : convertText(text, "cyrillic", script);
+/** By what the reader came for. */
+const GROUPS = [
+  { id: "spelling", title: "blogGroupSpelling" },
+  { id: "new", title: "blogGroupNew" },
+  { id: "files", title: "blogGroupFiles" },
+] as const;
+
+type ShownPost = PostMetadata & { displayTitle: string; displayDescription: string; displayDate: string };
+
+function PostList({ posts, heading: Heading, className = "" }: { posts: ShownPost[]; heading: "h2" | "h3"; className?: string }) {
+  return (
+    <ul className={`divide-y divide-slate-200 dark:divide-slate-800 ${className}`}>
+      {posts.map((post) => (
+        <li key={post.slug} className="group relative py-5">
+          <Heading className="text-xl leading-snug font-semibold text-slate-900 dark:text-slate-50">
+            <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 group-hover:text-primary-700 dark:group-hover:text-primary-300 smooth-transition">
+              {post.displayTitle}
+            </Link>
+          </Heading>
+          <p className="mt-1.5 text-base leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-2">{post.displayDescription}</p>
+          <time dateTime={post.date} className="mt-2 block text-[15px] text-slate-500 dark:text-slate-400 tabular">
+            {post.displayDate}
+          </time>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function BlogIndexView({ posts }: BlogIndexViewProps) {
   return (
@@ -76,17 +102,13 @@ function BlogIndexContent({ posts }: BlogIndexViewProps) {
     );
   }, [shown, q]);
 
-  const [featured, ...rest] = filtered;
-  const showFeatured = !q && featured;
-  const list = showFeatured ? rest : filtered;
-
   return (
     <main id="main" className="flex-1 w-full min-w-0">
       <PageBand title={t("blogTitle")} lead={t("blogSubtitle")} />
       <div className={CONTAINER}>
 
       {/* Toolbar */}
-      <div className="sticky top-16 sm:top-[4.75rem] z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+      <div className="sm:sticky sm:top-[4.75rem] z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
         <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
           <label className="relative flex-1 sm:max-w-md">
             <span className="sr-only">{t("blogSearchPlaceholder")}</span>
@@ -120,65 +142,28 @@ function BlogIndexContent({ posts }: BlogIndexViewProps) {
         </div>
       </div>
 
-      {/* Featured (latest) post */}
-      {showFeatured && (
-        <article className="group relative panel mt-6 p-6 sm:p-10 hover:border-primary-400 dark:hover:border-primary-500 smooth-transition">
-          <div>
-            <p className="inline-block rounded-full bg-primary-600 px-3.5 py-1 text-sm font-medium text-white">{t("blogLatest")}</p>
-            <h2 className="mt-4 text-[1.75rem] sm:text-[2.4rem] leading-[1.12] font-bold tracking-[-0.025em] text-slate-900 dark:text-slate-50">
-              <Link href={`/blog/${featured.slug}`} className="after:absolute after:inset-0 group-hover:text-primary-700 dark:group-hover:text-primary-300 smooth-transition">
-                {featured.displayTitle}
-              </Link>
-            </h2>
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
-              {featured.displayDescription}
-            </p>
-            <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-slate-600 dark:text-slate-400 tabular">
-              <time dateTime={featured.date}>{featured.displayDate}</time>
-              <span>
-                {featured.readingMinutes} {t("blogReadTime")}
-              </span>
-            </p>
-          </div>
-
-        </article>
-      )}
-
-      {/* All posts */}
-      {list.length > 0 ? (
-        <ol className="mt-6 divide-y divide-slate-200 dark:divide-slate-800" aria-label={t("blogAllPosts")}>
-          {list.map((post) => (
-            <li key={post.slug} className="group relative grid gap-2 sm:gap-8 sm:grid-cols-[10.5rem_minmax(0,1fr)_auto] py-6 sm:py-7">
-              <p className="text-sm text-slate-500 dark:text-slate-400 tabular sm:pt-1.5">
-                <time dateTime={post.date}>{post.displayDate}</time>
-              </p>
-              <div className="min-w-0">
-                <h2 className="text-xl sm:text-[1.4rem] leading-snug font-semibold text-slate-900 dark:text-slate-50">
-                  <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 group-hover:text-primary-700 dark:group-hover:text-primary-300 smooth-transition">
-                    {post.displayTitle}
-                  </Link>
-                </h2>
-                <p className="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-2 max-w-prose">
-                  {post.displayDescription}
-                </p>
-              </div>
-              <p className="flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400 tabular sm:pt-1.5 whitespace-nowrap">
-                <span>
-                  {post.readingMinutes} {t("blogReadTime")}
-                </span>
-              </p>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        !showFeatured && (
+      {q ? (
+        filtered.length > 0 ? (
+          <PostList posts={filtered} heading="h2" className="mt-4 max-w-4xl" />
+        ) : (
           <div className="py-20 text-center">
             <p className="text-2xl font-semibold text-slate-900 dark:text-slate-50">{t("blogNoResults")}</p>
-            <button type="button" onClick={() => setQuery("")} className="btn-secondary h-11 sm:h-9 px-3.5 text-[15px] mt-6">
+            <button type="button" onClick={() => setQuery("")} className="btn-secondary h-11 sm:h-10 px-4 text-[15px] mt-6">
               {t("blogClearSearch")}
             </button>
           </div>
         )
+      ) : (
+        <div className="mt-8 sm:mt-10 grid gap-x-12 gap-y-12 lg:grid-cols-3">
+          {GROUPS.map(({ id, title }) => (
+            <section key={id} aria-labelledby={`posts-${id}`} className="min-w-0">
+              <h2 id={`posts-${id}`} className="h-section border-b-2 border-primary-600 dark:border-primary-400 pb-3">
+                {t(title)}
+              </h2>
+              <PostList posts={shown.filter((post) => post.group === id)} heading="h3" />
+            </section>
+          ))}
+        </div>
       )}
       </div>
     </main>

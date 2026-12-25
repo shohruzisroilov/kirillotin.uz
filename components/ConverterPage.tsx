@@ -10,7 +10,7 @@ import { useDonatePrompt } from "@/components/home/useDonatePrompt";
 
 export function ConverterPage() {
   return (
-    <SiteShell wide>
+    <SiteShell>
       <HomeContent />
     </SiteShell>
   );
@@ -31,9 +31,9 @@ function HomeContent() {
         <Converter onSuccess={onConvertSuccess} />
       </PageBand>
 
-      <div className={`${CONTAINER} min-w-0 mt-16 sm:mt-24 space-y-20 sm:space-y-28`}>
-        <FaqTeaser />
+      <div className={`${CONTAINER} min-w-0 mt-16 sm:mt-20 space-y-16 sm:space-y-20`}>
         <BlogTeaser />
+        <FaqTeaser />
       </div>
     </main>
   );

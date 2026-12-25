@@ -94,11 +94,8 @@ export function TextCheckTool() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-xl font-semibold text-slate-900 dark:text-slate-50">{total} ta xato topildi</p>
               <div className="flex flex-wrap grow sm:grow-0 gap-2">
-                <button type="button" onClick={applyFix} className="btn-secondary grow sm:grow-0 whitespace-nowrap h-11 sm:h-9 px-3.5 text-[15px]">
+                <button type="button" onClick={applyFix} className="btn-primary grow sm:grow-0 whitespace-nowrap h-11 sm:h-10 px-4 text-[15px]">
                   Hammasini tuzatish
-                </button>
-                <button type="button" onClick={copyFixed} className="btn-primary grow sm:grow-0 whitespace-nowrap h-11 sm:h-10 px-4 text-[15px]">
-                  {copied ? <Check size={15} /> : <Copy size={15} />} Nusxa olish
                 </button>
               </div>
             </div>

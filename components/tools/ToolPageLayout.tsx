@@ -30,21 +30,21 @@ interface ToolPageLayoutProps {
  */
 export function ToolPageLayout({ title, lead, tool, wide = false, article, faqs }: ToolPageLayoutProps) {
   return (
-    <SiteShell wide={wide}>
+    <SiteShell>
       <main id="main" className="flex-1 w-full min-w-0">
         <PageBand title={title} lead={lead} wide={wide}>
           {tool}
         </PageBand>
 
-        <div className={`${CONTAINER} min-w-0 mt-16 sm:mt-24 space-y-16 sm:space-y-20`}>
+        <div className={`${CONTAINER} mt-14 sm:mt-20 grid gap-14 lg:gap-16 lg:items-start ${article && faqs?.length ? "lg:grid-cols-2" : ""}`}>
           {article && (
-            <article className="prose prose-slate sm:prose-lg dark:prose-invert max-w-3xl prose-headings:font-semibold prose-headings:tracking-[-0.02em] prose-a:text-primary-700 dark:prose-a:text-primary-300">
+            <article className="prose min-w-0 prose-slate sm:prose-lg dark:prose-invert max-w-3xl prose-headings:font-bold prose-headings:tracking-[-0.025em] prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:mt-10 [&>h2:first-child]:mt-0 prose-a:text-primary-700 dark:prose-a:text-primary-300">
               {article}
             </article>
           )}
 
           {faqs && faqs.length > 0 && (
-            <section aria-labelledby="tool-faq-heading" className="max-w-3xl">
+            <section aria-labelledby="tool-faq-heading" className="min-w-0 max-w-3xl">
               <h2 id="tool-faq-heading" className="h-section">
                 Savol-javoblar
               </h2>

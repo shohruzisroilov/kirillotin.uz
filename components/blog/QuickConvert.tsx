@@ -69,9 +69,13 @@ export function QuickConvert() {
           <p className="mt-1 text-base text-slate-600 dark:text-slate-400">{t("quickHint")}</p>
         </div>
         <p className="inline-flex items-center gap-2 text-base font-medium text-slate-600 dark:text-slate-400" aria-live="polite">
-          <span>{scriptName[from]}</span>
-          <ArrowRight size={16} aria-hidden />
-          <span className="text-primary-700 dark:text-primary-300">{scriptName[to]}</span>
+          {output && (
+            <>
+              <span>{scriptName[from]}</span>
+              <ArrowRight size={16} aria-hidden />
+              <span className="text-primary-700 dark:text-primary-300">{scriptName[to]}</span>
+            </>
+          )}
         </p>
       </div>
 
@@ -101,7 +105,7 @@ export function QuickConvert() {
               type="button"
               onClick={copy}
               disabled={!output}
-              className="btn-secondary h-11 sm:h-9 px-3.5 text-[15px] disabled:opacity-50 disabled:pointer-events-none"
+              className="btn-secondary h-11 sm:h-10 px-4 text-[15px] disabled:opacity-50 disabled:pointer-events-none"
             >
               {copied ? <Check size={15} /> : <Copy size={15} />}
               <span>{copied ? t("panelOutputCopied") : t("panelOutputCopy")}</span>

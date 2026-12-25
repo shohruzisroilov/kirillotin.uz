@@ -8,7 +8,7 @@ import { Logo } from "@/components/Logo";
 import { useTheme } from "@/components/ThemeProvider";
 import { useLanguage } from "@/components/LanguageContext";
 import type { Locale } from "@/lib/translations";
-import { WIDE_CONTAINER } from "@/components/home/PageBand";
+import { CONTAINER } from "@/components/home/PageBand";
 import { useHomeAnchors } from "@/components/home/useHomeAnchors";
 import { HOME_PATH_BY_LOCALE } from "@/lib/routes";
 
@@ -21,11 +21,9 @@ const LANGUAGES: { code: Locale; short: string; label: string }[] = [
 
 interface SiteHeaderProps {
   onDonate: () => void;
-  /** Match the full-width converter on the home page. */
-  wide?: boolean;
 }
 
-export function SiteHeader({ onDonate, wide = false }: SiteHeaderProps) {
+export function SiteHeader({ onDonate }: SiteHeaderProps) {
   const { theme, toggleTheme } = useTheme();
   const { locale, setLocale, t } = useLanguage();
   const router = useRouter();
@@ -85,7 +83,7 @@ export function SiteHeader({ onDonate, wide = false }: SiteHeaderProps) {
 
   return (
     <header ref={headerRef} className="on-blue sticky top-0 z-40 w-full bg-primary-600 text-white">
-      <div className={`${wide ? WIDE_CONTAINER : "max-w-6xl mx-auto px-4 sm:px-6"} h-16 sm:h-[4.75rem] flex items-center justify-between gap-3`}>
+      <div className={`${CONTAINER} h-16 sm:h-[4.75rem] flex items-center justify-between gap-3`}>
         <Link
           href={homeHref}
           onClick={(e) => {
@@ -192,8 +190,8 @@ export function SiteHeader({ onDonate, wide = false }: SiteHeaderProps) {
       </div>
 
       {menuOpen && (
-        <nav id="mobile-menu" aria-label="Mobil menyu" className="lg:hidden max-h-[calc(100dvh_-_4.75rem)] overflow-y-auto border-t border-white/20 px-4 py-2 animate-fade-in">
-          <ul className="max-w-6xl mx-auto text-lg font-medium">
+        <nav id="mobile-menu" aria-label="Mobil menyu" className="lg:hidden max-h-[calc(100dvh_-_4.75rem)] overflow-y-auto border-t border-white/20 px-4 sm:px-6 py-2 animate-fade-in">
+          <ul className="text-lg font-medium">
             {links.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} onClick={() => setMenuOpen(false)} className="flex items-center h-[3.25rem]">

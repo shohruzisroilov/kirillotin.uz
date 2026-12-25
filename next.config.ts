@@ -31,9 +31,10 @@ const nextConfig: NextConfig = {
     "/opengraph-image": ["./assets/fonts/*.ttf", "./assets/logo-white.png"],
     "/blog/[slug]/opengraph-image": ["./assets/fonts/*.ttf", "./assets/logo-white.png"],
   },
-  // Articles nobody opened from Google; each address leads to the closest page.
+  // Old article addresses. An address that has been public must keep working: add it here when a slug changes,
+  // and point it straight at the final page, never at another redirect.
   async redirects() {
-    return Object.entries({
+    const oldPosts = Object.entries({
       "word-kiril-lotin-otkazish": "/word-kiril-lotin",
       "docx-faylni-konvertatsiya-qilish": "/word-kiril-lotin",
       "excel-kiril-lotin": "/excel-kiril-lotin",
@@ -45,7 +46,13 @@ const nextConfig: NextConfig = {
       "seo-google-kiril-yoki-lotin": "/blog",
       "suniy-intellekt-va-ozbek-tili": "/blog",
       "transliteratsiya-nima": "/blog",
+      "pdf-va-excel-kiril-lotin-ogirish": "/blog/pdf-kirildan-lotinga",
+      "txt-faylni-kiril-lotinga-otkazish": "/blog/txt-kirildan-lotinga",
+      "davlat-tilida-ish-yuritish-lotin-yozuvi": "/blog/rasmiy-xat-lotinda",
+      "yangi-alifbo-klaviatura-telefon-kompyuter": "/blog/yangi-alifbo-klaviaturasi",
     }).map(([slug, destination]) => ({ source: `/blog/${slug}`, destination, permanent: true }));
+    // English and Russian live at /en and /ru, so people also try /uz.
+    return [...oldPosts, { source: "/uz", destination: "/", permanent: true }];
   },
   async headers() {
     return [

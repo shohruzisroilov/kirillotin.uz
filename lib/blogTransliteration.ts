@@ -2,6 +2,12 @@ import React, { cloneElement, isValidElement, ReactNode } from "react";
 import { convertText, Script } from "@/lib/converter";
 import { Locale } from "@/lib/translations";
 
+/** An article's title or description in the reader's alphabet. «Ö, Ğ, Ş, Ç» stays on one line. */
+export function postText(text: string, script: Script): string {
+  const out = script === "cyrillic" ? text : convertText(text, "cyrillic", script);
+  return out.replace(/([ÖĞŞÇ]), (?=[ÖĞŞÇ])/g, "$1,\u00a0");
+}
+
 /**
  * Determines which script to use based on the user's active site locale.
  */

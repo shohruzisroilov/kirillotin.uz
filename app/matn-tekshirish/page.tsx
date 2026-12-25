@@ -30,15 +30,15 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "«Aralash harf» nima?",
-    a: "Kirill «о» va lotin «o» bir xil koʻrinadi, lekin kompyuter uchun ular boshqa-boshqa harf. Klaviaturani almashtirishni unutsangiz, ular bitta soʻzda aralashib qoladi. Keyin Word bu soʻzni xato deb koʻrsatadi, qidirsangiz ham topilmaydi.",
+    a: "Kirillcha «о» bilan lotincha «o» koʻzga bir xil, kompyuter uchun esa boshqa-boshqa harf. Klaviaturani almashtirish esdan chiqsa, ikkalasi bitta soʻzda aralashib qoladi. Keyin Word uni xato deb koʻrsatadi, qidirsangiz ham topilmaydi.",
   },
   {
     q: "Hamma imlo xatolarini topadimi?",
-    a: "Yoʻq. Soʻz toʻgʻri yozilganmi, buni bilmaydi. Faqat koʻzga koʻrinmaydigan xatolarni topadi: aralash harflar, notoʻgʻri belgi va ortiqcha boʻsh joy.",
+    a: "Yoʻq. Soʻz toʻgʻri yozilganmi, buni bilmaydi. Koʻzga koʻrinmaydigan xatolarni topadi: aralash harf, notoʻgʻri belgi, ortiqcha boʻsh joy.",
   },
   {
     q: "Matnim saqlanadimi?",
-    a: "Yoʻq. Matn hech qayerga yuborilmaydi va saqlanmaydi.",
+    a: "Yoʻq, hech qayerga yuborilmaydi va saqlanmaydi.",
   },
 ];
 
@@ -57,14 +57,14 @@ export default function MatnTekshirishPage() {
       <ToolPageLayout
         breadcrumb="Matnni tekshirish"
         title="Matnni tekshirish: aralash harflar va apostroflar"
-        lead="Matnni qoʻying, adashib yozilgan harf va belgilarni topib, tuzatib beradi."
+        lead="Matnni qoʻying, adashib ketgan harf va belgilarni topib, tuzatib beradi."
         tool={<TextCheckTool />}
         faqs={FAQS}
         article={
           <>
             <p>
-              Oʻ va Gʻ da ʻ belgisi, maʼno kabi soʻzlarda ʼ belgisi yoziladi. Koʻproq oʻqish:{" "}
-              <Link href="/blog/uzbek-alifbosi-qoidalari">lotin alifbosi qoidalari</Link>.
+              Oʻ va Gʻ da ʻ belgisi, maʼno kabi soʻzlarda ʼ belgisi yoziladi. Farqini{" "}
+              <Link href="/blog/uzbek-alifbosi-qoidalari">lotin alifbosi qoidalarida</Link> yozganman.
             </p>
           </>
         }

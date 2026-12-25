@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Check, Download, FileText, Loader2, UploadCloud, X } from "lucide-react";
+import { ArrowRight, Check, Download, Loader2, Upload, X } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
-import { useScriptLabel } from "@/components/home/DirectionPicker";
+import { SCRIPTS, useScriptLabel } from "@/components/home/ScriptTabs";
 import { track } from "@/lib/analytics";
 import { type Script, convertText, detectDirection } from "@/lib/converter";
 import { EXPLAINED_FILES, FILE_KINDS, type FileKind, convertFile, fileKind, isValidFileSize, readFileText } from "@/lib/files";
@@ -31,6 +31,10 @@ interface FileConverterProps {
   direction: { from: Script; to: Script };
   /** A file dropped anywhere on the converter. */
   dropped: File | null;
+  /** A file is being held over the converter. */
+  dragging: boolean;
+  /** The Word and Excel pages name their own kind of file. The others are still accepted. */
+  only?: "docx" | "xlsx";
 }
 
 /** These messages say what to do next, so they stay long enough to read. */
@@ -43,21 +47,25 @@ const fileSize = (bytes: number) =>
   bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
 /** Choose a file, convert it, download it. */
-export function FileConverter({ onSuccess, direction, dropped }: FileConverterProps) {
+export function FileConverter({ onSuccess, direction, dropped, dragging, only }: FileConverterProps) {
   const { addToast } = useToast();
   const { t } = useLanguage();
   const scriptLabel = useScriptLabel();
   const [busy, setBusy] = useState(false);
   const [chosen, setChosen] = useState<ChosenFile | null>(null);
   const [converted, setConverted] = useState<ReadyFile | null>(null);
+  /** The alphabet chosen for this file, when it differs from the text's. */
+  const [wanted, setWanted] = useState<Script | null>(null);
   const pickerRef = useRef<HTMLInputElement>(null);
   const working = useRef(false);
 
   const { from: startFrom, to: startTo } = direction;
-  const { from, to } = useMemo(
+  const found = useMemo(
     () => detectDirection(chosen?.text ?? "", startFrom, startTo),
     [chosen, startFrom, startTo]
   );
+  const from = found.from;
+  const to = wanted && wanted !== from ? wanted : found.to;
   /* Another direction chosen after converting: the file has to be converted again. */
   const ready = converted && converted.from === from && converted.to === to ? converted : null;
 
@@ -100,6 +108,7 @@ export function FileConverter({ onSuccess, direction, dropped }: FileConverterPr
         if (!text.trim()) return addToast(t("uploaderErrEmpty"), "error", ERROR_MS);
         track("file_upload", { format: kind });
         setConverted(null);
+        setWanted(null);
         setChosen({ file, kind, text });
       });
     },
@@ -153,109 +162,167 @@ export function FileConverter({ onSuccess, direction, dropped }: FileConverterPr
     />
   );
 
+  const title = t(only === "docx" ? "fileTitleWord" : only === "xlsx" ? "fileTitleExcel" : "fileTitle");
+
   if (!chosen) {
     return (
       <section
-        aria-label={t("fileTitle")}
+        aria-label={title}
         aria-busy={busy}
-        className="relative flex flex-col items-center justify-center px-4 py-10 min-[1180px]:py-14 text-center rounded-2xl border-2 border-dashed border-primary-400 dark:border-primary-600 bg-white dark:bg-slate-900 hover:border-primary-600 dark:hover:border-primary-400 hover:bg-primary-50 dark:hover:bg-slate-800 smooth-transition"
+        className={`relative rounded-2xl bg-white dark:bg-slate-900 ${only ? "border border-slate-200 dark:border-slate-800 p-3 sm:p-4" : "h-full"}`}
       >
         {picker}
-        <span aria-hidden className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-600 text-white">
-          {busy ? <Loader2 size={30} className="animate-spin" /> : <UploadCloud size={32} strokeWidth={2} />}
-        </span>
-        <h2 className="mt-4 text-xl leading-tight font-semibold text-slate-900 dark:text-slate-50 text-balance">
-          {t("fileTitle")}
-        </h2>
-        {/* Nothing can be dragged on a phone, so it says only to tap there. */}
-        <p className="mt-2 text-base text-slate-700 dark:text-slate-300 text-balance">
-          <span className="[@media(pointer:coarse)]:hidden">{t("fileDragHint")}</span>
-          <span className="hidden [@media(pointer:coarse)]:inline">{t("fileTapHint")}</span>
-        </p>
-        <p id="file-hint" className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          {t("panelDropHint")}
-        </p>
-        {/* Covers the whole block, so it opens the file window wherever it is pressed. */}
-        <button
-          type="button"
-          onClick={() => !busy && pickerRef.current?.click()}
-          aria-disabled={busy}
-          aria-label={t("panelUploadFile")}
-          aria-describedby="file-hint"
-          className="absolute inset-0 w-full rounded-2xl cursor-pointer"
-        />
+        <div
+          className={`group relative flex flex-col items-center justify-center px-4 text-center rounded-xl border-2 border-dashed smooth-transition ${
+            only ? "py-12 sm:py-16" : "py-8 h-full"
+          } ${
+            dragging
+              ? "border-primary-600 dark:border-primary-400 bg-primary-50 dark:bg-slate-800"
+              : "border-primary-300 dark:border-primary-700 hover:border-primary-600 dark:hover:border-primary-400 hover:bg-primary-50 dark:hover:bg-slate-800"
+          }`}
+        >
+          <Sheets only={only} busy={busy} />
+          <h2 className={`mt-5 leading-tight font-semibold text-slate-900 dark:text-slate-50 text-balance ${only ? "text-2xl sm:text-[1.75rem]" : "text-xl"}`}>
+            {dragging ? t("panelDropHere") : title}
+          </h2>
+          {/* The button's own area is stretched over the whole block, so a press anywhere in it opens the file window. */}
+          <button
+            type="button"
+            onClick={() => !busy && pickerRef.current?.click()}
+            aria-disabled={busy}
+            aria-describedby="file-hint"
+            className="btn-primary !static !transform-none mt-4 h-12 sm:h-11 px-6 text-base after:absolute after:inset-0 after:rounded-xl after:content-[''] after:cursor-pointer"
+          >
+            <Upload size={18} />
+            {t("panelUploadFile")}
+          </button>
+          {/* Nothing can be dragged on a phone. */}
+          <p className="mt-2.5 text-[15px] text-slate-700 dark:text-slate-300 text-balance [@media(pointer:coarse)]:hidden">{t("fileDragHint")}</p>
+          <p id="file-hint" className="mt-5 text-[15px] leading-snug text-slate-600 dark:text-slate-400 text-balance">
+            {t(only === "docx" ? "fileHintWord" : only === "xlsx" ? "fileHintExcel" : "panelDropHint")}
+            <span className="block mt-1">{t("filePrivate")}</span>
+          </p>
+        </div>
       </section>
     );
   }
 
   return (
     <section
-      aria-label={t("fileTitle")}
+      aria-label={title}
       aria-busy={busy}
-      className="flex flex-col gap-4 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+      className={`rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 ${only ? "p-5 sm:p-10" : "p-4"}`}
     >
       {picker}
-      <h2 className="text-xl leading-tight font-semibold text-slate-900 dark:text-slate-50">{t("fileTitle")}</h2>
+      <div className={`flex flex-col gap-5 ${only ? "mx-auto max-w-lg" : ""}`}>
+        <div className="flex items-center gap-3">
+          <Sheet letter={SHEET_LETTER[chosen.kind]} className="w-9 h-11 text-lg bg-primary-600 text-white" />
+          <div className="flex-1 min-w-0">
+            <h2 title={chosen.file.name} className="truncate text-base font-semibold text-slate-900 dark:text-slate-50">
+              {chosen.file.name}
+            </h2>
+            <p className="text-[15px] text-slate-600 dark:text-slate-400">{fileSize(chosen.file.size)}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => !busy && reset()}
+            aria-disabled={busy}
+            title={t("fileRemove")}
+            aria-label={t("fileRemove")}
+            className="btn-ghost w-11 h-11 sm:w-10 sm:h-10 flex-shrink-0"
+          >
+            <X size={19} />
+          </button>
+        </div>
 
-      <div className="flex items-center gap-3 p-3 rounded-xl bg-primary-50 dark:bg-slate-800">
-        <FileText size={24} aria-hidden className="flex-shrink-0 text-primary-600 dark:text-primary-300" />
-        <div className="flex-1 min-w-0">
-          <p title={chosen.file.name} className="truncate text-base font-medium text-slate-900 dark:text-slate-50">
-            {chosen.file.name}
+        {/* The file's own alphabet is found by itself, so only the wanted one is asked. */}
+        <div role="group" aria-label={t("scriptToLabel").replace(/:$/, "")}>
+          <p className="flex items-center gap-2 text-base text-slate-700 dark:text-slate-300">
+            {scriptLabel(from)}
+            <ArrowRight size={17} aria-hidden className="text-primary-600 dark:text-primary-300" />
           </p>
-          <p className="text-sm text-slate-600 dark:text-slate-400">{fileSize(chosen.file.size)}</p>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            {SCRIPTS.filter((s) => s !== from).map((s) => (
+              <button
+                key={s}
+                type="button"
+                aria-pressed={s === to}
+                onClick={() => !busy && setWanted(s)}
+                className={`btn h-11 px-2 text-base border-2 ${
+                  s === to
+                    ? "border-primary-600 bg-primary-50 text-primary-700 dark:border-primary-400 dark:bg-slate-800 dark:text-primary-200"
+                    : "border-slate-200 text-slate-700 hover:border-primary-300 dark:border-slate-700 dark:text-slate-300 dark:hover:border-primary-600"
+                }`}
+              >
+                {scriptLabel(s)}
+              </button>
+            ))}
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={() => !busy && reset()}
-          aria-disabled={busy}
-          title={t("fileRemove")}
-          aria-label={t("fileRemove")}
-          className="btn-ghost w-11 h-11 sm:w-9 sm:h-9 flex-shrink-0"
-        >
-          <X size={19} />
-        </button>
-      </div>
 
-      <p className="flex flex-wrap items-center gap-2 text-base font-medium text-slate-900 dark:text-slate-50">
-        {scriptLabel(from)}
-        <ArrowRight size={17} aria-hidden className="text-primary-600 dark:text-primary-300" />
-        {scriptLabel(to)}
-      </p>
+        <p role="status" className={ready ? "flex items-center gap-2 text-base font-medium text-slate-900 dark:text-slate-50" : "sr-only"}>
+          {ready && (
+            <>
+              <Check size={18} strokeWidth={3} aria-hidden className="flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
+              {t("fileReady")}
+            </>
+          )}
+        </p>
 
-      <p role="status" className={ready ? "flex items-center gap-2 text-base text-slate-700 dark:text-slate-300" : "sr-only"}>
-        {ready && (
-          <>
-            <Check size={18} strokeWidth={3} aria-hidden className="flex-shrink-0 text-primary-600 dark:text-primary-300" />
-            {t("fileReady")}
-          </>
+        {ready ? (
+          <div className="flex flex-col gap-2">
+            <button key="download" type="button" autoFocus onClick={download} className="btn-primary w-full h-12 px-4 text-base">
+              <Download size={18} />
+              {t("panelOutputDownload")}
+            </button>
+            <button type="button" onClick={() => pickerRef.current?.click()} className="btn-ghost w-full h-11 px-4 text-[15px]">
+              {t("fileOther")}
+            </button>
+          </div>
+        ) : (
+          /* Not "disabled" while busy, so keyboard focus stays on it. */
+          <button
+            key="convert"
+            type="button"
+            autoFocus
+            onClick={() => !busy && convert()}
+            aria-disabled={busy}
+            className="btn-primary w-full h-12 px-4 text-base"
+          >
+            {busy && <Loader2 size={18} className="animate-spin" />}
+            {t(busy ? "fileConverting" : "fileConvert")}
+          </button>
         )}
-      </p>
-
-      {ready ? (
-        <div className="flex flex-col gap-2">
-          <button key="download" type="button" autoFocus onClick={download} className="btn-primary w-full h-11 px-4 text-[15px]">
-            <Download size={17} />
-            {t("panelOutputDownload")}
-          </button>
-          <button type="button" onClick={() => pickerRef.current?.click()} className="btn-ghost w-full h-11 sm:h-10 px-4 text-[15px]">
-            {t("fileOther")}
-          </button>
-        </div>
-      ) : (
-        /* Not "disabled" while busy, so keyboard focus stays on it. */
-        <button
-          key="convert"
-          type="button"
-          autoFocus
-          onClick={() => !busy && convert()}
-          aria-disabled={busy}
-          className="btn-primary w-full h-11 px-4 text-[15px]"
-        >
-          {busy && <Loader2 size={18} className="animate-spin" />}
-          {t(busy ? "fileConverting" : "fileConvert")}
-        </button>
-      )}
+      </div>
     </section>
+  );
+}
+
+/* ── The files it takes, drawn as sheets ──────────────────────────── */
+
+const SHEET_LETTER: Record<FileKind, string> = { docx: "W", xlsx: "X", pptx: "P", txt: "T" };
+
+function Sheet({ letter, className }: { letter: React.ReactNode; className: string }) {
+  return (
+    <span
+      aria-hidden
+      translate="no"
+      className={`flex flex-shrink-0 items-center justify-center rounded-md font-bold [clip-path:polygon(0_0,70%_0,100%_24%,100%_100%,0_100%)] ${className}`}
+    >
+      {letter}
+    </span>
+  );
+}
+
+function Sheets({ only, busy }: { only?: "docx" | "xlsx"; busy: boolean }) {
+  const spinner = <Loader2 size={26} className="animate-spin" />;
+  if (only) return <Sheet letter={busy ? spinner : SHEET_LETTER[only]} className="w-[4.5rem] h-[5.5rem] text-4xl bg-primary-600 text-white" />;
+  const side = "w-11 h-14 text-xl bg-primary-200 text-primary-800 dark:bg-primary-900 dark:text-primary-200 smooth-transition";
+  return (
+    <span aria-hidden className="flex items-end">
+      <Sheet letter="X" className={`${side} -rotate-[8deg] -mr-2 group-hover:-rotate-[14deg]`} />
+      <Sheet letter={busy ? spinner : "W"} className="relative z-10 w-[3.25rem] h-16 text-2xl bg-primary-600 text-white" />
+      <Sheet letter="P" className={`${side} rotate-[8deg] -ml-2 group-hover:rotate-[14deg]`} />
+    </span>
   );
 }

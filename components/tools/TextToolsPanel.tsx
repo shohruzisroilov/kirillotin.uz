@@ -17,11 +17,14 @@ import {
 import { copyToClipboard } from "@/lib/utils";
 
 const ACTIONS: { id: string; label: string; run: (text: string) => string }[] = [
-  { id: "spaces", label: "Ortiqcha boʻsh joyni oʻchirish", run: removeExtraSpaces },
-  { id: "empty_lines", label: "Boʻsh qatorlarni oʻchirish", run: removeEmptyLines },
-  { id: "duplicate_lines", label: "Bir xil qatorlarni oʻchirish", run: removeDuplicateLines },
-  { id: "upper", label: "KATTA HARFLAR", run: toUpper },
-  { id: "lower", label: "kichik harflar", run: toLower },
+  { id: "spaces", label: "Ortiqcha boʻsh joy", run: removeExtraSpaces },
+  { id: "empty_lines", label: "Boʻsh qatorlar", run: removeEmptyLines },
+  { id: "duplicate_lines", label: "Bir xil qatorlar", run: removeDuplicateLines },
+];
+
+const CASES: typeof ACTIONS = [
+  { id: "upper", label: "KATTA", run: toUpper },
+  { id: "lower", label: "kichik", run: toLower },
 ];
 
 const number = new Intl.NumberFormat("ru-RU");
@@ -106,17 +109,27 @@ export function TextToolsPanel() {
         className="block w-full px-4 sm:px-5 py-4 bg-transparent text-lg leading-relaxed text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400 resize-y outline-none min-h-[220px]"
       />
 
-      <div className="flex flex-wrap items-center gap-2 px-4 sm:px-5 py-3 border-t border-slate-200 dark:border-slate-800">
-        {ACTIONS.map((a) => (
-          <button
-            key={a.id}
-            type="button"
-            disabled={!text}
-            onClick={() => apply(a.id, a.run)}
-            className="btn-secondary min-h-11 sm:min-h-9 py-2 px-4 text-[15px] disabled:opacity-50"
-          >
-            {a.label}
-          </button>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 sm:px-5 py-3 border-t border-slate-200 dark:border-slate-800">
+        {[
+          { title: "Oʻchirish:", actions: ACTIONS },
+          { title: "Harflar:", actions: CASES },
+        ].map((group) => (
+          <div key={group.title} role="group" aria-label={group.title.slice(0, -1)} className="flex flex-wrap items-center gap-2">
+            <span aria-hidden className="text-[15px] text-slate-600 dark:text-slate-400 max-sm:w-full">
+              {group.title}
+            </span>
+            {group.actions.map((a) => (
+              <button
+                key={a.id}
+                type="button"
+                disabled={!text}
+                onClick={() => apply(a.id, a.run)}
+                className="btn-secondary h-11 sm:h-10 px-3 sm:px-4 text-[15px]"
+              >
+                {a.label}
+              </button>
+            ))}
+          </div>
         ))}
         <div className="flex items-center gap-2 sm:ml-auto">
           {previous !== null && (

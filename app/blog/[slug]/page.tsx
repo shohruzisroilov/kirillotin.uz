@@ -67,6 +67,8 @@ export default async function BlogPostPage({ params }: Props) {
   };
   const postMetadata = {
     slug: post.slug,
+    group: post.group,
+    tool: post.tool,
     title: post.title,
     description: post.description,
     date: post.date,
@@ -83,6 +85,8 @@ export default async function BlogPostPage({ params }: Props) {
     .slice(0, 6)
     .map((p) => ({
       slug: p.slug,
+      group: p.group,
+      tool: p.tool,
       title: p.title,
       description: p.description,
       date: p.date,

@@ -33,11 +33,11 @@ const FAQS: ToolFaq[] = [
   },
   {
     q: "Pasportda ham shunday yoziladimi?",
-    a: "Har doim emas. Pasportda ism boshqacha yozilgan boʻlishi mumkin. Hujjat toʻldirayotganda ismingizni pasportdagidek yozing.",
+    a: "Har doim ham emas. Pasportda boshqacha yozilgan boʻlishi mumkin. Hujjat toʻldirayotgan boʻlsangiz, pasportga qarab yozing.",
   },
   {
     q: "«Belgisiz» yozuv nimaga kerak?",
-    a: "Email ochganda va baʼzi saytlarda ʻ va ʼ belgilarini yozib boʻlmaydi. Shunda belgisiz yozuvni ishlating: Oʻ oʻrniga O, Gʻ oʻrniga G.",
+    a: "Email ochganda va baʼzi saytlarda ʻ va ʼ belgilari oʻtmaydi. Oʻshanda belgisizini ishlating: Oʻ oʻrniga O, Gʻ oʻrniga G.",
   },
 ];
 
@@ -56,12 +56,12 @@ export default function IsmFamiliyaPage() {
       <ToolPageLayout
         breadcrumb="Ism-familiya lotincha"
         title="Ism-familiyani lotincha yozish"
-        lead="Ismingizni yozing, lotincha va kirillchasi chiqadi."
+        lead="Ismingizni yozing, lotinchasi ham, kirillchasi ham chiqadi."
         tool={<NameTool />}
         faqs={FAQS}
         article={
           <>
-            <h2>Ismlarda koʻp qilinadigan xatolar</h2>
+            <h2>Ismlarda koʻp adashiladigan joylar</h2>
             <ul>
               <li>
                 <strong>Алиев</strong> lotinda <strong>Aliyev</strong> boʻladi, <strong>Тошева</strong> esa <strong>Tosheva</strong>.
@@ -71,12 +71,12 @@ export default function IsmFamiliyaPage() {
                 <strong>Ғ va Ў</strong> belgi bilan yoziladi: Ғайрат → Gʻayrat. «Gayrat» deb faqat emailda yozing.
               </li>
               <li>
-                <strong>Х va Ҳ</strong> boshqa-boshqa harflar: Хуршид → Xurshid, Ҳасан → Hasan. Koʻproq oʻqish:{" "}
-                <Link href="/blog/uzbek-alifbosi-qoidalari">lotin alifbosi qoidalari</Link>.
+                <strong>Х va Ҳ</strong> boshqa-boshqa harflar: Хуршид → Xurshid, Ҳасан → Hasan. Toʻliqrogʻini{" "}
+                <Link href="/blog/uzbek-alifbosi-qoidalari">lotin alifbosi qoidalarida</Link> yozganman.
               </li>
             </ul>
             <p>
-              Uzunroq matn uchun <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasini oching.
+              Uzunroq matn boʻlsa, <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasi bor.
             </p>
           </>
         }

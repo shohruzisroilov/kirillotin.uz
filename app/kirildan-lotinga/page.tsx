@@ -30,19 +30,19 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Kirildan lotinga oʻgirish bepulmi?",
-    a: "Ha, bepul. Roʻyxatdan oʻtish ham kerak emas. Matn va fayllar hech qayerga yuborilmaydi.",
+    a: "Ha, tekin. Roʻyxatdan oʻtish ham yoʻq. Matn va fayl hech qayerga yuborilmaydi.",
   },
   {
     q: "Ў va Ғ harflari qanday yoziladi?",
-    a: "Ў harfi Oʻ, Ғ harfi Gʻ boʻladi. Tepasidagi ʻ belgisini sayt oʻzi toʻgʻri qoʻyadi.",
+    a: "Ў oʻrniga Oʻ, Ғ oʻrniga Gʻ yoziladi. ʻ belgisini klaviaturadan qidirib yurmang, sayt oʻzi qoʻyadi.",
   },
   {
     q: "Е harfi qachon Ye boʻladi?",
-    a: "Soʻz boshida, unli harfdan keyin hamda ъ va ь dan keyin Ye boʻladi: ер → yer. Boshqa joyda E boʻladi: лекин → lekin. Sayt buni oʻzi biladi.",
+    a: "Soʻz boshida, unli harfdan keyin va ъ, ь dan keyin Ye boʻladi: ер → yer. Boshqa joyda oddiy E: лекин → lekin. Yodlab olish shart emas, sayt oʻzi ajratadi.",
   },
   {
     q: "Word va Excel faylni ham oʻgirsa boʻladimi?",
-    a: "Ha. «Fayl alifbosini oʻgirish» yozilgan joyni bosib, faylni tanlang. Keyin «Oʻgirish» va «Yuklab olish» tugmalarini bosing. Jadval, formula va rasmlar joyida qoladi.",
+    a: "Ha, boʻladi. «Fayl yuklash» tugmasini bosib, faylni tanlang. Keyin «Oʻgirish» va «Yuklab olish» tugmalarini bosing. Jadval, formula va rasmlar joyida qoladi.",
   },
 ];
 
@@ -68,7 +68,7 @@ export default function KirildanLotingaPage() {
           <>
             <h2>Qaysi harflar qanday oʻgiriladi</h2>
             <p>
-              Koʻp harflarning oʻz jufti bor: А — A, Б — B. Mana bu harflarga esa eʼtibor bering:
+              Koʻp harfda muammo yoʻq: А oʻrniga A, Б oʻrniga B yoziladi. Odam adashadiganlari mana shular:
             </p>
             <table>
               <thead>
@@ -94,13 +94,13 @@ export default function KirildanLotingaPage() {
             </table>
             <h2>Katta harflar</h2>
             <p>
-              Katta harf katta boʻlib qoladi: ШАҲАР → SHAHAR, Шаҳар → Shahar.
+              Katta yozganingiz katta chiqadi: ШАҲАР → SHAHAR, Шаҳар → Shahar.
             </p>
             <h2>Boshqa sahifalar</h2>
             <p>
-              Lotinni kirillga oʻgirish kerakmi? <Link href="/lotindan-kirilga">Lotindan kirilga</Link> sahifasini oching.
-              Ö, Ğ, Ş, Ç harflari uchun <Link href="/yangi-lotin-alifbosi">yangi lotin alifbosi</Link> sahifasi bor.
-              Hamma harflar <Link href="/lotin-alifbosi">alifbo jadvalida</Link>.
+              Teskarisi kerak boʻlsa, <Link href="/lotindan-kirilga">lotindan kirilga</Link> sahifasi bor. Ö, Ğ, Ş, Ç harflari
+              kerak boʻlsa, <Link href="/yangi-lotin-alifbosi">yangi lotin alifbosi</Link> sahifasini oching. Hamma harflarni
+              bitta <Link href="/lotin-alifbosi">alifbo jadvaliga</Link> yigʻib qoʻyganman.
             </p>
           </>
         }

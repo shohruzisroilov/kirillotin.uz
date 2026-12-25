@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { useLanguage } from "@/components/LanguageContext";
 import { useHomeAnchors } from "@/components/home/useHomeAnchors";
+import { CONTAINER } from "@/components/home/PageBand";
 import { HOME_PATH_BY_LOCALE } from "@/lib/routes";
 import { AUTHOR_TELEGRAM } from "@/lib/site";
 import type { Locale } from "@/lib/translations";
@@ -24,7 +25,7 @@ export function SiteFooter({ onDonate }: { onDonate: () => void }) {
 
   return (
     <footer className="on-blue mt-20 sm:mt-28 bg-primary-600 text-white text-base">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8">
+      <div className={`${CONTAINER} pt-8 sm:pt-10 pb-6 sm:pb-8`}>
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <Link href={homeHref} aria-label="KirilLotin.uz" className="self-start lg:self-auto rounded-lg">
             <Logo />

@@ -24,7 +24,7 @@ export function useSiteShell(): ShellActions {
 }
 
 /** Header, footer and the donate dialog shared by every page. */
-export function SiteShell({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
+export function SiteShell({ children }: { children: React.ReactNode }) {
   const { locale } = useLanguage();
   const { isHome } = useHomeAnchors();
   const [donateOpen, setDonateOpen] = useState(false);
@@ -41,7 +41,7 @@ export function SiteShell({ children, wide = false }: { children: React.ReactNod
     <ShellContext.Provider value={actions}>
       {/* The root layout is Uzbek; /ru, /en and /uz-cyrl say so in their own HTML. */}
       <div lang={isHome ? HTML_LANG[locale] : undefined} className="flex flex-col min-h-screen w-full max-w-full overflow-x-clip">
-        <SiteHeader onDonate={openDonate} wide={wide} />
+        <SiteHeader onDonate={openDonate} />
         {children}
         <SiteFooter onDonate={openDonate} />
       </div>

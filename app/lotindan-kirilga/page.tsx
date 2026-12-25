@@ -30,19 +30,19 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Oʻ va Gʻ ning belgisini qanday yozay?",
-    a: "Qanday yozsangiz ham boʻladi. o'qituvchi, oʻqituvchi, o`qituvchi — hammasi ўқитувчи boʻlib chiqadi.",
+    a: "Qanday yozsangiz ham boʻladi. o'qituvchi, oʻqituvchi, o`qituvchi: hammasidan ўқитувчи chiqadi.",
   },
   {
     q: "Nega E baʼzan Э, baʼzan Е boʻladi?",
-    a: "Soʻz boshida va unli harfdan keyin E harfi Э boʻladi: ekin → экин. Boshqa joyda Е boʻladi: kecha → кеча. Ye esa har doim Е: yer → ер.",
+    a: "Soʻz boshida va unli harfdan keyin Э boʻladi: ekin → экин. Boshqa joyda Е: kecha → кеча. Ye esa har doim Е: yer → ер.",
   },
   {
     q: "Ts qachon Ц boʻladi?",
-    a: "Soʻz boshida va -tsiya bilan tugagan soʻzlarda: tsement → цемент, militsiya → милиция. Ketsa, aytsam kabi soʻzlarda ts alohida т va с boʻladi.",
+    a: "Soʻz boshida va -tsiya bilan tugagan soʻzlarda: tsement → цемент, militsiya → милиция. «Ketsa», «aytsam» kabi soʻzlarda т va с alohida qoladi.",
   },
   {
     q: "Ruscha soʻzlar toʻgʻri chiqadimi?",
-    a: "Koʻpi toʻgʻri chiqadi. Lekin ь harfi lotinda yozilmaydi, shuning uchun u oʻzi qaytib chiqmaydi. Bunday soʻzlarni bir marta oʻqib chiqing.",
+    a: "Koʻpi toʻgʻri chiqadi, lekin hammasi emas. Lotinda ь yozilmaydi, shuning uchun sayt uni qaytarib qoʻya olmaydi. Matnda ruscha soʻz koʻp boʻlsa, bir oʻqib chiqing.",
   },
 ];
 
@@ -66,9 +66,10 @@ export default function LotindanKirilgaPage() {
         faqs={FAQS}
         article={
           <>
-            <h2>Qiyin soʻzlar ham toʻgʻri chiqadi</h2>
+            <h2>Odam adashadigan joylari</h2>
             <p>
-              Lotinda baʼzi tovushlar ikki harf bilan yoziladi: sh, ch, oʻ, gʻ. Sayt har bir soʻzga butunligicha qaraydi:
+              Lotinda sh, ch, oʻ, gʻ ikkita belgi bilan yoziladi. Harfma-harf almashtirsangiz, xato chiqib ketadi. Shuning
+              uchun sayt soʻzga butunligicha qaraydi:
             </p>
             <ul>
               <li>
@@ -85,8 +86,8 @@ export default function LotindanKirilgaPage() {
               </li>
             </ul>
             <p>
-              Kirillni lotinga oʻgirish uchun <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasini,
-              fayl uchun <Link href="/word-kiril-lotin">Word</Link> yoki <Link href="/excel-kiril-lotin">Excel</Link> sahifasini oching.
+              Teskarisi kerak boʻlsa, <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasi bor. Fayl boʻlsa,{" "}
+              <Link href="/word-kiril-lotin">Word</Link> yoki <Link href="/excel-kiril-lotin">Excel</Link> sahifasini oching.
             </p>
           </>
         }

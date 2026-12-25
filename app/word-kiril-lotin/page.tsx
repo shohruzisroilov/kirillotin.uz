@@ -30,15 +30,15 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Faylimni boshqalar koʻradimi?",
-    a: "Yoʻq. Fayl hech qayerga yuborilmaydi. U telefon yoki kompyuteringizning oʻzida oʻgiriladi.",
+    a: "Yoʻq, men ham koʻrmayman. Fayl hech qayerga yuborilmaydi, telefon yoki kompyuteringizning oʻzida oʻgiriladi.",
   },
   {
     q: "Qanday fayllar toʻgʻri keladi?",
-    a: "Word (.docx), Excel (.xlsx), PowerPoint (.pptx) va .txt fayllar, 10 MB gacha. Eski .doc faylni avval Word dasturida oching va «Boshqa nom bilan saqlash» orqali .docx qilib saqlang.",
+    a: "Word (.docx), Excel (.xlsx), PowerPoint (.pptx) va .txt, 10 MB gacha. Fayl eski .doc boʻlsa, avval Word dasturida ochib, «Boshqa nom bilan saqlash» orqali .docx qilib saqlang.",
   },
   {
     q: "PDF faylni oʻgirsa boʻladimi?",
-    a: "Toʻgʻridan-toʻgʻri yoʻq, lekin yoʻli bor. PDF faylni Word dasturida oching, .docx qilib saqlang va shu yerga yuklang.",
+    a: "Toʻgʻridan-toʻgʻri boʻlmaydi, lekin yoʻli bor. PDF faylni Word dasturida oching, .docx qilib saqlang va shu yerga tashlang.",
   },
 ];
 
@@ -55,20 +55,20 @@ export default function WordKirilLotinPage() {
         })}
       />
       <ToolPageLayout
-        wide
         breadcrumb="Word fayl (.docx)"
         title="Word faylni kirildan lotinga oʻgirish"
-        tool={<ConverterTool from="cyrillic" to="latin-old" fileFirst />}
+        tool={<ConverterTool from="cyrillic" to="latin-old" fileFirst="docx" />}
         faqs={FAQS}
         article={
           <>
             <h2>Nega Word dasturining oʻzida almashtirib boʻlmaydi</h2>
             <p>
-              Word bitta harfni boshqa bitta harfga almashtira oladi, xolos. Oʻzbekchada esa bitta harf har xil yoziladi:
-              Е baʼzan E, baʼzan Ye boʻladi. Bu sayt soʻzga butunligicha qaraydi va toʻgʻri harfni qoʻyadi.
+              Word bitta harfni boshqasiga almashtira oladi, xolos. Oʻzbekchada esa Е baʼzan E, baʼzan Ye boʻladi, shuning uchun
+              xato chiqib ketadi. Bu yerda sayt soʻzga butunligicha qaraydi.
             </p>
             <p>
-              Jadval uchun <Link href="/excel-kiril-lotin">Excel faylni oʻgirish</Link> sahifasi bor. Faqat matn boʻlsa, <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasini oching.
+              Jadval boʻlsa, <Link href="/excel-kiril-lotin">Excel faylni oʻgirish</Link> sahifasi bor. Bir-ikki abzas matnga esa{" "}
+              <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasi qulayroq.
             </p>
           </>
         }

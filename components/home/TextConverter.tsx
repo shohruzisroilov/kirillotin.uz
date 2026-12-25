@@ -1,16 +1,10 @@
 "use client";
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import {
-  Check,
-  ClipboardPaste,
-  Copy,
-  Share2,
-  X,
-} from "lucide-react";
+import { ArrowLeftRight, ArrowUpDown, Check, ClipboardPaste, Copy, Share2, X } from "lucide-react";
 import { useToast } from "@/components/ToastContext";
 import { useLanguage } from "@/components/LanguageContext";
-import { DirectionPicker } from "@/components/home/DirectionPicker";
+import { ScriptTabs } from "@/components/home/ScriptTabs";
 import { type Script, convertText, counterpartScript, detectDirection } from "@/lib/converter";
 import { ShareModal } from "@/components/home/Modals";
 import { track } from "@/lib/analytics";
@@ -45,10 +39,12 @@ interface TextConverterProps {
   onDirection?: (from: Script, to: Script) => void;
   /** Put the cursor in the field on arrival, so one can type or paste at once. */
   autoFocus?: boolean;
+  /** Lower fields, for pages where the text is not the main thing. */
+  compact?: boolean;
 }
 
 /** Type or paste text on one side, read and copy the result on the other. */
-export function TextConverter({ onSuccess, preset, onDirection, autoFocus = false }: TextConverterProps) {
+export function TextConverter({ onSuccess, preset, onDirection, autoFocus = false, compact = false }: TextConverterProps) {
   const { addToast } = useToast();
   const { t, locale } = useLanguage();
 
@@ -302,26 +298,43 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
     return () => window.removeEventListener("keydown", onKey);
   }, [handleCopy]);
 
-  const textareaClass =
-    "block w-full flex-1 min-h-[140px] md:min-h-[max(300px,calc(100svh_-_24rem))] max-h-[80vh] min-[1180px]:h-[max(300px,calc(100svh_-_var(--around-text,8.25rem)))] min-[1180px]:min-h-0 min-[1180px]:max-h-none min-[1180px]:flex-none min-[1180px]:[field-sizing:fixed] [field-sizing:content] px-4 sm:px-5 py-4 bg-transparent text-lg sm:text-xl leading-relaxed text-slate-900 dark:text-slate-50 placeholder:text-slate-500 dark:placeholder:text-slate-400 resize-none outline-none focus-visible:outline-none";
+  const textClass = "px-4 sm:px-6 py-4 text-lg sm:text-xl leading-relaxed";
+  const textareaClass = `block w-full flex-1 min-h-[13rem] max-h-[80vh] [field-sizing:content] md:flex-none md:max-h-none md:[field-sizing:fixed] ${
+    compact ? "md:h-[17rem]" : "md:h-[clamp(18rem,calc(100svh_-_var(--around-text,12rem)),37rem)]"
+  } ${textClass} bg-transparent text-slate-900 dark:text-slate-50 placeholder:text-slate-600 dark:placeholder:text-slate-400 resize-none outline-none focus-visible:outline-none`;
+
+  const swapButton = (Icon: typeof ArrowUpDown, className: string) => (
+    <button
+      type="button"
+      onClick={handleSwap}
+      title={t("directionSwap")}
+      aria-label={t("directionSwap")}
+      className={`btn w-11 h-11 md:w-10 md:h-10 !rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-primary-700 dark:text-primary-300 hover:border-primary-500 ${className}`}
+    >
+      <Icon size={18} />
+    </button>
+  );
 
   return (
     <>
-      <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 min-[1180px]:border-0 min-[1180px]:p-5 min-[1180px]:col-start-2 min-[1180px]:row-start-1">
-        <p aria-hidden className="hidden min-[1180px]:block mb-3 text-base font-semibold text-slate-900 dark:text-slate-50">
-          {t("directionTitle")}
-        </p>
-        <DirectionPicker from={fromScript} to={toScript} onFrom={handleSelectFrom} onTo={handleSelectTo} onSwap={handleSwap} />
-      </div>
-
-      <section
-        ref={rootRef}
-        aria-label={t("panelInputHeader")}
-        className="min-w-0 bg-white dark:bg-slate-900 min-[1180px]:col-start-1 min-[1180px]:row-start-1 min-[1180px]:row-span-2"
-      >
-        <div className="grid md:grid-cols-2 md:h-full">
+      <section ref={rootRef} aria-label={t("panelInputHeader")} className="min-w-0 bg-white dark:bg-slate-900">
+        <div className="relative grid md:grid-cols-2">
           {/* ───────── Input pane ───────── */}
           <div className="flex flex-col min-w-0 md:border-r border-slate-200 dark:border-slate-800">
+            <PaneBar className="md:pr-9">
+              <ScriptTabs label={t("scriptFromLabel")} value={fromScript} onSelect={handleSelectFrom} />
+              {input && (
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  title={t("panelQuickClear")}
+                  aria-label={t("panelQuickClear")}
+                  className="btn-ghost w-11 h-11 md:w-10 md:h-10 flex-shrink-0"
+                >
+                  <X size={19} />
+                </button>
+              )}
+            </PaneBar>
             <div className="relative flex-1 flex flex-col">
               <textarea
                 ref={inputRef}
@@ -331,31 +344,26 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
                 aria-label={t("panelInputPlaceholder")}
                 spellCheck={false}
                 autoCapitalize="sentences"
-                className={`${textareaClass} pr-14 sm:pr-16`}
+                className={textareaClass}
               />
-              {input && (
-                <button
-                  type="button"
-                  onClick={handleClear}
-                  title={t("panelQuickClear")}
-                  aria-label={t("panelQuickClear")}
-                  className="btn-ghost absolute right-2 top-2 w-11 h-11 sm:w-9 sm:h-9"
-                >
-                  <X size={19} />
-                </button>
-              )}
             </div>
-
             <PaneFooter>
-              <button type="button" onClick={handlePaste} className={`${input ? "btn-secondary" : "btn-primary"} h-11 sm:h-10 px-4 text-[15px]`}>
+              <button type="button" onClick={handlePaste} className="btn-secondary h-11 md:h-10 px-4 text-[15px]">
                 <ClipboardPaste size={16} />
                 {t("panelPasteAction")}
               </button>
             </PaneFooter>
           </div>
 
+          {/* On a computer the swap button sits on the line between the two texts. */}
+          <div className="hidden md:block absolute left-1/2 top-2 -translate-x-1/2">{swapButton(ArrowLeftRight, "")}</div>
+
           {/* ───────── Output pane ───────── */}
           <div className="flex flex-col min-w-0 border-t md:border-t-0 border-slate-200 dark:border-slate-800">
+            <PaneBar className="md:pl-10">
+              <ScriptTabs label={t("scriptToLabel")} value={toScript} onSelect={handleSelectTo} />
+              {swapButton(ArrowUpDown, "md:hidden flex-shrink-0")}
+            </PaneBar>
             <div className="relative flex-1 flex flex-col">
               <textarea
                 value={output}
@@ -365,24 +373,25 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
                 className={textareaClass}
               />
             </div>
-
-            <PaneFooter>
+            <PaneFooter empty={!output}>
               <div ref={outputActionsRef} className="flex items-center gap-2 flex-shrink-0">
                 {output && (
-                  <button type="button" onClick={handleShare} className="btn-secondary h-11 sm:h-10 px-4 text-[15px]">
-                    <Share2 size={16} />
-                    {t("blogShare")}
-                  </button>
+                  <>
+                    <button type="button" onClick={handleShare} className="btn-secondary h-11 md:h-10 px-4 text-[15px]">
+                      <Share2 size={16} />
+                      {t("blogShare")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      title="Ctrl + Enter"
+                      className="btn-primary h-11 md:h-10 px-4 text-[15px] min-w-[7.75rem]"
+                    >
+                      {copied ? <Check size={16} /> : <Copy size={16} />}
+                      <span>{copied ? t("panelOutputCopied") : t("panelOutputCopy")}</span>
+                    </button>
+                  </>
                 )}
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  title="Ctrl + Enter"
-                  className="btn-primary h-11 sm:h-10 px-4 text-[15px] min-w-[7.75rem]"
-                >
-                  {copied ? <Check size={16} /> : <Copy size={16} />}
-                  <span>{copied ? t("panelOutputCopied") : t("panelOutputCopy")}</span>
-                </button>
               </div>
             </PaneFooter>
           </div>
@@ -398,7 +407,7 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
             <p className="flex-1 min-w-0 text-sm text-slate-700 dark:text-slate-300 truncate" aria-hidden>
               {output}
             </p>
-            <button type="button" onClick={handleCopy} className="btn-primary h-11 sm:h-10 px-4 text-[15px] flex-shrink-0">
+            <button type="button" onClick={handleCopy} className="btn-primary h-11 px-4 text-[15px] flex-shrink-0">
               {copied ? <Check size={16} /> : <Copy size={16} />}
               <span>{copied ? t("panelOutputCopied") : t("panelOutputCopy")}</span>
             </button>
@@ -411,9 +420,18 @@ export function TextConverter({ onSuccess, preset, onDirection, autoFocus = fals
 
 /* ── Small building blocks ────────────────────────────────────────── */
 
-function PaneFooter({ children }: { children: React.ReactNode }) {
+function PaneBar({ children, className }: { children: React.ReactNode; className: string }) {
   return (
-    <div className="flex items-center justify-end gap-2 px-2 sm:px-3 py-2 min-h-14 min-w-0">
+    <div className={`flex items-center justify-between gap-1 h-14 px-4 sm:px-6 border-b border-slate-200 dark:border-slate-800 ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+/** Keeps its height on a computer, so the texts do not jump when the buttons appear. */
+function PaneFooter({ children, empty = false }: { children: React.ReactNode; empty?: boolean }) {
+  return (
+    <div className={`items-center justify-end gap-2 px-4 sm:px-6 py-2 min-h-[3.75rem] min-w-0 ${empty ? "hidden md:flex" : "flex"}`}>
       {children}
     </div>
   );

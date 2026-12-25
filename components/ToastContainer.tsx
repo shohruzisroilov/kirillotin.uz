@@ -26,7 +26,7 @@ export function ToastContainer() {
   }, [toasts]);
 
   return (
-    <div aria-live="polite" className="toast-stack fixed inset-x-4 top-[4.75rem] sm:top-auto sm:bottom-5 sm:inset-x-auto sm:right-5 sm:w-full sm:max-w-sm min-[1180px]:max-w-[19.5rem] z-50 flex flex-col gap-2 pointer-events-none">
+    <div aria-live="polite" className="toast-stack fixed inset-x-4 bottom-4 sm:bottom-5 sm:inset-x-auto sm:right-5 sm:w-full sm:max-w-sm min-[1180px]:max-w-[19.5rem] z-50 flex flex-col gap-2 pointer-events-none">
       {visible.map((toast) => (
         <ToastItem
           key={toast.id}

@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { convertText } from "@/lib/converter";
 import { postMeta } from "@/lib/postMeta";
-import { targetScriptFromLocale } from "@/lib/blogTransliteration";
+import { postText, targetScriptFromLocale } from "@/lib/blogTransliteration";
 import { useLanguage } from "@/components/LanguageContext";
 import { CONTAINER, PageBand } from "@/components/home/PageBand";
 import { SiteShell } from "@/components/home/SiteShell";
@@ -13,7 +12,7 @@ const POPULAR = [
   "uzbek-alifbosi-qoidalari",
   "onlayn-kiril-lotin-konvertor",
   "yangi-lotin-alifbosi-islohoti",
-  "pdf-va-excel-kiril-lotin-ogirish",
+  "pdf-kirildan-lotinga",
 ];
 
 export function NotFoundView() {
@@ -40,24 +39,27 @@ function NotFoundContent() {
         <Link href={homeHref} className="btn-primary h-11 sm:h-10 px-4 text-[15px]">
           {t("notFoundHome")}
         </Link>
-        <Link href="/blog" className="btn-secondary h-11 sm:h-10 px-4 text-[15px]">
-          {t("navBlog")}
+        <Link href="/word-kiril-lotin" className="btn-secondary h-11 sm:h-10 px-4 text-[15px]">
+          {t("fileTitleWord")}
+        </Link>
+        <Link href="/vositalar" className="btn-secondary h-11 sm:h-10 px-4 text-[15px]">
+          {t("toolsAll")}
         </Link>
       </div>
 
       <section aria-labelledby="popular-heading" className="mt-16 sm:mt-20">
-        <h2 id="popular-heading" className="h-section text-2xl sm:text-3xl">
+        <h2 id="popular-heading" className="h-section">
           {t("notFoundPopular")}
         </h2>
         <ul className="mt-8 grid md:grid-cols-2 gap-4">
           {popular.map((p) => (
-            <li key={p.slug} className="panel group relative p-6 hover:border-primary-400 dark:hover:border-primary-500 smooth-transition">
+            <li key={p.slug} className="card group relative p-5 sm:p-6 hover:border-primary-400 dark:hover:border-primary-500 smooth-transition">
               <div>
                 <Link
                   href={`/blog/${p.slug}`}
                   className="block text-lg sm:text-xl leading-snug font-semibold text-slate-900 dark:text-slate-50 after:absolute after:inset-0 group-hover:text-primary-700 dark:group-hover:text-primary-300 smooth-transition"
                 >
-                  {script === "cyrillic" ? p.title : convertText(p.title, "cyrillic", script)}
+                  {postText(p.title, script)}
                 </Link>
               </div>
             </li>

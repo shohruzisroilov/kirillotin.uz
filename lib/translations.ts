@@ -39,9 +39,10 @@ export interface TranslationDict {
   scriptCyrillic: string;
   scriptLatinOld: string;
   scriptLatinNew: string;
+  /** For the tabs where the full name does not fit. */
+  scriptLatinNewShort: string;
   scriptFromLabel: string;
   scriptToLabel: string;
-  directionTitle: string;
   directionSwap: string;
 
   // How It Works
@@ -54,7 +55,6 @@ export interface TranslationDict {
   blogTitle: string;
   blogSubtitle: string;
   blogViewAll: string;
-  blogReadTime: string;
   blogUpdated: string;
   blogAllPosts: string;
   blogSearchPlaceholder: string;
@@ -129,7 +129,6 @@ export interface TranslationDict {
   donateNudge: string;
   panelDropHere: string;
   fileDragHint: string;
-  fileTapHint: string;
   panelDropHint: string;
   navHome: string;
   blogShare: string;
@@ -142,7 +141,6 @@ export interface TranslationDict {
   blogLinkCopied: string;
   blogNoResults: string;
   blogClearSearch: string;
-  blogLatest: string;
   quickTitle: string;
   quickHint: string;
   quickPlaceholder: string;
@@ -155,6 +153,20 @@ export interface TranslationDict {
   errorTitle: string;
   errorText: string;
   errorRetry: string;
+  textTitle: string;
+  fileTitleWord: string;
+  fileTitleExcel: string;
+  fileHintWord: string;
+  fileHintExcel: string;
+  filePrivate: string;
+  toolsAll: string;
+  blogGroupSpelling: string;
+  blogGroupNew: string;
+  blogGroupFiles: string;
+  blogContents: string;
+  faqAskTitle: string;
+  faqAskText: string;
+  faqAskButton: string;
 }
 
 export const translations: Record<Locale, TranslationDict> = {
@@ -193,16 +205,15 @@ export const translations: Record<Locale, TranslationDict> = {
     scriptCyrillic: "Kirill",
     scriptLatinOld: "Lotin",
     scriptLatinNew: "Yangi lotin",
+    scriptLatinNewShort: "Yangi lotin",
     scriptFromLabel: "Hozir qaysi harflarda:",
     scriptToLabel: "Qaysi harflarga oʻgirilsin:",
-    directionTitle: "Alifboni tanlang",
     directionSwap: "Oʻrnini almashtirish",
 
 
     blogTitle: "Maqolalar",
-    blogSubtitle: "Kirill va lotinda toʻgʻri yozish haqida sodda maqolalar.",
+    blogSubtitle: "Kirill va lotinda toʻgʻri yozish haqida yozib boraman.",
     blogViewAll: "Hamma maqolalar",
-    blogReadTime: "daqiqada oʻqiladi",
     blogUpdated: "Yangilandi:",
     blogAllPosts: "Hamma maqolalar",
     blogSearchPlaceholder: "Maqola qidirish",
@@ -212,25 +223,25 @@ export const translations: Record<Locale, TranslationDict> = {
     faqTitle: "Savol-javoblar",
     faqAll: "Hamma savollar",
     faqQ0: "Kirillotin.uz nima?",
-    faqA0: "Oʻzbekcha matn, Word, Excel va PowerPoint fayllarni kirilldan lotinga, lotindan kirillga va yangi lotin alifbosiga (Ö, Ğ, Ş, Ç) oʻgiradigan bepul sayt. Uni Shohruz Isroilov yaratgan.",
+    faqA0: "Kirilldagi matnni lotinga, lotindagisini kirillga oʻgirib beradigan sayt. Yangi lotinga (Ö, Ğ, Ş, Ç) ham oʻgiradi. Word, Excel va PowerPoint fayl tashlasangiz ham boʻladi. Men Shohruz Isroilovman, saytni oʻzim yasaganman.",
     faqQ1: "Bu saytdan qanday foydalanaman?",
-    faqA1: "Matnni yozing yoki nusxa olib qoʻying. Kompyuterda oʻgirilgani oʻng tomonda, telefonda esa pastda chiqadi. Keyin «Nusxa olish» tugmasini bosing.",
+    faqA1: "Matnni yozing yoki nusxasini qoʻying, boʻldi. Oʻgirilgani kompyuterda oʻng tomonda, telefonda pastda chiqadi. Keyin «Nusxa olish» tugmasini bosib, kerakli joyga qoʻyasiz.",
     faqQ2: "Pul toʻlash kerakmi?",
-    faqA2: "Yoʻq, hammasi bepul. Roʻyxatdan oʻtish ham kerak emas.",
+    faqA2: "Yoʻq, tekin. Roʻyxatdan oʻtish ham yoʻq. Rahmat aytmoqchi boʻlsangiz, «Minnatdorchilik» tugmasi bor, lekin bu shart emas.",
     faqQ3: "Word va Excel fayllarni oʻgirsa boʻladimi?",
-    faqA3: "Ha, PowerPoint va TXT fayllarni ham. «Fayl alifbosini oʻgirish» yozilgan joyni bosib, faylni tanlang. Keyin «Oʻgirish» va «Yuklab olish» tugmalarini bosing. Jadval, formula va rasmlar joyida qoladi, faqat harflar oʻzgaradi.",
+    faqA3: "Ha, PowerPoint va TXT ham boʻladi. «Fayl yuklash» tugmasini bosib, faylni tanlang. Keyin «Oʻgirish» va «Yuklab olish» tugmalarini bosing. Jadval, formula va rasmlar joyida qoladi, faqat harflar oʻzgaradi.",
     faqQ4: "Matnimni boshqalar koʻradimi?",
-    faqA4: "Yoʻq. Matn va fayl hech qayerga yuborilmaydi, hammasi telefon yoki kompyuteringizning oʻzida oʻgiriladi. Sahifani yopib ochsangiz, yozganingiz turgan boʻladi. Kompyuter umumiy boʻlsa, uni X tugmasi bilan oʻchirib keting.",
+    faqA4: "Yoʻq, men ham koʻrmayman. Matn va fayl hech qayerga yuborilmaydi, telefon yoki kompyuteringizning oʻzida oʻgiriladi. Sahifani yopib ochsangiz ham yozganingiz turadi. Shuning uchun kompyuter birovniki boʻlsa, ketishdan oldin X tugmasi bilan oʻchirib qoʻying.",
     faqQ5: "Lotin bilan yangi lotinning farqi nima?",
-    faqA5: "Lotin — hozir maktabda va hujjatlarda ishlatiladigan yozuv: Oʻ, Gʻ, Sh, Ch. Yangi lotinda ular Ö, Ğ, Ş, Ç deb yoziladi. Yangi lotin 2027-yil 22-apreldan boshlanadi. Unga qadar hujjatlarni oddiy lotinda yozing.",
+    faqA5: "Hozirgi lotinda Oʻ, Gʻ, Sh, Ch deb yozamiz. Yangisida shular Ö, Ğ, Ş, Ç boʻladi. Yangi lotin 2027-yil 22-apreldan boshlanadi, ungacha hujjatlarni hozirgi lotinda yozavering.",
     faqQ6: "Kirill, kiril yoki krill: qaysi biri toʻgʻri?",
-    faqA6: "Toʻgʻrisi: kirill. Koʻpchilik «kiril» yoki «krill» deb ham yozadi, hammasi bitta yozuvni bildiradi.",
+    faqA6: "Toʻgʻrisi kirill. Koʻpchilik «kiril» yoki «krill» deb ham yozadi, hammasi oʻsha bitta yozuv.",
     faqQ7: "Soʻz xato oʻgirilsa, nima qilaman?",
-    faqA7: "Telegramda @Shohruz_Isroilov ga yozing, tuzataman. Muhim matnni ishlatishdan oldin bir marta oʻqib chiqing.",
+    faqA7: "Telegramda menga yozing: @Shohruz_Isroilov. Tuzatib qoʻyaman. Hujjat yoki muhim xat boʻlsa, yuborishdan oldin oʻzingiz ham bir oʻqib chiqing.",
 
 
     modalDonateTitle: "Minnatdorchilik",
-    modalDonateDesc: "Sayt bepul va reklamasiz. Yoqqan boʻlsa, shu kartaga istagancha pul oʻtkazib, minnatdorchilik bildira olasiz.",
+    modalDonateDesc: "Sayt tekin, reklama ham yoʻq. Ishingizga yaragan boʻlsa va rahmat aytgingiz kelsa, mana karta. Qancha oʻtkazish oʻzingizga bogʻliq.",
     modalDonateCopy: "Nusxa olish",
     modalDonateCopied: "Nusxa olindi",
     modalDonateCopiedToast: "Karta raqamidan nusxa olindi",
@@ -257,7 +268,7 @@ export const translations: Record<Locale, TranslationDict> = {
     pwaInstalled: "Oʻrnatildi",
     pwaInstallDismiss: "Keyinroq",
     pwaBadgeOffline: "Internet yoʻq",
-    panelUploadFile: "Fayl tanlash",
+    panelUploadFile: "Fayl yuklash",
     fileTitle: "Fayl alifbosini oʻgirish",
     fileSaved: "Fayl yuklab olindi",
     fileConvert: "Oʻgirish",
@@ -268,8 +279,7 @@ export const translations: Record<Locale, TranslationDict> = {
     fileAgain: "Qayta yuklab olish",
     donateNudge: "Sayt sizga yordam berdimi?",
     panelDropHere: "Faylni shu yerga tashlang",
-    fileDragHint: "Faylni shu yerga torting yoki bosib tanlang",
-    fileTapHint: "Fayl tanlash uchun shu yerni bosing",
+    fileDragHint: "yoki faylni shu yerga torting",
     panelDropHint: "Word, Excel, PowerPoint yoki TXT, 10 MB gacha",
     navHome: "Bosh sahifa",
     blogShare: "Yuborish",
@@ -282,7 +292,6 @@ export const translations: Record<Locale, TranslationDict> = {
     blogLinkCopied: "Havoladan nusxa olindi",
     blogNoResults: "Bunday maqola topilmadi. Boshqa soʻz bilan qidiring.",
     blogClearSearch: "Hammasini koʻrsatish",
-    blogLatest: "Eng yangisi",
     quickTitle: "Shu yerda oʻgirib koʻring",
     quickHint: "Kirill yoki lotinda yozing, sayt oʻzi oʻgiradi.",
     quickPlaceholder: "Matnni shu yerga yozing yoki nusxasini qoʻying",
@@ -295,6 +304,20 @@ export const translations: Record<Locale, TranslationDict> = {
     errorTitle: "Sahifa ochilmadi",
     errorText: "Quyidagi tugmani bosing. Yozgan matningiz yoʻqolmaydi.",
     errorRetry: "Qayta ochish",
+    textTitle: "Matnni oʻgirish",
+    fileTitleWord: "Word faylni tanlang",
+    fileTitleExcel: "Excel faylni tanlang",
+    fileHintWord: ".docx fayl, 10 MB gacha",
+    fileHintExcel: ".xlsx fayl, 10 MB gacha",
+    filePrivate: "Fayl hech qayerga yuborilmaydi",
+    toolsAll: "Hammasini koʻrish",
+    blogGroupSpelling: "Toʻgʻri yozish",
+    blogGroupNew: "Yangi alifbo",
+    blogGroupFiles: "Fayl va klaviatura",
+    blogContents: "Maqolada",
+    faqAskTitle: "Savolingiz qoldimi?",
+    faqAskText: "Telegramda yozing, oʻzim javob beraman.",
+    faqAskButton: "Telegramda yozish",
   },
 
   "uz-cyr": {
@@ -332,16 +355,15 @@ export const translations: Record<Locale, TranslationDict> = {
     scriptCyrillic: "Кирилл",
     scriptLatinOld: "Лотин",
     scriptLatinNew: "Янги лотин",
+    scriptLatinNewShort: "Янги лотин",
     scriptFromLabel: "Ҳозир қайси ҳарфларда:",
     scriptToLabel: "Қайси ҳарфларга ўгирилсин:",
-    directionTitle: "Алифбони танланг",
     directionSwap: "Ўрнини алмаштириш",
 
 
     blogTitle: "Мақолалар",
-    blogSubtitle: "Кирилл ва лотинда тўғри ёзиш ҳақида содда мақолалар.",
+    blogSubtitle: "Кирилл ва лотинда тўғри ёзиш ҳақида ёзиб бораман.",
     blogViewAll: "Ҳамма мақолалар",
-    blogReadTime: "дақиқада ўқилади",
     blogUpdated: "Янгиланди:",
     blogAllPosts: "Ҳамма мақолалар",
     blogSearchPlaceholder: "Мақола қидириш",
@@ -351,25 +373,25 @@ export const translations: Record<Locale, TranslationDict> = {
     faqTitle: "Савол-жавоблар",
     faqAll: "Ҳамма саволлар",
     faqQ0: "Kirillotin.uz нима?",
-    faqA0: "Ўзбекча матн, Word, Excel ва PowerPoint файлларни кириллдан лотинга, лотиндан кириллга ва янги лотин алифбосига (Ö, Ğ, Ş, Ç) ўгирадиган бепул сайт. Уни Шоҳруз Исроилов яратган.",
+    faqA0: "Кириллдаги матнни лотинга, лотиндагисини кириллга ўгириб берадиган сайт. Янги лотинга (Ö, Ğ, Ş, Ç) ҳам ўгиради. Word, Excel ва PowerPoint файл ташласангиз ҳам бўлади. Мен Шоҳруз Исроиловман, сайтни ўзим ясаганман.",
     faqQ1: "Бу сайтдан қандай фойдаланаман?",
-    faqA1: "Матнни ёзинг ёки нусха олиб қўйинг. Компьютерда ўгирилгани ўнг томонда, телефонда эса пастда чиқади. Кейин «Нусха олиш» тугмасини босинг.",
+    faqA1: "Матнни ёзинг ёки нусхасини қўйинг, бўлди. Ўгирилгани компьютерда ўнг томонда, телефонда пастда чиқади. Кейин «Нусха олиш» тугмасини босиб, керакли жойга қўясиз.",
     faqQ2: "Пул тўлаш керакми?",
-    faqA2: "Йўқ, ҳаммаси бепул. Рўйхатдан ўтиш ҳам керак эмас.",
+    faqA2: "Йўқ, текин. Рўйхатдан ўтиш ҳам йўқ. Раҳмат айтмоқчи бўлсангиз, «Миннатдорчилик» тугмаси бор, лекин бу шарт эмас.",
     faqQ3: "Word ва Excel файлларни ўгирса бўладими?",
-    faqA3: "Ҳа, PowerPoint ва TXT файлларни ҳам. «Файл алифбосини ўгириш» ёзилган жойни босиб, файлни танланг. Кейин «Ўгириш» ва «Юклаб олиш» тугмаларини босинг. Жадвал, формула ва расмлар жойида қолади, фақат ҳарфлар ўзгаради.",
+    faqA3: "Ҳа, PowerPoint ва TXT ҳам бўлади. «Файл юклаш» тугмасини босиб, файлни танланг. Кейин «Ўгириш» ва «Юклаб олиш» тугмаларини босинг. Жадвал, формула ва расмлар жойида қолади, фақат ҳарфлар ўзгаради.",
     faqQ4: "Матнимни бошқалар кўрадими?",
-    faqA4: "Йўқ. Матн ва файл ҳеч қаерга юборилмайди, ҳаммаси телефон ёки компьютерингизнинг ўзида ўгирилади. Саҳифани ёпиб очсангиз, ёзганингиз турган бўлади. Компьютер умумий бўлса, уни X тугмаси билан ўчириб кетинг.",
+    faqA4: "Йўқ, мен ҳам кўрмайман. Матн ва файл ҳеч қаерга юборилмайди, телефон ёки компьютерингизнинг ўзида ўгирилади. Саҳифани ёпиб очсангиз ҳам ёзганингиз туради. Шунинг учун компьютер бировники бўлса, кетишдан олдин X тугмаси билан ўчириб қўйинг.",
     faqQ5: "Лотин билан янги лотиннинг фарқи нима?",
-    faqA5: "Лотин — ҳозир мактабда ва ҳужжатларда ишлатиладиган ёзув: Oʻ, Gʻ, Sh, Ch. Янги лотинда улар Ö, Ğ, Ş, Ç деб ёзилади. Янги лотин 2027 йил 22 апрелдан бошланади. Унга қадар ҳужжатларни оддий лотинда ёзинг.",
+    faqA5: "Ҳозирги лотинда Oʻ, Gʻ, Sh, Ch деб ёзамиз. Янгисида шулар Ö, Ğ, Ş, Ç бўлади. Янги лотин 2027 йил 22 апрелдан бошланади, унгача ҳужжатларни ҳозирги лотинда ёзаверинг.",
     faqQ6: "Кирилл, кирил ёки крилл: қайси бири тўғри?",
-    faqA6: "Тўғриси: кирилл. Кўпчилик «кирил» ёки «крилл» деб ҳам ёзади, ҳаммаси битта ёзувни билдиради.",
+    faqA6: "Тўғриси кирилл. Кўпчилик «кирил» ёки «крилл» деб ҳам ёзади, ҳаммаси ўша битта ёзув.",
     faqQ7: "Сўз хато ўгирилса, нима қиламан?",
-    faqA7: "Телеграмда @Shohruz_Isroilov га ёзинг, тузатаман. Муҳим матнни ишлатишдан олдин бир марта ўқиб чиқинг.",
+    faqA7: "Телеграмда менга ёзинг: @Shohruz_Isroilov. Тузатиб қўяман. Ҳужжат ёки муҳим хат бўлса, юборишдан олдин ўзингиз ҳам бир ўқиб чиқинг.",
 
 
     modalDonateTitle: "Миннатдорчилик",
-    modalDonateDesc: "Сайт бепул ва рекламасиз. Ёққан бўлса, шу картага истаганча пул ўтказиб, миннатдорчилик билдира оласиз.",
+    modalDonateDesc: "Сайт текин, реклама ҳам йўқ. Ишингизга яраган бўлса ва раҳмат айтгингиз келса, мана карта. Қанча ўтказиш ўзингизга боғлиқ.",
     modalDonateCopy: "Нусха олиш",
     modalDonateCopied: "Нусха олинди",
     modalDonateCopiedToast: "Карта рақамидан нусха олинди",
@@ -396,7 +418,7 @@ export const translations: Record<Locale, TranslationDict> = {
     pwaInstalled: "Ўрнатилди",
     pwaInstallDismiss: "Кейинроқ",
     pwaBadgeOffline: "Интернет йўқ",
-    panelUploadFile: "Файл танлаш",
+    panelUploadFile: "Файл юклаш",
     fileTitle: "Файл алифбосини ўгириш",
     fileSaved: "Файл юклаб олинди",
     fileConvert: "Ўгириш",
@@ -407,8 +429,7 @@ export const translations: Record<Locale, TranslationDict> = {
     fileAgain: "Қайта юклаб олиш",
     donateNudge: "Сайт сизга ёрдам бердими?",
     panelDropHere: "Файлни шу ерга ташланг",
-    fileDragHint: "Файлни шу ерга тортинг ёки босиб танланг",
-    fileTapHint: "Файл танлаш учун шу ерни босинг",
+    fileDragHint: "ёки файлни шу ерга тортинг",
     panelDropHint: "Word, Excel, PowerPoint ёки TXT, 10 MB гача",
     navHome: "Бош саҳифа",
     blogShare: "Юбориш",
@@ -421,7 +442,6 @@ export const translations: Record<Locale, TranslationDict> = {
     blogLinkCopied: "Ҳаволадан нусха олинди",
     blogNoResults: "Бундай мақола топилмади. Бошқа сўз билан қидиринг.",
     blogClearSearch: "Ҳаммасини кўрсатиш",
-    blogLatest: "Энг янгиси",
     quickTitle: "Шу ерда ўгириб кўринг",
     quickHint: "Кирилл ёки лотинда ёзинг, сайт ўзи ўгиради.",
     quickPlaceholder: "Матнни шу ерга ёзинг ёки нусхасини қўйинг",
@@ -434,6 +454,20 @@ export const translations: Record<Locale, TranslationDict> = {
     errorTitle: "Саҳифа очилмади",
     errorText: "Қуйидаги тугмани босинг. Ёзган матнингиз йўқолмайди.",
     errorRetry: "Қайта очиш",
+    textTitle: "Матнни ўгириш",
+    fileTitleWord: "Word файлни танланг",
+    fileTitleExcel: "Excel файлни танланг",
+    fileHintWord: ".docx файл, 10 MB гача",
+    fileHintExcel: ".xlsx файл, 10 MB гача",
+    filePrivate: "Файл ҳеч қаерга юборилмайди",
+    toolsAll: "Ҳаммасини кўриш",
+    blogGroupSpelling: "Тўғри ёзиш",
+    blogGroupNew: "Янги алифбо",
+    blogGroupFiles: "Файл ва клавиатура",
+    blogContents: "Мақолада",
+    faqAskTitle: "Саволингиз қолдими?",
+    faqAskText: "Телеграмда ёзинг, ўзим жавоб бераман.",
+    faqAskButton: "Телеграмда ёзиш",
   },
 
   "ru": {
@@ -471,16 +505,15 @@ export const translations: Record<Locale, TranslationDict> = {
     scriptCyrillic: "Кириллица",
     scriptLatinOld: "Латиница",
     scriptLatinNew: "Новая латиница",
+    scriptLatinNewShort: "Новая",
     scriptFromLabel: "Какими буквами написано:",
     scriptToLabel: "Какими буквами нужно:",
-    directionTitle: "Выберите алфавит",
     directionSwap: "Поменять местами",
 
 
     blogTitle: "Статьи",
-    blogSubtitle: "Простые статьи о том, как правильно писать кириллицей и латиницей.",
+    blogSubtitle: "Пишу о том, как правильно писать по-узбекски кириллицей и латиницей.",
     blogViewAll: "Все статьи",
-    blogReadTime: "мин. чтения",
     blogUpdated: "Обновлено:",
     blogAllPosts: "Все статьи",
     blogSearchPlaceholder: "Найти статью",
@@ -490,25 +523,25 @@ export const translations: Record<Locale, TranslationDict> = {
     faqTitle: "Вопросы и ответы",
     faqAll: "Все вопросы",
     faqQ0: "Что такое Kirillotin.uz?",
-    faqA0: "Бесплатный сайт, который переводит узбекский текст и файлы Word, Excel и PowerPoint с кириллицы на латиницу, с латиницы на кириллицу и на новый алфавит (Ö, Ğ, Ş, Ç). Его создал Шохруз Исроилов.",
+    faqA0: "Сайт, который переводит узбекский текст с кириллицы на латиницу и обратно. На новый алфавит (Ö, Ğ, Ş, Ç) тоже. Можно загрузить и файл Word, Excel или PowerPoint. Это мой проект, меня зовут Шохруз Исроилов.",
     faqQ1: "Как пользоваться сайтом?",
-    faqA1: "Напишите текст или вставьте скопированный. На компьютере готовый текст появится справа, на телефоне — ниже. Потом нажмите «Копировать».",
+    faqA1: "Напишите текст или вставьте скопированный, и всё. Готовый текст на компьютере появится справа, на телефоне ниже. Потом нажмите «Копировать» и вставьте куда нужно.",
     faqQ2: "Нужно платить?",
-    faqA2: "Нет, всё бесплатно. Регистрироваться тоже не нужно.",
+    faqA2: "Нет, бесплатно. Регистрации тоже нет. Если захотите сказать спасибо, есть кнопка «Сказать спасибо», но это необязательно.",
     faqQ3: "Можно перевести файл Word или Excel?",
-    faqA3: "Да, а также PowerPoint и TXT. Нажмите на блок «Сменить алфавит в файле» и выберите файл. Затем нажмите «Перевести» и «Скачать». Таблицы, формулы и картинки останутся на месте, поменяются только буквы.",
+    faqA3: "Да, PowerPoint и TXT тоже. Нажмите «Загрузить файл» и выберите файл. Потом нажмите «Перевести» и «Скачать». Таблицы, формулы и картинки останутся на месте, поменяются только буквы.",
     faqQ4: "Мой текст увидят другие люди?",
-    faqA4: "Нет. Текст и файлы никуда не отправляются, всё происходит на вашем телефоне или компьютере. Если закрыть страницу и открыть снова, текст останется. Если компьютер общий, удалите текст кнопкой с крестиком.",
+    faqA4: "Нет, я его тоже не вижу. Текст и файлы никуда не отправляются, всё происходит на вашем телефоне или компьютере. Если закрыть страницу и открыть снова, текст останется. Поэтому на чужом компьютере удалите его кнопкой с крестиком.",
     faqQ5: "Чем латиница отличается от новой латиницы?",
-    faqA5: "Латиница — это буквы, которыми сейчас пишут в школе и в документах: Oʻ, Gʻ, Sh, Ch. В новой латинице они пишутся так: Ö, Ğ, Ş, Ç. Новая латиница начнёт действовать 22 апреля 2027 года. До этого документы пишите обычной латиницей.",
+    faqA5: "Сейчас мы пишем Oʻ, Gʻ, Sh, Ch. В новой латинице вместо них будут Ö, Ğ, Ş, Ç. Она начнёт действовать 22 апреля 2027 года, а до этого документы пишите обычной латиницей.",
     faqQ6: "Как правильно по-узбекски: kirill, kiril или krill?",
-    faqA6: "Правильно: kirill. Многие пишут kiril или krill, но это одно и то же — кириллица.",
+    faqA6: "Правильно kirill. Многие пишут kiril или krill, но это всё та же кириллица.",
     faqQ7: "Что делать, если слово переведено с ошибкой?",
-    faqA7: "Напишите в Telegram @Shohruz_Isroilov, я исправлю. Важный текст прочитайте один раз перед тем, как использовать.",
+    faqA7: "Напишите мне в Telegram: @Shohruz_Isroilov. Я исправлю. Если это документ или важное письмо, перечитайте его сами перед отправкой.",
 
 
     modalDonateTitle: "Сказать спасибо",
-    modalDonateDesc: "Сайт бесплатный и без рекламы. Если он вам понравился, можете перевести любую сумму на эту карту.",
+    modalDonateDesc: "Сайт бесплатный, рекламы нет. Если он вам пригодился и хочется сказать спасибо, вот карта. Сумма любая.",
     modalDonateCopy: "Скопировать",
     modalDonateCopied: "Скопировано",
     modalDonateCopiedToast: "Номер карты скопирован",
@@ -535,7 +568,7 @@ export const translations: Record<Locale, TranslationDict> = {
     pwaInstalled: "Установлено",
     pwaInstallDismiss: "Позже",
     pwaBadgeOffline: "Нет интернета",
-    panelUploadFile: "Выбрать файл",
+    panelUploadFile: "Загрузить файл",
     fileTitle: "Сменить алфавит в файле",
     fileSaved: "Файл скачан",
     fileConvert: "Перевести",
@@ -546,8 +579,7 @@ export const translations: Record<Locale, TranslationDict> = {
     fileAgain: "Скачать ещё раз",
     donateNudge: "Сайт вам помог?",
     panelDropHere: "Отпустите файл здесь",
-    fileDragHint: "Перетащите файл сюда или нажмите и выберите",
-    fileTapHint: "Нажмите сюда, чтобы выбрать файл",
+    fileDragHint: "или перетащите файл сюда",
     panelDropHint: "Word, Excel, PowerPoint или TXT, до 10 МБ",
     navHome: "Главная",
     blogShare: "Отправить",
@@ -560,7 +592,6 @@ export const translations: Record<Locale, TranslationDict> = {
     blogLinkCopied: "Ссылка скопирована",
     blogNoResults: "Такой статьи нет. Попробуйте другое слово.",
     blogClearSearch: "Показать все",
-    blogLatest: "Самая новая",
     quickTitle: "Попробуйте прямо здесь",
     quickHint: "Пишите кириллицей или латиницей, сайт всё поймёт сам.",
     quickPlaceholder: "Напишите или вставьте текст сюда",
@@ -573,6 +604,20 @@ export const translations: Record<Locale, TranslationDict> = {
     errorTitle: "Страница не открылась",
     errorText: "Нажмите кнопку ниже. Ваш текст не пропадёт.",
     errorRetry: "Открыть снова",
+    textTitle: "Перевести текст",
+    fileTitleWord: "Выберите файл Word",
+    fileTitleExcel: "Выберите файл Excel",
+    fileHintWord: "Файл .docx, до 10 МБ",
+    fileHintExcel: "Файл .xlsx, до 10 МБ",
+    filePrivate: "Файл никуда не отправляется",
+    toolsAll: "Показать всё",
+    blogGroupSpelling: "Как писать правильно",
+    blogGroupNew: "Новый алфавит",
+    blogGroupFiles: "Файлы и клавиатура",
+    blogContents: "В статье",
+    faqAskTitle: "Остался вопрос?",
+    faqAskText: "Напишите в Telegram, я отвечу сам.",
+    faqAskButton: "Написать в Telegram",
   },
 
   "en": {
@@ -610,16 +655,15 @@ export const translations: Record<Locale, TranslationDict> = {
     scriptCyrillic: "Cyrillic",
     scriptLatinOld: "Latin",
     scriptLatinNew: "New Latin",
+    scriptLatinNewShort: "New Latin",
     scriptFromLabel: "It is written in:",
     scriptToLabel: "Change it to:",
-    directionTitle: "Choose the alphabet",
     directionSwap: "Swap",
 
 
     blogTitle: "Articles",
-    blogSubtitle: "Simple articles about writing Uzbek correctly in Cyrillic and Latin.",
+    blogSubtitle: "I write about spelling Uzbek correctly in Cyrillic and Latin.",
     blogViewAll: "All articles",
-    blogReadTime: "min read",
     blogUpdated: "Updated:",
     blogAllPosts: "All articles",
     blogSearchPlaceholder: "Find an article",
@@ -629,25 +673,25 @@ export const translations: Record<Locale, TranslationDict> = {
     faqTitle: "Questions and answers",
     faqAll: "All questions",
     faqQ0: "What is Kirillotin.uz?",
-    faqA0: "A free site that converts Uzbek text and Word, Excel and PowerPoint files from Cyrillic to Latin, from Latin to Cyrillic, and to the new Latin alphabet (Ö, Ğ, Ş, Ç). It was made by Shohruz Isroilov.",
+    faqA0: "A site that turns Uzbek Cyrillic text into Latin and back. It also does the new Latin alphabet (Ö, Ğ, Ş, Ç), and you can drop in a Word, Excel or PowerPoint file. I'm Shohruz Isroilov, and I made it myself.",
     faqQ1: "How do I use this site?",
-    faqA1: "Type your text or paste it. On a computer the converted text appears on the right, on a phone it appears below. Then press “Copy”.",
+    faqA1: "Type your text or paste it, that's all. The result shows up on the right on a computer and below on a phone. Then press “Copy” and paste it where you need it.",
     faqQ2: "Do I have to pay?",
-    faqA2: "No, everything is free. You do not need to sign up either.",
+    faqA2: "No, it's free, and there is no sign-up. If you want to say thanks, there is a button for that, but you don't have to.",
     faqQ3: "Can I convert a Word or Excel file?",
-    faqA3: "Yes, and PowerPoint and TXT files too. Press the “Change the alphabet of a file” box and pick your file. Then press “Convert” and “Download”. Tables, formulas and pictures stay in place, only the letters change.",
+    faqA3: "Yes, PowerPoint and TXT too. Press “Upload a file” and pick your file. Then press “Convert” and “Download”. Tables, formulas and pictures stay in place, only the letters change.",
     faqQ4: "Can other people see my text?",
-    faqA4: "No. Your text and files are not sent anywhere. Everything happens on your own phone or computer. If you close the page and open it again, your text is still there. On a shared computer, delete it with the X button.",
+    faqA4: "No, and I can't see it either. Your text and files are not sent anywhere, everything happens on your own phone or computer. Your text is still there if you close the page and come back, so on someone else's computer delete it with the X button before you leave.",
     faqQ5: "What is the difference between Latin and New Latin?",
-    faqA5: "Latin is what schools and documents use today: Oʻ, Gʻ, Sh, Ch. In New Latin these are written Ö, Ğ, Ş, Ç. New Latin starts on 22 April 2027. Until then, write documents in plain Latin.",
+    faqA5: "Today we write Oʻ, Gʻ, Sh, Ch. In New Latin these become Ö, Ğ, Ş, Ç. It starts on 22 April 2027, so until then keep writing documents in today's Latin.",
     faqQ6: "Which is correct in Uzbek: kirill, kiril or krill?",
-    faqA6: "The correct word is kirill. Many people write kiril or krill, and they all mean Cyrillic.",
+    faqA6: "It's kirill. Many people write kiril or krill, and they all mean the same Cyrillic script.",
     faqQ7: "What if a word comes out wrong?",
-    faqA7: "Write to @Shohruz_Isroilov on Telegram and I will fix it. Read important text through once before you use it.",
+    faqA7: "Write to me on Telegram: @Shohruz_Isroilov. I'll fix it. If it's a document or an important letter, read it through yourself before you send it.",
 
 
     modalDonateTitle: "Say thanks",
-    modalDonateDesc: "The site is free and has no ads. If you like it, you can send any amount to this card.",
+    modalDonateDesc: "The site is free and has no ads. If it helped and you feel like saying thanks, here is the card. Any amount is fine.",
     modalDonateCopy: "Copy",
     modalDonateCopied: "Copied",
     modalDonateCopiedToast: "Card number copied",
@@ -674,7 +718,7 @@ export const translations: Record<Locale, TranslationDict> = {
     pwaInstalled: "Installed",
     pwaInstallDismiss: "Later",
     pwaBadgeOffline: "No internet",
-    panelUploadFile: "Choose a file",
+    panelUploadFile: "Upload a file",
     fileTitle: "Change the alphabet of a file",
     fileSaved: "The file is downloaded",
     fileConvert: "Convert",
@@ -685,8 +729,7 @@ export const translations: Record<Locale, TranslationDict> = {
     fileAgain: "Download again",
     donateNudge: "Did the site help you?",
     panelDropHere: "Drop the file here",
-    fileDragHint: "Drag a file here or click to choose one",
-    fileTapHint: "Tap here to choose a file",
+    fileDragHint: "or drag a file here",
     panelDropHint: "Word, Excel, PowerPoint or TXT, up to 10 MB",
     navHome: "Home",
     blogShare: "Share",
@@ -699,7 +742,6 @@ export const translations: Record<Locale, TranslationDict> = {
     blogLinkCopied: "Link copied",
     blogNoResults: "No such article. Try another word.",
     blogClearSearch: "Show all",
-    blogLatest: "Newest",
     quickTitle: "Try it right here",
     quickHint: "Write in Cyrillic or Latin, the site works it out.",
     quickPlaceholder: "Type or paste your text here",
@@ -712,6 +754,20 @@ export const translations: Record<Locale, TranslationDict> = {
     errorTitle: "The page did not open",
     errorText: "Press the button below. Your text will not be lost.",
     errorRetry: "Open again",
+    textTitle: "Convert text",
+    fileTitleWord: "Choose a Word file",
+    fileTitleExcel: "Choose an Excel file",
+    fileHintWord: ".docx file, up to 10 MB",
+    fileHintExcel: ".xlsx file, up to 10 MB",
+    filePrivate: "The file is not sent anywhere",
+    toolsAll: "Show everything",
+    blogGroupSpelling: "Spelling",
+    blogGroupNew: "New alphabet",
+    blogGroupFiles: "Files and keyboard",
+    blogContents: "In this article",
+    faqAskTitle: "Still have a question?",
+    faqAskText: "Write to me on Telegram and I will answer.",
+    faqAskButton: "Write on Telegram",
   },
 };
 

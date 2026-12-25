@@ -2,21 +2,23 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, ChevronRight, Share2 } from "lucide-react";
+import { Check, ChevronRight, Share2 } from "lucide-react";
 import type { Post } from "@/lib/posts";
-import { convertText, type Script } from "@/lib/converter";
+import type { Script } from "@/lib/converter";
 import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
-import { targetScriptFromLocale } from "@/lib/blogTransliteration";
+import { postText as inScript, targetScriptFromLocale } from "@/lib/blogTransliteration";
 import { formatPostDate } from "@/lib/formatDate";
 import { copyToClipboard } from "@/lib/utils";
 import { AUTHOR_LINKEDIN, AUTHOR_NAME } from "@/lib/site";
-import { CONTAINER, PageBand } from "@/components/home/PageBand";
+import { CONTAINER, PageBand, WITH_ASIDE } from "@/components/home/PageBand";
 import { SiteShell } from "@/components/home/SiteShell";
 import { useHomeAnchors } from "@/components/home/useHomeAnchors";
 import { ScriptSwitch } from "@/components/blog/ScriptSwitch";
 import { QuickConvert } from "@/components/blog/QuickConvert";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
+import { ArticleContents } from "@/components/blog/ArticleContents";
+import { ToolCard } from "@/components/tools/ToolLinks";
 
 export type PostMetadata = Omit<Post, "content">;
 
@@ -30,9 +32,6 @@ interface BlogPostViewProps {
 const ARTICLE_ID = "article-body";
 const EDITORIAL_NOTE_CYR =
   "Таҳририят изоҳи: ушбу мақола AI ёрдамида тайёрланган ва муаллиф — Шоҳруз Исроилов томонидан ўзбек тили имло қоидалари ҳамда амалий аниқлик бўйича текширилган.";
-
-const inScript = (text: string, script: Script) =>
-  script === "cyrillic" ? text : convertText(text, "cyrillic", script);
 
 export function BlogPostView(props: BlogPostViewProps) {
   return (
@@ -115,9 +114,6 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
 
           <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-base text-slate-600 dark:text-slate-400 tabular">
             <time dateTime={post.date}>{date}</time>
-            <span>
-              {post.readingMinutes} {t("blogReadTime")}
-            </span>
             {post.updated && (
               <>
                 <span>
@@ -134,18 +130,24 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
             <span aria-hidden className="w-10 h-10 rounded-full bg-primary-600 text-white font-semibold text-sm flex items-center justify-center flex-shrink-0">
               SI
             </span>
-            <span className="min-w-0 text-sm font-medium text-slate-900 dark:text-slate-50 group-hover:underline underline-offset-4">{AUTHOR_NAME}</span>
+            <span className="min-w-0 text-base font-medium text-slate-900 dark:text-slate-50 group-hover:underline underline-offset-4">{AUTHOR_NAME}</span>
           </a>
           <div className="flex items-center gap-2 max-w-full">
             <ScriptSwitch value={script} onChange={setManualScript} className="max-w-full overflow-x-auto scrollbar-none" />
-            <button type="button" onClick={share} className="btn-secondary h-10 w-10 sm:h-9 sm:w-auto sm:px-3 text-sm flex-shrink-0" aria-label={t("blogShare")}>
+            <button type="button" onClick={share} className="btn-secondary h-11 w-11 sm:h-10 sm:w-auto sm:px-4 text-[15px] flex-shrink-0" aria-label={t("blogShare")}>
               {copied ? <Check size={16} /> : <Share2 size={16} />}
               <span className="hidden sm:inline">{copied ? t("blogLinkCopied") : t("blogShare")}</span>
             </button>
           </div>
         </div>
 
-        <div className="mt-10 min-w-0">
+        <div className={`mt-6 lg:mt-10 ${WITH_ASIDE} max-lg:gap-8`}>
+          {/* First on a phone: whoever wants the thing done need not read to the end. */}
+          <aside className="min-w-0 space-y-8 lg:order-last lg:sticky lg:top-28">
+            <ToolCard slug={post.tool} />
+            <ArticleContents articleId={ARTICLE_ID} script={script} />
+          </aside>
+          <div className="min-w-0">
             <article
               id={ARTICLE_ID}
               lang={uz ? (cyr ? "uz-Cyrl" : "uz-Latn") : undefined}
@@ -167,8 +169,9 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
 
             {/* How the article was made; the author is named at the top. */}
             <footer className="max-w-prose mt-14 pt-8 border-t border-slate-200 dark:border-slate-800">
-              <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">{note}</p>
+              <p className="text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">{note}</p>
             </footer>
+          </div>
         </div>
 
         {/* Try it right here */}
@@ -178,29 +181,26 @@ function BlogPostContent({ post, related, bodies }: BlogPostViewProps) {
 
         {/* Related posts */}
         {related.length > 0 && (
-          <section aria-labelledby="related-heading" className="mt-20 sm:mt-24">
-            <div className="flex items-end justify-between gap-4">
-              <h2 id="related-heading" className="h-section text-2xl sm:text-3xl">
+          <section aria-labelledby="related-heading" className="mt-16 sm:mt-20">
+            <div className="flex items-center justify-between gap-4">
+              <h2 id="related-heading" className="h-section">
                 {t("blogRelatedTitle")}
               </h2>
-              <Link href="/blog" className="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-primary-700 dark:text-primary-300 hover:underline underline-offset-4">
-                {t("blogAllPosts")} <ArrowUpRight size={15} />
+              <Link href="/blog" className="btn-secondary h-11 sm:h-10 px-4 text-[15px] flex-shrink-0">
+                {t("blogAllPosts")}
               </Link>
             </div>
-            <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="mt-5 sm:mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {related.slice(0, 3).map((rel) => (
-                <article key={rel.slug} className="panel group relative p-6 hover:border-primary-400 dark:hover:border-primary-500 smooth-transition">
+                <article key={rel.slug} className="card group relative p-5 sm:p-6 hover:border-primary-400 dark:hover:border-primary-500 smooth-transition">
                   <h3 className="text-xl leading-snug font-semibold text-slate-900 dark:text-slate-50">
-                    <Link href={`/blog/${rel.slug}`} className="after:absolute after:inset-0 group-hover:text-primary-700 dark:group-hover:text-primary-300 smooth-transition">
+                    <Link href={`/blog/${rel.slug}`} className="after:absolute after:inset-0 after:rounded-2xl group-hover:text-primary-700 dark:group-hover:text-primary-300 smooth-transition">
                       {inScript(rel.title, script)}
                     </Link>
                   </h3>
                 </article>
               ))}
             </div>
-            <Link href="/blog" className="sm:hidden btn-secondary h-11 sm:h-9 px-3.5 text-[15px] mt-4">
-              {t("blogAllPosts")} <ArrowUpRight size={15} />
-            </Link>
           </section>
         )}
         </div>

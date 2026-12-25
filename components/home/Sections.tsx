@@ -13,11 +13,11 @@ import { homeFaqs, translations } from "@/lib/translations";
 /** Title with the way to the full page next to it. */
 function SectionHeader({ id, title, href, more }: { id: string; title: string; href: string; more: string }) {
   return (
-    <div className="flex items-center justify-between gap-4">
-      <h2 id={id} className="h-section min-w-0 max-sm:text-2xl">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+      <h2 id={id} className="h-section">
         {title}
       </h2>
-      <Link href={href} className="btn-secondary h-10 px-3 sm:px-4 text-sm sm:text-[15px] flex-shrink-0">
+      <Link href={href} className="btn-secondary h-11 sm:h-10 px-4 text-[15px] flex-shrink-0">
         {more}
       </Link>
     </div>
@@ -34,8 +34,8 @@ export function FaqTeaser() {
   return (
     <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20">
       <SectionHeader id="faq-heading" title={t("faqTitle")} href="/savol-javoblar" more={t("faqAll")} />
-      <div className="mt-6 sm:mt-8">
-        <FaqList items={[all[0], all[1], all[3]]} />
+      <div className="mt-5 sm:mt-6">
+        <FaqList items={[all[0], all[1], all[3], all[4]]} />
       </div>
     </section>
   );
@@ -78,17 +78,13 @@ export function FaqList({ items, as: Heading = "h3" }: { items: { q: string; a: 
         );
       })}
     </div>
-);
+  );
 }
 
 /* ── Blog teaser ──────────────────────────────────────────────────── */
 
-/** Most opened from Google, except the one about choosing a converter. The cover shows what the article is about. */
-const FEATURED: { slug: string; cover: string }[] = [
-  { slug: "uzbek-alifbosi-qoidalari", cover: "Ўў Oʻoʻ" },
-  { slug: "yangi-lotin-alifbosi-islohoti", cover: "Ö Ğ Ş Ç" },
-  { slug: "pdf-va-excel-kiril-lotin-ogirish", cover: "PDF" },
-];
+/** Most opened from Google, except the one about choosing a converter. */
+const FEATURED = ["uzbek-alifbosi-qoidalari", "yangi-lotin-alifbosi-islohoti", "pdf-kirildan-lotinga"];
 
 export function BlogTeaser() {
   const { t, locale } = useLanguage();
@@ -98,18 +94,15 @@ export function BlogTeaser() {
   return (
     <section aria-labelledby="blog-heading">
       <SectionHeader id="blog-heading" title={t("blogTitle")} href="/blog" more={t("blogViewAll")} />
-      <div className="mt-6 sm:mt-8 grid md:grid-cols-3 gap-4 sm:gap-5">
-        {FEATURED.map(({ slug, cover }) => {
+      <div className="mt-5 sm:mt-6 grid md:grid-cols-3 gap-4 sm:gap-5">
+        {FEATURED.map((slug) => {
           const post = posts.find((p) => p.slug === slug);
           if (!post) return null;
           return (
-            <article key={slug} className="panel group relative overflow-hidden hover:border-primary-400 dark:hover:border-primary-500 smooth-transition">
-              <div aria-hidden className="flex h-24 md:h-32 lg:h-40 items-center justify-center bg-primary-600 text-white text-[2.5rem] lg:text-5xl font-medium whitespace-nowrap select-none">
-                {cover}
-              </div>
-              <div className="p-6">
+            <article key={slug} className="card group relative overflow-hidden hover:border-primary-400 dark:hover:border-primary-500 smooth-transition">
+              <div className="p-5 sm:p-6">
                 <h3 className="text-xl leading-snug font-semibold text-slate-900 dark:text-slate-50 group-hover:text-primary-700 dark:group-hover:text-primary-300 smooth-transition">
-                  <Link href={`/blog/${slug}`} className="after:absolute after:inset-0 after:rounded-3xl">
+                  <Link href={`/blog/${slug}`} className="after:absolute after:inset-0 after:rounded-2xl">
                     {inScript(post.title)}
                   </Link>
                 </h3>

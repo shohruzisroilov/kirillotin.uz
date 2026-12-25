@@ -107,7 +107,7 @@ export function KeyboardTool() {
                 layout === l ? "bg-primary-600 text-white" : "text-slate-600 dark:text-slate-300 hover:bg-primary-50 dark:hover:bg-slate-800"
               }`}
             >
-              {l === "latin" ? "Lotin" : "Кирилл"}
+              {l === "latin" ? "Lotin" : "Kirill"}
             </button>
           ))}
         </div>
