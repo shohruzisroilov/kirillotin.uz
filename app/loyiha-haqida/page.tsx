@@ -4,7 +4,7 @@ import { CONTAINER, PageBand, WITH_ASIDE } from "@/components/home/PageBand";
 import { SiteShell } from "@/components/home/SiteShell";
 import { AUTHOR_PERSON_LD } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
-import { AUTHOR_TELEGRAM, SITE_URL } from "@/lib/site";
+import { AUTHOR_TELEGRAM, SITE_URL, TELEGRAM_BOT } from "@/lib/site";
 
 const PATH = "/loyiha-haqida";
 const DESCRIPTION =
@@ -67,6 +67,9 @@ export default function LoyihaHaqidaPage() {
               <li>
                 <Link href="/ism-familiya-lotincha">Ism-familiyangiz</Link> lotinda qanday yozilishini koʻrsatadi,{" "}
                 <Link href="/matn-tekshirish">matndagi</Link> aralash harflarni tuzatadi.
+              </li>
+              <li>
+                Telegramda matn va fayllarni <a href={TELEGRAM_BOT} target="_blank" rel="noopener noreferrer">@kirillotinuz_bot</a> oʻgirib beradi.
               </li>
             </ul>
             <h2>Matnimni boshqalar koʻradimi?</h2>

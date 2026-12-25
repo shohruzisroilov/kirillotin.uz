@@ -102,6 +102,7 @@ export interface TranslationDict {
   footerAbout: string;
   footerRights: string;
   footerPrivacy: string;
+  footerBot: string;
 
   // Toasts & PWA
   toastNoTextToCopy: string;
@@ -271,6 +272,7 @@ export const translations: Record<Locale, TranslationDict> = {
     footerAbout: "Loyiha haqida",
     footerRights: "Barcha huquqlar himoyalangan.",
     footerPrivacy: "Maxfiylik",
+    footerBot: "Telegram bot",
 
     toastNoTextToCopy: "Avval matn yozing",
     toastCopied: "Nusxa olindi. Endi kerakli joyga qoʻying.",
@@ -433,6 +435,7 @@ export const translations: Record<Locale, TranslationDict> = {
     footerAbout: "Лойиҳа ҳақида",
     footerRights: "Барча ҳуқуқлар ҳимояланган.",
     footerPrivacy: "Махфийлик",
+    footerBot: "Telegram бот",
 
     toastNoTextToCopy: "Аввал матн ёзинг",
     toastCopied: "Нусха олинди. Энди керакли жойга қўйинг.",
@@ -595,6 +598,7 @@ export const translations: Record<Locale, TranslationDict> = {
     footerAbout: "О проекте",
     footerRights: "Все права защищены.",
     footerPrivacy: "Конфиденциальность",
+    footerBot: "Telegram-бот",
 
     toastNoTextToCopy: "Сначала напишите текст",
     toastCopied: "Скопировано. Теперь вставьте текст в нужное место.",
@@ -757,6 +761,7 @@ export const translations: Record<Locale, TranslationDict> = {
     footerAbout: "About",
     footerRights: "All rights reserved.",
     footerPrivacy: "Privacy",
+    footerBot: "Telegram bot",
 
     toastNoTextToCopy: "Type some text first",
     toastCopied: "Copied. Now paste it where you need it.",

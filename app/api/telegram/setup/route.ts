@@ -1,3 +1,4 @@
+import { TELEGRAM_BOT } from "@/lib/site";
 import { createTelegramApi, setUpBot } from "@/lib/telegramBot";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +15,7 @@ export async function GET() {
   if (!token) return page("TELEGRAM_BOT_TOKEN topilmadi. Uni Vercel sozlamalariga qoʻshing va saytni qayta deploy qiling.", 503);
   try {
     await setUpBot(token, createTelegramApi(token));
-    return page("Tayyor. Bot ishlayapti: https://t.me/kirillotinuz_bot");
+    return page(`Tayyor. Bot ishlayapti: ${TELEGRAM_BOT}`);
   } catch (error) {
     console.error("Telegram setup:", error instanceof Error ? error.message : "unknown error");
     return page("Bot ulanmadi. Tokenni tekshiring va qayta urinib koʻring.", 502);

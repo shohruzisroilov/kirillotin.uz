@@ -9,6 +9,8 @@ export const AUTHOR_NAME = "Shohruz Isroilov";
 export const AUTHOR_HANDLE = "Shohruzdev";
 export const AUTHOR_LINKEDIN = "https://www.linkedin.com/in/shohruzisroilov/";
 export const AUTHOR_TELEGRAM = "https://t.me/Shohruz_Isroilov";
+/** Converts texts and files inside Telegram (lib/telegramBot.ts). */
+export const TELEGRAM_BOT = "https://t.me/kirillotinuz_bot";
 export const AUTHOR_GITHUB = "https://github.com/shohruzisroilov";
 export const AUTHOR_URL = AUTHOR_LINKEDIN;
 export const DEFAULT_OG_IMAGE = "/opengraph-image";

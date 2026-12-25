@@ -6,7 +6,7 @@ import { useLanguage } from "@/components/LanguageContext";
 import { useHomeAnchors } from "@/components/home/useHomeAnchors";
 import { CONTAINER } from "@/components/home/PageBand";
 import { HOME_PATH_BY_LOCALE } from "@/lib/routes";
-import { AUTHOR_TELEGRAM } from "@/lib/site";
+import { AUTHOR_TELEGRAM, TELEGRAM_BOT } from "@/lib/site";
 import type { Locale } from "@/lib/translations";
 
 const LANGUAGES: [Locale, string][] = [
@@ -37,6 +37,7 @@ export function SiteFooter() {
             {/* The only link to the tool pages from most of the site: keep it for search engines too. */}
             <li><Link href="/vositalar" className={linkCls}>{t("navTools")}</Link></li>
             <li><Link href="/maxfiylik" className={linkCls}>{t("footerPrivacy")}</Link></li>
+            <li><a href={TELEGRAM_BOT} target="_blank" rel="noopener noreferrer" className={linkCls}>{t("footerBot")}</a></li>
             <li><a href={AUTHOR_TELEGRAM} target="_blank" rel="noopener noreferrer" className={linkCls}>Telegram</a></li>
             <li><Link href="/minnatdorchilik" className={linkCls}>{t("navDonate")}</Link></li>
           </ul>
