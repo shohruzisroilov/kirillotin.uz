@@ -1,6 +1,6 @@
 # Kirillotin.uz — Uzbek Cyrillic ↔ Latin Transliteration Converter
 
-> Free, instant, 100% browser-based Uzbek Cyrillic and Latin transliteration tool supporting plain text, `.txt`, Word (`.docx`), Excel (`.xlsx`) and PowerPoint (`.pptx`) files without server uploads.
+> Free, instant, 100% browser-based Uzbek Cyrillic, Latin and new Latin (Ö, Ğ, Ş, Ç) transliteration tool supporting plain text, `.txt`, Word (`.docx`), Excel (`.xlsx`) and PowerPoint (`.pptx`) files without server uploads.
 
 ## Core Pages
 - [Uzbek Home (Kiril ↔ Lotin)](https://www.kirillotin.uz/): Primary online converter for Uzbek text, `.txt`, `.docx`, `.xlsx`, and `.pptx` files.
@@ -10,7 +10,7 @@
 - [Blog & Guides](https://www.kirillotin.uz/blog): 13 guides on Uzbek orthography, the new alphabet, apostrophe rules, keyboards, and file conversion.
 - [About the project](https://www.kirillotin.uz/loyiha-haqida): What Kirillotin.uz is, what it can do, how it treats user text, and who made it (opened in 2026).
 - [Questions and answers](https://www.kirillotin.uz/savol-javoblar): How to use the converter, Word files, privacy, price, and how the new Latin alphabet differs.
-- [Telegram bot](https://t.me/kirillotinuz_bot): Converts Uzbek texts and Word, Excel, PowerPoint and TXT files (up to 10 MB) in a private chat. Unlike the website, texts and files pass through Telegram and the site's server; the bot does not store them.
+- [Telegram bot](https://t.me/kirillotinuz_bot): Converts Uzbek texts and Word, Excel, PowerPoint and TXT files (up to 10 MB) between Cyrillic, Latin and new Latin in a private chat. Unlike the website, texts and files pass through Telegram and the site's server; the bot does not store them.
 - [Author — Shohruz Isroilov (LinkedIn)](https://www.linkedin.com/in/shohruzisroilov/): Creator and technical reviewer of all guides.
 
 ## Tools

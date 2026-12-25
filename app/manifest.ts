@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Kiril Lotin Konvertor",
     short_name: "Kiril Lotin",
     description:
-      "Oʻzbekcha matn, Word, Excel, PowerPoint va .txt fayllarni kirilldan lotinga va lotindan kirillga oʻgiradi. Internetsiz ham ishlaydi.",
+      "Oʻzbekcha matn, Word, Excel, PowerPoint va .txt fayllarni kirilldan lotinga, lotindan kirillga va yangi lotin alifbosiga oʻgiradi. Internetsiz ham ishlaydi.",
     start_url: "/",
     scope: "/",
     id: "/",

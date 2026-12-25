@@ -187,7 +187,7 @@ export interface TranslationDict {
 export const translations: Record<Locale, TranslationDict> = {
   "uz-lat": {
     metaTitle: "Kiril lotin — kirildan lotinga, lotindan kirilga: Word, Excel",
-    metaDesc: "Oʻzbekcha matn, Word, Excel va PowerPoint fayllarni kirildan lotinga va lotindan kirilga bepul oʻgiring. Roʻyxatdan oʻtish shart emas.",
+    metaDesc: "Oʻzbekcha matn, Word, Excel va PowerPoint fayllarni kirildan lotinga, lotindan kirilga va yangi lotin alifbosiga bepul oʻgiring. Roʻyxatdan oʻtish shart emas.",
     navBlog: "Maqolalar",
     navFaq: "Savol-javoblar",
     navTools: "Imkoniyatlar",
@@ -350,7 +350,7 @@ export const translations: Record<Locale, TranslationDict> = {
 
   "uz-cyr": {
     metaTitle: "Кирил лотин — кирилдан лотинга, лотиндан кирилга: Word, Excel",
-    metaDesc: "Ўзбекча матн, Word, Excel ва PowerPoint файлларни кирилдан лотинга ва лотиндан кирилга бепул ўгиринг. Рўйхатдан ўтиш шарт эмас.",
+    metaDesc: "Ўзбекча матн, Word, Excel ва PowerPoint файлларни кирилдан лотинга, лотиндан кирилга ва янги лотин алифбосига бепул ўгиринг. Рўйхатдан ўтиш шарт эмас.",
     navBlog: "Мақолалар",
     navFaq: "Савол-жавоблар",
     navTools: "Имкониятлар",
@@ -513,7 +513,7 @@ export const translations: Record<Locale, TranslationDict> = {
 
   "ru": {
     metaTitle: "Перевод с узбекской кириллицы на латиницу: текст, Word, Excel",
-    metaDesc: "Переводчик узбекского текста с кириллицы на латиницу и обратно, онлайн и бесплатно. Файлы Word, Excel и PowerPoint: таблицы и формулы остаются на месте.",
+    metaDesc: "Переводчик узбекского текста с кириллицы на латиницу, новую латиницу и обратно, онлайн и бесплатно. Таблицы и формулы в Word, Excel и PowerPoint остаются на месте.",
     navBlog: "Статьи",
     navFaq: "Вопросы",
     navTools: "Возможности",
@@ -676,7 +676,7 @@ export const translations: Record<Locale, TranslationDict> = {
 
   "en": {
     metaTitle: "Uzbek Cyrillic to Latin Converter: Text, Word, Excel",
-    metaDesc: "Convert Uzbek text between Cyrillic and Latin online for free. Word, Excel and PowerPoint files keep their tables, formulas and layout. No sign-up.",
+    metaDesc: "Convert Uzbek text between Cyrillic, Latin and the new Latin alphabet online for free. Word, Excel and PowerPoint files keep their tables, formulas and layout.",
     navBlog: "Articles",
     navFaq: "FAQ",
     navTools: "Tools",

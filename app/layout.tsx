@@ -44,7 +44,7 @@ export const viewport: Viewport = {
 
 const DEFAULT_TITLE = "Kiril Lotin Konvertor — Lotin Kiril Onlayn | Kirillotin.uz";
 const DEFAULT_DESCRIPTION =
-  "Oʻzbekcha matn, Word, Excel va PowerPoint fayllarni kirildan lotinga va lotindan kirilga bepul oʻgiring. Roʻyxatdan oʻtish shart emas.";
+  "Oʻzbekcha matn, Word, Excel va PowerPoint fayllarni kirildan lotinga, lotindan kirilga va yangi lotin alifbosiga bepul oʻgiring. Roʻyxatdan oʻtish shart emas.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

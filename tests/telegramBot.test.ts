@@ -52,7 +52,8 @@ test("a text comes back in the other alphabet, as an answer to it", async () => 
   await handleUpdate({ message: message({ caption: "Салом", photo: [] }) }, api);
   assert.deepEqual(calls.map((call) => call.body.text), ["Oʻzbekiston", "Ўзбекистон", "Salom"]);
   assert.equal(calls[0].body.reply_parameters.message_id, 11);
-  assert.equal(buttons(calls[0])[0].callback_data, "to:latin-new");
+  assert.deepEqual(buttons(calls[0])[0].copy_text, { text: "Oʻzbekiston" });
+  assert.equal(buttons(calls[0])[1].callback_data, "to:latin-new");
 });
 
 test("the button changes the reply in place, from the original text", async () => {
@@ -62,7 +63,24 @@ test("the button changes the reply in place, from the original text", async () =
   assert.deepEqual(calls.map((call) => call.method), ["answerCallbackQuery", "editMessageText"]);
   assert.equal(calls[1].body.text, "Özbekiston çoyi");
   assert.equal(calls[1].body.message_id, 12);
-  assert.equal(buttons(calls[1])[0].callback_data, "to:latin-old");
+  assert.deepEqual(buttons(calls[1])[0].copy_text, { text: "Özbekiston çoyi" });
+  assert.equal(buttons(calls[1])[1].callback_data, "to:latin-old");
+});
+
+test("a text too long for the copy button is sent as a block Telegram can copy", async () => {
+  const { calls, api } = fakeTelegram();
+  const text = "а".repeat(257);
+  await handleUpdate({ message: message({ text: text.slice(1) }) }, api);
+  await handleUpdate({ message: message({ text }) }, api);
+  const shown = message({ message_id: 12, reply_to_message: message({ text }) });
+  await handleUpdate({ callback_query: { id: "1", data: "to:latin-new", message: shown } }, api);
+  const [short, long, , edited] = calls;
+  assert.equal(buttons(short)[0].copy_text.text.length, 256);
+  assert.equal(short.body.entities, undefined);
+  for (const call of [long, edited]) {
+    assert.deepEqual(call.body.entities, [{ type: "pre", offset: 0, length: 257 }]);
+    assert.ok(buttons(call).every((button: { copy_text?: unknown }) => !button.copy_text));
+  }
 });
 
 test("a button whose original was deleted says so, and strange data does nothing", async () => {
@@ -122,6 +140,7 @@ test("a long text is cut at spaces and nothing is lost", async () => {
   assert.ok(calls.every((call) => call.body.text.length <= 4096));
   assert.equal(calls.map((call) => call.body.text).join(""), "oʻzbek sheʼr ".repeat(700));
   assert.equal(calls.filter((call) => call.body.reply_markup).length, 1);
+  assert.ok(calls.every((call) => call.body.entities[0].length === call.body.text.length));
 
   assert.deepEqual(splitMessage("😀😀😀", 3), ["😀", "😀", "😀"]);
   assert.deepEqual(splitMessage("abc", 3), ["abc"]);
@@ -133,6 +152,7 @@ test("start explains the bot; other things without text get a hint; groups are l
   await handleUpdate({ message: message({ sticker: {} }) }, api);
   await handleUpdate({ message: message({ text: "123" }) }, api);
   assert.equal(calls.length, 3);
+  assert.match(calls[0].body.text, /Yangi lotin alifbosi .*«Yangi lotinda»/);
   await handleUpdate({ message: message({ text: "Салом", chat: { id: -5, type: "supergroup" } }) }, api);
   await handleUpdate({ message: message({}) }, api);
   await handleUpdate({}, api);

@@ -28,7 +28,7 @@ export default async function OGImage() {
           <div style={{ fontSize: 70, lineHeight: 1.12, letterSpacing: -2, maxWidth: 760 }}>
             Kirilldan lotinga va lotindan kirillga
           </div>
-          <div style={{ marginTop: 24, fontSize: 36, color: OG.soft }}>Matn va Word fayllar uchun. Bepul.</div>
+          <div style={{ marginTop: 24, fontSize: 36, color: OG.soft }}>Yangi lotin ham bor. Matn va Word fayllar uchun. Bepul.</div>
         </div>
       </div>
     ),

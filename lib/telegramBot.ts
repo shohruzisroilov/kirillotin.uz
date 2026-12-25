@@ -87,8 +87,9 @@ const LABEL: Record<Script, string> = {
 
 const START = [
   "Assalomu alaykum! Matn yoki fayl yuboring, bot uni kirilldan lotinga yoki lotindan kirillga oʻgirib beradi.",
+  `Yangi lotin alifbosi (Ö, Ğ, Ş, Ç) kerak boʻlsa, javob ostidagi «${LABEL["latin-new"]}da» tugmasini bosing.`,
   "Fayllar: Word, Excel, PowerPoint va TXT, 10 MB gacha. Bot matn va fayllaringizni saqlamaydi.",
-  "Ассалому алайкум! Матн ёки файл юборинг, бот уни кириллдан лотинга ёки лотиндан кириллга ўгириб беради.",
+  "Ассалому алайкум! Матн ёки файл юборинг, бот уни кириллдан лотинга ёки лотиндан кириллга ўгириб беради. Янги лотин алифбоси ҳам бор.",
 ].join("\n\n");
 
 const SEND_SOMETHING = "Oʻgirish uchun matn yoki Word, Excel, PowerPoint, TXT fayl yuboring.";
@@ -117,10 +118,21 @@ const replyTo = (message: TelegramMessage) => ({
   reply_parameters: { message_id: message.message_id, allow_sending_without_reply: true },
 });
 
-const say = (api: TelegramApi, message: TelegramMessage, text: string, rows: unknown[] = []) =>
+/** Telegram's limit for a button that copies a text. */
+const MAX_COPY = 256;
+
+/**
+ * A converted text must be copied with one tap: a short one with a button, and one
+ * that is too long for the button as a block that Telegram itself lets people copy.
+ */
+const copyRow = (text: string) => (text.length <= MAX_COPY ? [[{ text: t.panelOutputCopy, copy_text: { text } }]] : []);
+const copyBlock = (part: string, whole: string) => (whole.length > MAX_COPY ? { entities: [{ type: "pre", offset: 0, length: part.length }] } : {});
+
+const say = (api: TelegramApi, message: TelegramMessage, text: string, rows: unknown[] = [], extra: Record<string, unknown> = {}) =>
   api.call("sendMessage", {
     ...replyTo(message),
     text,
+    ...extra,
     link_preview_options: { is_disabled: true },
     ...(rows.length ? { reply_markup: { inline_keyboard: rows } } : {}),
   });
@@ -149,8 +161,9 @@ async function sendText(api: TelegramApi, original: TelegramMessage, wanted?: Sc
   const text = textOf(original);
   const from = detectScript(text);
   const to = wanted && wanted !== from ? wanted : counterpartScript(from);
-  const rows = [otherScriptRow(from, to), SITE_ROW];
-  const parts = splitMessage(convertText(text, from, to));
+  const converted = convertText(text, from, to);
+  const rows = [...copyRow(converted), otherScriptRow(from, to), SITE_ROW];
+  const parts = splitMessage(converted);
 
   // The reply changes in place, unless the text took several messages in either alphabet.
   const oneMessage = SCRIPTS.every((script) => convertText(text, from, script).length <= MAX_MESSAGE);
@@ -159,12 +172,15 @@ async function sendText(api: TelegramApi, original: TelegramMessage, wanted?: Sc
       chat_id: shown.chat.id,
       message_id: shown.message_id,
       text: parts[0],
+      ...copyBlock(parts[0], converted),
       link_preview_options: { is_disabled: true },
       reply_markup: { inline_keyboard: rows },
     });
     return;
   }
-  for (const [i, part] of parts.entries()) await say(api, original, part, i === parts.length - 1 ? rows : []);
+  for (const [i, part] of parts.entries()) {
+    await say(api, original, part, i === parts.length - 1 ? rows : [], copyBlock(part, converted));
+  }
 }
 
 /** A small archive can hold a huge document. The server has less room for it than the visitor's own device. */
@@ -278,7 +294,7 @@ export async function setUpBot(token: string, api: TelegramApi): Promise<void> {
   await api.call("setMyCommands", { commands: [{ command: "start", description: "Botdan qanday foydalaniladi" }] });
   await api.call("setMyDescription", {
     description:
-      "Matn yoki fayl yuboring, bot uni kirilldan lotinga yoki lotindan kirillga oʻgirib beradi. Word, Excel, PowerPoint va TXT fayllar ham boʻladi. Bepul.",
+      "Matn yoki fayl yuboring, bot uni kirilldan lotinga yoki lotindan kirillga oʻgirib beradi. Yangi lotin alifbosi (Ö, Ğ, Ş, Ç) ham bor. Word, Excel, PowerPoint va TXT fayllar ham boʻladi. Bepul.",
   });
-  await api.call("setMyShortDescription", { short_description: "Matn va fayllarni kirilldan lotinga, lotindan kirillga oʻgiradi. kirillotin.uz" });
+  await api.call("setMyShortDescription", { short_description: "Matn va fayllarni kirill, lotin va yangi lotin alifbosida oʻgirib beradi. kirillotin.uz" });
 }
