@@ -30,15 +30,15 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Formulalar buzilmaydimi?",
-    a: "Yoʻq, ishlayveradi. Formula ichida «Тошкент» kabi soʻz boʻlsa, u ham katakdagisi bilan birga oʻgiriladi.",
+    a: "Yoʻq, formulalar ishlashda davom etadi. Formula ichidagi «Тошкент» kabi soʻzlar katakdagi matn bilan birga oʻgiriladi.",
   },
   {
     q: "Eski .xls faylni oʻgirsa boʻladimi?",
-    a: "Avval Excel dasturida ochib, «Boshqa nom bilan saqlash» orqali .xlsx qilib saqlang. Keyin shu yerga tashlang.",
+    a: "Faylni avval Excel dasturida ochib, «Boshqa nom bilan saqlash» orqali .xlsx qilib saqlang. Soʻng shu sahifaga yuklang.",
   },
   {
     q: "Faylimni boshqalar koʻradimi?",
-    a: "Yoʻq, men ham koʻrmayman. Fayl hech qayerga yuborilmaydi, telefon yoki kompyuteringizning oʻzida oʻgiriladi.",
+    a: "Yoʻq. Fayl telefon yoki kompyuteringizning oʻzida oʻgiriladi va hech qayerga yuborilmaydi.",
   },
 ];
 
@@ -63,16 +63,15 @@ export default function ExcelKirilLotinPage() {
           <>
             <h2>Nima oʻgiriladi, nima joyida qoladi</h2>
             <p>
-              Kataklar, ustun nomlari, izohlar va diagrammadagi yozuvlar oʻgiriladi. Raqam, sana, rang va 00125 ga oʻxshagan
-              kodlar oʻz holicha qoladi. Varaq nomlari ham oʻzgarmaydi, chunki formulalar ularga bogʻlangan.
+              Kataklar, ustun nomlari, izohlar va diagrammadagi yozuvlar oʻgiriladi. Raqam, sana, rang va 00125 kabi kodlar oʻzgarmaydi. Varaq nomlari ham oʻzgarmaydi, chunki formulalar ularga bogʻlangan.
             </p>
-            <h2>Yuklab olgach, bir koʻrib chiqing</h2>
+            <h2>Yuklab olgandan keyin nimalarni tekshirish kerak</h2>
             <p>
-              Lotindan kirilga oʻgirsangiz, «Samsung» yoki «kg» ham kirillcha boʻlib qoladi. Ismlarga ham qarang: Йўлдошев lotinda
-              Yoʻldoshev boʻladi, pasportda esa Yuldashev turgan boʻlishi mumkin.
+              Lotindan kirilga oʻgirilganda «Samsung» va «kg» kabi yozuvlar ham kirillga oʻtadi. Ismlarni ham tekshiring: Йўлдошев
+              lotinda Yoʻldoshev boʻladi, pasportda esa Yuldashev deb yozilgan boʻlishi mumkin.
             </p>
             <p>
-              Word hujjat boʻlsa, <Link href="/word-kiril-lotin">Word faylni oʻgirish</Link> sahifasi bor.
+              Word hujjatlar uchun <Link href="/word-kiril-lotin">Word faylni oʻgirish</Link> sahifasidan foydalaning.
             </p>
           </>
         }

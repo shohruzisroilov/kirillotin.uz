@@ -30,11 +30,11 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Yangi alifbo qachon boshlanadi?",
-    a: "2027-yil 22-apreldan. Qonun 2026-yil 21-oktabrda imzolangan. Ungacha hujjatlarni hozirgi lotinda yozavering: Oʻ, Gʻ, Sh, Ch.",
+    a: "2027-yil 22-apreldan. Qonun 2026-yil 21-oktabrda imzolangan. Unga qadar hujjatlar hozirgi lotin alifbosida yoziladi: Oʻ, Gʻ, Sh, Ch.",
   },
   {
     q: "Yangi lotinni oddiy lotinga qaytarsa boʻladimi?",
-    a: "Ha. Birinchi oynada «Yangi lotin», ikkinchisida «Lotin» yoki «Kirill» tugmasini bosing.",
+    a: "Ha. Birinchi oynada «Yangi lotin», ikkinchisida «Lotin» yoki «Kirill» tugmasini tanlang.",
   },
 ];
 
@@ -76,9 +76,9 @@ export default function YangiLotinPage() {
               </tbody>
             </table>
             <p>
-              Nima uchun oʻzgargani va hujjatlar nima boʻlishini{" "}
-              <Link href="/blog/yangi-lotin-alifbosi-islohoti">yangi oʻzbek alifbosi haqidagi maqolada</Link> yozganman. Hamma
-              harflar <Link href="/lotin-alifbosi">oʻzbek alifbosi jadvalida</Link>.
+              Oʻzgarish sabablari va hujjatlar haqida{" "}
+              <Link href="/blog/yangi-lotin-alifbosi-islohoti">yangi oʻzbek alifbosi haqidagi maqolada</Link> batafsil yozilgan.
+              Barcha harflar <Link href="/lotin-alifbosi">oʻzbek alifbosi jadvalida</Link> keltirilgan.
             </p>
           </>
         }

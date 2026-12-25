@@ -48,7 +48,7 @@ Shrift: **Inter**. Sarlavhalar 600–700, tugmalar 500 qalinlikda. Logodagi yozu
 
 ## Matn
 
-- Matnlar Shohruz nomidan, birinchi shaxsda yoziladi («yozganman», «tuzataman»), o'quvchiga «siz» deyiladi. «Biz» ishlatilmaydi.
+- Matnlar sayt muallifi nomidan, rasmiy va hurmatli ohangda yoziladi: «Sayt bo'yicha kamchilik yoki takliflaringiz bo'lsa, Telegram orqali murojaat qiling». O'quvchiga «siz» deyiladi, og'zaki so'zlar («tekin», «yasaganman», «birovniki») va «biz» ishlatilmaydi.
 - Bolaga ham, buviga ham tushunarli so'z tanlanadi: "server", "brauzer", "format" o'rniga nima bo'lishi aytiladi.
 - Bitta amal hamma joyda bitta nom bilan ataladi: tugma "Nusxa olish" bo'lsa, xabar "Nusxa olindi" bo'ladi.
 - Xato xabari nima bo'lganini va endi nima qilish kerakligini aytadi.

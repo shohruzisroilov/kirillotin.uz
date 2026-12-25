@@ -125,7 +125,7 @@ export const TOOLS: ToolInfo[] = [
     sign: "✓",
     name: { uz: "Matnni tekshirish", ru: "Проверка текста", en: "Text check" },
     blurb: {
-      uz: "Matndagi adashib yozilgan harflarni topib tuzatadi",
+      uz: "Matndagi aralash harf va notoʻgʻri belgilarni tuzatadi",
       ru: "Находит и исправляет перепутанные буквы",
       en: "Finds and fixes mixed-up letters",
     },

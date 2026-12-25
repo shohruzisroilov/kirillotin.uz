@@ -75,15 +75,15 @@ const latNew = (s: string) => convertText(s, "cyrillic", "latin-new");
 const FAQS: ToolFaq[] = [
   {
     q: "Oʻzbek lotin alifbosida nechta harf bor?",
-    a: "26 ta. Yana uchta qoʻshma harf bor: Sh, Ch, Ng. Ustiga bitta belgi ham bor: ʼ (tutuq belgisi).",
+    a: "26 ta harf, uchta harf birikmasi (Sh, Ch, Ng) va tutuq belgisi (ʼ) bor.",
   },
   {
     q: "Kirill alifbosida nechta harf bor?",
-    a: "35 ta. Rus alifbosidan farqi: Щ va Ы yoʻq, Ў, Қ, Ғ, Ҳ bor.",
+    a: "35 ta. Rus alifbosidan farqli ravishda Щ va Ы yoʻq, Ў, Қ, Ғ, Ҳ harflari bor.",
   },
   {
     q: "Oʻ va Gʻ dagi belgi qanday yoziladi?",
-    a: "Toʻgʻrisi ʻ belgisi. Klaviaturangizda boʻlmasa, oddiy ' yozsangiz ham tushunishadi, lekin hujjatda ʻ yozgan yaxshi.",
+    a: "ʻ belgisi. Klaviaturada boʻlmasa, oddiy ' ham tushunarli boʻladi, lekin rasmiy hujjatlarda ʻ yozish tavsiya etiladi.",
   },
 ];
 
@@ -148,7 +148,7 @@ export default function LotinAlifbosiPage() {
             <h2>Koʻk harflar nima</h2>
             <p>
               Koʻk harflar 2027-yil 22-apreldan oʻzgaradi: Oʻ → Ö, Gʻ → Ğ, Sh → Ş, Ch → Ç. Qolgan harflar oʻzgarmaydi.
-              Е, Ц va Ъ har joyda har xil yoziladi, qachon qanaqa boʻlishini jadvalga yozib qoʻyganman.
+              Е, Ц va Ъ oʻrniga qarab turlicha yoziladi, qoidalari jadvalda koʻrsatilgan.
             </p>
             <p>
               Matnni oʻgirish: <Link href="/kirildan-lotinga">kirildan lotinga</Link>,{" "}

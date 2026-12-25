@@ -33,11 +33,11 @@ const FAQS: ToolFaq[] = [
   },
   {
     q: "Pasportda ham shunday yoziladimi?",
-    a: "Har doim ham emas. Pasportda boshqacha yozilgan boʻlishi mumkin. Hujjat toʻldirayotgan boʻlsangiz, pasportga qarab yozing.",
+    a: "Har doim emas. Pasportdagi yozilishi farq qilishi mumkin. Hujjat toʻldirganda ismni pasportdagidek yozing.",
   },
   {
     q: "«Belgisiz» yozuv nimaga kerak?",
-    a: "Email ochganda va baʼzi saytlarda ʻ va ʼ belgilari oʻtmaydi. Oʻshanda belgisizini ishlating: Oʻ oʻrniga O, Gʻ oʻrniga G.",
+    a: "Email manzili va ʻ, ʼ belgilarini qabul qilmaydigan saytlar uchun. Bu koʻrinishda Oʻ oʻrniga O, Gʻ oʻrniga G yoziladi.",
   },
 ];
 
@@ -56,12 +56,12 @@ export default function IsmFamiliyaPage() {
       <ToolPageLayout
         breadcrumb="Ism-familiya lotincha"
         title="Ism-familiyani lotincha yozish"
-        lead="Ismingizni yozing, lotinchasi ham, kirillchasi ham chiqadi."
+        lead="Ismingizni yozing, uning lotincha va kirillcha yozilishi koʻrsatiladi."
         tool={<NameTool />}
         faqs={FAQS}
         article={
           <>
-            <h2>Ismlarda koʻp adashiladigan joylar</h2>
+            <h2>Ismlarda koʻp uchraydigan xatolar</h2>
             <ul>
               <li>
                 <strong>Алиев</strong> lotinda <strong>Aliyev</strong> boʻladi, <strong>Тошева</strong> esa <strong>Tosheva</strong>.
@@ -71,12 +71,12 @@ export default function IsmFamiliyaPage() {
                 <strong>Ғ va Ў</strong> belgi bilan yoziladi: Ғайрат → Gʻayrat. «Gayrat» deb faqat emailda yozing.
               </li>
               <li>
-                <strong>Х va Ҳ</strong> boshqa-boshqa harflar: Хуршид → Xurshid, Ҳасан → Hasan. Toʻliqrogʻini{" "}
-                <Link href="/blog/uzbek-alifbosi-qoidalari">lotin alifbosi qoidalarida</Link> yozganman.
+                <strong>Х va Ҳ</strong> boshqa-boshqa harflar: Хуршид → Xurshid, Ҳасан → Hasan. Batafsil:{" "}
+                <Link href="/blog/uzbek-alifbosi-qoidalari">lotin alifbosi qoidalari</Link>.
               </li>
             </ul>
             <p>
-              Uzunroq matn boʻlsa, <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasi bor.
+              Uzunroq matn uchun <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasidan foydalaning.
             </p>
           </>
         }

@@ -23,11 +23,11 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Boʻsh joy belgi hisoblanadimi?",
-    a: "«Hamma belgilar» sonida hisoblanadi, «Boʻsh joysiz» sonida yoʻq.",
+    a: "«Hamma belgilar» soniga boʻsh joylar kiradi, «Boʻsh joysiz» soniga kirmaydi.",
   },
   {
     q: "Oʻ va Gʻ nechta belgi?",
-    a: "Ikkita: harfning oʻzi va ʻ belgisi. Sh, Ch, Ng ham ikkitadan. Kirillda esa Ў, Ғ, Ш, Ч bittadan, shuning uchun lotincha matn uzunroq chiqadi.",
+    a: "Ikkita: harfning oʻzi va ʻ belgisi. Sh, Ch, Ng ham ikkitadan sanaladi. Kirillda Ў, Ғ, Ш, Ч bitta belgi, shuning uchun lotincha matn uzunroq boʻladi.",
   },
 ];
 
@@ -43,9 +43,9 @@ export default function SozSanashPage() {
         faqs={FAQS}
         article={
           <p>
-            Alohida turgan tire va nuqtani soʻz deb sanamaydi. Matnda kirill bilan lotin aralashib ketgan boʻlsa,{" "}
-            <Link href="/matn-tekshirish">matnni tekshirish</Link> sahifasi bor. Alifbosini almashtirmoqchi boʻlsangiz,{" "}
-            <Link href="/">bosh sahifaga</Link> oʻting.
+            Alohida turgan tire va nuqtalar soʻz deb hisoblanmaydi. Matnda kirill va lotin harflari aralashgan boʻlsa,{" "}
+            <Link href="/matn-tekshirish">matnni tekshirish</Link> sahifasidan, alifboni almashtirish uchun{" "}
+            <Link href="/">bosh sahifadan</Link> foydalaning.
           </p>
         }
       />

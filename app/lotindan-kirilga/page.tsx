@@ -30,19 +30,19 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Oʻ va Gʻ ning belgisini qanday yozay?",
-    a: "Qanday yozsangiz ham boʻladi. o'qituvchi, oʻqituvchi, o`qituvchi: hammasidan ўқитувчи chiqadi.",
+    a: "Istalgan koʻrinishda yozish mumkin: o'qituvchi, oʻqituvchi va o`qituvchi bir xil, ўқитувчи deb oʻgiriladi.",
   },
   {
     q: "Nega E baʼzan Э, baʼzan Е boʻladi?",
-    a: "Soʻz boshida va unli harfdan keyin Э boʻladi: ekin → экин. Boshqa joyda Е: kecha → кеча. Ye esa har doim Е: yer → ер.",
+    a: "Soʻz boshida va unli harfdan keyin Э yoziladi: ekin → экин. Boshqa holatlarda Е yoziladi: kecha → кеча. Ye esa har doim Е boʻladi: yer → ер.",
   },
   {
     q: "Ts qachon Ц boʻladi?",
-    a: "Soʻz boshida va -tsiya bilan tugagan soʻzlarda: tsement → цемент, militsiya → милиция. «Ketsa», «aytsam» kabi soʻzlarda т va с alohida qoladi.",
+    a: "Soʻz boshida va -tsiya bilan tugagan soʻzlarda: tsement → цемент, militsiya → милиция. «Ketsa», «aytsam» kabi soʻzlarda т va с alohida yoziladi.",
   },
   {
     q: "Ruscha soʻzlar toʻgʻri chiqadimi?",
-    a: "Koʻpi toʻgʻri chiqadi, lekin hammasi emas. Lotinda ь yozilmaydi, shuning uchun sayt uni qaytarib qoʻya olmaydi. Matnda ruscha soʻz koʻp boʻlsa, bir oʻqib chiqing.",
+    a: "Koʻpchiligi toʻgʻri oʻgiriladi. Lotinda ь yozilmagani uchun uni avtomatik tiklab boʻlmaydi. Matnda ruscha soʻzlar koʻp boʻlsa, natijani tekshirib chiqing.",
   },
 ];
 
@@ -66,10 +66,10 @@ export default function LotindanKirilgaPage() {
         faqs={FAQS}
         article={
           <>
-            <h2>Odam adashadigan joylari</h2>
+            <h2>Qiyin soʻzlar qanday oʻgiriladi</h2>
             <p>
-              Lotinda sh, ch, oʻ, gʻ ikkita belgi bilan yoziladi. Harfma-harf almashtirsangiz, xato chiqib ketadi. Shuning
-              uchun sayt soʻzga butunligicha qaraydi:
+              Lotinda sh, ch, oʻ, gʻ ikkita belgi bilan yoziladi, shuning uchun harfma-harf almashtirish xatoga olib keladi. Sayt
+              har bir soʻzni butunligicha tahlil qiladi:
             </p>
             <ul>
               <li>
@@ -86,8 +86,9 @@ export default function LotindanKirilgaPage() {
               </li>
             </ul>
             <p>
-              Teskarisi kerak boʻlsa, <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasi bor. Fayl boʻlsa,{" "}
-              <Link href="/word-kiril-lotin">Word</Link> yoki <Link href="/excel-kiril-lotin">Excel</Link> sahifasini oching.
+              Kirill yozuvidagi matn uchun <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasidan, fayllar uchun{" "}
+              <Link href="/word-kiril-lotin">Word</Link> yoki <Link href="/excel-kiril-lotin">Excel</Link> sahifasidan
+              foydalaning.
             </p>
           </>
         }

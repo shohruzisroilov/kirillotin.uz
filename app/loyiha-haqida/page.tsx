@@ -53,35 +53,34 @@ export default function LoyihaHaqidaPage() {
           <div className="prose prose-slate sm:prose-lg dark:prose-invert max-w-3xl prose-headings:font-semibold prose-a:text-primary-700 dark:prose-a:text-primary-300">
             <h2>Kirillotin.uz nima?</h2>
             <p>
-              Men{" "}
+              Kirillotin.uz — oʻzbekcha matn va fayllarni kirilldan lotinga hamda lotindan kirillga oʻgiradigan bepul sayt.{" "}
+              <Link href="/yangi-lotin-alifbosi">Yangi lotin alifbosi</Link> (Ö, Ğ, Ş, Ç) ham bor. Saytni men,{" "}
               <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener noreferrer author">
                 {AUTHOR_NAME}
               </a>
-              , bu saytni oʻzim yasaganman. Kirilldagi matnni lotinga, lotindagisini kirillga oʻgirib beradi.{" "}
-              <Link href="/yangi-lotin-alifbosi">Yangi lotinga</Link> (Ö, Ğ, Ş, Ç) ham oʻgiradi. Saytni 2026-yilda ochdim,
-              hammasi tekin.
+              , 2026-yilda yaratdim.
             </p>
-            <h2>Nima qilsa boʻladi?</h2>
+            <h2>Sayt imkoniyatlari</h2>
             <ul>
-              <li>Matnni yozsangiz, shu zahoti oʻgiriladi. Kirillmi yoki lotinmi, sayt oʻzi ajratadi.</li>
+              <li>Matn yozilishi bilan oʻgiriladi, qaysi alifboda yozilgani avtomatik aniqlanadi.</li>
               <li>
-                <Link href="/word-kiril-lotin">Word</Link>, <Link href="/excel-kiril-lotin">Excel</Link> va PowerPoint fayl tashlasangiz ham boʻladi. Jadval va rasmlar
-                joyida qoladi.
+                <Link href="/word-kiril-lotin">Word</Link>, <Link href="/excel-kiril-lotin">Excel</Link> va PowerPoint fayllar jadval va rasmlari
+                bilan oʻgiriladi.
               </li>
               <li>
-                <Link href="/ism-familiya-lotincha">Ism-familiyangizni</Link> lotincha yozib beradi,{" "}
-                <Link href="/matn-tekshirish">matndagi</Link> adashib ketgan harflarni topadi.
+                <Link href="/ism-familiya-lotincha">Ism-familiyaning</Link> lotincha yozilishini koʻrish va{" "}
+                <Link href="/matn-tekshirish">matndagi</Link> aralash harflarni tuzatish mumkin.
               </li>
             </ul>
-            <h2>Matningiz oʻzingizda qoladi</h2>
+            <h2>Matn va fayllaringiz xavfsizligi</h2>
             <p>
-              Yozganingizni men ham koʻrmayman. Matn va fayl hech qayerga yuborilmaydi, telefon yoki kompyuteringizning oʻzida
-              oʻgiriladi. Batafsil: <Link href="/maxfiylik">Maxfiylik</Link>.
+              Matn va fayllaringiz hech qayerga yuborilmaydi, telefon yoki kompyuteringizning oʻzida oʻgiriladi. Ularni men ham
+              koʻra olmayman. Batafsil: <Link href="/maxfiylik">Maxfiylik</Link>.
             </p>
-            <h2>Xato chiqsa, yozing</h2>
+            <h2>Murojaat uchun</h2>
             <p>
-              Sayt har bir soʻzni ham toʻgʻri oʻgiravermaydi. Xato koʻrsangiz yoki taklifingiz boʻlsa, Telegramda yozing,
-              tuzataman:{" "}
+              Baʼzi soʻzlar xato oʻgirilishi mumkin. Sayt boʻyicha kamchilik yoki takliflaringiz boʻlsa, Telegram orqali murojaat
+              qiling:{" "}
               <a href={AUTHOR_TELEGRAM} target="_blank" rel="noopener noreferrer">
                 @Shohruz_Isroilov
               </a>
@@ -94,7 +93,7 @@ export default function LoyihaHaqidaPage() {
             </span>
             <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-slate-50">{AUTHOR_NAME}</h2>
             <p className="mt-1 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-              Saytni oʻzim yasaganman, oʻzim yuritaman. Savol boʻlsa, yozing.
+              Sayt muallifi. Sayt boʻyicha kamchilik yoki takliflaringiz boʻlsa, Telegram orqali murojaat qiling.
             </p>
             <a href={AUTHOR_TELEGRAM} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 h-11 px-4 text-[15px]">
               Telegramda yozish

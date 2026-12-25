@@ -30,15 +30,15 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS: ToolFaq[] = [
   {
     q: "Faylimni boshqalar koʻradimi?",
-    a: "Yoʻq, men ham koʻrmayman. Fayl hech qayerga yuborilmaydi, telefon yoki kompyuteringizning oʻzida oʻgiriladi.",
+    a: "Yoʻq. Fayl telefon yoki kompyuteringizning oʻzida oʻgiriladi va hech qayerga yuborilmaydi.",
   },
   {
     q: "Qanday fayllar toʻgʻri keladi?",
-    a: "Word (.docx), Excel (.xlsx), PowerPoint (.pptx) va .txt, 10 MB gacha. Fayl eski .doc boʻlsa, avval Word dasturida ochib, «Boshqa nom bilan saqlash» orqali .docx qilib saqlang.",
+    a: "Word (.docx), Excel (.xlsx), PowerPoint (.pptx) va .txt, 10 MB gacha. Eski .doc faylni avval Word dasturida ochib, «Boshqa nom bilan saqlash» orqali .docx qilib saqlang.",
   },
   {
     q: "PDF faylni oʻgirsa boʻladimi?",
-    a: "Toʻgʻridan-toʻgʻri boʻlmaydi, lekin yoʻli bor. PDF faylni Word dasturida oching, .docx qilib saqlang va shu yerga tashlang.",
+    a: "PDF toʻgʻridan-toʻgʻri qabul qilinmaydi. Uni Word dasturida oching, .docx qilib saqlang va shu sahifaga yuklang.",
   },
 ];
 
@@ -63,12 +63,12 @@ export default function WordKirilLotinPage() {
           <>
             <h2>Nega Word dasturining oʻzida almashtirib boʻlmaydi</h2>
             <p>
-              Word bitta harfni boshqasiga almashtira oladi, xolos. Oʻzbekchada esa Е baʼzan E, baʼzan Ye boʻladi, shuning uchun
-              xato chiqib ketadi. Bu yerda sayt soʻzga butunligicha qaraydi.
+              Word dasturi faqat bitta harfni boshqasiga almashtira oladi. Oʻzbek tilida esa Е harfi oʻrniga qarab E yoki Ye deb
+              yoziladi, shuning uchun xatolar yuzaga keladi. Sayt har bir soʻzni butunligicha tahlil qiladi.
             </p>
             <p>
-              Jadval boʻlsa, <Link href="/excel-kiril-lotin">Excel faylni oʻgirish</Link> sahifasi bor. Bir-ikki abzas matnga esa{" "}
-              <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasi qulayroq.
+              Jadvallar uchun <Link href="/excel-kiril-lotin">Excel faylni oʻgirish</Link> sahifasidan, qisqa matn uchun{" "}
+              <Link href="/kirildan-lotinga">kirildan lotinga</Link> sahifasidan foydalaning.
             </p>
           </>
         }
