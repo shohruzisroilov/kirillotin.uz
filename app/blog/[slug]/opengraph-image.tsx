@@ -1,44 +1,43 @@
-import { ImageResponse } from "next/og";
 import { getPost } from "@/lib/posts";
 import { convertText } from "@/lib/converter";
 import { formatPostDate } from "@/lib/formatDate";
-import { OG, OG_SIZE, OgBrand, loadOgFonts, loadOgLogo } from "@/lib/og";
+import { LetterKeys, OG_SIZE, Sheets, renderOgCard } from "@/lib/og";
 
 export const alt = "Kirillotin.uz maqolalari";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
+/** Letters each article is about, shown as keyboard keys. Articles in neither list get DEFAULT_LETTERS. */
+const LETTERS: Record<string, string[]> = {
+  "uzbek-alifbosi-qoidalari": ["Ў", "Oʻ"],
+  "kiril-lotin-nima-farqi": ["Ш", "Sh"],
+  "yangi-lotin-alifbosi-islohoti": ["Ö", "Ğ", "Ş", "Ç"],
+  "ozbek-klaviaturasi-o-va-g-yozish": ["Oʻ", "Gʻ"],
+  "yangi-alifbo-klaviaturasi": ["Ö", "Ğ", "Ş", "Ç"],
+  "ng-harfi-yangi-alifboda": ["Ng"],
+  "tutuq-belgisi-bor-sozlar": ["Aʼ"],
+};
+const DEFAULT_LETTERS = ["Қ", "Q"];
+
+/** Articles about a file or a paper show that paper, with its name on it. */
+const PAPERS: Record<string, string> = {
+  "txt-kirildan-lotinga": "TXT",
+  "rasmiy-xat-lotinda": "Xat",
+  "pdf-kirildan-lotinga": "PDF",
+  "yangi-alifbo-hujjatlar-almashtiriladimi": "ID",
+};
+
 export default async function BlogPostOG({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPost(slug);
   const title = post ? convertText(post.title, "cyrillic", "latin-old") : "Kiril Lotin Konvertor blogi";
-  const fontSize = title.length > 70 ? 54 : title.length > 45 ? 64 : 76;
+  const paper = PAPERS[slug];
 
-  const [fonts, logo] = await Promise.all([loadOgFonts(), loadOgLogo()]);
-
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "64px 72px",
-          background: OG.blue,
-          color: "#fff",
-          fontFamily: "Onest",
-        }}
-      >
-        <OgBrand logo={logo} />
-        <div style={{ display: "flex", fontSize, lineHeight: 1.12, letterSpacing: -1.5, maxWidth: 1040 }}>{title}</div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: OG.soft }}>
-          <span>{post ? formatPostDate(post.date, "uz-lat") : "kirillotin.uz/blog"}</span>
-          <span>Shohruz Isroilov</span>
-        </div>
-      </div>
-    ),
-    { ...size, fonts }
-  );
+  return renderOgCard({
+    title,
+    titleSize: title.length > 45 ? 56 : 66,
+    note: post ? ["Shohruz Isroilov", formatPostDate(post.updated ?? post.date, "uz-lat")] : ["kirillotin.uz/blog"],
+    artWidth: 530,
+    art: paper ? <Sheets name={paper} /> : <LetterKeys letters={LETTERS[slug] ?? DEFAULT_LETTERS} />,
+  });
 }

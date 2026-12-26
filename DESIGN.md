@@ -35,6 +35,14 @@ Shrift: **Inter**. Sarlavhalar 600–700, tugmalar 500 qalinlikda. Logodagi yozu
 - Asosiy vosita burchagi 24px, havola kartalari 16px.
 - Matn maydoni atrofiga harf namunalari, belgilar soni yoki boshqa vositalar ro'yxati qo'yilmaydi.
 
+## Ulashish rasmi
+
+Havola ulashilganda chiqadigan rasm [lib/og.tsx](lib/og.tsx) da chiziladi (1200×630).
+
+- Fon brend ko'k, orqasida logodagi ikkita strelka yirik turadi. Chapda logo, qalin sarlavha va qisqa izoh, o'ngda qiya kartalar. Harflar chatdagi kichik rasmda ham o'qilishi kerak.
+- Bosh rasmda bitta so'z uch alifboda ko'rsatiladi. Maqola rasmida mavzuga mos harflar yoki hujjat varag'i turadi, ular [maqola rasmi faylidagi](app/blog/[slug]/opengraph-image.tsx) ro'yxatlardan olinadi.
+- Kartalar ostidagi soya faqat shu rasmlarda ishlatiladi.
+
 ## Manzillar
 
 - Kichik lotin harflari va chiziqcha, qisqa va sahifa mazmuniga mos: `/blog/pdf-kirildan-lotinga`.
