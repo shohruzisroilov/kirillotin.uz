@@ -48,6 +48,7 @@ test("links, e-mails, usernames, domains and file names stay as typed", () => {
     "https://www.kirillotin.uz/blog?a=1&b=2#shart", "http://uz.wikipedia.org/wiki/Oʻzbek_alifbosi",
     "www.kun.uz/yangiliklar", "info.shahar@example.co.uz", "@Shohruz_Isroilov", "kirillotin.uz",
     "Kun.uz", "hisobot-2026.docx", ".pdf",
+    "t.me/kirillotin", "wa.me/998901234567", "youtu.be/dQw4w9", "bit.ly/3xYz", "instagram.com/kunuz",
   ];
   for (const part of kept) {
     assert.equal(toCyr(`manzil ${part} shu`), `манзил ${part} шу`);
@@ -55,6 +56,7 @@ test("links, e-mails, usernames, domains and file names stay as typed", () => {
   }
   assert.equal(toLat("сайт https://сайт.уз/йўл шу"), "sayt https://сайт.уз/йўл shu");
   assert.equal(toCyr("(kirillotin.uz), kun.uz."), "(kirillotin.uz), kun.uz.");
+  assert.equal(toCyr("va/yoki, kg/m, Salom.Men/siz"), "ва/ёки, кг/м, Салом.Мен/сиз");
   // A missing space after a full stop is not a domain.
   assert.equal(toCyr("keldi.Men ketdim"), "келди.Мен кетдим");
 });
@@ -103,7 +105,14 @@ test("empty and whitespace-only text is unchanged in every direction", () => {
 
 test("unknown letters are kept, not dropped", () => {
   assert.equal(toLat("Ӯ ҷ ә"), "Ӯ ҷ ә");
-  assert.equal(toCyr("ñ ß Coca"), "ñ ß Cоcа");
+  assert.equal(toCyr("ñ ß"), "ñ ß");
+});
+
+test("foreign names are never half converted", () => {
+  const kept = "WhatsApp, Microsoft Excel, COVID-19, CV, Facebookda, YouTube, Google Chrome, iPhone, Wi-Fi, PDF, Coca";
+  assert.equal(toCyr(kept), kept);
+  assert.equal(toCyr("'Windows' dasturi, PDF fayl"), "'Windows' дастури, PDF файл");
+  assert.equal(toCyr("choy, CHOY, Chorshanba, Vali"), "чой, ЧОЙ, Чоршанба, Вали");
 });
 
 test("mixed text: words already in the target script stay", () => {

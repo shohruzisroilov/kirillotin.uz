@@ -9,6 +9,7 @@ import { PWAHandler } from "@/components/PWAHandler";
 import { SkipLink } from "@/components/SkipLink";
 import { getSitewideJsonLd } from "@/lib/schema";
 import { TAKE_SHARED_TEXT_SCRIPT } from "@/lib/shareLink";
+import { SAVED_THEME_SCRIPT } from "@/lib/theme";
 import {
   AUTHOR_HANDLE,
   AUTHOR_URL,
@@ -135,6 +136,7 @@ export default function RootLayout({
   return (
     <html lang="uz" className={`${sans.variable} ${wordmark.variable} overflow-x-clip`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SAVED_THEME_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: TAKE_SHARED_TEXT_SCRIPT }} />
         <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
         <meta name="apple-mobile-web-app-capable" content="yes" />

@@ -39,7 +39,6 @@ export function SiteFooter() {
             <li><Link href="/maxfiylik" className={linkCls}>{t("footerPrivacy")}</Link></li>
             <li><a href={TELEGRAM_BOT} target="_blank" rel="noopener noreferrer" className={linkCls}>{t("footerBot")}</a></li>
             <li><a href={AUTHOR_TELEGRAM} target="_blank" rel="noopener noreferrer" className={linkCls}>Telegram</a></li>
-            <li><Link href="/minnatdorchilik" className={linkCls}>{t("navDonate")}</Link></li>
           </ul>
         </div>
 

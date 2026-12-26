@@ -1,5 +1,5 @@
-/** Where the card is seen: the dialog (and what opened it) or its own page. Sent to analytics. */
-export type DonateSource = "header" | "prompt" | "page";
+/** What opened the dialog with the card. Sent to analytics. */
+export type DonateSource = "header" | "prompt";
 
 /** What the visitor has just done. */
 export type DoneKind = "copy" | "download";

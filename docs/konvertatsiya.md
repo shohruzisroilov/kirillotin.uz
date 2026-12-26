@@ -20,6 +20,9 @@ Rasmiy 1995-yil alifbosi. Vaziyatga bog'liq harflar:
 | Ъ | `ʼ`; ў dan keyin va undosh bilan е/ё/ю/я orasida yozilmaydi | маъно → maʼno, объект → obyekt |
 | Ь | Yozilmaydi | альбом → albom |
 | С + Ҳ | `sʼh` | Исҳоқ → Isʼhoq |
+| Бюджет | `budjet` | бюджетнинг → budjetning |
+| МЧЖ | `MChJ`, boshqa qisqartmalar bosh harfda | АҚШ → AQSH |
+| Yil va sana | Lotinda chiziqcha bilan (imlo qoidalari, 56-band), kirillda ajratib | 2026 йил 1 сентябрь ↔ 2026-yil 1-sentabr |
 
 Natijada doim `ʻ` (U+02BB, Oʻ va Gʻ uchun) va `ʼ` (U+02BC, tutuq belgisi) ishlatiladi.
 
@@ -31,10 +34,11 @@ Natijada doim `ʻ` (U+02BB, Oʻ va Gʻ uchun) va `ʼ` (U+02BC, tutuq belgisi) is
 
 ## O'girilmaydigan qismlar
 
-Havola, email, `@username`, domen, fayl nomi, HTML teg va belgi kodlari. Emoji, raqam, bo'sh joy, qator va notanish harflar ham o'zgarmaydi.
+Havola (`t.me/nom` kabi `https://` siz yozilgani ham), email, `@username`, domen, fayl nomi, HTML teg va belgi kodlari. Emoji, raqam, bo'sh joy, qator va notanish harflar ham o'zgarmaydi.
 
 ## Orqaga tiklanmaydigan holatlar
 
 - Ruscha so'zlardagi Ы va И, Щ va Ш lotinda bir xil yoziladi.
 - Ro'yxatda yo'q so'zlarda Ь, Ъ va Ц tiklanmaydi.
-- Lotin matnidagi C va W: W — В bo'ladi, yolg'iz C o'zgarmaydi. Chet el nomlarini tekshirib chiqish kerak.
+- Chet el nomlari: W yoki yolg'iz C bor so'z (WhatsApp, Microsoft) va `protect.ts` ro'yxatidagi nomlar lotincha qoladi. Ro'yxatda yo'q nomlar o'giriladi.
+- `yod` so'zi `ёд` bo'ladi: `йод` bilan lotinda bir xil yoziladi.

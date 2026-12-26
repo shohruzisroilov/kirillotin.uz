@@ -52,7 +52,11 @@ const nextConfig: NextConfig = {
       "yangi-alifbo-klaviatura-telefon-kompyuter": "/blog/yangi-alifbo-klaviaturasi",
     }).map(([slug, destination]) => ({ source: `/blog/${slug}`, destination, permanent: true }));
     // English and Russian live at /en and /ru, so people also try /uz.
-    return [...oldPosts, { source: "/uz", destination: "/", permanent: true }];
+    return [
+      ...oldPosts,
+      { source: "/uz", destination: "/", permanent: true },
+      { source: "/minnatdorchilik", destination: "/", permanent: true },
+    ];
   },
   async headers() {
     return [

@@ -102,13 +102,12 @@ test("a Word file comes back converted, under a new name", async () => {
   assert.doesNotMatch(sent.body.caption, /soʻm/);
 });
 
-test("support is mentioned after some files, never after a text", async () => {
+test("the bot never asks for money", async () => {
   const { calls, api } = fakeTelegram(new Blob(["Салом"]));
   await handleUpdate({ message: message({ message_id: 20, text: "Салом" }) }, api);
   await handleUpdate({ message: message({ message_id: 20, document: { file_id: "f", file_name: "a.txt", file_size: 9 } }) }, api);
   assert.equal(calls[0].body.text, "Salom");
-  assert.match(calls.at(-1)!.body.caption, /soʻm/);
-  assert.ok(buttons(calls.at(-1)!).some((button: { url?: string }) => button.url?.includes("/minnatdorchilik")));
+  assert.doesNotMatch(JSON.stringify(calls), /soʻm|minnatdorchilik/);
 });
 
 test("files that cannot be converted are explained and not downloaded", async () => {

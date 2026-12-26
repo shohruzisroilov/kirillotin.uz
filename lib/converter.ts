@@ -9,7 +9,7 @@ import {
   matchCase,
   neighbour,
 } from "./letters.ts";
-import { LOANWORDS } from "./loanwords.ts";
+import { LOANWORDS, WHOLE_WORDS } from "./loanwords.ts";
 import { convertOutsideProtected } from "./protect.ts";
 
 // ─── Cyrillic → Latin map ────────────────────────────────────────────────────
@@ -124,6 +124,9 @@ function latinLetterAt(text: string, i: number): string {
     // ъ between a consonant and е/ё/ю/я is not written: объект → obyekt.
     // After a vowel it is a tutuq belgisi and stays: меъёр → meʼyor.
     lat = "";
+  } else if (lower === "ю" && prev?.toLowerCase() === "б" && lettersFrom(text, i, 1, 3) === "дже") {
+    // Official spelling: бюджет → budjet.
+    lat = "u";
   } else if (lower === "ҳ" && prev?.toLowerCase() === "с") {
     // ʼ keeps s + h from reading as "sh": Исҳоқ → Isʼhoq, асҳоб → asʼhob.
     lat = "ʼh";
@@ -143,9 +146,27 @@ function latinLetterAt(text: string, i: number): string {
 export function cyrillicToLatin(text: string): string {
   let result = "";
   for (let i = 0; i < text.length; i++) {
-    result += matchCase(latinLetterAt(text, i), text, i);
+    result += isLlc(text, i) ? "Ch" : matchCase(latinLetterAt(text, i), text, i);
   }
   return result;
+}
+
+/** МЧЖ is written MChJ, unlike other abbreviations: АҚШ → AQSH. */
+function isLlc(text: string, i: number): boolean {
+  const word = [-2, -1, 0, 1, 2].map((step) => letterAway(text, i, step));
+  return word.slice(1, 4).join("") === "МЧЖ" && !isLetter(word[0]) && !(isLetter(word[4]) && isUpper(word[4]));
+}
+
+/** The character `step` places away from position i, ignoring run breaks. */
+function letterAway(text: string, i: number, step: number): string | undefined {
+  let ch: string | undefined = text[i];
+  const way = step < 0 ? -1 : 1;
+  for (let j = i, left = Math.abs(step); left > 0; left--) {
+    do j += way;
+    while (text[j] === RUN_BREAK);
+    ch = text[j];
+  }
+  return ch;
 }
 
 // ─── Loanwords ───────────────────────────────────────────────────────────────
@@ -175,7 +196,7 @@ function getLoanwordIndex(): Map<string, Loanword[]> {
   };
   for (const word of LOANWORDS) {
     const letters = [...word].map((cyr, i): [string, string] => [cyr, latinLetterAt(word, i)]);
-    const wholeWord = word.endsWith("ь");
+    const wholeWord = word.endsWith("ь") || WHOLE_WORDS.has(word);
     add(letters, wholeWord);
     // People also keep "ts" where the rules give "s": kontsert, tsirk.
     if (letters.some(([cyr, lat]) => cyr === "ц" && lat === "s")) {
@@ -429,15 +450,37 @@ export function detectDirection(text: string, from: Script, to: Script): { from:
   return { from: detected, to: familyChanged || to === detected ? counterpartScript(detected) : to };
 }
 
+// ─── Dates ───────────────────────────────────────────────────────────────────
+
+/*
+ * An ordinal in digits takes a hyphen in Latin (imlo qoidalari, 56-band:
+ * 1991-yilning 1-sentabri, 60-yillar), while Cyrillic writes years and dates
+ * apart: 1991 йил 1 сентябрь. "25 йил" is an amount and stays apart in both.
+ */
+const YEAR = "(?<!\\d)(?:1[1-9]|20)\\d\\d";
+const DECADE = "(?<!\\d)[1-9]0";
+const DAY = "(?<!\\d)(?:[12]\\d|3[01]|0?[1-9])";
+const BREAK = `${RUN_BREAK}?`;
+const NOT_LETTER = "(?![A-Za-zА-Яа-яЁёЎўҚқҒғҲҳʻʼ'’‘])";
+/** The suffixes tell 5 майда from 5 майдон, and 5 мартда from 5 марта. */
+const CYR_MONTH = `(?:январ|феврал|март|апрел|май|июн|июл|август|сентябр|октябр|ноябр|декабр)ь?(?:и|да|даги|дан|га|гача|ни|нинг|ида|идаги|идан|ига|игача|ини|ининг)?${NOT_LETTER}`;
+const LAT_MONTH = `(?:yanvar|fevral|mart|aprel|may|iyun|iyul|avgust|sentabr|oktabr|noyabr|dekabr)(?:i|da|dagi|dan|ga|gacha|ni|ning|ida|idagi|idan|iga|igacha|ini|ining)?${NOT_LETTER}`;
+
+const CYR_DATE = new RegExp(`(${YEAR}${BREAK})[ \\u00A0](?=${BREAK}йил)|(${DECADE}${BREAK})[ \\u00A0](?=${BREAK}йиллар)|(${DAY}${BREAK})[ \\u00A0](?=${BREAK}${CYR_MONTH})`, "gi");
+const LAT_DATE = new RegExp(`(${YEAR}${BREAK})-(?=${BREAK}yil)|(${DECADE}${BREAK})-(?=${BREAK}yillar)|(${DAY}${BREAK})-(?=${BREAK}${LAT_MONTH})`, "gi");
+
+const joinDates = (cyrillic: string) => cyrillic.replace(CYR_DATE, (_m, year, decade, day) => `${year ?? decade ?? day}-`);
+const splitDates = (latin: string) => latin.replace(LAT_DATE, (_m, year, decade, day) => `${year ?? decade ?? day} `);
+
 /** Converts to Uzbek Cyrillic or current Latin first, then to the target. */
 function convertWords(text: string, from: Script, to: Script): string {
   if (from === "cyrillic") {
-    const latin = cyrillicToLatin(text);
+    const latin = cyrillicToLatin(joinDates(text));
     return to === "latin-new" ? latinOldToLatinNew(latin) : latin;
   }
   if (to === "latin-new") return latinOldToLatinNew(text);
   const latin = from === "latin-new" ? latinNewToLatinOld(text) : text;
-  return to === "latin-old" ? latin : latinToCyrillic(latin);
+  return to === "latin-old" ? latin : latinToCyrillic(splitDates(latin));
 }
 
 export function convertText(text: string, from: Script, to: Script): string {

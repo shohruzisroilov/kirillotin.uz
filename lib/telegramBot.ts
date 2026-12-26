@@ -96,14 +96,12 @@ const SEND_SOMETHING = "Oʻgirish uchun matn yoki Word, Excel, PowerPoint, TXT f
 const FILE_READY = "Fayl tayyor.";
 const TOO_BIG_INSIDE = "Bu fayl bot uchun juda katta. Uni saytda oʻgirishingiz mumkin.";
 const ORIGINAL_GONE = "Asl matn yoki fayl topilmadi. Uni qayta yuboring.";
-const DONATE = "Bot foydali boʻlgan boʻlsa, 5\u00a0000 soʻm bilan qoʻllab-quvvatlashingiz mumkin.";
 
 /* --------------------------------- Replies -------------------------------- */
 
 /** Visits from the bot are counted apart from the rest. */
 const siteLink = (path: string) => `${SITE_URL}${path}?utm_source=telegram&utm_medium=bot`;
 const SITE_ROW = [{ text: "Saytda ochish", url: siteLink("/") }];
-const DONATE_ROW = [{ text: t.navDonate, url: siteLink("/minnatdorchilik") }];
 
 const SCRIPTS = Object.keys(LABEL) as Script[];
 
@@ -196,9 +194,6 @@ async function unpackedSize(file: Blob): Promise<number> {
   return total;
 }
 
-/** About one file in five: without a memory of who was asked, that is what "now and then" can mean. */
-const asksForSupport = (message: TelegramMessage) => message.message_id % 5 === 0;
-
 async function sendFile(api: TelegramApi, original: TelegramMessage, wanted?: Script) {
   const { file_id, file_name = "", file_size = 0 } = original.document!;
   const kind = fileKind({ name: file_name });
@@ -227,12 +222,11 @@ async function sendFile(api: TelegramApi, original: TelegramMessage, wanted?: Sc
   const to = wanted && wanted !== from ? wanted : counterpartScript(from);
   const converted = await convertFile(file, kind, (part) => convertText(part, from, to));
 
-  const asks = asksForSupport(original);
   const form = new FormData();
   form.set("chat_id", String(original.chat.id));
   form.set("reply_parameters", JSON.stringify(replyTo(original).reply_parameters));
-  form.set("caption", asks ? `${FILE_READY}\n\n${DONATE}` : FILE_READY);
-  form.set("reply_markup", JSON.stringify({ inline_keyboard: [otherScriptRow(from, to), asks ? DONATE_ROW : SITE_ROW] }));
+  form.set("caption", FILE_READY);
+  form.set("reply_markup", JSON.stringify({ inline_keyboard: [otherScriptRow(from, to), SITE_ROW] }));
   form.set("document", converted, `${file_name.replace(/\.[^/.]+$/, "")}_converted.${kind}`);
   await api.call("sendDocument", form);
 }

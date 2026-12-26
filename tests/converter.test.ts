@@ -84,7 +84,6 @@ test("month names follow the official spelling in both directions", () => {
   }
   assert.equal(c2l("СЕНТЯБРЬ"), "SENTABR");
   assert.equal(l2c("SENTABR"), "СЕНТЯБРЬ");
-  assert.equal(l2c("1-oktabr, 2026-yil"), "1-октябрь, 2026-йил");
   // ь is not written before a suffix.
   assert.equal(c2l("сентябрда"), "sentabrda");
   assert.equal(l2c("sentabrda"), "сентябрда");
@@ -176,6 +175,7 @@ test("latin → cyrillic: ц comes back in loanwords", () => {
     ["konferensiya", "конференция"], ["inyeksiya", "инъекция"], ["auksion", "аукцион"],
     ["operatsion", "операцион"], ["konsert", "концерт"], ["sirk", "цирк"],
     ["litsey", "лицей"], ["protsent", "процент"], ["pitsa", "пицца"],
+    ["assotsiatsiya", "ассоциация"], ["mediatsentr", "медиацентр"], ["leysin", "лейцин"],
   ];
   for (const [lat, cyr] of words) {
     assert.equal(l2c(lat), cyr);
@@ -188,6 +188,46 @@ test("latin → cyrillic: ц comes back in loanwords", () => {
     l2c("pensiya, vakansiya, versiya, refleksiya, tavsiya, jinsiyat"),
     "пенсия, вакансия, версия, рефлексия, тавсия, жинсият"
   );
+});
+
+test("latin → cyrillic: names and everyday loanwords", () => {
+  const words: [string, string][] = [
+    ["Olga", "Ольга"], ["Igor", "Игорь"], ["Ilya", "Илья"], ["Darya", "Дарья"], ["Nyu-York", "Нью-Йорк"],
+    ["statya", "статья"], ["sekretar", "секретарь"], ["tyurma", "тюрьма"], ["yogurt", "йогурт"],
+  ];
+  for (const [lat, cyr] of words) {
+    assert.equal(l2c(lat), cyr);
+    assert.equal(c2l(cyr), lat);
+  }
+  // Native words that begin the same way.
+  assert.equal(l2c("olgan, olgach, Ilyos, daryo, nyuans"), "олган, олгач, Илёс, дарё, нюанс");
+});
+
+test("бюджет is budjet, and the older byudjet is still read", () => {
+  assert.equal(c2l("бюджет, Бюджетнинг, БЮДЖЕТ, бюро"), "budjet, Budjetning, BUDJET, byuro");
+  assert.equal(l2c("budjet, Budjetdan, BUDJET, byudjet"), "бюджет, Бюджетдан, БЮДЖЕТ, бюджет");
+});
+
+test("МЧЖ is MChJ, other abbreviations keep whole capitals", () => {
+  assert.equal(c2l("«Нур» МЧЖ, МЧЖнинг, АҚШ, ЧОЙ"), "«Nur» MChJ, MChJning, AQSH, CHOY");
+  assert.equal(convertText("МЧЖ", "cyrillic", "latin-new"), "MÇJ");
+  assert.equal(l2c("MChJ, MCHJ"), "МЧЖ, МЧЖ");
+});
+
+test("years and dates take a hyphen in Latin and none in Cyrillic", () => {
+  const toLatin = (text: string) => convertText(text, "cyrillic", "latin-old");
+  const toCyrillic = (text: string) => convertText(text, "latin-old", "cyrillic");
+  const pairs: [string, string][] = [
+    ["2026 йил 1 сентябрь", "2026-yil 1-sentabr"], ["1991 йилнинг 5 майида", "1991-yilning 5-mayida"],
+    ["60 йиллар, 2020 йилги", "60-yillar, 2020-yilgi"], ["31 декабрда", "31-dekabrda"],
+  ];
+  for (const [cyr, lat] of pairs) {
+    assert.equal(toLatin(cyr), lat);
+    assert.equal(toCyrillic(lat), cyr);
+  }
+  // Amounts, and words that only begin like a month.
+  assert.equal(toLatin("25 йил ишлади, 5 марта, 3 майдон, 12000 йил"), "25 yil ishladi, 5 marta, 3 maydon, 12000 yil");
+  assert.equal(toCyrillic("7-sinf, 12-uy"), "7-синф, 12-уй");
 });
 
 test("latin → cyrillic: native words that look like loanwords stay as they are", () => {
